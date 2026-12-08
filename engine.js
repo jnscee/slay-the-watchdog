@@ -5,7 +5,8 @@ const NODES={unknown:['미지','question'],fight:['전투','swords'],elite:['강
 const encNames=[['안개의 사냥개','시체 인형','도굴꾼 까마귀','황동 파수꾼','가면 신사','침묵의 천사'],['유리 사냥개','춤추는 자동인형','왕립 전령','태엽 경비병','곡예단장','밀랍 성상'],['종탑의 파수견','종지기의 딸','자정의 까마귀','시계탑 수문장','검은 성가대장','거짓된 성상']]
 const fmt=(n)=>String(n).padStart(2,'0')
 const spec=(c)=>CARD[c.id], cost=c=>Math.max(0,(c.up?spec(c).plusCost:spec(c).cost)-(c.discount||0))
-function desc(c){const fx=spec(c).fx,ex=fx.filter(f=>f[0]==='exhaust');return fx.filter(f=>f[0]!=='exhaust').concat(ex).map(([k,a,b])=>(PLAIN_LONG[k]||PLAIN[k]).replaceAll('#',c.up?b:a)+'.').join(' ')}
+// 17.5 — 한 카드에 '피해를 N 줍니다'가 두 번 나오면 두 번째부터는 '이어서 한 번 더'를 붙여 따로 때리는 타격임을 밝힌다.
+function desc(c){const fx=spec(c).fx,ex=fx.filter(f=>f[0]==='exhaust');let hits=0;return fx.filter(f=>f[0]!=='exhaust').concat(ex).map(([k,a,b])=>{let t=(PLAIN_LONG[k]||PLAIN[k]).replaceAll('#',c.up?b:a)+'.';if(t.startsWith('피해를 ')&&hits++)t='이어서 한 번 더 '+t;return t}).join(' ')}
 function descShort(c){return spec(c).fx.map(([k,a,b])=>PLAIN[k].replaceAll('#',c.up?b:a)).join(' · ')}
 const newCard=(id,up=false)=>({id,up})
 function rand(){let x=G.seed;x^=x<<13;x^=x>>>17;x^=x<<5;G.seed=x>>>0;return G.seed/4294967296}

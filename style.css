@@ -574,3 +574,49 @@ button.primary.wide{padding:10px 18px!important}
 /* 17.4 — 화면 제목(.heading)이 왼쪽 위 둥근 버튼(타이틀로)을 덮어 눌리지 않던 문제. 제목은 클릭을 통과시키고 버튼을 위에 둔다. */
 .page>.circle{z-index:8}
 .page>.heading{pointer-events:none}
+/* 17.5 — 용어 밑줄: 어디서나 같은 점선, 설명 상자는 마우스를 가로막지 않는다. */
+u.kw{text-decoration:underline dotted #e6cb91b0;text-decoration-thickness:1px;text-underline-offset:.22em;cursor:help;color:inherit;font:inherit}
+button u.kw,[data-a] u.kw{cursor:inherit}
+.termpop{pointer-events:none}
+/* 17.5 — 전투 왼쪽 위 명령 칸: 시엘 얼굴 + 말풍선(누구의 명령 · 대사 · 할 일 · 진행과 보상), 그 아래 적의 규칙과 전투 상태 */
+.brief{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;max-width:min(46%,430px);display:block}
+.brief:before{content:none}
+.brief>span{display:grid;gap:5px;text-align:left;justify-items:start}
+.brief .ordbubble span{display:inline;width:auto;position:static;writing-mode:horizontal-tb;white-space:normal;min-width:0}
+.brief .ordbubble{min-width:0;flex:1 1 auto}
+.brief i{font-style:normal;display:block}
+.brief .ordline{display:flex;align-items:flex-start;gap:12px}
+.brief .ordface{flex:none;width:46px;height:46px;border-radius:50%;background:url(art/cast.webp) 33.333% 100%/400% 400%;border:2px solid #e6cb91;box-shadow:0 0 0 2px #141a33,0 4px 12px #0009}
+.brief .ordbubble{position:relative;padding:7px 12px 8px;border-radius:4px 12px 12px 12px;background:linear-gradient(160deg,#fbf3dff5,#ead9b4f2);color:#1a1f3a;border:1px solid #fff8;box-shadow:0 6px 18px #0008;line-height:1.4}
+.brief .ordbubble:before{content:'';position:absolute;left:-9px;top:12px;border:6px solid transparent;border-right:9px solid #f6ecd2;border-left:0}
+.brief .ordbubble .ow{display:inline-block;font:700 .78em/1.5 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:.04em;color:#7a5a1e;margin-right:6px}
+.brief .ordbubble .oq{font-family:var(--serif);font-weight:700;color:#3a2a55}
+.brief .ordbubble .oq:before{content:'“'}.brief .ordbubble .oq:after{content:'”'}
+.brief .ordbubble .og{display:block!important;font-style:normal;font-weight:700;font-size:1.04em;color:#141a33;margin-top:1px}
+.brief .ordbubble .os{display:block!important;font-size:.84em;color:#4a4f6c;margin-top:1px}
+.brief .ordline.done .ordbubble{background:linear-gradient(160deg,#e3f5e4f5,#c4e4c8f2)}.brief .ordline.done .ordbubble:before{border-right-color:#dcf1de}
+.brief .ordline.late .ordbubble{background:linear-gradient(160deg,#d5d7e2ee,#b9bccdee)}.brief .ordline.late .ordbubble:before{border-right-color:#d0d2de}
+.brief .ordline.late .ordface{filter:grayscale(.7)}
+.brief .ordline.fresh{animation:ordin .55s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes ordin{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+.brief .ruleline,.brief .statline{font-size:.86em;color:#f0e2bd;padding:3px 10px;border-radius:8px;background:#0b1230c9;border:1px solid #e6cb9140;margin-left:58px}
+.brief u.kw{text-decoration-color:#7a5a1e99}
+@media(max-width:650px){.brief{max-width:43%}.brief .ordface{width:32px;height:32px}.brief .ordline{gap:9px}.brief .ordbubble{padding:5px 8px 6px}.brief .ruleline,.brief .statline{margin-left:41px;padding:2px 7px}}
+@media(max-height:500px){.brief .ordface{width:30px;height:30px}.brief .ordbubble{padding:3px 8px 4px;line-height:1.25}.brief .ordbubble .os{display:inline;margin-left:6px}.brief .ordbubble .og{display:inline}.brief .ruleline,.brief .statline{margin-left:39px}}
+body.reduce .brief .ordline.fresh{animation:none}
+@media(min-width:900px) and (min-height:501px){.brief{max-width:min(60%,720px)}.brief>span{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 8px}.brief .ordbubble .og,.brief .ordbubble .os{display:inline!important}.brief .ordbubble .os{margin-left:8px}.brief .ordbubble .og:before{content:'';display:block}.brief .ruleline,.brief .statline{margin-left:0;align-self:flex-start}}
+/* 17.5 — 타이틀 작은 타일은 4개(일일 도전·유산·카드 도감·플레이 기록): 넓은 화면은 한 줄, 좁은 세로 화면은 2×2 */
+.t15 .titletiles,.titletiles{grid-template-columns:repeat(4,1fr)}
+.t15 .titletiles .titletile,.t15 .titletiles .titletile:nth-child(n){grid-column:span 1}
+@media(max-width:650px) and (min-height:501px){.t15 .titletiles,.titletiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-height:500px){.brief{max-width:62%}.brief>span{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 6px}.brief .ordbubble .oq{display:none}.brief .ordbubble .og,.brief .ordbubble .os{display:inline!important}.brief .ordbubble .os{margin-left:6px}.brief .ruleline,.brief .statline{margin-left:0}}
+@media(max-width:650px){.brief .ordbubble .ow{display:block!important}}
+/* 17.5 — 전투 화면 소지품 띠: 오른쪽 가장자리에 세로로 선다(적의 예고와 겹치지 않게). */
+.belt{position:absolute;right:max(8px,1vw);top:150px;z-index:6;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px 7px;border-radius:12px;background:var(--glass-bg,#0b1230c9);border:1px solid var(--glass-line,#e6cb9140);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
+.belt small{font-size:11px;letter-spacing:.08em;color:#d9c9a4;text-align:center}
+.beltslot{display:flex;align-items:center;gap:5px;min-height:34px;padding:4px 10px 4px 7px;border-radius:17px;border:1px solid #e6cb91aa;background:linear-gradient(160deg,#2a3a78,#141c44);color:#fff3d6;font-size:13px;white-space:nowrap;cursor:pointer}
+.beltslot:hover{border-color:#fff3d6;filter:brightness(1.15)}
+.beltslot .ico{margin:0;color:#f3d79b}
+.beltslot.empty{min-width:34px;padding:0;border:1px dashed #e6cb9155;background:#0a0f2466;cursor:default}
+@media(max-width:650px){.belt{top:96px;right:4px;padding:5px 4px;gap:4px}.belt small{font-size:9px;letter-spacing:0}.beltslot{flex-direction:column;gap:1px;min-height:38px;width:46px;padding:4px 2px;border-radius:9px;font-size:9px;line-height:1.1;white-space:normal;text-align:center;justify-content:center}.beltslot span{display:block;max-width:44px;overflow:hidden;word-break:keep-all}.beltslot.empty{min-width:0;width:46px;min-height:26px}}
+@media(max-height:500px){.belt{top:74px;right:4px;padding:3px 4px;gap:3px}.belt small{display:none}.beltslot{min-height:24px;font-size:11px;padding:2px 8px 2px 5px}.beltslot.empty{min-height:20px}}

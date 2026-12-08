@@ -54,11 +54,23 @@ const keyBtn=k=>false&&!G.keys?.includes(k)?btn('key',ic('key')+' '+keyNames[k]+
 const bossId=()=>G.boss??ARCS[Math.min(G.act,LAST-1)].kit
 const ROMAN=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ'],ROMAN_EN=['I','II','III','IV','V','VI','VII','VIII']
 const ruleOf=e=>G.b.boss!=null?bosses[G.b.boss].slice(1):eliteRules[e.rule]||habits[e.habit]
-const enemyArt=e=>G.b.boss!=null&&G.b.boss<9?'b'+G.b.boss:G.b.boss===9?'m31':(e.street?'m':'e')+e.id
+// 17.5 — 원작 인물 보스 가운데 초상이 있는 그렐(7)·아그니(3)·언더테이커(1·8)는 가안 괴물 그림 대신 초상 액자(art/p*.webp)를 쓴다.
+const BOSS_FACE={7:'p7',3:'p3',1:'p1',8:'p8'}
+const enemyArt=e=>G.b.boss!=null&&BOSS_FACE[G.b.boss]&&!e.minion?BOSS_FACE[G.b.boss]:G.b.boss!=null&&G.b.boss<9?'b'+G.b.boss:G.b.boss===9?'m31':(e.street?'m':'e')+e.id
+const ORDER_CHIP=['공격 카드 3장 사용','스킬 카드 3장 사용','한 턴에 카드 3장 사용','방어도 12 이상 확보','에너지를 남기지 않기','공격과 스킬을 번갈아 3장','강화 카드 1장 사용','한 턴을 무피해로 끝내기']
+// 17.5 — 전투 화면 안의 소지품 띠. 칸을 누르면 효과를 확인하고 바로 쓸 수 있다. 빈 칸도 보여서 몇 개까지 들 수 있는지 알 수 있다.
+function belt(){
+ const cap=potionCap()
+ return '<div class="belt" aria-label="소지품"><small>소지품</small>'+Array.from({length:Math.max(cap,G.potions.length)},(_,i)=>G.potions[i]!=null?btn('item',ic('flask')+'<span>'+potions[G.potions[i]][0]+'</span>','beltslot','data-i="'+i+'" title="'+potions[G.potions[i]][0]+' · '+potions[G.potions[i]][1]+'"'):'<i class="beltslot empty" aria-hidden="true"></i>').join('')+'</div>'
+}
 function brief(){
  const b=G.b,rule=ruleOf(b.foes[0])
  let stat=[trialText(b.foes[0]),b.lead!=null?'연계 대기 · '+paths[G.hero][b.lead]:'',b.crew?'사용인 '+b.crew:'',b.shade?'마성 '+b.shade:'',b.delay?'예약 피해 '+b.delay:'',b.reserve?'예약 방어 '+b.reserve:'',b.boss===3?'태엽 '+b.tally%10+'/10':'',b.boss===0?b.lastType:'',(b.reso||[]).some(Boolean)?'공명 '+b.reso.map((t,j)=>t?paths[G.hero][j]+(t>1?'Ⅱ':''):'').filter(Boolean).join('·'):'',b.foes[0].broke?'파훼 '+b.foes[0].broke+'/'+breakNeed():''].filter(Boolean).join(' · ')
- return btn('brief',(rule?rule[0]+'　':'')+(b.fulfilled?'명령 달성':b.turn>3?'기한 만료':(orderShort[b.order]||'명령')+' '+(b.order>=3&&b.order!==5?'· 3턴 내':(b.count||0)+'/3'))+(stat?'<br>'+stat:''),'brief')
+ // 17.5 — 명령은 시엘의 얼굴이 붙은 말풍선으로 따로 보인다: 누가 내린 명령인지, 무엇을 해야 하는지, 진행, 보상. 적의 규칙과 전투 상태는 그 아래 줄이다.
+ const goal=ORDER_CHIP[b.order]||'명령',state=b.fulfilled?'달성':b.turn>3?'기한 만료':b.order>=3&&b.order!==5?'진행 중':(b.count||0)+' / 3'
+ const prize=b.order===7?'다음 턴 에너지 +1, 카드 1장 더 뽑기':G.hero?'카드 1장 뽑기':'통찰 +2, 방어도 +7, 에너지 +1'
+ const fresh=!b.briefSeen;b.briefSeen=1
+ return btn('brief','<span><i class="ordline'+(b.fulfilled?' done':b.turn>3?' late':'')+(fresh?' fresh':'')+'"><i class="ordface"></i><i class="ordbubble"><span class="ow">'+'시엘의 명령'+'</span><span class="oq">'+(voice[b.order]||'')+'</span><span class="og">3턴 안에 '+goal+'</span><span class="os">'+(b.fulfilled?'달성 · 보상을 받았습니다':b.turn>3?'기한 만료':'진행 '+state+' · 보상 '+prize)+'</span></i></i>'+(rule?'<i class="ruleline">적의 규칙 · '+rule[0]+'</i>':'')+(stat?'<i class="statline">'+stat+'</i>':'')+'</span>','brief')
 }
 let view='title',hero=0,difficulty=0,selected=-1,libraryHero=0,libraryType='전체',libraryPlus=false,modal='',locked=false,drag=null,ignoreClick=0,details=null
 let records=read('records',[]),saved=read('run',null)
@@ -70,8 +82,8 @@ function title(){
  return `<section class="titlepage t15">${toolsBar()}<div class="brand"><div class="titlemark wd16"><div class="wd-pre"><i></i><span>Slay the</span><i></i></div><h1>Watchdog</h1><div class="wd-sub"><b></b><span>흑집사 비공식 팬게임</span><b></b></div></div>
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}막</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
- <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('tutorial','question','튜토리얼')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 17.4</span></footer></section>`
+ <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
+ </div><footer><span>비공식 팬게임</span><span>VER. 17.5</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
@@ -129,7 +141,7 @@ function hud(){
  const h=HERO[G.hero],b=G.b
  return `<div class="hud"><div class="vitals"><strong>${h.short}</strong><span class="life">${ic('heart')}${G.hp}<small> / ${G.max}</small></span><span class="money">${ic('coin')}${G.money}</span></div>
  <div class="location"><span>${ROMAN[Math.min(G.act,LAST-1)]}막</span> ${ACTS[Math.min(G.act,LAST-1)][0]} <small>${G.floor+1} / ${G.map.length}</small><i class="actbar"><b style="width:${Math.max(0,(G.floor+1)/G.map.length*100)}%"></b></i></div>
- <div class="hudtools">${G.screen==="blessing"?"":autoButton()}${btn('bag',ic('flask')+G.potions.length,'hudbtn','aria-label="소지품"')}${btn('deck',ic('deck')+G.deck.length,'hudbtn','aria-label="보유 덱"')}${G.screen!=='map'?round('maplook','map','지도 보기'):''}${round('settings','gear','설정')}</div></div>
+ <div class="hudtools">${G.screen==="blessing"?"":autoButton()}${btn('bag',ic('flask')+G.potions.length,'hudbtn','aria-label="소지품"')}${btn('deck',ic('deck')+G.deck.length,'hudbtn','aria-label="보유 덱"')}${G.screen!=='map'?round('maplook','map','지도 보기'):''}${G.screen!=='combat'?round('help','question','게임 방법'):''}${round('settings','gear','설정')}</div></div>
  <div class="relicbar">${G.relics.map((r,i)=>btn('relic',relicIcon(r),'relicmini',`data-i="${r}" title="${relics[r][0]}" aria-label="${relics[r][0]}"`)).join('')}</div>`
 }
 function mapBoard(look=false){
@@ -235,7 +247,7 @@ function combat(){
  }).join('')
  const info=c?`<div class="selection"><div><b>${spec(c).name}${c.up?'+':''}</b> ${kw(desc(c))}${linkHint(spec(c))?" <b>"+linkHint(spec(c))+"</b>":""}${p?.guard>0?` <b>방어 +${p.guard}</b>`:''}</div><div>${[DEBT,THREAD].includes(c.id)?'<span class="red">사용 불가</span>':!active?'<span class="red">에너지 부족</span>':target?'적을 선택하십시오':btn('play','사용','primary small')}${btn('cancel','취소','small quiet')}</div></div>`:''
  return `<section class="battle ${b.kind} ${c?'aiming':''}">
- ${brief()}<div class="turnline">${btn('history',ic('log')+b.turn+'턴','linkbtn')}<span>·</span>${btn('battleInfo',ic(h?'clock':'gem')+(h?(has(BR+7)?`반격 유지 ${b.counter}`:`추격 ${b.played%3} / 3`):`통찰 ${b.clue} / 9`),'linkbtn')} ${round('help','question','게임 방법')}</div>
+ ${brief()}${belt()}<div class="turnline">${btn('history',ic('log')+b.turn+'턴','linkbtn')}<span>·</span>${btn('battleInfo',ic(h?'clock':'gem')+(h?(has(BR+7)?`반격 유지 ${b.counter}`:`추격 ${b.played%3} / 3`):`통찰 ${b.clue} / 9`),'linkbtn')} ${round('help','question','게임 방법')}</div>
  <div class="stage"><div class="player hero${h}"><img class="sprite" draggable="false" src="art/h${h}.webp"><div class="meter"><b>${HERO[h].short}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
  <div class="foes ${b.foes.length>1?'duo':''}">${foes}</div></div>
  <div class="handarea"><div class="leftctrl"><div class="energy" aria-label="에너지 ${b.energy}"><b>${b.energy}</b><span>에너지</span></div>${btn('draw',`${ic('deck')}뽑기 ${b.draw.length}`,'pile')}</div>
@@ -403,10 +415,51 @@ function termPop(el){
  Object.assign(box.style,{width:w+'px',left:Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px',top:(r.bottom+8+120>innerHeight?r.top-8-box.offsetHeight:r.bottom+8)+'px'})
  setTimeout(()=>addEventListener('pointerdown',()=>box.remove(),{once:true}),0)
 }
+// 17.5 — 화면에 그려진 글자에서 게임 용어를 찾아 밑줄을 긋는다(버튼·카드 안도 포함). 마우스를 올리면 뜻이 뜬다.
+// 누구나 아는 말(피해·체력·에너지 등)은 밑줄을 긋지 않고 용어집에만 둔다.
+const TERM_PLAIN=new Set(['피해','체력','에너지','시드','업적','가안'])
+const markRe=new RegExp('('+termKeys.filter(k=>!TERM_PLAIN.has(k)&&k!=='힘').join('|')+'|(?<![가-힣])힘(?![가-힣])|(?<![가-힣])힘(?=[을이은도과의][^가-힣]))','g')
+const MARK_SKIP='.kw,.ordbubble .ow,.ordbubble .oq,.titletile,.tabs,h1,h2,h3,dt,.glossary,.termpop,.titlemark,.hud .location,script,style,textarea,input,.learn b,.coach b,.heading'
+function markTerms(root){
+ if(!root||typeof document.createTreeWalker!=='function')return
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[]
+ for(let n;n=w.nextNode();){if(n.nodeValue.length>1&&n.parentElement&&!n.parentElement.closest(MARK_SKIP)){markRe.lastIndex=0;if(markRe.test(n.nodeValue))list.push(n)}}
+ for(const n of list){
+  const seen=new Set,frag=document.createDocumentFragment();let last=0,t=n.nodeValue;markRe.lastIndex=0
+  for(let m;m=markRe.exec(t);){
+   if(seen.has(m[0]))continue
+   seen.add(m[0]);frag.append(t.slice(last,m.index))
+   const u=document.createElement('u');u.className='kw';u.dataset.kw=m[0];u.textContent=m[0];frag.append(u);last=m.index+m[0].length
+  }
+  frag.append(t.slice(last))
+  // flex·grid 칸 안에서는 낱말이 따로 떨어진 칸이 되므로, 한 덩어리로 묶어 원래 줄바꿈을 지킨다.
+  const disp=getComputedStyle(n.parentElement).display
+  if(/flex|grid/.test(disp)){const wrap=document.createElement('span');wrap.className='kwrun';wrap.append(frag);n.replaceWith(wrap)}else n.replaceWith(frag)
+ }
+}
+let markQueued=false
+function queueMark(){
+ if(markQueued)return
+ markQueued=true
+ requestAnimationFrame(()=>{markQueued=false;try{markTerms(app);markTerms(ov)}catch(err){console.error(err)}})
+}
+if(typeof MutationObserver==='function'&&typeof requestAnimationFrame==='function'){
+ try{const mo=new MutationObserver(queueMark);mo.observe(app,{childList:true,subtree:true});mo.observe(ov,{childList:true,subtree:true})}catch{}
+ let hoverKw=null
+ document.addEventListener('pointerover',e=>{
+  if(e.pointerType!=='mouse')return
+  const el=e.target.closest?.('.kw')
+  if(el===hoverKw)return
+  hoverKw=el
+  if(el&&TERMS[el.dataset.kw])termPop(el);else document.querySelector('.termpop')?.remove()
+ })
+}
 // 14.3 — 튜토리얼(화면별 안내 말풍선)과 '처음 보는 말' 풀이. 진행은 nocturne.coach14에 저장한다.
 let coach=read('coach14',null)
 if(!coach||typeof coach!=='object')coach={on:true,done:{},learned:{}}
 const saveCoach=()=>write('coach14',coach)
+// 17.5 — 전투 안내에 소지품 단계(combat8)가 늘었다. 이미 전투 안내를 끝까지 본 사람에게는 다시 띄우지 않는다.
+if(coach.done?.combat7&&!coach.done.combat8){coach.done.combat8=true;saveCoach()}
 const COACH={
  blessing:[['.eventbox article','여왕의 친서','판을 시작하기 전에 혜택 하나를 고릅니다. 체력, 금화, 유물, 희귀 카드 중 지금 덱에 필요한 것을 고르십시오.']],
  map:[['.board','지도','지점을 하나씩 골라 나아갑니다. 빛나는 지점이 지금 갈 수 있는 곳이고, 막의 끝에는 보스가 있습니다.'],
@@ -417,8 +470,9 @@ const COACH={
   ['.foe .intent','적의 예고','적 머리 위의 표시는 다음 행동입니다. 붉은 칸은 공격이고 숫자가 피해입니다.'],
   ['.player .marks','예상 피해','지금 턴을 끝내면 받을 피해입니다. 방어도 카드로 줄이거나, 적을 먼저 쓰러뜨리십시오.'],
   ['.endturn','턴 종료','낼 카드를 다 냈으면 누릅니다. 남은 손패는 버린 더미로 가고, 적이 행동합니다.'],
-  ['.brief','주인공의 힘',()=>G.hero?'세바스찬은 한 턴에 카드를 3장 낼 때마다 모든 적에게 피해 3을 주는 추격이 있습니다. 반격은 적에게 맞을 때 그 수치만큼 되돌려 줍니다. 이 칸을 누르면 이번 전투의 명령과 적의 특수 행동을 볼 수 있습니다.':'시엘은 매 턴 통찰 1을 모으고, 모든 적에게 표식 1을 남깁니다. 표식이 있는 적은 타격마다 표식 수만큼 피해를 더 받습니다. 이 칸을 누르면 3턴 안에 달성할 명령과 적의 특수 행동을 볼 수 있습니다.'],
-  ['.turnline .circle','모르는 말이 나오면','? 버튼의 용어집에서 모든 용어를 찾아볼 수 있습니다. 밑줄 친 낱말은 누르면 바로 뜻이 뜹니다.']],
+  ['.brief','주인공의 힘',()=>G.hero?'세바스찬은 한 턴에 카드를 3장 낼 때마다 모든 적에게 피해 3을 주는 추격이 있습니다. 반격은 적에게 맞을 때 그 수치만큼 되돌려 줍니다. 왼쪽 위의 이 칸 맨 윗줄에 시엘의 명령이 뜹니다. 3턴 안에 달성하면 카드 1장을 뽑습니다. 칸을 누르면 적의 특수 행동도 볼 수 있습니다.':'시엘은 매 턴 통찰 1을 모으고, 모든 적에게 표식 1을 남깁니다. 표식이 있는 적은 타격마다 표식 수만큼 피해를 더 받습니다. 왼쪽 위의 이 칸 맨 윗줄에 이번 전투의 명령이 뜹니다. 3턴 안에 달성하면 보상을 받습니다. 칸을 누르면 적의 특수 행동도 볼 수 있습니다.'],
+  ['.turnline .circle','모르는 말이 나오면','? 버튼의 용어집에서 모든 용어를 찾아볼 수 있습니다. 밑줄 친 낱말에 마우스를 올리면 바로 뜻이 뜹니다.'],
+  ['.belt','소지품','전투 화면의 이 칸에 가진 소지품이 보입니다. 누르면 효과를 확인하고 바로 쓸 수 있습니다. 에너지가 들지 않고, 한 번 쓰면 사라집니다.']],
  reward:[['.reward .cardgrid','카드 보상','덱에 넣을 카드를 한 장 고릅니다. 건너뛰어도 괜찮습니다. 덱이 얇을수록 좋은 카드를 자주 뽑습니다. 카드 아래 공명 표시는 같은 계통 카드가 몇 장 모였는지 알려 줍니다.']],
  rest:[['.room','휴식처','체력을 최대치의 30% 회복하거나, 카드 1장을 강화합니다. 강화한 카드는 이름 뒤에 +가 붙고 더 강해집니다.']],
  shop:[['.merch','상점','카드, 유물, 소지품을 사고 카드를 지울 수 있습니다. 한 상점에서 두 번째로 사면 남은 물건이 15% 싸집니다.']],
@@ -524,7 +578,7 @@ function achvPage(){
 function customPage(){
  return '<p>규칙을 골라 판을 시작합니다. 커스텀 판과 시드를 지정한 판은 승천 해금, 인장, 통계에 반영되지 않습니다.</p><div class="mods">'+MODS.map(([k,name,text,req])=>{const open=!req||achv[req],on=customMods.includes(k);return btn('mod','<b>'+(on?'☑ ':'☐ ')+name+'</b><small>'+(open?text:'잠김 · '+ACHV.find(a=>a[0]===req)[1]+' 업적 필요')+'</small>','option'+(on?' primary':''),'data-k="'+k+'" '+(open?'':'disabled'))}).join('')+'</div>'+btn('modClear','모두 끄기','quiet padded')
 }
-function glossaryPage(){return '<p>밑줄 친 낱말은 누르면 뜻을 볼 수 있습니다.</p><dl class="glossary">'+Object.entries(TERMS).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>'}
+function glossaryPage(){return '<p>게임 화면에서 밑줄 친 낱말에 마우스를 올리면 뜻을 볼 수 있습니다.</p><dl class="glossary">'+Object.entries(TERMS).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>'}
 const gloss=`<div class="helptext"><h3>전투의 흐름</h3><p>기본적으로 매 턴 에너지 3과 카드 5장으로 시작합니다. X는 남은 에너지를 전부 사용합니다. 손패나 순서를 고르는 카드의 선택창을 닫으면 비용이 들지 않습니다. 왼쪽 위의 숫자가 비용입니다. 카드를 선택하고 적을 누르거나, 대상이 없는 카드는 한 번 더 누르십시오. 드래그해서 사용해도 됩니다.</p><p>적 머리 위의 표시는 다음 행동입니다. 주인공 체력 막대의 빗금과 붉은 표시는 지금 턴을 끝낼 때 예상되는 피해입니다. 방어도와 손에 남은 저주까지 계산합니다. 턴을 끝내면 모든 손패를 버리고 적이 행동합니다. 방어도는 피해를 먼저 흡수하며 다음 턴에 사라집니다. 뽑을 카드가 없으면 버린 카드를 섞습니다.</p>
 <h3>두 가지 전투 방식</h3><p><b>시엘</b>은 첫 턴에 방어도 8을 얻습니다. 매 턴 통찰을 1 얻고 모든 적에게 표식을 1 남깁니다. 3턴마다 에너지가 1 늘어납니다. 통찰은 최대 9까지 유지되며 명령 카드가 소모합니다. 표식 1당 적에게 주는 각 공격의 피해가 1 늘어납니다.</p><p><b>세바스찬</b>은 한 턴에 카드를 3장 쓸 때마다 모든 적에게 3의 추격 피해를 줍니다. 반격은 방어로 막아 낸 공격에도 매 타격 발동합니다.</p>
 <h3>효과와 상태</h3><p>힘은 공격 한 번당 피해를 높입니다. 취약은 받는 공격 피해를 50% 늘리고, 약화는 주는 공격 피해를 25% 줄입니다. 출혈은 적이 행동하기 전 방어도를 무시하고 피해를 줍니다. 표식과 출혈, 취약과 약화는 턴마다 1씩 줄어듭니다.</p><p>파워는 이번 전투 내내 효과가 유지됩니다. 소멸한 카드는 전투가 끝나면 돌아옵니다. 손패 한도는 10장입니다. 지도 아래의 보스 이름을 누르면 이번 막의 특수 규칙이 보입니다. 전투 왼쪽 위에서 명령과 적 특성을 확인하십시오. 시엘은 첫 카드를 내기 전에 직접 명령을 정할 수 있습니다. 세바스찬은 주어진 명령을 수행합니다. 유물은 소지품에서 확인할 수 있습니다. 은수저는 비용 0, 피해 4의 소멸 카드입니다. 사용인과 마성은 해당 전투 동안 유지됩니다.</p>
@@ -810,7 +864,7 @@ function act(a,i,k,y){
  if(a==='help'){dialog('help','게임 방법',btn('glossary','용어집 〉','quiet padded')+gloss);return}
  if(a==='coachNext'){const k=COACH[G.screen].findIndex((_,i)=>!coach.done[G.screen+i]);if(k>=0)coach.done[G.screen+k]=true;saveCoach();coachCheck();learnScan();return}
  if(a==='coachOff'){coach.on=false;saveCoach();coachCheck();toast('안내를 껐습니다. 설정에서 다시 켤 수 있습니다.');return}
- if(a==='tutorial'){coach={on:true,done:{},learned:{}};saveCoach();closeModal();toast('튜토리얼을 처음부터 다시 보여 드립니다.');view='choose';render();return}
+ if(a==='tutorial'){coach={on:true,done:{},learned:{}};saveCoach();closeModal();toast('다음 화면부터 안내를 처음부터 다시 보여 드립니다.');render(false);return}
  if(a==='coachToggle'){coach.on=!coach.on;saveCoach();settings();return}
  if(a==='dig'){if(!has(BR+13)||G.screen!=='rest')return;toast(grantRelic(rollRelic())+' 획득');sound('treasure');changeScene('map');return}
  if(a==='drill'){if(!has(BR+14)||G.screen!=='rest')return;G.drill=(G.drill||0)+1;toast('단련 · 힘 +'+G.drill);sound('power');changeScene('map');return}
@@ -883,6 +937,7 @@ function act(a,i,k,y){
  if(a==='cancel'){selected=-1;sound('cancel');render(false);return}
  if(a==='play'){play();return}
  if(a==='end'){endTurn();fightFeedback(G.b.feedback.some(it=>it.who===-1&&it.kind==='damage')?'harm':'turn',true);return}
+ if(a==='item'){const id=G.potions[i];if(id==null||G.screen!=='combat')return;dialog('item',potions[id][0],'<p>'+potions[id][1]+'</p><p class="tipline">소지품은 전투 중 언제든 에너지 없이 쓸 수 있고, 쓰면 사라집니다.</p>'+btn('potion','지금 사용','primary padded','data-i="'+i+'"')+btn('close','취소','quiet padded'));return}
  if(a==='potion'){closeModal();usePotion(i);fightFeedback('power');return}
  if(a==='takeCard'){const c=G.reward.cards[i];if(c){currentEntry().choice=c.id;G.deck.push(c);G.reward.cards=[];toast(spec(c).name+' 획득');sound('treasure');render(false)}return}
  if(a==='takeRelic'){if(G.reward.choices.includes(i)){let extra=G.loc==='elite'&&has(BR+4);let got=grantRelic(i);toast(got+(extra?' · '+grantRelic(rollRelic()):'')+' 획득');G.reward.choices=[];sound('treasure');render(false)}return}
@@ -908,7 +963,7 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('change',e=>{if(e.target.dataset.key==='sfx')sound('pick')})
 document.addEventListener('click',e=>{
- const term=e.target.closest('.kw');if(term){e.preventDefault();termPop(term);return}
+ const term=e.target.closest('.kw');if(term&&!term.closest('button,[data-a]')){e.preventDefault();termPop(term);return}
  if(autoMode&&e.target.closest('.autobtn')){stopAuto();return}
  if(locked||performance.now()<ignoreClick)return
  let el=e.target.closest('[data-a]')
