@@ -1109,3 +1109,56 @@ body.reduce .storyduo .sd{transition:none}
 .dy-rule .dy-tiles{margin-top:8px}
 .dy-tile b{font-size:15px}
 @media(max-width:650px){.dy-flow{flex-wrap:wrap}.dy-flow>i{display:none}}
+
+/* ==========================================================================
+   20.1 — 고른 카드 안내 창 · 여러 줄 유물 띠 · 턴 종료 단추
+   ========================================================================== */
+.selection.sel20{flex-direction:column!important;align-items:stretch!important;gap:9px!important;width:min(560px,94vw)!important;max-width:94vw!important;padding:13px 16px 12px!important;text-align:left;font-size:15.5px!important;line-height:1.6;border-radius:10px;border:1px solid #e6cb91!important;box-shadow:0 12px 34px #02040ccc,inset 0 1px 0 #ffffff33!important;background:linear-gradient(160deg,#1b2452fa,#0c1230fc)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important}
+.sel20 .sel-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #e6cb9140}
+.sel20 .sel-head b{margin:0;font-family:var(--serif);font-size:18px;color:#ffe7a8;letter-spacing:.02em}
+.sel-cost{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font:700 16px/1 var(--display,Georgia),serif;font-style:normal;color:#fff;background:radial-gradient(circle at 35% 30%,#7c95ee,#263a8f 70%);border:1px solid #e6cb91;box-shadow:inset 0 0 0 2px #0a0e22}
+.sel-type{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid #e6cb9166;color:#f1e3c2;background:#0b12308c}
+.sel-type.t0{border-color:#ff9aa880;color:#ffd0d8}.sel-type.t1{border-color:#9cc4ff80;color:#d7e7ff}.sel-type.t2{border-color:#e6cb91;color:#ffe7a8}
+.sel-chip{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:#1c3a66;border:1px solid #9cc4ff80;color:#d7e7ff}
+.sel-chip .ico{width:13px;height:13px;margin:0}
+.sel-lines{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.sel-lines li{position:relative;padding-left:16px;color:#fdf8ea;font-size:15.5px;line-height:1.6;word-break:keep-all}
+.sel-lines li:before{content:'';position:absolute;left:3px;top:.68em;width:6px;height:6px;rotate:45deg;background:#e6cb91}
+.sel-lines .kw{color:#ffe7a8;font-weight:600}
+.sel-link{display:flex;gap:8px;align-items:flex-start;margin:0;padding:7px 10px;border-radius:7px;background:#e6cb911f;border:1px solid #e6cb9140;font-size:13.5px;line-height:1.5;color:#f6e8c4}
+.sel-link .ico{flex:none;width:14px;height:14px;margin:3px 0 0;color:#e6cb91}
+.sel20 .sel-act{display:flex;align-items:center;justify-content:flex-end;gap:8px;white-space:normal!important;font-size:13.5px!important;color:#d9c9a4}
+.sel20 .sel-act .red{margin-right:auto;color:#ffb3bf;font-weight:600}
+.sel-how{display:inline-flex;align-items:center;gap:6px;margin-right:auto;color:#ffe7a8;font-weight:600}
+.sel-how .ico{width:14px;height:14px;margin:0}
+.sel20 .sel-act .small{min-height:34px!important;padding:5px 18px!important;font-size:14px!important;margin:0}
+@media(max-width:700px){.selection.sel20{padding:10px 12px!important;gap:7px!important;font-size:14.5px!important}.sel20 .sel-head b{font-size:16px}.sel-lines li{font-size:14.5px;line-height:1.5}.sel-link{font-size:12.5px;padding:5px 8px}}
+@media(max-height:500px) and (orientation:landscape){.selection.sel20{width:min(520px,70vw)!important;padding:7px 11px!important;gap:5px!important}.sel-lines li{font-size:13px;line-height:1.4}.sel20 .sel-head{padding-bottom:4px}.sel20 .sel-head b{font-size:15px}}
+
+/* 유물 띠: 한 줄에 다 들어가지 않으면 아래로 줄을 늘린다(네 줄을 넘으면 띠 안에서 세로로 민다). */
+.relicbar{flex-wrap:wrap!important;overflow-x:hidden!important;overflow-y:auto!important;max-height:168px;align-content:flex-start;border-radius:20px!important;row-gap:6px!important}
+body:not([data-screen=combat]) .relicbar{max-width:min(30vw,380px)!important}
+@media(max-width:700px){
+ body:not([data-screen=combat]) .relicbar{max-width:none!important;border-radius:0!important;max-height:152px}
+ :root{--roomtop:calc(56px + var(--relicx,0px))}
+}
+@media(max-height:500px) and (orientation:landscape){.relicbar{flex-wrap:nowrap!important;flex-direction:column;max-height:calc(100vh - var(--hud) - 16px)!important;overflow-y:auto!important}:root{--roomtop:12px}}
+
+/* 턴 종료 단추: 금테 두른 남색 판 + 모래시계. 더 낼 카드가 없으면 금빛으로 숨 쉰다. */
+button.endturn.et20{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:auto;min-width:min(13vw,170px);min-height:58px;padding:8px 22px 8px 18px;border-radius:999px;border:1px solid #f3dca6;outline:0!important;color:#fff8e6;
+ background:radial-gradient(120% 140% at 30% 0%,#7a92ea 0%,#3a4fb0 38%,#1a2466 72%,#111a4d 100%)!important;
+ box-shadow:inset 0 1px 0 #ffffff66,inset 0 -8px 14px #0a103866,inset 0 0 0 3px #111a4d,inset 0 0 0 4px #e6cb9199,0 8px 20px #02040c99;transition:transform .12s,box-shadow .2s,filter .2s;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+button.endturn.et20 .ico{width:22px;height:22px;margin:0;color:#ffe7a8;filter:drop-shadow(0 1px 2px #0008)}
+button.endturn.et20>span{display:grid;justify-items:start;gap:1px;line-height:1.1}
+button.endturn.et20 b{font-family:var(--serif);font-size:clamp(16px,1.45vw,21px);font-weight:700;letter-spacing:.12em;white-space:nowrap;text-shadow:0 1px 2px #02040ccc}
+button.endturn.et20 small{font:600 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;color:#ffe7a8;padding:2px 6px;border:1px solid #e6cb9180;border-radius:4px;background:#0a103899;opacity:.9}
+button.endturn.et20:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:inset 0 1px 0 #ffffff80,inset 0 -8px 14px #0a103866,inset 0 0 0 3px #111a4d,inset 0 0 0 4px #ffe7a8,0 12px 26px #02040cb3,0 0 22px #e6cb9155}
+button.endturn.et20:active{transform:translateY(1px) scale(.98)}
+button.endturn.et20.ready{border-color:#ffe7a8;animation:etpulse 1.8s ease-in-out infinite}
+button.endturn.et20.ready .ico{animation:etflip 3.6s ease-in-out infinite}
+@keyframes etpulse{0%,100%{box-shadow:inset 0 1px 0 #ffffff66,inset 0 -8px 14px #0a103866,inset 0 0 0 3px #111a4d,inset 0 0 0 4px #e6cb9199,0 8px 20px #02040c99,0 0 0 0 #ffe7a800}50%{box-shadow:inset 0 1px 0 #ffffff80,inset 0 -8px 14px #0a103866,inset 0 0 0 3px #111a4d,inset 0 0 0 4px #ffe7a8,0 8px 20px #02040c99,0 0 0 7px #ffe7a833}}
+@keyframes etflip{0%,70%,100%{rotate:0deg}85%{rotate:180deg}}
+@media(hover:none),(max-width:900px){button.endturn.et20 small{display:none}}
+@media(max-width:700px){button.endturn.et20{min-width:0;min-height:44px;padding:6px 14px 6px 11px;gap:6px}button.endturn.et20 .ico{width:17px;height:17px}button.endturn.et20 b{font-size:15px;letter-spacing:.06em}}
+@media(max-height:500px) and (orientation:landscape){button.endturn.et20{min-height:38px;padding:4px 12px 4px 9px}button.endturn.et20 b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){button.endturn.et20.ready,button.endturn.et20.ready .ico{animation:none}}

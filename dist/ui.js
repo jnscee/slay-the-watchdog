@@ -176,7 +176,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}장</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 20.0</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 20.1</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
@@ -342,14 +342,15 @@ function combat(){
   ${loss?`<span class="prediction">${loss==='부활'?loss:loss>=e.hp?'격파':'−'+loss}</span>`:''}
   <div class="meter"><b>${e.name}</b><div class="hpbar"><i style="width:${e.hp/e.max*100}%"></i><span>${e.hp} / ${e.max}</span></div><div class="marks">${marks(e)}</div></div></button>`
  }).join('')
- const info=c?`<div class="selection"><div><b>${spec(c).name}${c.up?'+':''}</b> ${kw(desc(c))}${linkHint(spec(c))?" <b>"+linkHint(spec(c))+"</b>":""}${p?.guard>0?` <b>방어 +${p.guard}</b>`:''}</div><div>${[DEBT,THREAD].includes(c.id)?'<span class="red">사용 불가</span>':!active?'<span class="red">에너지 부족</span>':target?'적을 선택하십시오':btn('play','사용','primary small')}${btn('cancel','취소','small quiet')}</div></div>`:''
+ // 20.1 — 고른 카드의 안내 창: 비용·이름·종류 한 줄, 효과는 문장마다 한 줄, 연계 안내, 단추 줄.
+ const info=c?`<div class="selection sel20"><div class="sel-head">${cost(c)<90?`<i class="sel-cost">${spec(c).fx[0][0]==='allIn'?'X':cost(c)}</i>`:''}<b>${spec(c).name}${c.up?'+':''}</b><span class="sel-type t${['공격','스킬','파워'].indexOf(spec(c).type)}">${spec(c).type}</span>${p?.guard>0?`<span class="sel-chip">${ic('st_block')}방어도 +${p.guard}</span>`:''}</div><ul class="sel-lines">${desc(c).split(/(?<=\.)\s+/).filter(Boolean).map(l=>'<li>'+kw(l)+'</li>').join('')}</ul>${linkHint(spec(c))?`<p class="sel-link">${ic('layers')}<span>${linkHint(spec(c))}</span></p>`:''}<div class="sel-act">${[DEBT,THREAD].includes(c.id)?'<span class="red">사용할 수 없는 카드입니다</span>':!active?'<span class="red">에너지가 부족합니다</span>':target?'<span class="sel-how">'+ic('swords')+'적을 누르면 사용합니다</span>':btn('play','사용','primary small')}${btn('cancel','취소','small quiet')}</div></div>`:''
  return `<section class="battle ${b.kind} ${c?'aiming':''}">
  ${brief()}${belt()}<div class="turnline t18">${btn('history',ic('log')+'<b>'+b.turn+'</b>턴','tl')}<i class="tlsep"></i>${btn('battleInfo',h?(has(BR+7)?ic('st_counter')+'반격 유지 <b>'+b.counter+'</b>':ic('clock')+'추격'+pips(b.played%3,3)):'<span class="tlstack"><span>'+ic('eye')+'통찰'+pips(b.clue,9)+'<b>'+b.clue+'</b></span><span>'+ic('users')+'사용인'+pips(b.crew||0,5)+'<b>'+(b.crew||0)+'</b></span></span>','tl')}<i class="tlsep"></i>${btn('help',ic('question'),'tl tlq','aria-label="게임 방법"')}</div>
  <div class="stage"><div class="player hero${h}"><img class="sprite cast-sprite" draggable="false" src="${battleArtUrl(PLAYER_BATTLE_ART[h])}"><div class="meter"><b>${HERO[h].short}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
  <div class="foes ${b.foes.length>1?'duo':''}">${foes}</div></div>
  <div class="handarea"><div class="leftctrl"><div class="energy" aria-label="에너지 ${b.energy}"><b>${b.energy}</b><span>에너지</span></div>${btn('draw',`${ic('deck')}뽑기 ${b.draw.length}`,'pile')}</div>
  <div class="hand" style="--n:${Math.max(n,1)}">${b.hand.map((c,i)=>card(c,'hand',i,cost(c)>b.energy?'dim':'')).join('')||'<p>손에 남은 카드가 없습니다</p>'}</div>
- <div class="rightctrl">${btn('end','턴 종료','primary endturn')}${btn('discard',`${ic('deck')}버림 ${b.discard.length}`,'pile')}${b.exile.length?btn('exile','소멸 '+b.exile.length,'pile'):''}</div></div>${info}
+ <div class="rightctrl">${btn('end',ic('hourglass')+'<span><b>턴 종료</b><small>E</small></span>','primary endturn et20'+(b.hand.every(x=>cost(x)>b.energy)?' ready':''))}${btn('discard',`${ic('deck')}버림 ${b.discard.length}`,'pile')}${b.exile.length?btn('exile','소멸 '+b.exile.length,'pile'):''}</div></div>${info}
  </section>`
 }
 
@@ -430,6 +431,7 @@ function render(transition=true){
  if(transition)animate($('main>section'),[{opacity:0,translate:'0 8px'},{opacity:1,translate:'0 0'}],310)
  if(screen==='map')scrollMap()
  if(typeof coachCheck==='function')setTimeout(()=>{coachCheck();learnScan()},transition?360:30)
+ fitRelics()
  if(screen==='combat')currentEntry()
  if(screen==='combat'&&transition)$$('.hand .card').forEach((e,i)=>animate(e,[{translate:'-100px 90px',opacity:0},{translate:'0 0',opacity:1}],240,i*43))
  save()
@@ -715,6 +717,11 @@ function helpPage(){
   +row('key','저장','진행 상황은 이 기기의 지금 브라우저에 자동으로 저장됩니다.')+'</section>'
  +'<section class="hp-sec"><h3>'+ic('gear')+'단축키와 마우스</h3><div class="hp-keys">'+key('1 ~ 9','카드 고르기')+key('E','턴 종료')+key('Esc','취소')+key('Enter','고른 카드 내기')+key('오른쪽 클릭','뒤로 가기')+'</div></section>'
  +btn('glossary',ic('book')+'용어집 보기','quiet padded')+'</div>'
+}
+// 20.1 — 유물 띠가 여러 줄로 늘어나면 그만큼 방 화면을 아래로 민다(--relicx = 첫 줄을 넘는 높이).
+function fitRelics(){
+ requestAnimationFrame(()=>{const bar=$('.relicbar'),one=44
+  document.documentElement.style.setProperty('--relicx',(bar&&bar.offsetParent?Math.max(0,bar.offsetHeight-one):0)+'px')})
 }
 // 20.0 — 지금 진행 중인 장(일일 도전을 이긴 뒤에도 그 장을 가리킨다).
 function arcNow(){return G.dailyMap?G.dailyArc:Math.min(G.act,LAST-1)}
