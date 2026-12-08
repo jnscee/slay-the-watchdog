@@ -60,6 +60,16 @@ const BOSS_BATTLE_ART=[
  'boss-joker','boss-hilde','boss-grell','boss-undertaker','boss-real-ciel'
 ]
 const rosterArt=(kind,id)=>kind+'-'+String(id).padStart(2,'0')
+// The named cast shares a 600 × 760 canvas with the same floor and character scale.
+const CAST_BATTLE_ART=new Set([
+ ...PLAYER_BATTLE_ART,...BOSS_BATTLE_ART.filter(art=>art.startsWith('boss-')),
+ ...Object.values(CAST_ART),'cast-snake','cast-sieglinde',
+ ...[6,7,8,12,15,16,17,18].map(id=>rosterArt('elite',id))
+])
+function battleArtUrl(art){
+ const path='art/'+art+'.webp'
+ return CAST_BATTLE_ART.has(art)?path+'?v=18.1-cast36':path
+}
 const ELITE_BATTLE_ART=new Map(sentinels.map(([name],i)=>[name,rosterArt('elite',i)]))
 function enemyArt(e){
  const battle=G.b
@@ -258,15 +268,16 @@ function combat(){
  let p=c?preview(alive()[0]?.idx):null
  let foes=b.foes.map((e,j)=>{
   const loss=c&&e.hp?(target?preview(j):p)?.loss[j]:0
+  const art=enemyArt(e)
   return `<button class="foe ${e.hp?'':'fallen'} ${target?'targetable':''} ${b.kind}" data-a="foe" data-i="${j}" ${e.hp?'':'disabled'}>
-  <span class="intent ${intent(e).total?'attack':''}">${intentText(e)}</span><img draggable="false" class="sprite" style="--tone:${e.street?0:[0,38,-42][e.mode||0]}deg" src="art/${enemyArt(e)}.webp">
+  <span class="intent ${intent(e).total?'attack':''}">${intentText(e)}</span><img draggable="false" class="sprite${CAST_BATTLE_ART.has(art)?' cast-sprite':''}" style="--tone:${e.street?0:[0,38,-42][e.mode||0]}deg" src="${battleArtUrl(art)}">
   ${loss?`<span class="prediction">${loss==='부활'?loss:loss>=e.hp?'격파':'−'+loss}</span>`:''}
   <div class="meter"><b>${e.name}</b><div class="hpbar"><i style="width:${e.hp/e.max*100}%"></i><span>${e.hp} / ${e.max}</span></div><div class="marks">${marks(e)}</div></div></button>`
  }).join('')
  const info=c?`<div class="selection"><div><b>${spec(c).name}${c.up?'+':''}</b> ${kw(desc(c))}${linkHint(spec(c))?" <b>"+linkHint(spec(c))+"</b>":""}${p?.guard>0?` <b>방어 +${p.guard}</b>`:''}</div><div>${[DEBT,THREAD].includes(c.id)?'<span class="red">사용 불가</span>':!active?'<span class="red">에너지 부족</span>':target?'적을 선택하십시오':btn('play','사용','primary small')}${btn('cancel','취소','small quiet')}</div></div>`:''
  return `<section class="battle ${b.kind} ${c?'aiming':''}">
  ${brief()}${belt()}<div class="turnline">${btn('history',ic('log')+b.turn+'턴','linkbtn')}<span>·</span>${btn('battleInfo',ic(h?'clock':'gem')+(h?(has(BR+7)?`반격 유지 ${b.counter}`:`추격 ${b.played%3} / 3`):`통찰 ${b.clue} / 9`),'linkbtn')} ${round('help','question','게임 방법')}</div>
- <div class="stage"><div class="player hero${h}"><img class="sprite" draggable="false" src="art/${PLAYER_BATTLE_ART[h]}.webp"><div class="meter"><b>${HERO[h].short}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
+ <div class="stage"><div class="player hero${h}"><img class="sprite cast-sprite" draggable="false" src="${battleArtUrl(PLAYER_BATTLE_ART[h])}"><div class="meter"><b>${HERO[h].short}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
  <div class="foes ${b.foes.length>1?'duo':''}">${foes}</div></div>
  <div class="handarea"><div class="leftctrl"><div class="energy" aria-label="에너지 ${b.energy}"><b>${b.energy}</b><span>에너지</span></div>${btn('draw',`${ic('deck')}뽑기 ${b.draw.length}`,'pile')}</div>
  <div class="hand" style="--n:${Math.max(n,1)}">${b.hand.map((c,i)=>card(c,'hand',i,cost(c)>b.energy?'dim':'')).join('')||'<p>손에 남은 카드가 없습니다</p>'}</div>
@@ -948,7 +959,7 @@ function act(a,i,k,y){
  }
  if(a==='hand'){selectCard(i);return}
  if(a==='foe'){
-  if(selected<0){let e=G.b.foes[i];dialog('enemy',e.name,`<div class="enemyinfo"><img style="--tone:${e.street?0:[0,38,-42][e.mode||0]}deg" src="art/${enemyArt(e)}.webp"><p>다음 행동　${intentText(e)}</p><p>체력 ${e.hp} / ${e.max}</p><div>${marks(e)}</div>${ruleOf(e)?'<p>'+ruleOf(e).join(' · ')+'</p>':''}</div>`)}
+  if(selected<0){let e=G.b.foes[i];dialog('enemy',e.name,`<div class="enemyinfo"><img style="--tone:${e.street?0:[0,38,-42][e.mode||0]}deg" src="${battleArtUrl(enemyArt(e))}"><p>다음 행동　${intentText(e)}</p><p>체력 ${e.hp} / ${e.max}</p><div>${marks(e)}</div>${ruleOf(e)?'<p>'+ruleOf(e).join(' · ')+'</p>':''}</div>`)}
   else if(spec(G.b.hand[selected]).target)play(i);else play()
   return
  }
@@ -1033,6 +1044,22 @@ document.addEventListener('keydown',e=>{
  if(e.key.toLowerCase()==='e')act('end')
  if(e.key==='Enter'&&selected>=0){e.preventDefault();if(!spec(G.b.hand[selected]).target||alive().length===1)play(alive()[0].idx)}
 })
+// Share even the width constraint: one broad weapon or a narrow lane scales the whole cast together.
+function fitCastSprites(){
+ const stage=app.querySelector('.stage')
+ if(!stage)return
+ let height=Infinity
+ for(const image of stage.querySelectorAll('.cast-sprite')){
+  if(!image.naturalWidth)continue
+  const laneWidth=image.parentElement.getBoundingClientRect().width
+  height=Math.min(height,laneWidth*image.naturalHeight/image.naturalWidth)
+ }
+ if(Number.isFinite(height))stage.style.setProperty('--cast-width-cap',height+'px')
+}
+app.addEventListener('load',event=>{
+ if(event.target.classList?.contains('cast-sprite'))fitCastSprites()
+},true)
+addEventListener('resize',fitCastSprites)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ctx?.suspend();else ctx?.resume()})
 render()
 
