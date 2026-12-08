@@ -20,7 +20,8 @@ function checkBattleArt(){
  const assets=new Set()
  for(const [hero,file] of ['player-ciel','player-sebastian'].entries()){
   newRun(hero,0,1220);beginFight('fight')
-  assert.ok(combat().includes('src="art/'+file+'.webp"'))
+  assert.ok(battleArtUrl(file).startsWith('art/'+file+'.webp?v='))
+  assert.ok(combat().includes('src="'+battleArtUrl(file)+'"'))
   assets.add(file)
  }
  const numbered=(type,id)=>type+'-'+String(id).padStart(2,'0')
