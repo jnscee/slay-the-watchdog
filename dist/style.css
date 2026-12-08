@@ -680,6 +680,7 @@ body:is([data-screen=map],[data-screen=rest],[data-screen=event],[data-screen=re
 /* Normalized portraits include room for hats and weapons above a shared floor. */
 .battle .stage{--cast-headroom:max(38px,var(--order-headroom,0px))}
 .battle .stage :is(.player,.foes .foe) .cast-sprite{
+ aspect-ratio:600 / 760;
  width:auto;
  height:min(calc(100% - var(--meterH) - var(--cast-headroom)),var(--cast-width-cap,100vw),var(--cast-height-cap,100dvh));
  max-height:none;
