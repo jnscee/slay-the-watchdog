@@ -1338,3 +1338,22 @@ button.endturn.et20.ready{animation:etglow 1.8s ease-in-out infinite}
 .rw20 .rw-tile.blaze small{color:#ffc79a!important}
 .rw20 .rw-tile.blaze b{font:700 18px/1.2 var(--serif)!important;color:#fff1e2!important;letter-spacing:.02em}
 @media(max-width:700px){.rw20 .rw-gains{gap:8px!important}.rw20 .rw-tile{min-width:0;padding:7px 14px 7px 9px!important;column-gap:9px!important}.rw20 .rw-tile .ico{width:32px!important;height:32px!important;padding:7px}.rw20 .rw-tile b{font-size:22px!important}.rw20 .rw-tile.blaze b{font-size:16px!important}}
+
+/* ==========================================================================
+   20.5 — 보상 화면의 얻은 것 칸을 양피지 꼬리표로(시엘의 명령 말풍선과 같은 크림색 종이)
+   ========================================================================== */
+.rw20 .rw-gains{gap:18px!important;margin:16px 0 6px!important;align-items:center}
+.rw20 .rw-tile,.rw20 .rw-tile.heal,.rw20 .rw-tile.blaze{min-width:0;padding:10px 20px 10px 32px!important;column-gap:10px!important;row-gap:2px!important;color:#2a2140;text-shadow:none!important;
+ background:linear-gradient(170deg,#fbf3df,#ecdcb6)!important;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);filter:drop-shadow(0 8px 10px #02040cb3)}
+.rw20 .rw-tile:before,.rw20 .rw-tile.blaze:before{content:'';position:absolute;inset:auto;left:11px;top:50%;translate:0 -50%;width:6px;height:6px;border-radius:50%;background:#141a36;clip-path:none;z-index:1}
+.rw20 .rw-tile:after{content:'';position:absolute;inset:3px 3px 3px 21px;border:1px solid #b99a5b99;pointer-events:none}
+.rw20 .rw-tile:nth-child(odd){rotate:-1.4deg}
+.rw20 .rw-tile:nth-child(even){rotate:.8deg}
+.rw20 .rw-tile:nth-child(3){rotate:1.2deg}
+.rw20 .rw-tile .ico,.rw20 .rw-tile.heal .ico,.rw20 .rw-tile.blaze .ico{width:26px!important;height:26px!important;padding:0;border-radius:0;background:none;box-shadow:none;color:#7a5a1e!important}
+.rw20 .rw-tile.heal .ico{color:#2f7a45!important}
+.rw20 .rw-tile.blaze .ico{color:#b0531c!important}
+.rw20 .rw-tile small,.rw20 .rw-tile.heal small,.rw20 .rw-tile.blaze small{font:11.5px/1.3 var(--serif)!important;letter-spacing:.16em;color:#7a5a1e!important}
+.rw20 .rw-tile b,.rw20 .rw-tile.heal b{font:700 25px/1 var(--display,Georgia),serif!important;color:#1c1830!important;text-shadow:none!important}
+.rw20 .rw-tile.blaze b{font:700 17px/1.2 var(--serif)!important;color:#1c1830!important;text-shadow:none!important}
+@media(max-width:700px){.rw20 .rw-gains{gap:10px 14px!important}.rw20 .rw-tile,.rw20 .rw-tile.heal,.rw20 .rw-tile.blaze{padding:8px 15px 8px 28px!important}.rw20 .rw-tile b,.rw20 .rw-tile.heal b{font-size:21px!important}.rw20 .rw-tile.blaze b{font-size:15px!important}.rw20 .rw-tile .ico{width:22px!important;height:22px!important}}
