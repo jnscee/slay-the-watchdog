@@ -62,4 +62,4 @@ const tests = function(){
   }
   console.log('PASS: 704 card variants, 900 route graphs, both characters, save round trips, inventory, shop, boss, victory and defeat')
 }
-Function('assert',code+'\n;('+tests.toString()+')()')(assert)
+Function('assert',code+'\n;DUO_BOSS=false;('+tests.toString()+')()')(assert)

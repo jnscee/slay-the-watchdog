@@ -696,7 +696,7 @@ body:is([data-screen=map],[data-screen=rest],[data-screen=event],[data-screen=re
 @media(orientation:portrait) and (max-height:680px){
  .battle{--handH:clamp(180px,32dvh,216px)}
  /* Generic art retains its original portrait lane height when the hand becomes compact. */
- .battle .foe:has(.sprite:not(.cast-sprite)){height:calc(100% - clamp(247px,35dvh,360px) + var(--handH))}
+ .battle .foe:has(.sprite:not(.cast-sprite,.fit-sprite)){height:calc(100% - clamp(247px,35dvh,360px) + var(--handH))}
  .battle .brief .ordbubble .oq,.battle .brief .ordface{display:none}
  .battle .brief .ruleline,.battle .brief .statline{margin-left:0}
  /* The HUD inventory button keeps every item accessible on short phones. */
@@ -782,3 +782,8 @@ body:is([data-screen=map],[data-screen=rest],[data-screen=event],[data-screen=re
 .bi-track em.gap{margin-left:10px}
 .bi-row em,.bi-tile em{display:block}
 .bi-row em{margin-bottom:1px}
+/* 18.5 — 일반 적 그림을 인물 그림과 같은 축척으로: 인물 판 높이 × 몸 높이 비율(--k), 날아다니는 적은 --lift만큼 띄운다. */
+.battle .stage .foes .foe .fit-sprite{
+ width:auto;max-width:100%;max-height:none;
+ height:calc(min(calc(100% - var(--meterH) - var(--cast-headroom)),var(--cast-width-cap,100vw),var(--cast-height-cap,100dvh)) * var(--k,.9));
+ translate:0 calc(var(--lift,0%) * -1)}

@@ -45,7 +45,7 @@ function test(){
  assert.equal(sideArt.length,18)
  console.log('PASS: attune cards, resonance chain, preview badge, per-boss break, phase two, risk/routes, act forks, A1/A6/A12, 7 suites, shop relics, 3 potions, 2 event chains')
 }
-Function('assert',mocks+files.join('\n')+';('+test.toString()+')()')(assert)
+Function('assert',mocks+files.join('\n')+';DUO_BOSS=false;('+test.toString()+')()')(assert)
 const fx=fs.readFileSync(dir+'effects.js','utf8')
 for(const k of ['function cardSignature','function afterimage',"type==='ray'"])assert(fx.includes(k),k)
 console.log('PASS: per-card signature FX, hero afterimage')

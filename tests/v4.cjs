@@ -34,4 +34,4 @@ function suite(){
  newRun(0,0,311,20);G.act=LAST-1;G.loc='boss';makeMap();beginFight('boss');hurt(G.b.foes[0],G.b.foes[0].hp,true,true);assert.equal(G.b.foes[0].hp,160);assert(!finished());hurt(G.b.foes[0],999,true,true);checkEnd();assert(finished())
  console.log('PASS: 80 enemy templates over 8 acts, 9 elite rules, neutral cards, deck operations, daily replay, branching events, ascension 20')
 }
-Function('assert',data+';('+suite.toString()+')()')(assert)
+Function('assert',data+';DUO_BOSS=false;('+suite.toString()+')()')(assert)

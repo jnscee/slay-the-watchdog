@@ -24,6 +24,6 @@ function test(){
  for(let i=0;i<10;i++){newRun(0,0,1000+i);G.boss=i;G.loc='boss';beginFight('boss');const b=G.b,e=b.foes[0];e.mark=3;e.block=0;b.weak=0;b.vul=0;const s=e.strength;e.hp=Math.floor(e.max/2)-5;const hp=e.hp;phaseTwo(e);assert(e.half);assert(check[i](e,b,s,hp),'phase '+i);assert.equal(b.phaseName,phaseMoves[i][0])}
  console.log('PASS: unified terms, '+Object.keys(TERMS).length+' glossary terms, keyword markup, 10 boss phase moves')
 }
-Function('assert',mocks+files.join('\n')+';('+test.toString()+')()')(assert)
+Function('assert',mocks+files.join('\n')+';DUO_BOSS=false;('+test.toString()+')()')(assert)
 const fx=fs.readFileSync(dir+'effects.js','utf8');assert(fx.includes('function breakCut')&&!fx.includes('breakLines')&&!/“/.test(fx))
 console.log('PASS: break cut-in')

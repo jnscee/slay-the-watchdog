@@ -52,4 +52,4 @@ function test(){
  }
  console.log('PASS: 4 hero boss relics, offers by hero, lamp, bell, kerchief, contract, damage forecast, auto scoring')
 }
-Function('assert',mocks+files.join('\n')+';('+test.toString()+')()')(assert)
+Function('assert',mocks+files.join('\n')+';DUO_BOSS=false;('+test.toString()+')()')(assert)

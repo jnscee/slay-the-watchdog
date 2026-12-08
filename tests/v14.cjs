@@ -45,4 +45,4 @@ function test(){
  G.screen='defeat';assert((finish().match(/meterbar/g)||[]).length===5)
  console.log('PASS: resonance tiers ×14, stagger, tips, blaze elites, belt, loyalty, reaper chain, ascension legacy rule, results infographic')
 }
-Function('assert',mocks+files.join('\n')+';('+test.toString()+')()')(assert)
+Function('assert',mocks+files.join('\n')+';DUO_BOSS=false;('+test.toString()+')()')(assert)

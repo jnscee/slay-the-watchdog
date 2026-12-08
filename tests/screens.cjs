@@ -9,7 +9,7 @@ function check(){
   for(let i=0;i<10;i++){
    G.act=Math.floor(i/3);G.hidden=i===9;makeMap();G.boss=i;G.line=0
    ok(story());ok(mapPage());ok(hud());G.loc='boss';beginFight('boss');ok(combat())
-   if(i<6){hurt(G.b.foes[0],1000,true,true);checkEnd();ok(reward())}
+   if(i<6){for(const e of G.b.foes.slice())hurt(e,1000,true,true);checkEnd();ok(reward())}
   }
  }
  for(let i=0;i<CARD.length;i++)ok(card(newCard(i)))
@@ -37,7 +37,7 @@ function checkBattleArt(){
    G.visitedFights=Array.from({length:19},(_,i)=>19*chapter+i).filter(i=>i!==19*chapter+pattern)
    beginFight(kind);assert.equal(G.b.pattern,pattern)
    for(const e of G.b.foes){
-    if(kind==='boss')expectArt(e,bossArt[chapter])
+    if(kind==='boss')expectArt(e,e.partner?CAST_ART[e.name]:bossArt[chapter])
     else if(CAST_ART[e.name])expectArt(e,CAST_ART[e.name])
     else if(kind==='elite'&&e.idx===0)expectArt(e,numbered('elite',chapter*3+pattern%3))
     else expectArt(e,numbered('foe',e.id))

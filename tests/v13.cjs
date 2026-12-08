@@ -29,4 +29,4 @@ function test(){
  const result=computeCase(0,1,130047*199217>>>0,3,2,47,true);assert(result.steps>0)
  console.log('PASS: 14 links, 19 counters, 6 follow-ups, 3 blends, 5 suites, trade, forks, replication regression')
 }
-Function('assert',code+';('+test.toString()+')()')(assert)
+Function('assert',code+';DUO_BOSS=false;('+test.toString()+')()')(assert)

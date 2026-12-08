@@ -69,6 +69,12 @@ const CAST_BATTLE_ART=new Set([
  ...Object.values(CAST_ART),'cast-snake','cast-sieglinde',
  ...[6,7,8,12,15,16,17,18].map(id=>rosterArt('elite',id))
 ])
+// 18.5 — 일반 그림(여백 없이 잘린 foe-NN·elite-NN)은 인물 그림(600×760 공용 판)과 같은 축척으로 맞춘다.
+// 값은 어른 남성의 키를 1로 본 몸 높이다. 여기에 없는 그림은 1로 본다. SPRITE_LIFT는 날아다니는 적을 바닥에서 띄우는 높이(자기 키의 %)다.
+const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0.55,"foe-05":1,"foe-06":0.97,"foe-07":0.38,"foe-08":1,"foe-09":0.97,"foe-10":0.6,"foe-11":0.78,"foe-12":0.6,"foe-13":0.8,"foe-14":0.5,"foe-15":0.97,"foe-16":0.97,"foe-17":0.8,"foe-18":1,"foe-19":0.97,"foe-20":0.7,"foe-22":0.7,"foe-25":0.78,"foe-26":1.05,"foe-28":1,"foe-29":0.85,"foe-30":0.5,"foe-31":0.85,"foe-32":0.5,"foe-33":1,"foe-34":0.95,"foe-35":0.9,"foe-36":1.15,"foe-37":1,"foe-38":1,"foe-39":0.85,"foe-40":0.6,"foe-41":0.97,"foe-42":0.5,"foe-43":1,"foe-44":0.92,"foe-45":1,"foe-46":1.15,"foe-47":0.85,"foe-48":1.05,"foe-49":0.8,"foe-50":0.7,"foe-51":0.85,"foe-52":0.65,"foe-54":1,"foe-55":1.05,"foe-56":0.92,"foe-57":1,"foe-58":0.97,"foe-59":0.92,"foe-60":0.55,"foe-62":0.7,"foe-63":1,"foe-64":0.95,"foe-65":1.05,"foe-66":0.8,"foe-67":0.95,"foe-68":0.9,"foe-70":0.7,"foe-71":0.95,"foe-72":0.75,"foe-75":1.05,"foe-76":0.8,"foe-78":0.95,"elite-00":1.02,"elite-03":1.02,"elite-05":1,"elite-10":1,"elite-11":1,"elite-14":1,"elite-19":1.05,"elite-20":0.92,"elite-22":1,"elite-23":1,"summon-shadow":0.85}
+const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
+// 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
+const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
  return CAST_BATTLE_ART.has(art)?path+'?v=18.1-cast36':path
@@ -77,6 +83,7 @@ const ELITE_BATTLE_ART=new Map(sentinels.map(([name],i)=>[name,rosterArt('elite'
 function enemyArt(e){
  const battle=G.b
  if(e.minion&&e.name==='그림자 하수인')return 'summon-shadow'
+ if(e.partner&&CAST_ART[e.name])return CAST_ART[e.name]
  if(battle.boss!=null&&!e.minion)return BOSS_BATTLE_ART[battle.boss]
  const base=e.name.replace(/의 분신$/,'')
  if(CAST_ART[base])return CAST_ART[base]
@@ -137,7 +144,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}장</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 18.4</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 18.5</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
@@ -296,7 +303,7 @@ function combat(){
   const loss=c&&e.hp?(target?preview(j):p)?.loss[j]:0
   const art=enemyArt(e)
   return `<button class="foe ${e.hp?'':'fallen'} ${target?'targetable':''} ${b.kind}" data-a="foe" data-i="${j}" ${e.hp?'':'disabled'}>
-  <span class="intent ${intent(e).total?'attack':''}">${intentText(e)}</span><img draggable="false" class="sprite${CAST_BATTLE_ART.has(art)?' cast-sprite':''}" style="--tone:${e.street?0:[0,38,-42][e.mode||0]}deg" src="${battleArtUrl(art)}">
+  <span class="intent ${intent(e).total?'attack':''}">${intentText(e)}</span><img draggable="false" class="sprite${CAST_BATTLE_ART.has(art)?' cast-sprite':' fit-sprite'}" style="${spriteVars(art)}--tone:${e.street?0:[0,38,-42][e.mode||0]}deg" src="${battleArtUrl(art)}">
   ${loss?`<span class="prediction">${loss==='부활'?loss:loss>=e.hp?'격파':'−'+loss}</span>`:''}
   <div class="meter"><b>${e.name}</b><div class="hpbar"><i style="width:${e.hp/e.max*100}%"></i><span>${e.hp} / ${e.max}</span></div><div class="marks">${marks(e)}</div></div></button>`
  }).join('')
