@@ -174,7 +174,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}장</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 19.3</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 19.3.1</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
