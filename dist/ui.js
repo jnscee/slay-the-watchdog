@@ -59,7 +59,7 @@ const ROMAN=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ'],ROMAN_EN=['I','II'
 const ruleOf=e=>G.b.boss!=null?bosses[G.b.boss].slice(1):eliteRules[e.rule]||habits[e.habit]
 const PLAYER_BATTLE_ART=['player-ciel','player-sebastian']
 const BOSS_BATTLE_ART=[
- 'boss-grey','boss-undertaker','b2','boss-agni','b4',
+ 'boss-grey','boss-undertaker','boss-agni','boss-agni','boss-joker', // 2·4번 규칙은 게임에서 쓰지 않는다(그림만 채워 둔다)
  'boss-joker','boss-hilde','boss-grell','boss-undertaker','boss-real-ciel'
 ]
 const rosterArt=(kind,id)=>kind+'-'+String(id).padStart(2,'0')
@@ -93,7 +93,7 @@ function enemyArt(e){
   const eliteArt=ELITE_BATTLE_ART.get(e.name)
   if(eliteArt)return eliteArt
  }
- return e.street?rosterArt('foe',e.id):'e'+e.id
+ return rosterArt('foe',e.id)
 }
 const ORDER_CHIP=['공격 카드 3장 사용','스킬 카드 3장 사용','한 턴에 카드 3장 사용','방어도 12 이상 확보','에너지를 남기지 않기','공격과 스킬을 번갈아 3장','강화 카드 1장 사용','한 턴을 무피해로 끝내기']
 // 17.5 — 전투 화면 안의 소지품 띠. 칸을 누르면 효과를 확인하고 바로 쓸 수 있다. 빈 칸도 보여서 몇 개까지 들 수 있는지 알 수 있다.
@@ -144,7 +144,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}장</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 18.6</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 18.7</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){

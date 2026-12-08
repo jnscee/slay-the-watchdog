@@ -1,7 +1,10 @@
 // 그래픽 소스 목록(dist/assets.html)을 만든다: 어떤 그림 파일이 게임의 어디에 쓰이는지 한 화면에 보인다.
-// 사용: node tools/gen_assets.cjs   (게임 코드를 그대로 읽어 계산하므로, 적·카드·유물을 바꾼 뒤 다시 실행한다)
+// 사용: node tools/gen_assets.cjs [출력 파일] [그림 폴더 주소]
+//   기본은 저장소 맨 위의 assets.html(그림 주소 dist/art/)이다. 게임(dist)에는 넣지 않으므로 깃허브 페이지에 올라가지 않는다.
+//   게임 코드를 그대로 읽어 계산하므로, 적·카드·유물을 바꾼 뒤 다시 실행한다.
 const fs=require('node:fs'),path=require('node:path')
 const dist=path.resolve(__dirname,'../dist')
+const OUT=path.resolve(process.argv[2]||path.resolve(__dirname,'../assets.html')),ART=process.argv[3]||'dist/art/'
 const files=['data','engine','ui'].map(f=>fs.readFileSync(dist+'/'+f+'.js','utf8'))
 files[2]=files[2].split("document.addEventListener('input'")[0]
 const mocks="const read=(k,d)=>d,$=()=>({}),matchMedia=()=>({matches:false}),prefs={};"
@@ -28,8 +31,8 @@ const artDir=dist+'/art',all=fs.readdirSync(artDir).filter(f=>/\.(webp|png|jpg|s
 const used=new Map()
 const use=(file,where)=>{if(!file)return;if(!used.has(file))used.set(file,[]);used.get(file).push(where)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
-const fig=(file,label,note='')=>`<figure class="a" data-q="${esc((file+' '+label+' '+note).toLowerCase())}"><div class="pic"><img loading="lazy" src="art/${file}.webp" alt=""></div><figcaption><b>${esc(label)}</b><code>art/${file}.webp</code>${note?`<small>${esc(note)}</small>`:''}</figcaption></figure>`
-const tile=(sheet,grid,t,label)=>`<figure class="a t" data-q="${esc((sheet+' '+label).toLowerCase())}"><div class="pic"><i style="background-image:url(art/${sheet}.webp);background-size:${grid*100}% ${grid*100}%;background-position:${(t%grid)*100/(grid-1)}% ${Math.floor(t/grid)*100/(grid-1)}%"></i></div><figcaption><b>${esc(label)}</b><code>${sheet}.webp · ${Math.floor(t/grid)+1}행 ${t%grid+1}열</code></figcaption></figure>`
+const fig=(file,label,note='')=>`<figure class="a" data-q="${esc((file+' '+label+' '+note).toLowerCase())}"><div class="pic"><img loading="lazy" src="${ART}${file}.webp" alt=""></div><figcaption><b>${esc(label)}</b><code>art/${file}.webp</code>${note?`<small>${esc(note)}</small>`:''}</figcaption></figure>`
+const tile=(sheet,grid,t,label)=>`<figure class="a t" data-q="${esc((sheet+' '+label).toLowerCase())}"><div class="pic"><i style="background-image:url(${ART}${sheet}.webp);background-size:${grid*100}% ${grid*100}%;background-position:${(t%grid)*100/(grid-1)}% ${Math.floor(t/grid)*100/(grid-1)}%"></i></div><figcaption><b>${esc(label)}</b><code>${sheet}.webp · ${Math.floor(t/grid)+1}행 ${t%grid+1}열</code></figcaption></figure>`
 let h=''
 const sec=(title,desc,body)=>{h+=`<section><h2>${esc(title)}</h2>${desc?`<p>${desc}</p>`:''}<div class="grid">${body}</div></section>`}
 // 1) 전투: 주인공
@@ -62,7 +65,7 @@ sec('유물 아이콘','유물 아이콘은 folio5~7(8×8)의 한 칸입니다.'
 const text=['ui.js','style.css','effects.js','index.html','engine.js','data.js'].map(f=>fs.readFileSync(dist+'/'+f,'utf8')).join('\n')
 const rest=all.filter(f=>!used.has(f)),direct=rest.filter(f=>text.includes('art/'+f+'.')),unused=rest.filter(f=>!direct.includes(f))
 if(direct.length)sec('그 밖에 코드가 직접 부르는 그림','',direct.map(f=>fig(f,f)).join(''))
-sec('지금 쓰이지 않는 그림','게임 화면 어디에도 나오지 않습니다. 예전 가안 그림이거나 아직 연결하지 않은 그림입니다.',unused.map(f=>fig(f,f,f==='cast-snake'||f==='cast-sieglinde'?'아군 쪽 인물이라 아직 연결하지 않음':'')).join(''))
+if(unused.length)sec('지금 쓰이지 않는 그림','게임 화면 어디에도 나오지 않습니다. 예전 가안 그림이거나 아직 연결하지 않은 그림입니다.',unused.map(f=>fig(f,f,f==='cast-snake'||f==='cast-sieglinde'?'아군 쪽 인물이라 아직 연결하지 않음':'')).join(''))
 const page=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그래픽 소스 목록 · 팬텀하이브: 그랜드 오더</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}
@@ -89,6 +92,6 @@ const secs=[...document.querySelectorAll('section')];secs.forEach((s,i)=>{s.id='
 q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();for(const f of document.querySelectorAll('.a'))f.classList.toggle('hide',!!v&&!f.dataset.q.includes(v));for(const s of secs)s.classList.toggle('hide',!!v&&!s.querySelector('.a:not(.hide)'))})
 document.addEventListener('click',e=>{const c=e.target.closest('code');if(!c)return;try{navigator.clipboard.writeText(c.textContent)}catch{};tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),900)})
 </script></body></html>`
-fs.writeFileSync(dist+'/assets.html',page)
+fs.writeFileSync(OUT,page)
 console.log('assets.html',(page.length/1024|0)+'KB','그림',all.length,'사용',all.length-unused.length,'미사용',unused.length,'직접 참조',direct.join(','))
 console.log('미사용:',unused.join(' '))
