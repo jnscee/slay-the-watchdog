@@ -139,6 +139,21 @@ function enemyDialog(e){
   +(rule?'<section class="ei-sec"><h3>'+ic('alert')+'규칙 · '+rule[0]+'</h3><p>'+rule[1]+'</p></section>':'')
   +(lead&&trialId(e)>=0?btn('brief',ic('skull')+'특수 행동과 공략 보기','quiet padded'):'')+'</div>'
 }
+// 18.9 — 유물 조합 창: 맨 위 요약, 묶음마다 아이콘·이름·상태·두 칸(가진 유물 그림)·효과·가진 유물, 후보 유물 목록은 접어 둔다.
+const SUITE_ICON=['cup','clock','mail','rose','crown','knight','skull']
+function setsDialog(){
+ const rows=suites.map(([name,,effect],j)=>{const own=suiteItems[j].filter(has);return {j,name,effect,own,n:own.length,on:own.length>=2}})
+ const on=rows.filter(r=>r.on).length,near=rows.filter(r=>r.n===1).length
+ const order=rows.slice().sort((a,b)=>(b.on-a.on)||(b.n-a.n)||(a.j-b.j))
+ return '<div class="sx"><div class="sx-sum"><div class="on"><b>'+on+'</b><em>발동 중</em></div><div><b>'+near+'</b><em>1개 더 모으면 발동</em></div><div><b>'+(rows.length-on-near)+'</b><em>아직 없음</em></div></div>'
+  +'<p class="sx-note">같은 묶음의 서로 다른 유물 2개를 가지면 그 묶음의 효과가 켜집니다.</p>'
+  +order.map(r=>'<section class="sx-card '+(r.on?'on':r.n?'near':'off')+'"><div class="sx-head">'+ic(SUITE_ICON[r.j]||'star')+'<h3>'+r.name+'</h3><span class="sx-state">'+(r.on?'발동 중':r.n?'1개 더 필요':'유물 없음')+'</span></div>'
+   +'<div class="sx-body"><div class="sx-slots">'+[0,1].map(k=>r.own[k]!=null?'<i class="sx-slot full" title="'+relics[r.own[k]][0]+'">'+relicIcon(r.own[k])+'</i>':'<i class="sx-slot"></i>').join('<i class="sx-plus">+</i>')+'<i class="sx-eq">→</i></div>'
+   +'<div class="sx-effect"><em>조합 효과</em><strong>'+r.effect+'</strong></div></div>'
+   +(r.n?'<div class="sx-own"><em>가진 유물</em>'+r.own.map(id=>'<span>'+relics[id][0]+'</span>').join('')+'</div>':'')
+   +'<details class="sx-all"><summary>이 묶음의 유물 '+suiteItems[r.j].length+'개 보기</summary><div>'+suiteItems[r.j].map(id=>'<span'+(has(id)?' class="have"':'')+'>'+relics[id][0]+'</span>').join('')+'</div></details></section>').join('')
+  +btn('bag',ic('bag')+'소지품과 유물로','quiet padded')+'</div>'
+}
 function brief(){
  const b=G.b,rule=ruleOf(b.foes[0])
  let stat=[trialText(b.foes[0]),b.lead!=null?'연계 대기 · '+paths[G.hero][b.lead]:'',b.crew?'사용인 '+b.crew:'',b.shade?'마성 '+b.shade:'',b.delay?'예약 피해 '+b.delay:'',b.reserve?'예약 방어 '+b.reserve:'',b.boss===3?'태엽 '+b.tally%10+'/10':'',b.boss===0?b.lastType:'',(b.reso||[]).some(Boolean)?'공명 '+b.reso.map((t,j)=>t?paths[G.hero][j]+(t>1?'Ⅱ':''):'').filter(Boolean).join('·'):'',b.foes[0].broke?'파훼 '+b.foes[0].broke+'/'+breakNeed():''].filter(Boolean).join(' · ')
@@ -159,7 +174,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}장</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 18.8</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 18.9</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
@@ -988,7 +1003,7 @@ function act(a,i,k,y){
  if(a==='deck'){browse('deck',`보유 덱 · ${G.deck.length}장`,G.deck);return}
  if(a==='maplook'){dialog('maplook',(G.act+1)+'장 '+actTitle(G.act),mapBoard(true),true);scrollMap();return}
  if(a==='bag'){showBag();return}
- if(a==='sets'){dialog('sets','유물 조합','<p>같은 묶음의 서로 다른 유물 2개를 보유하면 발동합니다.</p>'+suites.map(([name,re,effect],j)=>'<h3>'+(suiteOn(j)?'◆ ':'◇ ')+name+' · '+suiteItems[j].filter(has).length+'/2</h3><p>'+effect+'</p><p>'+suiteItems[j].map(id=>has(id)?'<b>◆ '+relics[id][0]+'</b>':relics[id][0]).join(' · ')+'</p>').join('')+btn('bag','소지품으로','quiet padded'));return}
+ if(a==='sets'){dialog('sets','유물 조합',setsDialog());return}
  if(a==='trade'){if(tradeIn(i)){closeModal();render(false);toast('매각 · 금화 +18')}return}
  if(a==='brew'){dialog('brew','즉석 조합','<p>'+G.potions.slice(0,2).map(id=>potions[id][0]).join(' + ')+' 두 개를 소모하고 즉시 사용합니다.</p>'+['로열 밀크티 · 방어도 18, 체력 10 회복','더블 에스프레소 · 에너지 2, 2장 뽑기','석류 펀치 · 적 전체 취약 2, 피해 12'].map((n,j)=>btn('blend',n,'option','data-i="'+j+'"')).join('')+btn('bag','취소','quiet padded'));return}
  if(a==='blend'){if(blend(i)){closeModal();fightFeedback('power')}return}
