@@ -24,7 +24,7 @@ function newRun(h,diff=0,seed=(Math.random()*4294967295>>>0)||2026,asc=0){
  if(asc>=6)G.hp=Math.round(G.max*.9)
  makeMap()
 }
-// 16.0 — 8막. tierOf는 그림·규칙 단계(0~2), lvl은 막이 진행될수록 커지는 수치 보정이다.
+// 16.0 — 8장. tierOf는 그림·규칙 단계(0~2), lvl은 장이 진행될수록 커지는 수치 보정이다.
 const tierOf=a=>ARCS[Math.min(a,LAST-1)].src
 const lvl=a=>Math.min(7,a*.75)
 function makeMap(){
@@ -34,7 +34,7 @@ function makeMap(){
  {
   routes.splice(2,0,['unknown','fight','event'],['fight','shop','unknown'])
   routes.splice(7,0,['elite','unknown','rest'],['fight','event','fight'],['shop','elite','unknown','fight'])
-  // 9.0(14.3) — 막마다 다른 성격: 1막은 사건, 2막은 상점, 3막은 강적과 휴식이 조금 더 자주 나온다.
+  // 9.0(14.3) — 장마다 다른 성격: 1장은 사건, 2장은 상점, 3장은 강적과 휴식이 조금 더 자주 나온다.
   const theme=[['unknown','event','event','rest','fight'],['unknown','shop','event','rest','elite','fight'],['unknown','elite','rest','elite','fight']][G.act%3]
   for(let i of [3,5,8,9,10,11,12])if(rand()<.6)routes[i][0]=pick(theme)
  }
@@ -64,9 +64,9 @@ function makeMap(){
    if(G.map[y-1].some(p=>p.next.includes(n.x)&&p.type===n.type))n.type=n.type==='elite'?'fight':pick(['fight','event','unknown'])
   }
  }
- // 9.0(14) — 막마다 강적 하나가 '불꽃'으로 표시된다. 체력 25%·힘 +1, 이기면 유물 1개와 금화 40을 더 준다.
+ // 9.0(14) — 장마다 강적 하나가 '불꽃'으로 표시된다. 체력 25%·힘 +1, 이기면 유물 1개와 금화 40을 더 준다.
  {const list=G.map.flat().filter(n=>n.type==='elite'&&!n.sign);if(list.length)pick(list).blaze=true;if(G.allBlaze)list.forEach(n=>n.blaze=true)}
- // 13.0(14.1) — 승천 1: 막마다 일반 전투 하나가 강적으로 바뀐다.
+ // 13.0(14.1) — 승천 1: 장마다 일반 전투 하나가 강적으로 바뀐다.
  if(G.asc>=1){const list=G.map.slice(5,12).flat().filter(n=>n.type==='fight'&&!n.sign);if(list.length)pick(list).type='elite'}
 }
 function accessible(n){return n.y===G.floor+1&&(n.y===0||G.map[G.floor][G.path[G.floor]].next.includes(n.x))}
@@ -231,7 +231,7 @@ function beginFight(kind){
  if(G.asc>=16&&boss)B.discard.push(newCard(THREAD))
  if(G.sign==='red')for(const e of B.foes){e.strength+=2;e.block+=6}
  if((elite||boss)&&arc>=2)B.foes[0].ward=1
- // 14.4 — 적 행동 유형 확장: 2막부터 일반 적 일부가 소환·분열·오염 성질을 갖는다.
+ // 14.4 — 적 행동 유형 확장: 2장부터 일반 적 일부가 소환·분열·오염 성질을 갖는다.
  if(kind==='fight'&&arc>=2)for(const e of B.foes)if(rand()<.22)e.trait=pick(['summon','split','pollute'])
  if(G.blaze&&elite)for(const e of B.foes){e.max=e.hp=Math.ceil(e.hp*(G.asc>=3?1.4:1.25));e.strength+=1}
  if(elite)B.foes[0].rule=a*3+pattern%3
@@ -521,7 +521,7 @@ function checkEnd(){
 function leaveReward(){
  if(G.loc==='boss'){
    G.act++;G.line=0;G.screen='story'
-   // 16.0 — 저택 살인사건(4막)을 마치면 스네이크가 합류한다.
+   // 16.0 — 저택 살인사건(4장)을 마치면 스네이크가 합류한다.
    if(G.act===4&&!has(SNAKE)){grantRelic(SNAKE);G.snake=true}
    if(G.act<LAST){heal(G.diff>0?Math.ceil((G.max-G.hp)*.60):G.diff===0?Math.ceil((G.max-G.hp)*(G.asc>=2?.70:.80)):G.max);makeMap()}
  }else G.screen='map'
@@ -652,7 +652,7 @@ function react(data){
 
 function takeKey(k){
  G.keys??=[]
- return false // 16.0 — 비밀막은 없앴다.
+ return false // 16.0 — 비밀장은 없앴다.
  if(G.keys.includes(k)||G.act>=3)return false
  if(k===0&&G.screen==='rest'||k===1&&G.screen==='treasure'){G.screen='map'}
  else if(k===2&&G.screen==='reward'&&G.loc==='elite'&&G.reward.choices.length){G.reward.choices=[]}
@@ -661,7 +661,7 @@ function takeKey(k){
 }
 function storyLines(){
  const i=Math.min(G.act,LAST),o=STORY_SOURCE[i]
- // 원작 대사가 들어 있으면 그 막은 원작 대사로 보여 준다.
+ // 원작 대사가 들어 있으면 그 장은 원작 대사로 보여 준다.
  return o&&o.lines.length?o.lines.map(l=>[l[0],l[1]]):STORY[i]
 }
 function finished(){return G.act>=LAST}

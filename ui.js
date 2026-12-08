@@ -80,10 +80,10 @@ function title(){
  // 15.0 — 타이틀 정리: 장식을 줄이고, 시작 버튼 하나만 크게, 나머지는 작은 유리 타일로 묶는다.
  const tile=(a,icon,label)=>btn(a,ic(icon)+'<span>'+label+'</span>','titletile')
  return `<section class="titlepage t15">${toolsBar()}<div class="brand"><div class="titlemark wd16"><div class="wd-pre"><i></i><span>Slay the</span><i></i></div><h1>Watchdog</h1><div class="wd-sub"><b></b><span>흑집사 비공식 팬게임</span><b></b></div></div>
- <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}막</small></span>`,'mainbtn primary'):''}
+ <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}장</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 17.6</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 17.7</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
@@ -93,7 +93,7 @@ function choose(){
  <div class="profile"><small class="eng">${h.en}</small><h2>${h.name}</h2><div class="traits">${ic('heart')} ${h.hp+(difficulty<0?14:0)} <em></em> ${h.theme}</div><p>${h.bio}</p>
  ${relicRow(hero)}<div class="chooseextra">${btn('starter',ic('deck')+' 시작 덱 보기 · 10장','linkbtn')}${btn('legacy','유산 · 인장 '+legacy.seals[hero]+' 〉','linkbtn')}</div><div class="chooseextra">${btn('seedSet','시드 · '+(customSeed||'무작위'),'linkbtn')}${btn('custom','커스텀 모드'+(customMods.length?' · '+customMods.length+'개':'')+' 〉','linkbtn')}</div>${legacy.keep[hero]?.length?'<div class="keepnote">유품 · '+legacy.keep[hero].map(c=>spec(c).name+(c.up?'+':'')).join(', ')+'</div>':''}
  <div class="tabs difficulty">${['이야기','일반','악몽'].map((s,i)=>btn('diff',s,i-1===difficulty?'on':'',`data-i="${i-1}"`)).join('')}</div>
- <div class="difftext">${['체력 +14, 힘 +1, 적 체력 12% 감소','적 체력 20% 증가 · 막 사이 잃은 체력의 80% 회복','적의 힘 +1, 체력 32% 증가, 막 사이 회복량 감소'][difficulty+1]}</div>
+ <div class="difftext">${['체력 +14, 힘 +1, 적 체력 12% 감소','적 체력 20% 증가 · 장 사이 잃은 체력의 80% 회복','적의 힘 +1, 체력 32% 증가, 장 사이 회복량 감소'][difficulty+1]}</div>
  ${difficulty===0?btn('asc','승천 '+asc+' / 20　·　'+(unlocks[hero]?'단계 선택':'일반 승리 시 해금'),'linkbtn ascend'):''}
  ${btn('begin','계약 시작','primary wide')}</div></div></section>`
 }
@@ -140,7 +140,7 @@ function tickAuto(){
 function hud(){
  const h=HERO[G.hero],b=G.b
  return `<div class="hud"><div class="vitals"><strong>${h.short}</strong><span class="life">${ic('heart')}${G.hp}<small> / ${G.max}</small></span><span class="money">${ic('coin')}${G.money}</span></div>
- <div class="location"><span>${ROMAN[Math.min(G.act,LAST-1)]}막</span> ${actTitle(Math.min(G.act,LAST-1))} <small>${G.floor+1} / ${G.map.length}</small><i class="actbar"><b style="width:${Math.max(0,(G.floor+1)/G.map.length*100)}%"></b></i></div>
+ <div class="location"><span>${ROMAN[Math.min(G.act,LAST-1)]}장</span> ${actTitle(Math.min(G.act,LAST-1))} <small>${G.floor+1} / ${G.map.length}</small><i class="actbar"><b style="width:${Math.max(0,(G.floor+1)/G.map.length*100)}%"></b></i></div>
  <div class="hudtools">${G.screen==="blessing"?"":autoButton()}${btn('bag',ic('flask')+G.potions.length,'hudbtn','aria-label="소지품"')}${btn('deck',ic('deck')+G.deck.length,'hudbtn','aria-label="보유 덱"')}${G.screen!=='map'?round('maplook','map','지도 보기'):''}${G.screen!=='combat'?round('help','question','게임 방법'):''}${round('settings','gear','설정')}</div></div>
  <div class="relicbar">${G.relics.map((r,i)=>btn('relic',relicIcon(r),'relicmini',`data-i="${r}" title="${relics[r][0]}" aria-label="${relics[r][0]}"`)).join('')}</div>`
 }
@@ -167,7 +167,7 @@ function routeForecast(){
   return {s,count}})
 }
 function mapPage(){
- return `<section class="maparea"><div class="mapname"><small class="eng">ACT ${ROMAN_EN[G.act]}　·　${ACTS[G.act][1]}</small><h2 class="acttitle"><i>${G.act+1}막</i> ${ACT_TITLE[G.act][0]}: <span>${ACT_TITLE[G.act][1]}</span></h2><small class="actsub">${ACT_TITLE[G.act][2]}</small>${G.follow!=null?'<small class="caselead">다음 사건 · '+EVENTS[G.follow][0]+'</small>':''}</div>${mapBoard()}<div class="legend">${btn('road','◆ 갈림길','linkbtn roadlink')} ${btn('blazeInfo','🜂 불꽃 강적','linkbtn')} ${btn('routes','◎ 경로 예측','linkbtn')} <em></em> ${btn('bossGuide',ic('crown')+' 보스 〉','linkbtn')}</div></section>`
+ return `<section class="maparea"><div class="mapname"><small class="eng">ACT ${ROMAN_EN[G.act]}　·　${ACTS[G.act][1]}</small><h2 class="acttitle"><i>${G.act+1}장</i> ${ACT_TITLE[G.act][0]}: <span>${ACT_TITLE[G.act][1]}</span></h2><small class="actsub">${ACT_TITLE[G.act][2]}</small>${G.follow!=null?'<small class="caselead">다음 사건 · '+EVENTS[G.follow][0]+'</small>':''}</div>${mapBoard()}<div class="legend">${btn('road','◆ 갈림길','linkbtn roadlink')} ${btn('blazeInfo','🜂 불꽃 강적','linkbtn')} ${btn('routes','◎ 경로 예측','linkbtn')} <em></em> ${btn('bossGuide',ic('crown')+' 보스 〉','linkbtn')}</div></section>`
 }
 function illustration(c){
  if(c.id>=68)return ['folio'+Math.floor((c.id-68)/64),(c.id-68)%64]
@@ -198,7 +198,7 @@ function story(){
  const s=storyLines()[G.line],h=s[0]==='시엘'||s[0]==='시엘 팬텀하이브'?0:s[0]==='세바스찬'||s[0]==='세바스찬 미카엘리스'?1:-1
  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')
  // 16.1 — 시엘·세바스찬이 아닌 인물은 초상 없이 이름판만 보인다.
- return `<section class="story"><div class="chapter">${finished()?'EPILOGUE':`ACT ${ROMAN_EN[G.act]}`}<h2 class="acttitle">${finished()?'에필로그':`<i>${G.act+1}막</i> ${ACT_TITLE[G.act][0]}: <span>${ACT_TITLE[G.act][1]}</span>`}</h2>${finished()?'':`<small class="actsub">${ACT_TITLE[G.act][2]}</small>`}</div>${h>=0?`<img src="art/h${h}.webp" class="storyhero">`:''}<div class="skip">${btn('skip','건너뛰기','linkbtn')}</div>
+ return `<section class="story"><div class="chapter">${finished()?'EPILOGUE':`ACT ${ROMAN_EN[G.act]}`}<h2 class="acttitle">${finished()?'에필로그':`<i>${G.act+1}장</i> ${ACT_TITLE[G.act][0]}: <span>${ACT_TITLE[G.act][1]}</span>`}</h2>${finished()?'':`<small class="actsub">${ACT_TITLE[G.act][2]}</small>`}</div>${h>=0?`<img src="art/h${h}.webp" class="storyhero">`:''}<div class="skip">${btn('skip','건너뛰기','linkbtn')}</div>
  ${btn('line',`<strong>${esc(s[0])}</strong><p>${esc(s[1])}</p><span class="next">◆</span>`,'speech'+(h<0?' other':''))}</section>`
 }
 const tag=(txt,cls='')=>`<span class="tag ${cls}">${txt}</span>`
@@ -305,7 +305,7 @@ function room(){
 }
 function finish(){
  const win=G.screen==='victory'
- return `<section class="room finale">${header(win?'계약 이행':'계약 종료',win?'D A W N':'G A M E　O V E R')}<p>${win?HERO[G.hero].short+(G.hero?'으로':'로')+' 판을 이겼습니다.':(G.act+1)+'막, '+G.steps+'번째 지점에서 체력이 0이 되어 판이 끝났습니다.'}</p>
+ return `<section class="room finale">${header(win?'계약 이행':'계약 종료',win?'D A W N':'G A M E　O V E R')}<p>${win?HERO[G.hero].short+(G.hero?'으로':'로')+' 판을 이겼습니다.':(G.act+1)+'장, '+G.steps+'번째 지점에서 체력이 0이 되어 판이 끝났습니다.'}</p>
  ${G.assisted?'<p>오토 사용 · 수동 통계 제외</p>':''}<p class="seedline">시드 ${seedCode(G.origin)} ${btn('copySeed','복사','quiet small')}${G.custom?' · 커스텀 '+G.custom.map(k=>MODS.find(m=>m[0]===k)[1]).join(', '):''}${G.seeded?' · 시드 지정':''}</p><div class="legacyend"><p>${ic('bell')} 인장 +${G.sealGain||0} · 보유 ${legacy.seals[G.hero]}　${btn('legacy','유산 강화 〉','linkbtn')}</p><p>${(legacy.keep[G.hero]||[]).length?'유품 · '+legacy.keep[G.hero].map(c=>spec(c).name+(c.up?'+':'')).join(', '):'유품을 남기면 다음 판의 시작 덱에 들어갑니다.'}　${btn('bequestPick','유품 고르기 〉','linkbtn')}</p></div>${G.daily?'<p>일일 도전 '+G.daily+' · '+score()+'점</p>':''}<div class="results">${(()=>{const total=G.totalNodes??15*LAST;return [['도달 지점',G.steps+' / '+total,'map',G.steps/total],['처치한 적',G.stats.kills,'swords',Math.min(1,G.stats.kills/40)],['강적',G.stats.elites||0,'crown',Math.min(1,(G.stats.elites||0)/6)],['사용한 카드',G.stats.plays,'deck',Math.min(1,G.stats.plays/400)],['누적 피해',G.stats.damage,'heart',Math.min(1,G.stats.damage/4000)]].map(([l,v,i,p])=>`<div>${ic(i)}<small>${l}</small><b>${v}</b><i class="meterbar"><em style="width:${Math.round(p*100)}%"></em></i></div>`).join('')})()}</div>
  <div class="endingbuttons">${btn('deck',ic('deck')+' 최종 덱','quiet padded')}${btn('restart','다시 도전','primary padded')}${btn('title','타이틀로','quiet padded')}</div></section>`
 }
@@ -339,7 +339,7 @@ function render(transition=true){
 }
 function scrollMap(){let el=$('.mapscroll');if(el){el.scrollLeft=Math.max(0,(G.floor+1)/(G.map.length-1)*el.scrollWidth-el.clientWidth*.34);el.scrollTop=Math.max(0,(G.floor+1)/(G.map.length-1)*el.scrollHeight-el.clientHeight*.34)}}
 // 13.0(14.3) — 승천 단계별 규칙(한 줄씩)
-const ascRules=['막마다 일반 전투 하나가 강적으로 바뀝니다.','막 사이 회복률이 70%로 줄어듭니다.','불꽃 강적의 체력이 40% 많아집니다(기본 25%).','강적이 방어도 5를 가지고 시작합니다.','시작 금화가 30 줄어듭니다.','체력 90%로 시작합니다.','일반 전투 금화가 5 줄어듭니다.','적의 힘 +1. 상점 물가가 15% 오릅니다.','보스가 방어도 10을 가지고 시작합니다.','시작 덱에 저주 「미납된 대가」 1장이 들어갑니다.','공명에 필요한 카드가 6장·10장으로 늘어납니다.','파훼에 대응 조건 3회가 필요합니다.','강적이 버린 더미에 얽힌 실 1장을 넣습니다.','특수 행동 주기가 4턴에서 3턴으로 짧아집니다.','시작 소지품이 없습니다.','적의 힘 +1(누적 +2). 보스가 버린 더미에 얽힌 실 1장을 넣습니다.','일반 적이 네 행동 중 세 번째에 방어하며 공격합니다.','강적이 네 행동 중 세 번째에 방어하며 공격합니다.','보스가 네 행동 중 세 번째에 방어하며 공격합니다.','보스 힘 +2. 마지막 막의 시엘 팬텀하이브가 부활할 때 체력이 160입니다.']
+const ascRules=['장마다 일반 전투 하나가 강적으로 바뀝니다.','장 사이 회복률이 70%로 줄어듭니다.','불꽃 강적의 체력이 40% 많아집니다(기본 25%).','강적이 방어도 5를 가지고 시작합니다.','시작 금화가 30 줄어듭니다.','체력 90%로 시작합니다.','일반 전투 금화가 5 줄어듭니다.','적의 힘 +1. 상점 물가가 15% 오릅니다.','보스가 방어도 10을 가지고 시작합니다.','시작 덱에 저주 「미납된 대가」 1장이 들어갑니다.','공명에 필요한 카드가 6장·10장으로 늘어납니다.','파훼에 대응 조건 3회가 필요합니다.','강적이 버린 더미에 얽힌 실 1장을 넣습니다.','특수 행동 주기가 4턴에서 3턴으로 짧아집니다.','시작 소지품이 없습니다.','적의 힘 +1(누적 +2). 보스가 버린 더미에 얽힌 실 1장을 넣습니다.','일반 적이 네 행동 중 세 번째에 방어하며 공격합니다.','강적이 네 행동 중 세 번째에 방어하며 공격합니다.','보스가 네 행동 중 세 번째에 방어하며 공격합니다.','보스 힘 +2. 마지막 장의 시엘 팬텀하이브가 부활할 때 체력이 160입니다.']
 // 14.2 — 용어집. 게임 안의 낱말은 이 표의 이름으로 통일하고, 밑줄 친 낱말을 누르면 뜻이 뜬다.
 const TERMS={
  '피해':'적이나 주인공의 체력을 깎는 수치입니다. 방어도가 먼저 깎입니다.',
@@ -376,7 +376,7 @@ const TERMS={
  '파훼':'대응 조건을 두 번(승천 12부터 세 번) 맞추면 적이 그 턴 기절하고 취약 2를 받습니다. 보스마다 추가 효과가 있습니다.',
  '2단계':'보스와 강적이 체력 절반 아래로 처음 내려갈 때 쓰는 전용 행동입니다.',
  '강적':'일반 전투보다 강한 적입니다. 이기면 유물을 줍니다.',
- '불꽃 강적':'막마다 하나 있는 더 강한 강적입니다. 이기면 유물 1개와 금화 40을 더 받습니다.',
+ '불꽃 강적':'장마다 하나 있는 더 강한 강적입니다. 이기면 유물 1개와 금화 40을 더 받습니다.',
  '현상금':'◆ 표시 갈림길입니다. 적이 강하지만 보상이 큽니다.',
  '안식':'✦ 표시 갈림길입니다. 들어갈 때 체력을 조금 회복합니다.',
  '소지품':'전투 중에 쓰는 일회용 물건입니다. 기본 3칸입니다.',
@@ -387,7 +387,7 @@ const TERMS={
  '유품':'판이 끝날 때 골라 다음 판의 시작 덱에 넣는 카드입니다.',
  '승천':'일반 난이도를 깬 뒤 열리는 추가 난이도입니다. 단계마다 규칙이 하나씩 더해집니다.',
  '품위':'이번 전투 동안 카드로 얻는 방어도가 그 수치만큼 늘어납니다.',
- '가호':'약화·취약·기절을 한 번 막아 줍니다. 3막부터 강적과 보스도 가호 1을 가지고 시작합니다.',
+ '가호':'약화·취약·기절을 한 번 막아 줍니다. 3장부터 강적과 보스도 가호 1을 가지고 시작합니다.',
  '소환':'세 번째 턴마다 그림자 하수인을 불러내는 적입니다.',
  '분열':'체력이 절반 아래로 내려가면 남은 체력을 나눠 분신을 만드는 적입니다.',
  '오염':'공격할 때마다 뽑을 더미에 얽힌 실을 섞는 적입니다.',
@@ -462,7 +462,7 @@ const saveCoach=()=>write('coach14',coach)
 if(coach.done?.combat7&&!coach.done.combat8){coach.done.combat8=true;saveCoach()}
 const COACH={
  blessing:[['.eventbox article','여왕의 친서','판을 시작하기 전에 혜택 하나를 고릅니다. 체력, 금화, 유물, 희귀 카드 중 지금 덱에 필요한 것을 고르십시오.']],
- map:[['.board','지도','지점을 하나씩 골라 나아갑니다. 빛나는 지점이 지금 갈 수 있는 곳이고, 막의 끝에는 보스가 있습니다.'],
+ map:[['.board','지도','지점을 하나씩 골라 나아갑니다. 빛나는 지점이 지금 갈 수 있는 곳이고, 장의 끝에는 보스가 있습니다.'],
   ['.legend','지도 읽는 법','칼은 전투, 해골은 강적(강하지만 유물을 줌), 찻잔은 휴식, 주머니는 상점, 상자는 보물, ?는 사건이나 미지입니다. 노드 위의 ●가 많을수록 위험합니다. ◎ 경로 예측을 누르면 앞길에 무엇이 있는지 볼 수 있습니다.']],
  combat:[['.player .meter','체력과 방어도','왼쪽이 주인공입니다. 붉은 막대가 체력이고, 방어도는 이번 턴에 받는 피해를 먼저 막아 줍니다. 방어도는 턴이 바뀌면 사라집니다.'],
   ['.energy','에너지','매 턴 에너지 3으로 시작합니다. 카드 왼쪽 위 숫자가 그 카드를 내는 데 드는 에너지입니다.'],
@@ -552,7 +552,7 @@ function applyCustom(){
 const ACHV=[
  ['firstWin','첫 계약 이행','처음으로 판을 이깁니다'],['winCiel','도련님의 승리','시엘로 이깁니다'],['winSeb','집사의 승리','세바스찬으로 이깁니다'],
  ['asc5','오르는 계단','승천 5 이상에서 이깁니다'],['asc10','높은 탑','승천 10 이상에서 이깁니다'],['asc20','열세 번째 종','승천 20에서 이깁니다'],
- ['snake','스네이크의 합류','4막 팬텀하이브 저택 살인사건을 해결합니다'],['blaze3','불꽃 사냥꾼','한 판에 불꽃 강적 3명을 쓰러뜨립니다'],['break5','수 읽기','한 판에 파훼를 5번 합니다'],
+ ['snake','스네이크의 합류','4장 팬텀하이브 저택 살인사건을 해결합니다'],['blaze3','불꽃 사냥꾼','한 판에 불꽃 강적 3명을 쓰러뜨립니다'],['break5','수 읽기','한 판에 파훼를 5번 합니다'],
  ['resoII','완전한 공명','공명 2단계를 발동합니다'],['thin','가벼운 가방','덱 12장 이하로 이깁니다'],['debtWin','빚진 승리','저주를 가진 채 이깁니다'],
  ['rich','저택의 금고','금화 500을 모읍니다'],['daily','오늘의 도전','일일 도전을 끝냅니다'],['tutorial','첫 수업','전투 안내를 끝까지 봅니다'],['legacy','이어진 계약','유품을 들고 판을 시작합니다']]
 let achv=read('achv14',null);if(!achv||typeof achv!=='object')achv={}
@@ -581,8 +581,8 @@ function customPage(){
 function glossaryPage(){return '<p>게임 화면에서 밑줄 친 낱말에 마우스를 올리면 뜻을 볼 수 있습니다.</p><dl class="glossary">'+Object.entries(TERMS).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>'}
 const gloss=`<div class="helptext"><h3>전투의 흐름</h3><p>기본적으로 매 턴 에너지 3과 카드 5장으로 시작합니다. X는 남은 에너지를 전부 사용합니다. 손패나 순서를 고르는 카드의 선택창을 닫으면 비용이 들지 않습니다. 왼쪽 위의 숫자가 비용입니다. 카드를 선택하고 적을 누르거나, 대상이 없는 카드는 한 번 더 누르십시오. 드래그해서 사용해도 됩니다.</p><p>적 머리 위의 표시는 다음 행동입니다. 주인공 체력 막대의 빗금과 붉은 표시는 지금 턴을 끝낼 때 예상되는 피해입니다. 방어도와 손에 남은 저주까지 계산합니다. 턴을 끝내면 모든 손패를 버리고 적이 행동합니다. 방어도는 피해를 먼저 흡수하며 다음 턴에 사라집니다. 뽑을 카드가 없으면 버린 카드를 섞습니다.</p>
 <h3>두 가지 전투 방식</h3><p><b>시엘</b>은 첫 턴에 방어도 8을 얻습니다. 매 턴 통찰을 1 얻고 모든 적에게 표식을 1 남깁니다. 3턴마다 에너지가 1 늘어납니다. 통찰은 최대 9까지 유지되며 명령 카드가 소모합니다. 표식 1당 적에게 주는 각 공격의 피해가 1 늘어납니다.</p><p><b>세바스찬</b>은 한 턴에 카드를 3장 쓸 때마다 모든 적에게 3의 추격 피해를 줍니다. 반격은 방어로 막아 낸 공격에도 매 타격 발동합니다.</p>
-<h3>효과와 상태</h3><p>힘은 공격 한 번당 피해를 높입니다. 취약은 받는 공격 피해를 50% 늘리고, 약화는 주는 공격 피해를 25% 줄입니다. 출혈은 적이 행동하기 전 방어도를 무시하고 피해를 줍니다. 표식과 출혈, 취약과 약화는 턴마다 1씩 줄어듭니다.</p><p>파워는 이번 전투 내내 효과가 유지됩니다. 소멸한 카드는 전투가 끝나면 돌아옵니다. 손패 한도는 10장입니다. 지도 아래의 보스 이름을 누르면 이번 막의 특수 규칙이 보입니다. 전투 왼쪽 위에서 명령과 적 특성을 확인하십시오. 시엘은 첫 카드를 내기 전에 직접 명령을 정할 수 있습니다. 세바스찬은 주어진 명령을 수행합니다. 유물은 소지품에서 확인할 수 있습니다. 은수저는 비용 0, 피해 4의 소멸 카드입니다. 사용인과 마성은 해당 전투 동안 유지됩니다.</p>
-<h3>지도와 저장</h3><p>빛나는 지점 중 하나를 선택하십시오. 각 막의 끝에서 보스를 처치하면 체력을 회복합니다. 쓰러지면 다음 도전은 첫 지점부터 시작합니다.</p><p>진행 상황은 이 기기의 현재 브라우저에 자동 저장됩니다. 숫자 키로 카드를 고르고 Esc로 취소할 수 있습니다. E는 턴 종료입니다.</p></div>`
+<h3>효과와 상태</h3><p>힘은 공격 한 번당 피해를 높입니다. 취약은 받는 공격 피해를 50% 늘리고, 약화는 주는 공격 피해를 25% 줄입니다. 출혈은 적이 행동하기 전 방어도를 무시하고 피해를 줍니다. 표식과 출혈, 취약과 약화는 턴마다 1씩 줄어듭니다.</p><p>파워는 이번 전투 내내 효과가 유지됩니다. 소멸한 카드는 전투가 끝나면 돌아옵니다. 손패 한도는 10장입니다. 지도 아래의 보스 이름을 누르면 이번 장의 특수 규칙이 보입니다. 전투 왼쪽 위에서 명령과 적 특성을 확인하십시오. 시엘은 첫 카드를 내기 전에 직접 명령을 정할 수 있습니다. 세바스찬은 주어진 명령을 수행합니다. 유물은 소지품에서 확인할 수 있습니다. 은수저는 비용 0, 피해 4의 소멸 카드입니다. 사용인과 마성은 해당 전투 동안 유지됩니다.</p>
+<h3>지도와 저장</h3><p>빛나는 지점 중 하나를 선택하십시오. 각 장의 끝에서 보스를 처치하면 체력을 회복합니다. 쓰러지면 다음 도전은 첫 지점부터 시작합니다.</p><p>진행 상황은 이 기기의 현재 브라우저에 자동 저장됩니다. 숫자 키로 카드를 고르고 Esc로 취소할 수 있습니다. E는 턴 종료입니다.</p></div>`
 function closeModal(){modal='';ov.innerHTML='';ov.className=''}
 function dialog(key,title,content,wide=false){
  modal=key;ov.className='open';ov.innerHTML=`<div class="dialog ${wide?'large':''}" role="dialog" aria-modal="true" aria-label="${title}"><div class="dialoghead"><h2>${title}</h2>${round('close','close','닫기')}</div><div class="dialogcontent">${key==='glossary'?content:kw(content)}</div></div>`
@@ -646,7 +646,7 @@ function journalPage(i){
  const r=records[i],j=r.journal||[],hits={}
  for(const e of j)for(const [id,n] of Object.entries(e.cards))hits[id]=(hits[id]||0)+n
  const popular=Object.entries(hits).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id,n])=>CARD[id].name+' '+n+'회').join(' · ')
- dialog('journal',HERO[r.hero].short+'의 조사 수첩',btn('records','〈 기록 목록','quiet padded')+btn('recordDeck','최종 덱 보기','primary padded','data-i="'+i+'"')+(r.ruleset===13&&r.blessing!=null&&r.origin&&!r.diff&&!r.asc&&!r.daily&&!r.hidden?btn('compareRun','같은 시드로 전략 비교','quiet padded','data-i="'+i+'"'):'')+'<p>카드 사용 '+r.stats.plays+'회 · 처치 '+r.stats.kills+'회 · 강적 '+r.stats.elites+'회</p>'+(j.length?'<h3>자주 사용한 카드</h3><p>'+(popular||'없음')+'</p>'+j.slice().reverse().map(e=>'<div class="logentry"><b>'+(e.act+1)+'막 · '+e.step+'번째 지점　'+e.enemy+'</b><p>'+e.turn+'턴　체력 '+e.hp+' → '+e.end+'</p>'+ (Object.keys(e.cards).length?'<details><summary>사용한 카드 보기</summary><p>'+Object.entries(e.cards).map(([id,n])=>CARD[id].name+' × '+n).join(' · ')+'</p></details>':'')+(e.offers?.length?'<p>보상　'+e.offers.map(id=>id===e.choice?'<b>◆ '+CARD[id].name+'</b>':CARD[id].name).join(' · ')+(e.choice===-1?'　건너뜀':'')+'</p>':'')+'</div>').join(''):'<p>이 도전에는 전투별 기록이 없습니다.</p>'))
+ dialog('journal',HERO[r.hero].short+'의 조사 수첩',btn('records','〈 기록 목록','quiet padded')+btn('recordDeck','최종 덱 보기','primary padded','data-i="'+i+'"')+(r.ruleset===13&&r.blessing!=null&&r.origin&&!r.diff&&!r.asc&&!r.daily&&!r.hidden?btn('compareRun','같은 시드로 전략 비교','quiet padded','data-i="'+i+'"'):'')+'<p>카드 사용 '+r.stats.plays+'회 · 처치 '+r.stats.kills+'회 · 강적 '+r.stats.elites+'회</p>'+(j.length?'<h3>자주 사용한 카드</h3><p>'+(popular||'없음')+'</p>'+j.slice().reverse().map(e=>'<div class="logentry"><b>'+(e.act+1)+'장 · '+e.step+'번째 지점　'+e.enemy+'</b><p>'+e.turn+'턴　체력 '+e.hp+' → '+e.end+'</p>'+ (Object.keys(e.cards).length?'<details><summary>사용한 카드 보기</summary><p>'+Object.entries(e.cards).map(([id,n])=>CARD[id].name+' × '+n).join(' · ')+'</p></details>':'')+(e.offers?.length?'<p>보상　'+e.offers.map(id=>id===e.choice?'<b>◆ '+CARD[id].name+'</b>':CARD[id].name).join(' · ')+(e.choice===-1?'　건너뜀':'')+'</p>':'')+'</div>').join(''):'<p>이 도전에는 전투별 기록이 없습니다.</p>'))
 }
 function localReport(){
  const list=records.filter(r=>r.journal?.length&&!r.partial&&!r.assisted&&!r.daily&&!r.asc&&!r.hidden&&r.diff===0)
@@ -655,7 +655,7 @@ function localReport(){
  if(!n)return ''
  const losses=[0,0,0,0];let total=0,skips=0
  for(const r of runs){if(!r.win)losses[r.act]++;for(const e of r.journal)if(e.choice!=null){total++;if(e.choice===-1)skips++}}
- return '<h3>'+HERO[h].short+'　'+runs.filter(r=>r.win).length+'승 / '+n+'회</h3><p>막별 패배　'+losses.slice(0,3).join(' · ')+'　보상 건너뜀 '+skips+' / '+total+'</p>'
+ return '<h3>'+HERO[h].short+'　'+runs.filter(r=>r.win).length+'승 / '+n+'회</h3><p>장별 패배　'+losses.slice(0,3).join(' · ')+'　보상 건너뜀 '+skips+' / '+total+'</p>'
  }).join('')||'<p>집계할 일반 도전이 없습니다.</p>'
 }
 // 13.3 — 유산 강화나 유품을 쓴 판은 기본 규칙 통계(ledger13)에서 뺀다.
@@ -690,8 +690,8 @@ function reportPage(){
  const foes=Object.entries(h.foes).sort((a,b)=>b[1][2]-a[1][2]||b[1][1]/b[1][0]-a[1][1]/a[1][0]).slice(0,3)
  const cards=Object.entries(h.choices).sort((a,b)=>b[1][1]-a[1][1]||b[1][0]-a[1][0]).slice(0,5)
  const loss=h.loss.reduce((a,b)=>a+b,0)
- const lossBar=loss?'<div class="lossbar">'+h.loss.map((n,j)=>n?'<i style="flex:'+n+'" class="l'+j+'" title="'+(j+1)+'막 '+n+'패">'+(j+1)+'막 '+n+'</i>':'').join('')+'</div>':''
- return '<section class="ledger"><h3>'+HERO[i].short+'</h3>'+bar('내 승률',h.n,h.w)+bar('오토 검증 16.0',160,[108,91][i],'auto')+(h.n?'<p class="statnote">막별 패배</p>'+lossBar+'<p class="statnote">카드 보상 건너뜀 '+h.skips+' / '+h.offers+'</p><details><summary>고전한 전투와 자주 고른 카드</summary>'+foes.map(([name,[n,d,l]])=>'<p>'+name+'　'+l+'패 / '+n+'전 · 평균 체력 감소 '+(d/n).toFixed(1)+'</p>').join('')+cards.map(([id,[n,w]])=>bar(CARD[id].name,n,w,'small')).join('')+'</details>':'<p>일반 도전을 마치면 내 기록이 표시됩니다.</p>')+'</section>'
+ const lossBar=loss?'<div class="lossbar">'+h.loss.map((n,j)=>n?'<i style="flex:'+n+'" class="l'+j+'" title="'+(j+1)+'장 '+n+'패">'+(j+1)+'장 '+n+'</i>':'').join('')+'</div>':''
+ return '<section class="ledger"><h3>'+HERO[i].short+'</h3>'+bar('내 승률',h.n,h.w)+bar('오토 검증 16.0',160,[108,91][i],'auto')+(h.n?'<p class="statnote">장별 패배</p>'+lossBar+'<p class="statnote">카드 보상 건너뜀 '+h.skips+' / '+h.offers+'</p><details><summary>고전한 전투와 자주 고른 카드</summary>'+foes.map(([name,[n,d,l]])=>'<p>'+name+'　'+l+'패 / '+n+'전 · 평균 체력 감소 '+(d/n).toFixed(1)+'</p>').join('')+cards.map(([id,[n,w]])=>bar(CARD[id].name,n,w,'small')).join('')+'</details>':'<p>일반 도전을 마치면 내 기록이 표시됩니다.</p>')+'</section>'
  }).join('')+'<p class="statnote">오토 검증은 16.0의 오토 전략으로 영웅마다 160판(시드 묶음 2개)을 돌린 승천 0 결과입니다. 실제 사람의 승률과는 다를 수 있습니다.</p>'+btn('records','기록 목록','quiet padded'),true)
 }
 function comparePage(i){
@@ -836,8 +836,8 @@ function act(a,i,k,y){
  }
  if(a==='links13'){dialog('links','계통 연계','<p>계통 카드 두 장으로 턴당 한 번 발동합니다. 첫 계통은 다음 계통 카드를 낼 때까지 유지됩니다. 같은 계통을 잇는 경우 다음 턴에 1장을 더 뽑습니다. 서로 다르면 두 번째 카드의 효과가 발동합니다.</p>'+links13[G.hero].map(([n,t],j)=>found(G.hero,j)?'<h3>'+paths[G.hero][j]+' · '+n+'</h3><p>'+t+'</p>':'<h3>???</h3><p>아직 발견하지 못한 계통입니다.</p>').join(''));return}
  if(a==='paths'){dialog('paths','덱 계통',pathsPage(G&&view==='game'?G.hero:hero));return}
- if(a==='routes'){const list=routeForecast();dialog('routes','경로 예측','<p>지금 갈 수 있는 지점마다, 그 뒤로 이어지는 길에서 만날 수 있는 장소의 수입니다. ● 표시는 위험도입니다(현상금·불꽃 강적은 한 단계 높음).</p><div class="routes"><div><b>출발</b><span>강적</span><span>휴식</span><span>상점</span><span>사건</span><span>전투</span></div>'+list.map(({s,count})=>'<div><b>'+NODES[s.type][0]+(s.sign==='red'?' ◆':s.sign==='blue'?' ✦':s.blaze?' 🜂':'')+'</b>'+['elite','rest','shop','event','fight'].map(k=>'<span>'+count[k]+'</span>').join('')+'</div>').join('')+'</div>'+(G.act%3===1?'<p class="tipline">이 막의 안식 갈림길은 다음 전투 첫 턴에 모든 적 표식 2를 남깁니다.</p>':G.act%3===2?'<p class="tipline">이 막의 현상금 전투는 금화 대신 유물 1개를 더 줍니다.</p>':''));return}
- if(a==='blazeInfo'){dialog('blaze','불꽃 강적','<p>막마다 강적 하나가 불꽃으로 표시됩니다. 체력이 25% 많고 힘이 1 높지만, 이기면 유물 1개와 금화 40을 더 받습니다.</p><p>지도에서 🜂 표시가 붙은 강적입니다.</p>');return}
+ if(a==='routes'){const list=routeForecast();dialog('routes','경로 예측','<p>지금 갈 수 있는 지점마다, 그 뒤로 이어지는 길에서 만날 수 있는 장소의 수입니다. ● 표시는 위험도입니다(현상금·불꽃 강적은 한 단계 높음).</p><div class="routes"><div><b>출발</b><span>강적</span><span>휴식</span><span>상점</span><span>사건</span><span>전투</span></div>'+list.map(({s,count})=>'<div><b>'+NODES[s.type][0]+(s.sign==='red'?' ◆':s.sign==='blue'?' ✦':s.blaze?' 🜂':'')+'</b>'+['elite','rest','shop','event','fight'].map(k=>'<span>'+count[k]+'</span>').join('')+'</div>').join('')+'</div>'+(G.act%3===1?'<p class="tipline">이 장의 안식 갈림길은 다음 전투 첫 턴에 모든 적 표식 2를 남깁니다.</p>':G.act%3===2?'<p class="tipline">이 장의 현상금 전투는 금화 대신 유물 1개를 더 줍니다.</p>':''));return}
+ if(a==='blazeInfo'){dialog('blaze','불꽃 강적','<p>장마다 강적 하나가 불꽃으로 표시됩니다. 체력이 25% 많고 힘이 1 높지만, 이기면 유물 1개와 금화 40을 더 받습니다.</p><p>지도에서 🜂 표시가 붙은 강적입니다.</p>');return}
  if(a==='legacy'){dialog('legacy','유산 · 팬텀하이브 장부',legacyPage(view==='game'&&G?G.hero:hero));return}
  if(a==='legacyHero'){if(view!=='game')hero=i;dialog('legacy','유산 · 팬텀하이브 장부',legacyPage(i));return}
  if(a==='buyLegacy'){const [key,,,max,cost]=legacyShop[i],lv=legacy.lv[y]??={},l=lv[key]||0;if(l<max&&legacy.seals[y]>=cost[l]){legacy.seals[y]-=cost[l];lv[key]=l+1;saveLegacy();sound('gold')}dialog('legacy','유산 · 팬텀하이브 장부',legacyPage(y));if(view==='choose')render(false);return}
@@ -849,9 +849,9 @@ function act(a,i,k,y){
  if(a==='setAsc'){asc=i;closeModal();render(false);return}
  if(a==='order'&&G.hero===0&&G.b.turn===1&&!G.b.played&&orders[i]){G.b.order=i;G.b.count=0;closeModal();sound('seal');render(false);return}
  if(a==='brief'){let b=G.b,r=ruleOf(b.foes[0]);dialog('brief','오늘의 명령',btn('links13','계통 연계표','quiet padded')+(trialId(b.foes[0])>=0?'<h3>'+trials[trialId(b.foes[0])][0]+'</h3><p>2턴부터 '+(G.asc>=14?3:4)+'턴마다 특수 행동. '+trials[trialId(b.foes[0])][1]+' 조건을 맞추면 단일 약공격으로 바뀝니다. 턴 종료 직전 예고를 확인하십시오.</p><p class="tipline">'+breakText+' 진행 '+(b.foes[0].broke||0)+' / '+breakNeed()+(b.boss!=null?' · '+breakBonusText[b.boss]:'')+'</p><p class="tipline">2단계 · '+(b.boss!=null?phaseMoves[b.boss].join(' — '):'힘 +1, 방어도 8')+'</p><p class="tipline">공략 · '+(b.boss!=null?bossTips[b.boss]:b.foes[0].rule!=null?eliteTips[b.foes[0].rule]:'')+'</p>':'')+(r?'<h3>'+r[0]+'</h3><p>'+r[1]+'</p>':'')+'<h3>'+ (orders[b.order]||'이전 계약')+'</h3><p>'+(b.fulfilled?'달성':b.turn>3?'기한 만료':b.order>=3&&b.order!==5?'진행 중':(b.count||0)+' / 3')+' · '+(b.order===7?'다음 턴 에너지 +1 · 뽑기 +1':G.hero?'카드 1장 뽑기':'통찰 +2, 방어도 +7, 에너지 +1')+'</p><p>사용인 '+(b.crew||0)+' / 5　마성 '+(b.shade||0)+' / 6<br>다음 턴 전체 피해 '+(b.delay||0)+' · 방어도 '+(b.reserve||0)+'</p>'+(G.hero===0&&b.turn===1&&!b.played?'<h3>명령을 내려라</h3><p>첫 카드를 내기 전까지 명령을 바꿀 수 있습니다.</p>'+orders.map((o,j)=>j===6&&!G.deck.some(c=>c.up)?'':btn('order',voice[j]+'<small>'+o+'</small>',j===b.order?'option primary':'option','data-i="'+j+'"')).join(''):''));return}
- if(a==='bossGuide'){let [t,n,d]=bosses[bossId()];/* 16.3 — 보스 이름·규칙 이름·그림은 만나기 전까지 감춘다. */dialog('guide','이번 막의 보스','<div class="enemyinfo"><p class="statnote">누가 기다리는지는 보스 지점에 도착해야 알 수 있습니다.</p><h3>특수 규칙</h3><p>'+d+'</p><h3>'+trials[bossId()][0]+'</h3><p>2턴부터 '+(G.asc>=14?3:4)+'턴마다 특수 행동 · '+trials[bossId()][1]+' 시 약공격으로 변경</p><h3>공략</h3><p>'+bossTips[bossId()]+'</p><h3>2단계 · '+phaseMoves[bossId()][0]+'</h3><p>체력이 절반 아래로 처음 내려가면 '+phaseMoves[bossId()][1]+'</p><p class="tipline">'+breakText+'</p></div>');return}
- if(a==='road'){dialog('road','갈림길','<h3>◆ 현상금</h3><p>적의 힘 +2, 시작 방어도 +6. 승리하면 금화 45를 추가로 받고 첫 보상 카드가 강화됩니다. 강적은 두 번째 카드도 강화됩니다.</p><h3>✦ 안식</h3><p>입장할 때 체력 4(승천 3 이상은 2)를 회복한 뒤 표시된 장소를 이용합니다.</p><h3>막별 규칙</h3><p>2·5·8막 안식: 다음 전투 첫 턴 모든 적 표식 2. 3·6막 현상금: 승리 시 유물 1개 추가.</p><p>모든 막의 5번째와 11번째 지점에 등장합니다. 연결선을 따라 다음 방문 장소를 확인하십시오.</p>');return}
- if(a==='seals'){dialog('seals','열세 번째 방','<p>3막 보스 전에 세 곳의 보상을 한 번씩 포기하면 숨은 4막이 열립니다.</p>'+keyNames.map((n,j)=>'<p>'+(G.keys?.includes(j)?'◆ 해제　':'◇ 미해제　')+n+' · '+['휴식 또는 강화','보석함 유물','강적 유물'][j]+'</p>').join(''));return}
+ if(a==='bossGuide'){let [t,n,d]=bosses[bossId()];/* 16.3 — 보스 이름·규칙 이름·그림은 만나기 전까지 감춘다. */dialog('guide','이번 장의 보스','<div class="enemyinfo"><p class="statnote">누가 기다리는지는 보스 지점에 도착해야 알 수 있습니다.</p><h3>특수 규칙</h3><p>'+d+'</p><h3>'+trials[bossId()][0]+'</h3><p>2턴부터 '+(G.asc>=14?3:4)+'턴마다 특수 행동 · '+trials[bossId()][1]+' 시 약공격으로 변경</p><h3>공략</h3><p>'+bossTips[bossId()]+'</p><h3>2단계 · '+phaseMoves[bossId()][0]+'</h3><p>체력이 절반 아래로 처음 내려가면 '+phaseMoves[bossId()][1]+'</p><p class="tipline">'+breakText+'</p></div>');return}
+ if(a==='road'){dialog('road','갈림길','<h3>◆ 현상금</h3><p>적의 힘 +2, 시작 방어도 +6. 승리하면 금화 45를 추가로 받고 첫 보상 카드가 강화됩니다. 강적은 두 번째 카드도 강화됩니다.</p><h3>✦ 안식</h3><p>입장할 때 체력 4(승천 3 이상은 2)를 회복한 뒤 표시된 장소를 이용합니다.</p><h3>장별 규칙</h3><p>2·5·8장 안식: 다음 전투 첫 턴 모든 적 표식 2. 3·6장 현상금: 승리 시 유물 1개 추가.</p><p>모든 장의 5번째와 11번째 지점에 등장합니다. 연결선을 따라 다음 방문 장소를 확인하십시오.</p>');return}
+ if(a==='seals'){dialog('seals','열세 번째 방','<p>3장 보스 전에 세 곳의 보상을 한 번씩 포기하면 숨은 4장이 열립니다.</p>'+keyNames.map((n,j)=>'<p>'+(G.keys?.includes(j)?'◆ 해제　':'◇ 미해제　')+n+' · '+['휴식 또는 강화','보석함 유물','강적 유물'][j]+'</p>').join(''));return}
  if(a==='key'){if(takeKey(i)){sound('seal');render();toast('봉인 해제 · '+G.keys.length+'/3')}return}
  if(a==='close'){closeModal();return}
  if(a==='title'){resetTitle();return}
@@ -909,7 +909,7 @@ function act(a,i,k,y){
  if(a==='line'||a==='skip'){nextStory(a==='skip');return}
  if(a==='restart'){dailyDay=0;hero=G.hero;asc=G.asc||0;difficulty=G.diff;G=null;view='choose';render();return}
  if(a==='deck'){browse('deck',`보유 덱 · ${G.deck.length}장`,G.deck);return}
- if(a==='maplook'){dialog('maplook',(G.act+1)+'막 '+actTitle(G.act),mapBoard(true),true);scrollMap();return}
+ if(a==='maplook'){dialog('maplook',(G.act+1)+'장 '+actTitle(G.act),mapBoard(true),true);scrollMap();return}
  if(a==='bag'){showBag();return}
  if(a==='sets'){dialog('sets','유물 조합','<p>같은 묶음의 서로 다른 유물 2개를 보유하면 발동합니다.</p>'+suites.map(([name,re,effect],j)=>'<h3>'+(suiteOn(j)?'◆ ':'◇ ')+name+' · '+suiteItems[j].filter(has).length+'/2</h3><p>'+effect+'</p><p>'+suiteItems[j].map(id=>has(id)?'<b>◆ '+relics[id][0]+'</b>':relics[id][0]).join(' · ')+'</p>').join('')+btn('bag','소지품으로','quiet padded'));return}
  if(a==='trade'){if(tradeIn(i)){closeModal();render(false);toast('매각 · 금화 +18')}return}
