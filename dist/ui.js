@@ -76,7 +76,7 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const VERSION='1.6'
+const VERSION='1.7'
 const ART_VER='1.6'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -765,16 +765,18 @@ function foeSay(i,text){
  d.style.left=Math.min(innerWidth-150,Math.max(150,r.left+r.width/2))+'px';d.style.top=Math.max(76,r.top+r.height*.08)+'px'
  document.body.append(d);setTimeout(()=>d.remove(),G?.screen!=='combat'?1700:prefs.fast?2400:3800)
 }
-// 20.8 — 그 적이 할 수 있는 대사 묶음. 보스: 시작·2단계·체력 25% 아래·고유 기믹·쓰러질 때, 강적: 시작·절반 아래·쓰러질 때.
+// 1.7 — 그 적이 할 수 있는 대사 묶음. 보스: 시작·2단계·체력 30% 아래·고유 기믹·쓰러질 때, 강적: 시작·절반 아래·체력 30% 아래·쓰러질 때.
+// VS_LINES에 지금 주인공(시엘 0·세바스찬 1)에게 하는 말이 있으면 그 말로 바꾼다.
 function foeLineSet(e,i){
  const b=G.b;if(e.minion)return null
+ const vs=(L,key)=>{const v=VS_LINES[key];if(L&&v)for(const k in v){const t=v[k][G.hero?1:0];if(t)L[k]=t}return L}
  if(b.kind==='boss'){
-  if(e.partner){const p=PARTNER_LINES[e.name];return p?{start:p[0],down:p[1]}:null}
+  if(e.partner){const p=PARTNER_LINES[e.name];return p?vs({start:p[0],down:p[1]},e.name):null}
   if(e.street)return null
-  const [start,half,low,gim,down]=BOSS_LINES[arcNow()];return {start,half,low,gim,down}
+  const [start,half,low,gim,down]=BOSS_LINES[arcNow()];return vs({start,half,low,gim,down},'boss'+arcNow())
  }
  const l=b.kind==='elite'&&i<2?ELITE_LINES[e.name]:null
- return l?{start:l[0],half:l[1],down:l[2]}:null
+ return l?vs({start:l[0],half:l[1],low:ELITE_LOW[e.name],down:l[2]},e.name):null
 }
 // when: 0 = 전투 시작, 1 = 전투 중(행동이 끝날 때마다 조건을 살핀다). 한 번 한 말은 그 전투에서 다시 하지 않는다.
 function foeLines(when){
@@ -790,7 +792,7 @@ function foeLines(when){
    ['down',!e.hp],
    ['half',e.hp>0&&(last?e.phase:(e.half||e.hp<=e.max/2))],
    ['gim',e.hp>0&&gimFx&&!e.partner&&fb.some(t=>t.includes(gimFx))],
-   ['low',e.hp>0&&e.hp<=e.max*.25&&!(last&&!e.phase)]
+   ['low',e.hp>0&&e.hp<e.max*.3&&!(last&&!e.phase)]
   ].find(([n,ok])=>ok&&L[n]&&!e.said[n])?.[0]
   if(!key||!L[key]||e.said[key])return
   e.said[key]=1;setTimeout(()=>foeSay(i,L[key]),k++*1300)
