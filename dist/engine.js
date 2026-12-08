@@ -1,0 +1,891 @@
+
+'use strict'
+let G=null
+const NODES={unknown:['미지','question'],fight:['전투','swords'],elite:['강적','skull'],rest:['휴식','cup'],shop:['상점','bag'],event:['사건','question'],treasure:['보물','chest'],boss:['보스','crown']}
+const encNames=[['안개의 사냥개','시체 인형','도굴꾼 까마귀','황동 파수꾼','가면 신사','침묵의 천사'],['유리 사냥개','춤추는 자동인형','왕립 전령','태엽 경비병','곡예단장','밀랍 성상'],['종탑의 파수견','종지기의 딸','자정의 까마귀','시계탑 수문장','검은 성가대장','거짓된 성상']]
+const fmt=(n)=>String(n).padStart(2,'0')
+const spec=(c)=>CARD[c.id], cost=c=>Math.max(0,(c.up?spec(c).plusCost:spec(c).cost)-(c.discount||0))
+function desc(c){const fx=spec(c).fx,ex=fx.filter(f=>f[0]==='exhaust');return fx.filter(f=>f[0]!=='exhaust').concat(ex).map(([k,a,b])=>(PLAIN_LONG[k]||PLAIN[k]).replaceAll('#',c.up?b:a)+'.').join(' ')}
+function descShort(c){return spec(c).fx.map(([k,a,b])=>PLAIN[k].replaceAll('#',c.up?b:a)).join(' · ')}
+const newCard=(id,up=false)=>({id,up})
+function rand(){let x=G.seed;x^=x<<13;x^=x>>>17;x^=x<<5;G.seed=x>>>0;return G.seed/4294967296}
+const pick=a=>a[Math.floor(rand()*a.length)]
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const has=i=>G.relics.includes(i)
+function heal(n){const hp=G.hp;G.hp=Math.min(G.max,G.hp+n);return G.hp-hp}
+function newRun(h,diff=0,seed=(Math.random()*4294967295>>>0)||2026,asc=0){
+ const hp=HERO[h].hp+(diff<0?14:0)
+ G={ruleset:13,journal:[],asc,keys:[],hero:h,diff,hp,max:hp,money:99,relics:[h],potions:[0],deck:HERO[h].deck.map(i=>newCard(i)),act:0,seed,origin:seed,screen:'story',line:0,stats:{kills:0,elites:0,plays:0,turns:0,damage:0,gold:0},events:[],log:[],steps:0,removed:0}
+ if(asc>=5)G.money-=30
+ if(asc>=10)G.deck.push(newCard(DEBT))
+ if(asc>=15)G.potions=[]
+ // 13.0(14.1) — 승천 6: 체력 90%로 시작한다.
+ if(asc>=6)G.hp=Math.round(G.max*.9)
+ makeMap()
+}
+// 16.0 — 8막. tierOf는 그림·규칙 단계(0~2), lvl은 막이 진행될수록 커지는 수치 보정이다.
+const tierOf=a=>ARCS[Math.min(a,LAST-1)].src
+const lvl=a=>Math.min(7,a*.75)
+function makeMap(){
+ G.boss=ARCS[Math.min(G.act,LAST-1)].kit
+ G.floor=-1;G.path=[];G.loc=null;G.map=[]
+ const routes=[['fight','fight','fight'],['event','fight','shop','fight'],['fight','fight','fight'],['elite','shop','rest','elite'],['treasure','treasure','treasure'],['fight','fight','elite','fight'],['shop','elite','event'],['elite','fight','rest','event'],['rest','rest'],['boss']]
+ {
+  routes.splice(2,0,['unknown','fight','event'],['fight','shop','unknown'])
+  routes.splice(7,0,['elite','unknown','rest'],['fight','event','fight'],['shop','elite','unknown','fight'])
+  // 9.0(14.3) — 막마다 다른 성격: 1막은 사건, 2막은 상점, 3막은 강적과 휴식이 조금 더 자주 나온다.
+  const theme=[['unknown','event','event','rest','fight'],['unknown','shop','event','rest','elite','fight'],['unknown','elite','rest','elite','fight']][G.act%3]
+  for(let i of [3,5,8,9,10,11,12])if(rand()<.6)routes[i][0]=pick(theme)
+ }
+ routes.forEach((r,y)=>{
+   const row=shuffle(r).map((type,x)=>({type,x,y,p:(x+.5)/r.length+(rand()-.5)*.06,next:[]}))
+   const prev=G.map.at(-1)
+   if(prev){
+    const link=(a,b)=>{if(!a.next.includes(b.x))a.next.push(b.x)}
+    const near=(a,list)=>list.slice().sort((b,c)=>Math.abs(a.p-b.p)-Math.abs(a.p-c.p))[0]
+    for(const a of prev){link(a,near(a,row));for(const b of row)if(Math.abs(a.p-b.p)<.32&&rand()<.62)link(a,b)}
+    for(const b of row)link(near(b,prev),b)
+   if([4,10].includes(y)){
+    const x=Math.floor(rand()*(row.length-1)),risk=row[x],calm=row[x+1]
+    risk.type=y===4?'fight':'elite';risk.sign='red'
+    calm.type=pick(['shop','event','rest']);calm.sign='blue'
+    for(const from of prev)if(from.next.includes(x)||from.next.includes(x+1)){link(from,risk);link(from,calm)}
+   }
+   }
+   G.map.push(row)
+ })
+   // 9.0(14.3) — 지도 다듬기: 앞 4줄에는 강적이 없고, 이어진 두 지점이 같은 휴식·상점·강적이 되지 않게 바꾼다(보스 앞 휴식 줄과 갈림길은 제외).
+ {
+  const last=G.map.length-2
+  G.map.slice(0,4).flat().forEach(n=>{if(n.type==='elite'&&!n.sign)n.type='fight'})
+  for(let y=1;y<G.map.length-1;y++)if(y!==last)for(const n of G.map[y]){
+   if(n.sign||!['rest','shop','elite'].includes(n.type))continue
+   if(G.map[y-1].some(p=>p.next.includes(n.x)&&p.type===n.type))n.type=n.type==='elite'?'fight':pick(['fight','event','unknown'])
+  }
+ }
+ // 9.0(14) — 막마다 강적 하나가 '불꽃'으로 표시된다. 체력 25%·힘 +1, 이기면 유물 1개와 금화 40을 더 준다.
+ {const list=G.map.flat().filter(n=>n.type==='elite'&&!n.sign);if(list.length)pick(list).blaze=true;if(G.allBlaze)list.forEach(n=>n.blaze=true)}
+ // 13.0(14.1) — 승천 1: 막마다 일반 전투 하나가 강적으로 바뀐다.
+ if(G.asc>=1){const list=G.map.slice(5,12).flat().filter(n=>n.type==='fight'&&!n.sign);if(list.length)pick(list).type='elite'}
+}
+function accessible(n){return n.y===G.floor+1&&(n.y===0||G.map[G.floor][G.path[G.floor]].next.includes(n.x))}
+function rollCard(rar=0,exclude=[],source="core"){
+ const t=rand()
+ rar=rar||(t<.12?3:t<.46?2:1)
+ const pool=pools[G.hero]
+ let ids=source==='neutral'?CARD.map((_,i)=>i).slice(neutral).filter(i=>CARD[i].hero===2):pool[source]
+ const byR=i=>CARD[i].rarity===rar&&!exclude.includes(i)
+ let list=ids.filter(byR)
+ if(!list.length)list=pool.core.filter(byR)
+ let id=pick(list)
+ if(source==='core'&&rand()<.26){
+  const tags=G.deck.map(c=>spec(c).path).filter(Boolean)
+  const match=list.filter(i=>tags.includes(CARD[i].path))
+  if(match.length)id=pick(match)
+ }
+ return newCard(id,rar<3&&rand()<Math.min(.5,G.act*.07))
+}
+function rollRelic(exclude=[]){return pick(relics.map((_,i)=>i).filter(i=>(i>1&&i<BR||restRelics.includes(i))&&!has(i)&&!exclude.includes(i)))}
+function grantRelic(i){if(i!=null&&!has(i)){G.relics.push(i);if(i===BR+2){G.money+=220;G.deck.push(newCard(DEBT))}if(i===BR+5){G.max=Math.max(1,G.max-9);G.hp=Math.min(G.hp,G.max)}return relics[i][0]}G.money+=60;return '금화 +60'}
+function price(v){return Math.round(v*(G.dailyRule===1?1.2:1)*(G.asc>=8?1.15:1)*(has(19)?.75:1))}
+function enterNode(y,x){
+ const n=G.map[y]?.[x];if(!n||!accessible(n)||G.screen!=='map')return false
+ G.sign=n.sign||null;G.blaze=!!n.blaze
+ if(G.sign==='blue'){heal(4);if(G.act%3===1)G.scope=Math.max(G.scope||0,1)}
+ G.path.push(x);G.floor=y;G.steps++;G.loc=n.type==='unknown'?pick(['event','event','fight','shop','treasure']):n.type;G.screen=G.loc
+ if(n.type==='unknown')n.type=G.loc
+ if(['fight','elite','boss'].includes(n.type))beginFight(n.type)
+ if(n.type==='event'){
+  let pool=EVENTS.map((_,i)=>i).filter(i=>i<chainStart&&(i<9||i%3===G.act%3)&&!G.events.includes(i)&&eventOpen(i))
+  const cast=Array.from({length:10},(_,i)=>castStart+i).filter(i=>!G.events.includes(i)&&eventOpen(i))
+  if(!G.events.includes(chainStart))pool.push(chainStart)
+  const serial=[0,3,6,9,12,15].map(i=>sideStart+i).filter(i=>!G.events.includes(i)&&eventOpen(i))
+  if(G.follow!=null&&!eventOpen(G.follow))G.follow=null
+  G.event=G.follow??(serial.length&&!G.trace&&rand()<.26?pick(serial):null)??(G.trace?chainStart+1:pick(cast.length&&(rand()<.48||!pool.length)?cast:pool.length?pool:[0,1,2]))
+  G.follow=null;G.trace=false;G.events.push(G.event)
+ }
+ if(n.type==='shop'){
+   const items=[],chosen=[]
+   for(let r of [1,1,2,2,3]){const c=rollCard(r,chosen,chosen.length===1?'neutral':'side');chosen.push(c.id);items.push({kind:'card',c,price:price([0,42,69,107][r])})}
+   let a=rollRelic(),b=rollRelic([a])
+   for(let i of [a,b])if(i!=null)items.push({kind:'relic',i,price:price(126)})
+   {const own=shopRelics.filter(i=>!has(i));if(own.length)items.push({kind:'relic',i:pick(own),price:price(150),exclusive:true})}
+   for(let i of shuffle(potions.map((_,i)=>i)).slice(0,2))items.push({kind:'potion',i,price:price(32)})
+   if(!G.belt)items.push({kind:'belt',price:price(70)});items.push({kind:'remove',price:price(60+20*(G.removed||0))});G.shop=items;G.shopBuys=0;G.traded=false;const sale=pick(items.slice(0,5));sale.sale=true;sale.price=Math.ceil(sale.price*.65)
+ }
+ if(n.type==='treasure'){G.treasure=rollRelic()}
+ return true
+}
+function resolveEvent(k){
+ const a=eventView()[k+2];if(!a)return
+ let msg=''
+ if(a[2].startsWith('lead')){
+  const j=Number(a[2].slice(4)),hp=j%3===1
+  G.follow=sideStart+j+1
+  if(hp)heal(6);else G.money+=20
+  G.screen='map';return '다음 사건 · '+EVENTS[G.follow][0]
+ }
+ switch(a[2]){
+ case 'smuggle':case 'garden':case 'curry':G.follow=castStart+10+['smuggle','garden','curry'].indexOf(a[2]);msg='다음 사건 · '+EVENTS[G.follow][0];break
+ case 'purge':{let count=G.deck.length;G.deck=G.deck.filter(c=>c.id!==DEBT);if(count===G.deck.length||!G.deck.length)G.deck.push(newCard(neutral+5));msg=count===G.deck.length-1?'밀랍 봉인 획득':'저주 정화';break}
+ case 'secret':G.deck.push(rollCard(2,[],'neutral'),newCard(DEBT));G.deck.at(-2).up=true;msg='비밀과 저주 획득';break
+ case 'steps':{let set=G.deck.filter(c=>!c.up&&spec(c).fx.some(([k])=>k==='guard')).slice(0,2);for(let c of set)c.up=true;msg=set.length+'장 강화';break}
+ case 'scope':G.scope=3;msg='조준 준비';break
+ case 'supper':heal(8);G.ahead=(G.ahead||0)+1;msg='야식 준비';break
+ case 'bet':if(rand()<.5){G.money+=115;msg='금화 +115'}else{G.deck.push(newCard(DEBT));msg='미납된 대가 획득'}break
+ case 'neutral':G.deck.push(rollCard(0,[],'neutral'));msg=spec(G.deck.at(-1)).name+' 획득';break
+ case 'duel':G.loc='elite';beginFight('elite');G.b.duel=true;G.b.foes[0].name='그렐 서트클리프';G.b.foes[0].id=30;G.b.foes[0].strength++;return '그렐의 도전'
+ case 'file':{let j=G.deck.findIndex(c=>!spec(c).rarity&&c.id!==DEBT);if(j<0)j=G.deck.length;G.deck[j]=rollCard(2,[],'side');G.deck[j].up=true;msg=spec(G.deck[j]).name+'+';break}
+ case 'share':G.money+=95;msg='금화 +95';break
+ case 'sample':G.deck.push(rollCard(3,[],'side'));G.deck.at(-1).up=true;msg=spec(G.deck.at(-1)).name+'+';break
+ case 'keepsake':msg=grantRelic(rollRelic());break
+ case 'bloom':G.max+=5;heal(12);msg='장미의 축복';break
+ case 'feastFull':heal(G.max);msg='체력 완전 회복';break
+ case 'parcel':G.parcel=3;msg='카레 3접시';break
+ case 'personal':if(G.hero){G.deck.push(newCard(neutral+1,true));msg='인쇄 원판+'}else{G.money+=35;G.ahead=1;msg='금화 +35 · 다음 전투 에너지 +1'}break
+ case 'heir':G.deck.push(newCard(neutral+2,true));msg='기억의 서랍+';break
+ case 'trace':if(G.money<20)return;G.money-=20;G.trace=true;msg='다음 사건에서 열쇠의 주인을 찾습니다';break
+ case 'ring':G.deck.push(newCard(DEBT));msg=grantRelic(rollRelic())+' · 미납된 대가 획득';break
+ case 'full':if(G.money<30)return;G.money-=30;msg='체력 +'+heal(G.max);break
+ case 'quality':{if(G.money<45)return;G.money-=45;let c=rollCard(2,[],"side");c.up=true;G.deck.push(c);msg=spec(c).name+'+ 획득';break}
+ case 'ahead':G.ahead=2;msg='다음 전투 에너지 +2';break
+ case 'shelter':G.shelter=16;msg='다음 전투 방어도 +16';break
+ case 'loan':if(G.max<=3)return;G.max-=3;G.hp=Math.min(G.max,G.hp);G.money+=95;msg='금화 +95';break
+ case 'tonic':{if(G.potions.length>=potionCap())return;let id=Math.floor(rand()*potions.length);G.potions.push(id);msg=potions[id][0]+' 획득';break}
+ case 'swap':{let i=Math.floor(rand()*G.deck.length),old=G.deck[i];let c=rollCard(0,[old.id]);c.up=old.up;G.deck[i]=c;msg=spec(old).name+' → '+spec(c).name;break}
+ case 'copy':G.deck.push({...G.deck.at(-1)});msg=spec(G.deck.at(-1)).name+' 복제';break
+ case 'upgrade':{let c=pick(G.deck.filter(c=>!c.up&&c.id!==DEBT));if(c){c.up=true;msg=spec(c).name+' 강화'}else{G.money+=35;msg='모두 강화되어 금화 35 획득'}break}
+ case 'pet':if(G.hp<=5)return;G.hp-=5;msg=grantRelic(rollRelic())+' 획득';break
+ case 'buy':if(G.money<38)return;G.money-=38;msg=grantRelic(rollRelic())+' 획득';break
+ case 'rare':{if(G.hp<=6)return;G.hp-=6;let c=rollCard(3,[],"side");G.deck.push(c);msg=spec(c).name+' 획득';break}
+ case 'max':G.max+=5;heal(5);msg='최대 체력 +5';break
+ case 'pharma':{if(G.money<40)return;G.money-=40;let n=0;while(n<2&&G.potions.length<potionCap()){G.potions.push(Math.floor(rand()*potions.length));n++}msg='소지품 '+n+'개 획득';break}
+ case 'gift':{const c=rollCard(2,[],'neutral');c.up=true;G.deck.push(c);msg=spec(c).name+'+ 획득';break}
+ case 'spar':G.loc='elite';beginFight('elite');G.b.duel=true;G.b.foes[0].name='아그니';G.b.foes[0].strength++;return '아그니와 대련'
+ case 'reap':{if(G.max<=4)return;let n=0;for(let k=0;k<2;k++){const j=G.deck.findIndex(c=>!spec(c).rarity&&c.id!==DEBT);if(j>=0&&G.deck.length>2){G.deck.splice(j,1);n++}}G.max-=4;G.hp=Math.min(G.hp,G.max);msg='기본 카드 '+n+'장 회수 · 최대 체력 −4';break}
+ case 'money':G.money+=48;msg='금화 +48';break
+ case 'heal':msg='체력 +'+heal(14);break
+ case 'remove':if(G.deck.length<2)return;G.screen='remove';return 'remove'
+ }
+ G.screen='map';return msg
+}
+// 10.0(14) — 약상자 확장(소지품 4칸)과 단골 할인(한 상점에서 두 번째 구매 뒤 남은 물건 15% 할인).
+const potionCap=()=>3+(G.belt?1:0)
+function buy(i){
+ let it=G.shop[i];if(!it||it.sold||G.money<it.price)return
+ if(it.kind==='belt'){if(G.belt)return;G.belt=true;it.sold=true;G.money-=it.price;return loyal('약상자 확장 · 소지품 4칸')}
+ if(it.kind==='remove'){if(G.deck.length<2)return;G.screen='remove';return 'remove'}
+ if(it.kind==='potion'&&G.potions.length>=potionCap())return '소지품이 가득 찼습니다'
+ if(it.kind==='relic')grantRelic(it.i)
+ if(it.kind==='card'){if(has(BR+11))it.c.up=true;G.deck.push(it.c)}
+ if(it.kind==='potion')G.potions.push(it.i)
+ it.sold=true;G.money-=it.price;return loyal('구매 완료')
+}
+function loyal(msg){
+ G.shopBuys=(G.shopBuys||0)+1
+ if(G.shopBuys===2){for(const v of G.shop)if(!v.sold&&v.kind!=='remove')v.price=Math.ceil(v.price*.85);return msg+' · 단골 할인 15%'}
+ return msg
+}
+function trimDeck(i){
+ if(G.deck.length<2||!G.deck[i])return
+ if(G.loc==='shop'){let it=G.shop.at(-1);if(it.sold||G.money<it.price)return;it.sold=true;G.money-=it.price;G.removed++;G.screen='shop'}
+ else G.screen='map'
+ G.deck.splice(i,1)
+}
+const enemies=[
+ [['hit',7],['hit',9],['buff',2]],
+ [['weak',2],['multi',4,2],['hit',8]],
+ [['hit',6],['guard',7],['multi',3,3]],
+ [['armor',7,6],['heavy',15],['buff',3]],
+ [['curse',5,2],['multi',5,2],['guard',8],['heavy',16]],
+ [['multi',3,3],['buff',2],['curse',7,2],['heavy',18]]
+]
+function beginFight(kind){
+ G.screen='combat'
+ const boss=kind==='boss',elite=kind==='elite',arc=Math.min(G.act,LAST-1),a=tierOf(arc),L=lvl(arc)
+ const pattern=encounter(kind,arc)
+ const rank=a*3+pattern%3,erank=arc*3+pattern%3
+ let units=boss?[[4,3,5,5][a]]:elite?(rank===1?[arc*10+9,arc*10+2]:[sentinels[erank][1]]):lineups[pattern].map(i=>10*arc+i)
+ const B=G.b={kind,pattern,turn:0,hand:[],draw:shuffle(G.deck.map(c=>({...c}))),discard:[],exile:[],block:0,energy:0,played:0,skill:0,clue:0,pow:{},strength:(has(5)?1:0)+(has(21)?2:0)+(G.diff<0?1:0),weak:0,vul:0,counter:0,keep:0,next:0,foes:[],feedback:[],last:'',history:[]}
+ units.forEach((id,i)=>{
+  const hp=Math.round((boss?ARCS[arc].hp:elite&&!i?sentinels[erank][2]:district[id][1]*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20))
+  const mode=boss?0:(a+Math.floor(pattern/3)+i)%3
+  B.foes.push({id,mode,street:!boss,habit:boss||elite&&!i?null:district[id][3],art:boss?null:district[id][4],name:boss?ACTS[arc][2]:elite&&!i?sentinels[erank][0]:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
+ })
+ B.order=pick([0,1,2,3,4,5,7,...(G.deck.some(c=>c.up)?[6]:[])]);B.tally=0;B.count=0;B.clean=true;B.crew=B.shade=B.delay=B.reserve=0
+ if(G.scope>0){for(let e of B.foes)e.mark+=2;G.scope--}
+ if(has(SNAKE)){const t=pick(B.foes);if(!warded(t,'weak'))t.weak+=2;t.mark+=1}
+ if(has(BR+5))B.strength+=3
+ B.strength+=(G.drill||0)+(G.glass?2:0)
+ for(let e of B.foes){
+  e.max=e.hp=Math.ceil(e.hp*(1+(G.asc||0)*.008))
+  e.strength+=Number(G.dailyRule===0)+(has(BR+3)?1:0)+Math.floor((G.asc||0)/8)
+  if(G.asc>=20&&boss)e.strength+=2
+ }
+ B.boss=boss?(G.boss??ARCS[arc].kit):null
+ if(boss)B.foes[0].name=ACTS[arc][2]
+ if(G.asc>=4&&elite)B.foes[0].block+=5
+ if(G.asc>=9&&boss)B.foes[0].block+=10
+ if(G.asc>=13&&elite)B.discard.push(newCard(THREAD))
+ if(G.asc>=16&&boss)B.discard.push(newCard(THREAD))
+ if(G.sign==='red')for(const e of B.foes){e.strength+=2;e.block+=6}
+ if((elite||boss)&&arc>=2)B.foes[0].ward=1
+ // 14.4 — 적 행동 유형 확장: 2막부터 일반 적 일부가 소환·분열·오염 성질을 갖는다.
+ if(kind==='fight'&&arc>=2)for(const e of B.foes)if(rand()<.22)e.trait=pick(['summon','split','pollute'])
+ if(G.blaze&&elite)for(const e of B.foes){e.max=e.hp=Math.ceil(e.hp*(G.asc>=3?1.4:1.25));e.strength+=1}
+ if(elite)B.foes[0].rule=a*3+pattern%3
+ startTurn()
+}
+const alive=()=>G.b.foes.filter(e=>e.hp>0)
+function note(text){const b=G.b;b.history.unshift(text);b.history=b.history.slice(0,40)}
+function fx(who,text,kind='gold'){G.b.feedback.push({who,text,kind})}
+function draw(n){
+ let b=G.b
+ while(n-->0&&b.hand.length<10){
+  if(!b.draw.length){if(!b.discard.length)break;b.draw=shuffle(b.discard);b.discard=[];b.reshuffles=(b.reshuffles||0)+1;if(b.reshuffles===1)proc(15);if(!b.draw.length||b.hand.length>=10)break}
+  b.hand.push(b.draw.pop())
+ }
+}
+function intent(e){
+ if(e.stun)return {k:'stun',n:0,t:0,total:0}
+ const a=lvl(Math.min(G.act,LAST-1)),b=G.b,boss=b.kind==='boss'
+ const patterns=boss?SCORE[b.boss??ARCS[Math.min(G.act,LAST-1)].kit]:e.street?(e.rule!=null?eliteMoves[e.rule]:streetMoves[e.id]):e.mode===1?tactics[e.id]:e.mode===2?[enemies[e.id][0],tactics[e.id][2],tactics[e.id][1],enemies[e.id][1]]:enemies[e.id]
+ let [k,n,t=1]=patterns[e.index%patterns.length]
+ if(G.asc>=(boss?19:e.rule!=null?18:17)&&e.index%4===2){k='armor';n=Math.round(10+a*2);t=9}
+ const special=challenge(e)
+ if(special){
+  k=special.met?'hit':special.k
+  n=special.met?(boss?10:7):k==='multi'?(boss?6:4):(boss?14:10)
+  t=k==='multi'?2:k==='armor'?8:1
+ }
+ if(e.habit==='hunt'&&e.hp<=e.max/2||e.habit==='tune'&&alive().length>1)n+=2
+ if(k==='buff'||k==='guard'||k==='weak')return {k,n:k==='guard'?Math.round(n+a*3):n,t,total:0}
+ let dmg=(b.boss===5&&b.turn%3===0&&!e.vul?7:0)+n-(b.foes.length>1?1:0)+Math.round(k==='multi'?a:a*2)+(b.kind==='elite'?2:0)+e.strength+(G.diff<0?0:(boss?2:1))
+ dmg=Math.max(1,Math.floor(dmg*(e.weak?.75:1)*(b.vul?1.5:1)))
+ return {k,n:dmg,t,total:dmg*(k==='multi'?t:1)}
+}
+function startTurn(){
+ let b=G.b,p=b.pow
+ if([2,5].includes(b.order)&&!b.fulfilled)b.count=0;b.turn++;G.stats.turns++;b.played=0;b.skill=0;b.shieldUsed=false
+ b.block=(b.keep?b.block:0)+(p.barrier||0)+(b.turn===1?((has(4)?10:0)+(has(21)?6:0)):0);b.keep=0
+ b.energy=3+Number(G.dailyRule===0&&b.turn===1)+Number(has(BR))+Number(has(BR+1))+b.next+(p.recur||0)+(has(3)&&b.turn===1?1:0)+(has(9)&&b.turn%3===0?1:0)+(has(14)?1:0)+Number(has(BR+6))+Number(has(BR+9));b.next=0
+ b.counter=(has(BR+7)?Math.min(20,b.counter||0):0)+(p.retaliate||0)+(has(20)?3:0)
+ b.clue=Math.min(9,b.clue+(G.hero===0&&!has(BR+6)?1:0)+(p.focus||0))
+ for(let e of alive())e.mark+=p.opening||0
+ if(b.turn===1){b.block+=G.shelter||0;b.energy+=G.ahead||0;G.shelter=0;G.ahead=0}
+ if(G.hero===0){if(b.turn===1)b.block+=8;if(has(BR+8)){const low=alive().sort((x,y)=>x.hp-y.hp||x.idx-y.idx)[0];if(low)low.mark+=2}else alive().forEach(e=>e.mark++);if(b.turn%3===0&&!has(BR+6))b.energy++}
+ b.lastType=null;b.linkUsed=false;b.alternate=b.riposte=false;b.firstType=null;b.chain={}
+ for(let e of alive()){
+  if(e.rule===0)e.block+=5
+  switch(e.habit){
+  case 'escape':if(b.turn===1)e.block+=6;break
+  case 'shield':e.block+=4;break
+  case 'waltz':if(b.turn%2)e.block+=7;break
+  case 'porcelain':if(e.hp<=e.max/2)e.vul++;break
+  case 'hymn':if(!(b.turn%2))for(let t of alive())if(t!==e)t.hp=Math.min(t.max,t.hp+7);break
+  case 'hour':if(!(b.turn%3))e.strength+=2;break
+  case 'prayer':if(!(b.turn%2))e.bleed=Math.floor(e.bleed/2);break
+  case 'lamp':if(!(b.turn%2))e.strength++;break
+  case 'star':if(!intent(e).total)e.block+=9;break
+  }
+ }
+ b.attacks=0;b.free=b.costly=b.exhausted=false
+ b.block+=b.reserve||0;b.reserve=0
+ if(b.delay){for(let foe of alive())hurt(foe,b.delay,true);b.delay=0}
+ b.clean=!b.wounded;b.wounded=false
+ draw(5-Number(has(BR+1))+2*Number(has(BR+3))+(p.poise||0)+(has(7)&&b.turn===1?2:0)+(b.bank||0));b.bank=0
+ if(b.turn===1){if(suiteOn(2))draw(1);if(suiteOn(3))b.counter+=4;if(suiteOn(4))b.block+=5;if(suiteOn(5))for(const e of alive())e.mark+=2;if(has(BR+10))b.block+=6;resonate()}
+ if(b.turn===2&&suiteOn(1))b.energy++
+ if(b.boss===8&&b.hand.length)b.hand[0]={...b.hand[0],seized:true}
+ if(b.turn<=3)proc(b.turn-1)
+ if(b.turn%4===0)proc(3)
+ if(G.hp<=G.max/2&&!b.low){b.low=true;proc(11)}
+ if(b.turn===5)proc(13)
+ if(b.turn===1&&b.kind!=='fight')proc(14)
+ note(`${b.turn}턴 시작 · 에너지 ${b.energy}`)
+}
+function hurt(e,n,raw=false,pierce=false){
+ if(!e||e.hp<=0)return
+ const b=G.b
+ const dmg=Math.max(0,raw?n:Math.floor((n+b.strength+e.mark)*(b.weak?.75:1)*(e.vul?1.5:1)))
+ const absorb=pierce?0:Math.min(e.block,dmg)
+ e.block-=absorb;let lost=Math.min(e.hp,dmg-absorb);e.hp-=lost;G.stats.damage+=lost
+ fx(e.idx,lost?'−'+lost:'방어',lost?'damage':'block')
+ if(!e.hp&&b.boss===9&&!e.phase){e.hp=G.asc>=20?160:120;e.phase=true;fx(e.idx,'계약 갱신');note('두 번째 서약');return}
+ if(e.habit==='sacrifice'&&e.hp<=e.max/2&&!e.phase){e.phase=true;e.strength+=4}
+ if(!e.hp){if(e.loot&&b.turn<=3)G.money+=e.loot;for(let other of alive())if(other.rule===1||other.habit==='grief')other.strength+=3;G.stats.kills++;if(suiteOn(6))heal(2);if(!b.firstKill){b.firstKill=true;proc(12)}note(e.name+' 격파')}
+ else if(e.rule===5&&e.hp<=e.max/2&&!e.phase){e.phase=true;e.strength+=2;fx(e.idx,'격앙 · 힘 +2');note('강적 격앙 · 힘 +2')}
+ phaseTwo(e)
+ if(e.trait==='split'&&!e.splitDone&&e.hp>0&&e.hp<=e.max/2&&alive().length<4){e.splitDone=true;const half=Math.ceil(e.hp/2);e.hp-=half;spawn({...e,trait:null},e.name+'의 분신',half);fx(e.idx,'분열','status')}
+}
+function loseHp(n){
+ if(n<=0)return
+ G.b.wounded=true;G.hp=Math.max(0,G.hp-n);fx(-1,'−'+n,'damage')
+ if(!G.hp&&has(11)){G.relics.splice(G.relics.indexOf(11),1);heal(Math.ceil(G.max*.4));fx(-1,'부활','heal')}
+}
+function guard(n){G.b.block+=n;fx(-1,'+'+n,'block')}
+function useCard(i,j,picks=[]){
+ const b=G.b,c=b.hand[i],e=b.foes[j]
+ if(G.screen!=='combat'||!c||cost(c)>b.energy||spec(c).target&&(!e||!e.hp))return false
+ const data=spec(c)
+ const plan=manipulation(i)
+ if(c.id===THREAD||c.id===DEBT||data.fx.some(([k,a])=>(k==='lose'&&G.hp<=a)||(k==='spend'&&G.money<a)))return false
+ delete c.held;delete c.seized;b.feedback=[];b.hand.splice(i,1);b.energy-=cost(c);b.played++;G.stats.plays++;b.last=data.name
+ note(`${data.name}${c.up?'+':''}${data.target?' · '+e.name:''}`)
+ if(plan)applyPlan(plan,picks)
+ if(!b.fulfilled&&b.turn<=3&&b.order!=null){
+  if(b.order===5)b.count=data.type==='파워'?0:b.lastType&&b.lastType!==data.type&&b.lastType!=='파워'?b.count+1:1
+  if(b.order===6&&c.up)b.count=3
+  if(b.order===2)b.count=b.played
+  else if(data.type===['공격','스킬'][b.order])b.count++
+  if(b.count>=3)fulfill()
+ }
+ const all=(fn)=>alive().forEach(fn),p=b.pow
+ if(data.type==='스킬'&&++b.skill===1&&p.economy){b.energy+=p.economy;fx(-1,'에너지 +'+p.economy)}
+ for(const [k,a,d] of data.fx){
+  let n=c.up?d:a
+  switch(k){
+   case 'stack':case 'toss':case 'hold':case 'banish':case 'fetch':case 'reshape':case 'replica':case 'reduce':break
+   case 'allIn':{let x=b.energy;b.energy=0;if(x)all(t=>hurt(t,n*x));break}
+   case 'link':hurt(e,(e.mark+e.bleed)*n);break
+   case 'delay':case 'reserve':b[k]=(b[k]||0)+n;break
+   case 'crew':b.crew=Math.min(5,(b.crew||0)+n);break
+   case 'escort':guard(n*(b.crew||0));break
+   case 'rally':if(b.crew)hurt(e,n*b.crew);break
+   case 'predict':if(intent(e).total)guard(n);else hurt(e,n);break
+   case 'pledge':if(b.clue>=2){b.clue-=2;hurt(e,n)}else hurt(e,Math.floor(n/2));break
+   case 'expose':{let m=e.mark;e.mark=0;if(m)hurt(e,m*n);break}
+   case 'profit':case 'dividend':{let m=Math.min(5,Math.floor(G.money/30));if(m)k==='profit'?hurt(e,m*n):guard(m*n);break}
+   case 'spend':G.money-=n;break
+   case 'execute':case 'feast':if(e.hp>0&&e.hp<=n){hurt(e,e.hp,true,true);if(k==='feast'&&!e.hp){G.max++;heal(1)}}break
+   case 'silver':while(n--&&b.hand.length<10)b.hand.push(newCard(SPOON));break
+   case 'flawless':if(b.clean)guard(n);break
+   case 'precise':hurt(e,n+(b.clean?5:0));break
+   case 'shade':b.shade=Math.min(6,(b.shade||0)+n);break
+   case 'abyss':if(b.shade)hurt(e,b.shade*n);break
+   case 'veil':guard(n*(b.shade||0));break
+   case 'returnHit':if(b.counter)hurt(e,b.counter*n);break
+   case 'punctual':hurt(e,n+(!b.energy?6:0));break
+   case 'duty':hurt(e,n+(b.fulfilled?7:0));break
+   case 'read':if(b.clue>=2)guard(n);break
+   case 'handhit':hurt(e,b.hand.length*n);break
+   case 'armorhit':hurt(e,n+b.block);break
+   case 'ambush':if(b.played===1)hurt(e,n);break
+   case 'payback':{let attack=intent(e).total;hurt(e,n);if(attack)hurt(e,n);break}
+   case 'recover':recoverCards(n);break
+   case 'bank':b.bank=(b.bank||0)+n;break
+   case 'cycle':redraw(n);break
+   case 'clean':b.weak=b.vul=0;break
+   case 'leech':if(!e.hp)heal(n);break
+   case 'strength':b.strength+=n;break
+   case 'refill':draw(n-b.hand.length);break
+   case 'empty':if(!b.hand.length)b.energy+=n;break
+   case 'grow':all(t=>t.bleed*=n);break
+   case 'doubleCounter':b.counter*=2;break
+   case 'riposte':b.counter+=Math.floor(b.block/2);break
+   case 'hit':hurt(e,n);break
+   case 'twice':case 'triple':case 'rush':case 'hunt':{let cnt=k==='rush'?b.played:k==='hunt'?(e.mark?2:1):k==='twice'?2:3;while(cnt-->0)hurt(e,n);break}
+   case 'sweep':all(t=>hurt(t,n));break
+   case 'pierce':hurt(e,n,false,true);break
+   case 'blood':hurt(e,n+e.bleed*2);break
+   case 'echo':all(t=>hurt(t,b.played*n));break
+   case 'guard':guard(n+(has(8)?2:0)+(b.dex||0));break
+   case 'mark':case 'weak':case 'vul':case 'bleed':case 'stun':if(warded(e,k))break;e[k]+=n;fx(e.idx,PLAIN[k].replace('#',n),'status');break
+   case 'markAll':case 'bleedAll':case 'weakAll':case 'vulAll':all(t=>{if(warded(t,k.slice(0,-3)))return;t[k.slice(0,-3)]+=n;fx(t.idx,PLAIN[k].replace('#',n),'status')});break
+   case 'clue':b.clue=Math.min(9,b.clue+n);fx(-1,'통찰 +'+n);break
+   case 'fin':case 'verdict':{let l=k==='fin'?Math.min(b.clue,3):b.clue;b.clue-=l;if(l){if(k==='fin')hurt(e,n*l);else all(t=>hurt(t,n*l));b.strength+=p.method||0;fx(-1,'명령 · '+l)}break}
+   case 'plan':if(b.clue)guard(b.clue*n);break
+   case 'draw':draw(n);break
+   case 'discard':while(n--&&b.hand.length)b.discard.push(...b.hand.splice(Math.floor(rand()*b.hand.length),1));break
+   case 'lose':loseHp(n);break
+   case 'gold':G.money+=n;fx(-1,'금화 +'+n);break
+   case 'next':case 'energy':case 'keep':b[k]+=n;fx(-1,PLAIN[k].replace('#',n));break
+   case 'strip':e.block=0;break
+   case 'dodge':case 'counter':b.counter+=n;fx(-1,'반격 +'+n);break
+   case 'chain':if(b.played>=3)hurt(e,n);break
+   case 'grace':if(b.played>=3)guard(n);break
+   case 'heal':fx(-1,'+'+heal(n),'heal');break
+   case 'exhaust':break
+   default:p[k]=(p[k]||0)+n;fx(-1,data.name,'status')
+  }
+ }
+ if(b.played%3===0){
+   if(G.hero===1){if(has(BR+7)){b.counter+=3;fx(-1,'반격 +3','combo')}else{all(t=>hurt(t,3,true));fx(-1,'추격!','combo')}}
+   if(p.momentum)guard(p.momentum)
+   if(b.played===3&&p.bloodlust)b.strength+=p.bloodlust
+ }
+ if(b.order===3&&b.block>=12||b.order===4&&!b.energy)fulfill()
+ if(b.played===1)b.firstType=data.type
+ if(b.lastType&&b.lastType!==data.type)b.alternate=true
+ if(b.lastType==='스킬'&&data.type==='공격')b.riposte=true
+ react(data)
+ procCard(data,c)
+ linkPlay(data)
+ resonanceChain(data,e)
+ if(has(13)&&b.played%4===0)draw(1)
+ if(c.temporary||data.type==='파워'||data.fx.some(([k])=>k==='exhaust'))b.exile.push(c);else b.discard.push(c)
+ checkEnd();return true
+}
+function endTurn(){
+ if(G.screen!=='combat')return
+ const b=G.b;b.feedback=[]
+ // 8.0(14) — 파훼. 특수 행동 턴에 대응 조건을 두 번 채우면 그 턴 기절과 취약 2.
+ for(const e of alive()){const t=challenge(e);if(t?.met){e.broke=(e.broke||0)+1;if(e.broke>=breakNeed()){e.broke=0;e.stun=Math.max(e.stun,1);e.vul+=2;fx(e.idx,'파훼!','combo');b.staggered=(b.staggered||0)+1;G.stats.breaks=(G.stats.breaks||0)+1;const extra=breakBonus(e);note(e.name+' 파훼 · 기절, 취약 2'+(extra?' · '+extra:''))}}}
+ const intents=b.foes.map(intent)
+ let held=[]
+ if(has(BR+9)){const left=b.hand.filter(c=>!(c.held&&!c.seized)&&c.id!==THREAD&&c.id!==DEBT).length;if(left){loseHp(left);note('악마의 계약서 · 체력 −'+left)}}
+ for(let c of b.hand){if(c.held&&!c.seized){delete c.held;held.push(c);continue}if(c.seized||c.id===THREAD)b.exile.push(c);else b.discard.push(c);if(c.id===DEBT)loseHp(2)}
+ b.hand=held
+ if(!G.hp){checkEnd();return}
+ if(b.boss===1&&b.turn%2===0)b.discard.push(newCard(THREAD))
+ if(b.boss===7&&!b.block)b.foes[0].strength+=2
+ if(b.turn===2&&alive().some(e=>e.rule===3))b.discard.push(newCard(THREAD),newCard(THREAD))
+ if(has(16)&&!b.block)guard(6)
+ b.weak=Math.max(0,b.weak-1);b.vul=Math.max(0,b.vul-1)
+ for(let e of alive()){
+   let {k,n,t}=intents[e.idx];e.block=0
+   if(e.bleed){hurt(e,e.bleed,true,true);e.bleed--;if(!e.hp)continue}
+   if(k==='weak')debuffPlayer('weak',n)
+   else if(k==='buff'){e.strength+=n;fx(e.idx,'힘 +'+n)}
+   else if(k==='guard'){e.block+=n;fx(e.idx,'+'+n,'block')}
+   else if(k==='stun'){e.stun--;fx(e.idx,'기절')}
+   else{
+    let cnt=k==='multi'?t:1
+    while(cnt-->0&&e.hp&&G.hp){
+     let h=Math.min(b.block,n);b.block-=h
+     let lost=n-h
+     if(lost&&has(12)&&!b.shieldUsed){lost=Math.max(0,lost-3);b.shieldUsed=true}
+     if(lost)loseHp(lost);else fx(-1,'방어','block')
+     note(e.name+' · 피해 '+lost)
+     if(lost&&e.habit==='coin'&&e.loot==null){e.loot=Math.min(8,G.money);G.money-=e.loot}
+     if(lost&&e.habit==='drain')e.hp=Math.min(e.max,e.hp+3)
+     if(lost&&e.rule===6)e.hp=Math.min(e.max,e.hp+5)
+     if(b.counter&&G.hp&&!(e.rule===7&&b.turn%3===0))hurt(e,b.counter,true)
+    }
+    if(k==='curse'&&e.hp)debuffPlayer('vul',t)
+    if(k==='armor'&&e.hp)e.block+=t
+   }
+   if(k==='heavy'&&e.habit==='charge')e.strength+=2
+   if(e.habit==='chime'&&b.turn%3===0||e.habit==='sew'&&b.turn===2)b.discard.push(newCard(THREAD))
+   if(k!=='stun')e.index++
+   if(e.hp&&e.trait==='pollute'&&k!=='stun'&&(k==='hit'||k==='multi'||k==='heavy'||k==='curse'||k==='armor')){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(THREAD));fx(e.idx,'오염','status')}
+   if(e.hp&&e.trait==='summon'&&b.turn%3===0&&alive().length<4)spawn(e,'그림자 하수인',Math.round(6+G.act*3))
+   for(let key of ['mark','vul','weak'])e[key]=Math.max(0,e[key]-1)
+   if(!G.hp)break
+ }
+ if(b.order===7&&!b.wounded&&G.hp)fulfill()
+ if(!b.wounded&&b.pow.pristine)b.strength+=b.pow.pristine
+ if(!checkEnd()){startTurn();checkEnd()}
+}
+function usePotion(i){
+ const id=G.potions[i],b=G.b
+ if(G.screen!=='combat'||id==null)return
+ b.feedback=[];G.potions.splice(i,1)
+ if(id===0)fx(-1,'+'+heal(16),'heal')
+ if(id===1)b.energy+=2
+ if(id===2)alive().forEach(e=>hurt(e,18,true))
+ if(id===3)guard(20)
+ if(id===4)draw(3)
+ if(id===5)b.strength+=3
+ if(id>=6)extraPotion(id)
+ teaBonus();note(potions[id][0]+' 사용');checkEnd()
+}
+function checkEnd(){
+ if(!G.hp){G.screen='defeat';return true}
+ if(alive().length)return false
+ let b=G.b,boss=b.kind==='boss',elite=b.kind==='elite'
+ if(elite)G.stats.elites++
+ if(G.parcel>0){heal(8);G.parcel--}
+ if(b.duel)grantRelic(rollRelic())
+ if(boss&&G.act===LAST-1){G.screen='story';G.act++;G.line=0;return true}
+ let cash=(boss?85:elite?42:16)+Math.floor(rand()*10)+(has(6)?15:0)
+ if(G.sign==='red')cash+=45
+ let bonusRed=G.sign==='red'&&G.act%3===2
+ let bonus=null
+ if(bonusRed){bonus=grantRelic(rollRelic());bonusRed=false}
+ if(elite&&G.blaze){cash+=40;bonus=grantRelic(rollRelic());G.blaze=false;G.stats.blaze=(G.stats.blaze||0)+1}
+ let cards=[]
+ for(let i=0;i<3;i++)cards.push(rollCard(boss?3:elite&&i===0?2:0,cards.map(c=>c.id),elite&&i===0?'side':i===2&&rand()<.19?'neutral':'core'))
+ if(G.sign==='red'){cards[0].up=true;if(elite)cards[1].up=true}
+ if(G.cursedRun)cards.forEach(c=>c.up=true)
+ let choices=[]
+ if(elite||boss)for(let i=0;i<(boss?3:1);i++){let id=rollRelic(choices);if(id!=null)choices.push(id)}
+ if(boss)choices=shuffle([0,1,2,3,4,5].map(i=>BR+i).concat(heroBossRelics[G.hero]).filter(i=>!has(i))).slice(0,3)
+ if(!elite&&!boss&&has(BR+4))cards=[]
+ if(G.asc>=7&&!boss&&!elite)cash=Math.max(0,cash-5)
+ G.reward={cash,cards,choices,potion:rand()<.36?Math.floor(rand()*potions.length):null,heal:has(2)?heal(5):0,bonus}
+ G.money+=cash;G.stats.gold+=cash;G.screen='reward'
+ return true
+}
+function leaveReward(){
+ if(G.loc==='boss'){
+   G.act++;G.line=0;G.screen='story'
+   // 16.0 — 저택 살인사건(4막)을 마치면 스네이크가 합류한다.
+   if(G.act===4&&!has(SNAKE)){grantRelic(SNAKE);G.snake=true}
+   if(G.act<LAST){heal(G.diff>0?Math.ceil((G.max-G.hp)*.60):G.diff===0?Math.ceil((G.max-G.hp)*(G.asc>=2?.70:.80)):G.max);makeMap()}
+ }else G.screen='map'
+ G.b=null;G.reward=null
+}
+
+
+function recoverCards(n){let b=G.b;while(n--&&b.discard.length&&b.hand.length<10)b.hand.push(b.discard.pop())}
+function redraw(n){let b=G.b,r=shuffle(b.hand).slice(0,n);b.hand=b.hand.filter(c=>!r.includes(c));let len=b.hand.length+r.length;draw(r.length);b.discard.push(...r);draw(len-b.hand.length)}
+function extraPotion(id){
+ let b=G.b,all=f=>alive().forEach(f)
+ switch(id){
+ case 24:b.strength+=1;guard(8);break
+ case 27:b.ward=(b.ward||0)+2;fx(-1,'가호 2','block');break
+ case 28:b.dex=(b.dex||0)+2;fx(-1,'품위 2','block');break
+ case 25:all(t=>{t.vul+=2;t.mark+=2});break
+ case 26:draw(2);b.energy+=1;break
+ case 6:all(t=>t.weak+=2);break
+ case 7:all(t=>t.bleed+=8);break
+ case 8:b.weak=b.vul=0;break
+ case 9:b.next+=3;break
+ case 10:b.counter+=14;break
+ case 11:heal(8);guard(9);break
+ case 12:all(t=>t.vul+=2);break
+ case 13:redraw(10);break
+ case 14:b.strength+=2;guard(6);break
+ case 15:all(t=>hurt(t,10,true));draw(1);break
+ case 16:recoverCards(2);break
+ case 17:b.keep=1;break
+ case 18:if(G.hero)b.counter+=10;else b.clue=Math.min(9,b.clue+5);break
+ case 19:b.energy++;draw(2);break
+ case 20:G.max+=4;heal(4);break
+ case 21:all(t=>{t.block=0;hurt(t,9,true)});break
+ case 22:all(t=>t.strength=Math.max(0,t.strength-2));break
+ case 23:b.bank=(b.bank||0)+3;break
+ }
+ fx(-1,potions[id][0],'status')
+}
+function proc(key){
+ const b=G.b
+ for(let id of G.relics){
+  const [name,,,t,j]=relics[id]
+  if(t!==key)continue
+  let all=f=>alive().forEach(f)
+  for(const [op,n] of j)switch(op){
+   case 'g':guard(n);break
+   case 's':b.strength+=n;break
+   case 'd':draw(n);break
+   case 'h':heal(n);break
+   case 'w':all(e=>e.weak+=n);break
+   case 'c':b.counter+=n;break
+   case 'b':all(e=>e.bleed+=n);break
+   case 'n':b.next+=n;break
+   case 'v':all(e=>e.vul+=n);break
+   case 'a':all(e=>hurt(e,n,true));break
+   case 'm':all(e=>e.mark+=n);break
+   case 'r':b.reserve=(b.reserve||0)+n;break
+   case 't':b.bank=(b.bank||0)+n;break
+   case 'k':b.keep=1;break
+   case 'i':if(G.hero)b.shade=Math.min(6,(b.shade||0)+n);else b.clue=Math.min(9,b.clue+n);break
+   case 'j':if(!G.hero){b.crew=Math.min(5,(b.crew||0)+n);break}
+   case 'q':for(let i=0;i<n&&b.hand.length<10;i++)b.hand.push(newCard(SPOON));break
+   case 'f':recoverCards(n);break
+   case 'z':b.energy+=n;break
+   case 'o':G.money+=n;break
+   case 'u':{let card=b.hand.filter(c=>cost(c)<90&&cost(c)>0).sort((a,b)=>cost(b)-cost(a))[0];if(card)b.hand[b.hand.indexOf(card)]={...card,discount:(card.discount||0)+n};break}
+   case 'p':b.strength+=n*(1+[...b.draw,...b.hand,...b.discard].filter(c=>c.id===DEBT||c.id===THREAD).length);break
+   case 'l':guard(n*Math.min(10,Math.floor(G.money/40)*2));break
+   case 'y':all(e=>hurt(e,n*b.exile.length,true));break
+  }
+  note(name+' · '+relics[id][1]);fx(-1,name,'status')
+ }
+}
+function procCard(d,c){
+ let b=G.b
+ if(d.type==='공격'&&++b.attacks===2)proc(4)
+ if(d.type==='스킬'&&b.skill===2)proc(5)
+ if(d.type==='파워')proc(6)
+ if(d.fx.some(([k])=>k==='exhaust')&&!b.exhausted){b.exhausted=true;proc(7)}
+ if(b.played===4)proc(8)
+ if(cost(c)>=2&&!b.costly){b.costly=true;proc(9)}
+ if(!cost(c)&&!b.free){b.free=true;proc(10)}
+}
+const lineups=[[0],[1],[2],[0,3],[1,4],[2,5],[3,6],[4,7],[5,8],[9],[6],[7],[3,0],[4,1],[5,2],[3,2],[4,0],[5,1]]
+const tactics=[
+ [['hit',8],['guard',7],['multi',3,2],['buff',1]],
+ [['weak',1],['hit',9],['curse',4,1],['hit',7]],
+ [['multi',3,2],['armor',6,6],['guard',6],['heavy',12]],
+ [['armor',6,4],['weak',1],['hit',10],['multi',3,2]],
+ [['curse',5,1],['buff',1],['multi',4,2],['guard',6]],
+ [['guard',7],['heavy',12],['hit',7],['weak',1]]
+]
+function encounter(kind,a){
+ let ids=kind==='boss'?[18]:kind==='elite'?[12,13,14,15,16,17]:G.floor<2?[0,1,2]:[3,4,5,6,7,8,9,10,11]
+ G.visitedFights??=[]
+ let available=ids.filter(i=>!G.visitedFights.includes(a*19+i))
+ let v=pick(available.length?available:ids)
+ G.visitedFights.push(a*19+v)
+ return v
+}
+
+
+function react(data){
+ const b=G.b,e=b.foes[0]
+ b.tally=(b.tally||0)+1
+ for(let f of alive()){
+  if(f.habit==='statue'&&f.stun){f.stun=0;f.weak+=2}
+  if(f.habit==='gear'&&b.played%3===0)f.block+=4
+  if(f.habit==='mask'&&b.lastType===data.type)f.block+=3
+  if(f.habit==='balance'&&data.type==='공격'&&b.attacks===1)f.block+=6
+  if(f.habit==='joke'&&data.type==='파워')b.discard.push(newCard(THREAD))
+  if(data.type==='스킬'&&b.skill===1){if(f.habit==='mirror')f.block+=6;if(f.habit==='rumour'&&!f.rumour){f.rumour=true;f.block+=5}}
+ }
+ if(!e.hp){b.lastType=data.type;return}
+ if(e.rule===2&&data.type==='파워'&&!e.triggered){e.strength+=2;e.triggered=true}
+ if(e.rule===4&&b.played===4)e.block+=12
+ if(e.rule===8&&e.stun){e.stun=0;e.weak+=2}
+ switch(b.boss){
+ case 0:if(b.lastType===data.type)e.block+=5;break
+ case 2:if(data.type==='스킬'&&b.skill===2)e.strength++;break
+ case 3:if(b.tally%10===0){b.energy=0;e.strength++;fx(0,'과부하')};break
+ case 4:if(data.type==='공격'&&!b.attacks&&!e.weak)e.block+=9;break
+ case 6:if(b.played>=4)loseHp(2);break
+ case 9:if(e.phase&&b.played===4)e.strength+=2;break
+ }
+ b.lastType=data.type
+}
+
+function takeKey(k){
+ G.keys??=[]
+ return false // 16.0 — 비밀막은 없앴다.
+ if(G.keys.includes(k)||G.act>=3)return false
+ if(k===0&&G.screen==='rest'||k===1&&G.screen==='treasure'){G.screen='map'}
+ else if(k===2&&G.screen==='reward'&&G.loc==='elite'&&G.reward.choices.length){G.reward.choices=[]}
+ else return false
+ G.keys.push(k);return true
+}
+function storyLines(){
+ const i=Math.min(G.act,LAST),o=STORY_SOURCE[i]
+ // 원작 대사가 들어 있으면 그 막은 원작 대사로 보여 준다.
+ return o&&o.lines.length?o.lines.map(l=>[l[0],l[1]]):STORY[i]
+}
+function finished(){return G.act>=LAST}
+
+function manipulation(i){
+ let b=G.b,c=b.hand[i],op=spec(c).fx[0]
+ if(!chooseOps.includes(op[0]))return null
+ let [k,a,u]=op,n=c.up?u:a
+ let cards=k==='stack'?b.draw.slice(-n).reverse():k==='fetch'?b.discard.slice():b.hand.filter((_,j)=>j!==i)
+ if(k==='replica')cards=cards.filter(t=>!spec(t).fx.some(([key])=>key==='replica'))
+ return {k,n,cards}
+}
+function applyPlan({k,n,cards},picks){
+ let b=G.b
+ if(['hold','banish','fetch','reshape'].includes(k))guard(n)
+ if(k==='stack'){
+  let order=[...new Set([...picks,...cards.map((_,j)=>j)])].filter(j=>cards[j])
+  b.draw.splice(b.draw.length-cards.length,cards.length,...order.map(j=>cards[j]).reverse());return
+ }
+ let t=cards[picks[0]??0]
+ if(!t)return
+ let j=b.hand.indexOf(t)
+ if(k==='fetch'){if(b.hand.length<10)b.hand.push(...b.discard.splice(b.discard.indexOf(t),1));return}
+ if(k==='toss'){b.discard.push(...b.hand.splice(j,1));draw(n)}
+ if(k==='banish')b.exile.push(...b.hand.splice(j,1))
+ if(k==='hold')b.hand[j]={...t,held:true}
+ if(k==='replica'&&b.hand.length<10)b.hand.push({...t,discount:(t.discount||0)+n,temporary:true,seized:false,held:false})
+ if(k==='reduce')b.hand[j]={...t,discount:(t.discount||0)+n}
+ if(k==='reshape')b.hand[j]={...rollCard(0,[t.id],'side'),up:true}
+}
+
+function eventView(){
+ let ev=EVENTS[G.event].slice()
+ if(G.event>=castStart&&G.event<castStart+10){
+  ev.push(G.hero?['집사의 재량','강화된 인쇄 원판 획득','personal']:['백작의 거래','금화 35와 다음 전투 에너지 1','personal'])
+  if(G.relics.length>=5&&G.deck.some(c=>c.up))ev.push(['가문의 증표 제시','유물 5개와 강화 카드 보유 · 기억의 서랍+ 획득','heir'])
+ }
+ return ev
+}
+function fulfill(){
+ let b=G.b;if(b.fulfilled||b.turn>3)return
+ b.count=3;b.fulfilled=true;fx(-1,'명령 이행','combo');note('계약 이행 · '+orders[b.order])
+ if(b.order===7){b.next++;b.bank=(b.bank||0)+1;return}
+ if(G.hero)draw(1);else{b.clue=Math.min(9,b.clue+2);guard(7);b.energy++}
+}
+function bless(i){
+ if(G.blessing!=null||!blessings[i])return
+ G.blessing=i
+ if(i===0)G.money+=75
+ if(i===1){G.max-=5;G.hp=G.max;grantRelic(rollRelic())}
+ if(i===2)for(let id of [G.hero*34,G.hero*34+1])G.deck.find(c=>c.id===id).up=true
+ if(i===3){let c=rollCard(3,[],'neutral');c.up=true;G.deck.push(c,newCard(DEBT))}
+ G.screen='story'
+}
+function setDaily(day){
+ G.daily=day;G.dailyRule=Number(day)%3
+ if(G.dailyRule===1)G.money=180
+ if(G.dailyRule===2)G.deck.push(newCard(neutral+3,true),newCard(neutral+4,true),newCard(DEBT))
+}
+
+// 7.0 — the second discipline resolves the pair, even across a turn boundary.
+// 7.0(14) — 계통 공명. 같은 계통 카드가 덱에 5장 이상이면 전투 첫 턴에 그 계통의 효과가 발동하고, 9장 이상이면 두 배가 된다.
+const resonance13=[
+ [['체스','카드 1장 뽑기','draw',1],['명령','통찰 +2','clue',2],['정보','모든 적 표식 +2','mark',2],['계약','에너지 +1','energy',1],['모략','모든 적 약화 1','weak',1],['팬텀사','방어도 6','block',6],['번견','모든 적 취약 1','vul',1]],
+ [['은식기','카드 1장 뽑기','draw',1],['완벽','방어도 6','block',6],['악마','힘 +1','strength',1],['포식','모든 적 출혈 3','bleed',3],['반격','반격 5','counter',5],['시간 관리','에너지 +1','energy',1],['계약 이행','체력 3 회복','heal',3]]]
+const resoNeed=()=>G?.resoTest?[3,6]:G?.asc>=11?[6,10]:[5,9]
+function resonanceOf(deck=G.deck,h=G.hero){
+ const n=paths[h].map(()=>0)
+ for(const c of deck){const p=paths[h].indexOf(spec(c).path);if(p>=0)n[p]+=spec(c).fx.some(([k])=>k==='attune')?2:1}
+ const [a,b]=resoNeed()
+ return n.map(v=>v>=b?2:v>=a?1:0)
+}
+function resonate(){
+ const b=G.b,tiers=resonanceOf();b.reso=tiers
+ tiers.forEach((tier,j)=>{
+  if(!tier)return
+  const [,,k,n]=resonance13[G.hero][j],v=n*tier
+  if(k==='draw')draw(v);if(k==='clue')b.clue=Math.min(9,b.clue+v);if(k==='energy')b.energy+=v;if(k==='block')b.block+=v
+  if(k==='strength')b.strength+=v;if(k==='counter')b.counter+=v;if(k==='heal')heal(v)
+  for(const e of alive()){if(k==='mark')e.mark+=v;if(k==='weak')e.weak+=v;if(k==='vul')e.vul+=v;if(k==='bleed')e.bleed+=v}
+  if(tier>1)G.stats.reso2=(G.stats.reso2||0)+1
+  note('공명 · '+paths[G.hero][j]+(tier>1?' Ⅱ':''));fx(-1,'공명 · '+paths[G.hero][j],'combo')
+ })
+}
+const links13=[
+ [['포석','다음 턴 전체 피해 5'],['집합','사용인 +1, 방어도 3'],['교차 검증','통찰 +2, 1장 뽑기'],['대리 집행','통찰 2 소모 시 전체 피해 10, 부족하면 통찰 +1'],['위장','전체 표식 +2'],['재투자','금화 30당 방어도 1, 최대 6. 1장 뽑기'],['추적','적 전체에 표식당 관통 피해 2, 최대 10']],
+ [['추가 급사','전체 피해 3, 1장 뽑기'],['흰 장갑','방어도 4, 직전 턴 무피해 시 추가 4'],['현신','마성 +2'],['시식','체력 절반 이하인 적 전체에 관통 피해 8'],['되받기','반격 +4'],['정각','에너지가 0이면 에너지 1, 남았다면 1장 뽑기'],['서약의 대가','명령 달성 시 전체 피해 7, 미달성 시 방어도 4']]]
+function linkHint(d){
+ const b=G.b,k=paths[G.hero].indexOf(d.path)
+ if(k<0)return ''
+ if(b.linkUsed)return '다음 턴부터 새 연계'
+ return b.lead==null?'연계 시작 · '+d.path:b.lead===k?'같은 계통 · 다음 턴 1장 추가 뽑기':links13[G.hero][k].join(' · ')
+}
+// 7.0(14.1) — 공명 보너스. 공명 중인 계통의 카드를 한 턴에 두 번째로 낼 때부터 공격은 추가 피해, 그 밖은 방어도를 2×단계만큼 얻는다.
+function resonanceChain(d,e){
+ const b=G.b,k=paths[G.hero].indexOf(d.path),tier=b.reso?.[k]
+ if(k<0||!tier)return
+ b.chain=b.chain||{};b.chain[k]=(b.chain[k]||0)+1
+ if(b.chain[k]<2)return
+ const v=2*tier
+ if(d.type==='공격'){const t=e&&e.hp>0?e:alive()[0];if(t)hurt(t,v,true)}else guard(v)
+ fx(-1,'공명 보너스 +'+v,'combo')
+}
+function linkPlay(d){
+ const b=G.b,k=paths[G.hero].indexOf(d.path)
+ if(k<0||b.linkUsed)return
+ if(b.lead==null){b.lead=k;return}
+ const same=b.lead===k,title=same?'정밀한 반복':links13[G.hero][k][0]
+ b.lead=null;b.linkUsed=true;note('연계 · '+title);fx(-1,title,'combo')
+ if(same){b.bank=(b.bank||0)+1;return}
+ const all=n=>alive().forEach(e=>hurt(e,n,true))
+ switch(k+7*G.hero){
+ case 0:b.delay=(b.delay||0)+5;break
+ case 1:b.crew=Math.min(5,(b.crew||0)+1);guard(3);break
+ case 2:b.clue=Math.min(9,b.clue+2);draw(1);break
+ case 3:if(b.clue>=2){b.clue-=2;all(10)}else b.clue++;break
+ case 4:alive().forEach(e=>e.mark+=2);break
+ case 5:guard(Math.min(6,Math.floor(G.money/30)));draw(1);break
+ case 6:alive().filter(e=>e.mark).forEach(e=>hurt(e,Math.min(10,e.mark*2),true,true));break
+ case 7:all(3);draw(1);break
+ case 8:guard(b.clean?8:4);break
+ case 9:b.shade=Math.min(6,(b.shade||0)+2);break
+ case 10:alive().filter(e=>e.hp<=e.max/2).forEach(e=>hurt(e,8,true,true));break
+ case 11:b.counter+=4;break
+ case 12:if(!b.energy)b.energy++;else draw(1);break
+ case 13:if(b.fulfilled)all(7);else guard(4)
+ }
+}
+
+// 8.0 — announced moves are recalculated after every play.
+const trials=[
+ ['가면 파열','서로 다른 유형을 연속 사용','heavy'],['실 끊기','공격 2장 사용','multi'],['백지 부고','스킬을 쓰지 않고 2장 사용','curse'],
+ ['역회전','에너지 1 이상 남기고 2장 사용','armor'],['거울 균열','약화 또는 취약 부여','multi'],['착지 지점','방어도 10 확보','heavy'],
+ ['침묵의 마디','카드를 1~2장만 사용','curse'],['멎은 종','방어도 12 확보','heavy'],['압수 해제','압수 예정 카드를 손에서 제거','armor'],['마지막 조항','명령 달성 또는 계통 연계 발동','multi'],
+ ['방패 틈','스킬 후 공격','armor'],['행렬 분산','동료가 없거나 모든 적에 표식','multi'],['입장권','첫 카드로 스킬 사용','heavy'],
+ ['매듭 풀기','손패를 2장 이하로 줄이기','curse'],['가짜 표','카드를 정확히 3장 사용','armor'],['동력 차단','에너지를 전부 소모','heavy'],
+ ['금식','방어도 8 확보','multi'],['무음','공격을 1장만 사용','curse'],['교대','서로 다른 유형을 연속 사용','heavy']]
+// 8.0(14.1) — 보스별 파훼 보너스와 2단계 행동. 승천 12부터 파훼에 조건 3회가 필요하다.
+const breakNeed=()=>G.asc>=12?3:2
+const breakBonusText=['가면이 벗겨져 방어도를 모두 잃습니다','버린 더미의 얽힌 실을 모두 끊습니다','부고가 찢겨 힘 2를 잃습니다','태엽이 풀려 누적 장수가 0이 됩니다','거울이 깨져 약화 3을 받습니다','곡예단장이 떨어져 다음 턴도 행동하지 못합니다','성가가 끊겨 체력 8을 회복합니다','종이 멎어 힘 2를 잃습니다','압수가 풀리고 카드 2장을 뽑습니다','계약서가 찢겨 취약 3을 더 받습니다']
+function breakBonus(e){
+ const b=G.b,i=b.boss;if(i==null){e.block=0;return '방어도 소멸'}
+ if(i===0)e.block=0
+ if(i===1){b.discard=b.discard.filter(c=>c.id!==THREAD);b.draw=b.draw.filter(c=>c.id!==THREAD)}
+ if(i===2||i===7)e.strength=Math.max(0,e.strength-2)
+ if(i===3)b.tally=0
+ if(i===4)e.weak+=3
+ if(i===5)e.stun+=1
+ if(i===6)heal(8)
+ if(i===8){for(const c of b.hand)delete c.seized;draw(2)}
+ if(i===9)e.vul+=3
+ return breakBonusText[i]
+}
+// 보스·강적은 체력이 처음 절반 아래로 내려가면 2단계에 들어간다(힘 +1, 방어도 8).
+// 8.0(14.2) — 보스마다 다른 2단계 행동. 강적 본체는 공통 2단계(힘 +1, 방어도 8).
+const phaseMoves=[
+ ['가면 교체','방어도 15를 얻고 몸에 남은 표식을 모두 지웁니다.'],
+ ['끊어진 실','버린 더미에 얽힌 실 2장을 넣고 힘 +1.'],
+ ['검은 날개','주인공에게 약화 2.'],
+ ['과열','힘 +2.'],
+ ['거울 분열','방어도 20.'],
+ ['그물 없는 곡예','주인공에게 취약 2.'],
+ ['성가 합창','체력 20 회복.'],
+ ['만종','힘 +1, 주인공 손패 1장을 무작위로 버립니다.'],
+ ['금서','뽑을 더미에 얽힌 실 1장을 섞고 방어도 10.'],
+ ['계약의 여백','힘 +1, 방어도 8.']]
+function phaseTwo(e){
+ const b=G.b;if(!e||e.hp<=0||e.half||e.hp>e.max/2||!(b.kind==='boss'||b.kind==='elite'&&e.idx===0))return
+ e.half=true
+ const i=b.kind==='boss'?b.boss:null,[name]=i!=null?phaseMoves[i]:['2단계']
+ if(i==null||i===9){e.strength+=1;e.block+=8}
+ if(i===0){e.block+=15;e.mark=0}
+ if(i===1){b.discard.push(newCard(THREAD),newCard(THREAD));e.strength+=1}
+ if(i===2)debuffPlayer('weak',2)
+ if(i===3)e.strength+=2
+ if(i===4)e.block+=20
+ if(i===5)debuffPlayer('vul',2)
+ if(i===6)e.hp=Math.min(e.max,e.hp+20)
+ if(i===7){e.strength+=1;if(b.hand.length){const k=Math.floor(rand()*b.hand.length);b.discard.push(...b.hand.splice(k,1))}}
+ if(i===8){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(THREAD));e.block+=10}
+ fx(e.idx,'2단계 · '+name,'status');note(e.name+' 2단계 · '+name);b.phaseName=name
+}
+// 14.4 — 상태 효과 확장. 품위: 카드로 얻는 방어도 +N(이번 전투). 가호: 약화·취약·기절을 한 번 막는다.
+function spawn(src,name,hp){
+ const b=G.b,i=b.foes.length
+ b.foes.push({...src,name,hp,max:hp,block:0,strength:src.strength,mark:0,weak:0,vul:0,bleed:0,stun:0,phase:false,half:false,broke:0,trait:null,habit:null,rule:null,index:0,idx:i,minion:true})
+ fx(i,'등장','status');note(name+' 등장')
+}
+function warded(e,k){if(!['weak','vul','stun'].includes(k)||!(e.ward>0))return false;e.ward--;fx(e.idx,'가호','block');return true}
+function debuffPlayer(k,n){const b=G.b;if(b.ward>0){b.ward--;fx(-1,'가호','block');return}b[k]+=n;fx(-1,(k==='weak'?'약화 ':'취약 ')+n,'status')}
+function trialId(e){return G.b.boss??(e.rule==null?-1:e.rule+10)}
+function challenge(e){
+ const b=G.b,i=trialId(e)
+ if(i<0||e.stun||b.turn<2||(b.turn-2)%(G.asc>=14?3:4))return null
+ const met=[b.alternate,b.attacks>=2,!b.skill&&b.played>=2,b.energy>=1&&b.played>=2,e.weak||e.vul,b.block>=10,b.played===1||b.played===2,b.block>=12,!b.hand.some(c=>c.seized),b.fulfilled||b.linkUsed,b.riposte,alive().length===1||alive().every(t=>t.mark),b.firstType==='스킬',b.hand.length<=2,b.played===3,!b.energy,b.block>=8,b.attacks===1,b.alternate][i]
+ const [name,goal,k]=trials[i]
+ return {name,goal,k,met:!!met}
+}
+function trialText(e){
+ const t=challenge(e)
+ return t?(t.met?'✓ ':'◇ ')+t.name+' · '+t.goal:''
+}
+
+// 10.0
+const suites=[
+ ['세 시의 다과회',/찻잔|홍차|설탕|과자|비스킷|트레이|우유|접시|스푼|포크|타르트|사탕|잼|찻주전자|식기|차시|숟가락/,'첫 소지품 사용 시 체력 4 회복'],
+ ['종탑의 약속',/시계|초침|태엽|톱니|분침|종탑|종$|방울|모래시계|시각|시간|악보/,'2턴에 에너지 +1'],
+ ['여왕의 서신',/편지|봉인|밀서|우표|편지|서류|장부|깃펜|펜촉|증서|유언|수첩|엽서|초대장|잉크|문서|청구서|공책|책갈피/,'첫 턴에 카드 1장 추가'],
+ ['장미 정원',/장미|꽃|백합|화분|온실|정원|열매|잎|부케|화관|꽃다발|라벤더/,'첫 턴에 반격 4'],
+ ['왕실 의장',/왕관|보석|브로치|반지|훈장|귀걸이|목걸이|리본|장갑|단추|타이핀|레이스|모자|구두|맨틀|망토/,'첫 턴에 방어도 5'],
+ // 10.0(14.1) — 새 유물 조합
+ ['체스판의 전술',/체스|나이트|비숍|룩$|퀸$|킹$/,'첫 턴 모든 적 표식 2'],
+ ['장의사의 진열장',/해골|장의사|묘비|조화 한|빈 관|유언장/,'적을 쓰러뜨릴 때마다 체력 2 회복']]
+const suiteItems=suites.map(([,re])=>relics.flatMap(([name],i)=>re.test(name)?[i]:[]))
+const suiteOn=i=>suiteItems[i].filter(has).length>=2
+function blend(i){
+ if(G.screen!=='combat'||G.potions.length<2||![0,1,2].includes(i))return false
+ G.potions.splice(0,2);let b=G.b;b.feedback=[]
+ if(i===0){guard(18);fx(-1,'+'+heal(10),'heal')}
+ if(i===1){b.energy+=2;draw(2)}
+ if(i===2)for(let e of alive()){e.vul+=2;hurt(e,12,true)}
+ teaBonus();note('조합 · '+['로열 밀크티','더블 에스프레소','석류 펀치'][i]);checkEnd();return true
+}
+function teaBonus(){if(!G.b.tea&&suiteOn(0)){G.b.tea=true;fx(-1,'다과회 +'+heal(4),'heal')}}
+function tradeIn(i){
+ if(G.screen!=='shop'||G.traded||G.potions[i]==null)return false
+ G.potions.splice(i,1);G.money+=18;G.traded=true;return true
+}

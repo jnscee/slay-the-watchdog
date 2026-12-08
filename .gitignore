@@ -1,0 +1,7 @@
+# 저작권이 있는 배경 음악은 공개 저장소에 올리지 않는다. 직접 넣어 쓴다.
+dist/art/bgm.mp3
+dist/art/menu.mp3
+# 출처를 확인하지 못한 참고 자료
+reference/
+node_modules/
+.DS_Store

@@ -1,0 +1,37 @@
+const fs=require('node:fs'),assert=require('node:assert/strict')
+const data=['data','engine'].map(f=>fs.readFileSync(__dirname+'/../dist/'+f+'.js','utf8')).join('\n')
+function suite(){
+ const id=n=>CARD.findIndex(c=>c.name===n)
+ function start(name){
+  newRun(0,0,719);G.boss=2;beginFight('boss');let b=G.b
+  b.order=6;b.hand=[newCard(id(name)),newCard(0),newCard(1)];b.energy=5;b.draw=[newCard(0),newCard(1),newCard(2)];return b
+ }
+ for(let h of [0,1]){
+  assert.equal(pools[h].core.length,98);assert.equal(new Set([...pools[h].core,...pools[h].side]).size,174)
+  for(let r=1;r<=3;r++)for(let src of ['core','side','neutral']){
+   newRun(h,0,221);const card=rollCard(r,[],src);assert.equal(spec(card).rarity,r);assert(src==='neutral'?card.id>=neutral:pools[h][src].includes(card.id))
+  }
+ }
+ for(let i=neutral;i<CARD.length;i++)for(let up of [false,true]){
+  let b=start(CARD[i].name);b.hand[0].up=up;b.discard.push(newCard(1));assert(useCard(0,0,[1]));assert(!desc(newCard(i,up)).includes('undefined'));endTurn()
+ }
+ let b=start('세 수 앞');let before=JSON.stringify(G);assert.deepEqual(manipulation(0).cards.map(c=>c.id),[2,1,0]);assert.equal(before,JSON.stringify(G));useCard(0,0,[2,0]);assert.equal(b.hand.at(-1).id,0);assert.equal(b.draw.at(-1).id,2)
+ b=start('밀랍 봉인');useCard(0,0,[1]);assert(b.exile.some(c=>c.id===1))
+ b=start('인쇄 원판');useCard(0,0,[1]);assert(b.hand.at(-1).temporary);assert.equal(cost(b.hand.at(-1)),0)
+ b=start('보류된 편지');useCard(0,0,[1]);endTurn();assert.equal(b.hand[0].id,1);assert(!b.hand[0].held)
+ b=start('기억의 서랍');b.discard=[newCard(3),newCard(2)];useCard(0,0,[1]);assert.equal(b.hand.at(-1).id,2)
+ b=start('장부 수정');useCard(0,0,[0]);assert.equal(cost(b.hand[0]),0)
+ for(let i=0;i<4;i++){newRun(1,0,333);setDaily(20261207);bless(i);const snap=JSON.stringify(G);newRun(1,0,333);setDaily(20261207);bless(i);assert.equal(snap,JSON.stringify(G))}
+ let seen=new Set(),elite=new Set()
+ for(let a=0;a<LAST;a++)for(let i=0;i<60;i++){
+  newRun(1,0,19921*i+1);G.act=a;G.floor=i%7;beginFight('fight');for(let e of alive()){seen.add(e.id);assert(habits[e.habit]);assert(Number.isFinite(intent(e).total))}
+  beginFight('elite');elite.add(G.b.foes[0].rule)
+ }
+ assert(seen.size>=72,'foes '+seen.size);assert.equal(elite.size,9)
+ for(let h of [0,1])for(let i=castStart;i<castStart+10;i++){
+  newRun(h,0,100);G.relics.push(2,3,4,5);bless(2);G.event=i;assert.equal(eventView().length,6);assert(resolveEvent(2))
+ }
+ newRun(0,0,311,20);G.act=LAST-1;G.loc='boss';makeMap();beginFight('boss');hurt(G.b.foes[0],G.b.foes[0].hp,true,true);assert.equal(G.b.foes[0].hp,160);assert(!finished());hurt(G.b.foes[0],999,true,true);checkEnd();assert(finished())
+ console.log('PASS: 80 enemy templates over 8 acts, 9 elite rules, neutral cards, deck operations, daily replay, branching events, ascension 20')
+}
+Function('assert',data+';('+suite.toString()+')()')(assert)
