@@ -676,3 +676,28 @@ body:is([data-screen=map],[data-screen=rest],[data-screen=event],[data-screen=re
  .dialog,.eventbox,.profile,.mapname,.ledger,.selection,.learn,#toast,.statcard{background:var(--v-corner),linear-gradient(158deg,#26315ff2,#0d1434f5)!important}
  .hud,.relicbar,.turnline,.belt,.purse,.good,.pile,.option,.box{background:#131b40ee!important}
 }
+
+/* Normalized portraits include room for hats and weapons above a shared floor. */
+.battle .stage{--cast-headroom:max(38px,var(--order-headroom,0px))}
+.battle .stage :is(.player,.foes .foe) .cast-sprite{
+ width:auto;
+ height:min(calc(100% - var(--meterH) - var(--cast-headroom)),var(--cast-width-cap,100vw),var(--cast-height-cap,100dvh));
+ max-height:none;
+ max-width:100%;
+}
+@media(orientation:portrait) and (max-width:1000px){
+ .battle .stage{--cast-height-cap:72vw}
+ .battle .stage :is(.player,.foes .foe) .cast-sprite{translate:none}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .battle .stage{--cast-headroom:24px}
+}
+@media(orientation:portrait) and (max-height:680px){
+ .battle{--handH:clamp(180px,32dvh,216px)}
+ /* Generic art retains its original portrait lane height when the hand becomes compact. */
+ .battle .foe:has(.sprite:not(.cast-sprite)){height:calc(100% - clamp(247px,35dvh,360px) + var(--handH))}
+ .battle .brief .ordbubble .oq,.battle .brief .ordface{display:none}
+ .battle .brief .ruleline,.battle .brief .statline{margin-left:0}
+ /* The HUD inventory button keeps every item accessible on short phones. */
+ .battle .belt{display:none}
+}
