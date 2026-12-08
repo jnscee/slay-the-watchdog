@@ -1,6 +1,9 @@
 
 'use strict'
 const iconPaths={
+ // 18.4 — 상태·자원 아이콘(24칸 선 아이콘)
+ st_block:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',st_strength:'M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11',st_weak:'M23 18l-9.5-9.5-5 5L1 6M17 18h6v-6',st_vul:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM12.5 6l-2.5 4.5 4 2.5-2.5 5',st_mark:'M22 12h-4M6 12H2M12 6V2M12 22v-4M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0',st_bleed:'M12 2.7l5.7 5.6a8 8 0 1 1-11.3 0z',st_counter:'M1 4v6h6M3.5 15a9 9 0 1 0 2.1-9.4L1 10',st_stun:'M4 5h7l-7 8h7M14 12h6l-6 7h6',st_dex:'M20.2 7.8a5.4 5.4 0 0 0-7.6-7.6L5 7.8V19h11.2zM16 8L2 22M17.5 15H9',st_ward:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM12 8v8M8 12h8',st_trait:'M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z',st_power:'M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z',
+ eye:'M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12zM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',users:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',bolt:'M13 2L3 14h9l-1 8 10-12h-9l1-8z',hourglass:'M6 2h12M6 22h12M6 2c0 6 6 6 6 10s-6 4-6 10M18 2c0 6-6 6-6 10s6 4 6 10',flag:'M4 22V4M4 4h13l-2 4 2 4H4',gift:'M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z',alert:'M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',bulb:'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z',layers:'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
  swords:'M3 3l4 1 12 13-2 2L4 7zM14 20l6-6m-2 4 3 3M3 21l7-7m-6 0 6 6m4-10 3-6 4-1-1 4-5 5',
  deck:'M5 5h13v17H5zM9 2h12v16M11.5 9l3 4-3 4-3-4z',
  book:'M12 6C8 3 6 3 2 4v15c4-1 6-1 10 2 4-3 6-3 10-2V4c-4-1-6-1-10 2v15',
@@ -91,6 +94,29 @@ function belt(){
  const cap=potionCap()
  return '<div class="belt" aria-label="소지품"><small>소지품</small>'+Array.from({length:Math.max(cap,G.potions.length)},(_,i)=>G.potions[i]!=null?btn('item',ic('flask')+'<span>'+potions[G.potions[i]][0]+'</span>','beltslot','data-i="'+i+'" title="'+potions[G.potions[i]][0]+' · '+potions[G.potions[i]][1]+'"'):'<i class="beltslot empty" aria-hidden="true"></i>').join('')+'</div>'
 }
+const pips=(n,max)=>'<i class="pips">'+Array.from({length:max},(_,i)=>'<i'+(i<n?' class="on"':'')+'></i>').join('')+'</i>'
+// 18.4 — 오늘의 명령 창: 명령(누가·무엇을·언제까지·보상), 적의 규칙, 특수 행동, 전투 자원을 칸으로 나눠 보인다.
+function briefDialog(){
+ const b=G.b,e=b.foes[0],r=ruleOf(e),t=trialId(e)
+ const turnBased=b.order>=3&&b.order!==5,late=b.turn>3&&!b.fulfilled
+ const prize=b.order===7?[['bolt','다음 턴 에너지 +1'],['layers','카드 1장 더 뽑기']]:G.hero?[['layers','카드 1장 뽑기']]:[['eye','통찰 +2'],['st_block','방어도 +7'],['bolt','에너지 +1']]
+ const row=(icon,label,body)=>'<div class="bi-row">'+ic(icon)+'<span><em>'+label+'</em>'+body+'</span></div>'
+ const tile=(icon,label,n,max)=>'<div class="bi-tile">'+ic(icon)+'<em>'+label+'</em><b>'+n+(max?'<small> / '+max+'</small>':'')+'</b>'+(max?'<i class="bi-bar"><i style="width:'+Math.min(100,n/max*100)+'%"></i></i>':'')+'</div>'
+ let h='<section class="bi-card bi-order'+(b.fulfilled?' done':late?' late':'')+'"><div class="bi-head"><i class="ordface"></i><div><small>시엘의 명령</small><strong>'+(voice[b.order]||'')+'</strong></div><span class="bi-state">'+(b.fulfilled?'달성':late?'기한 만료':'진행 중')+'</span></div>'
+  +'<p class="bi-goal">'+ic('flag')+'3턴 안에 '+(ORDER_CHIP[b.order]||orders[b.order]||'명령 수행')+'</p>'
+  +'<div class="bi-track"><em>기한</em>'+[1,2,3].map(n=>'<i class="'+(b.turn>n?'past':b.turn===n?'now':'')+'">'+n+'턴</i>').join('')+(turnBased?'':'<em class="gap">진행</em>'+pips(b.count||0,3)+'<b>'+(b.count||0)+' / 3</b>')+'</div>'
+  +'<div class="bi-prize"><em>'+ic('gift')+'보상</em>'+prize.map(([i,v])=>'<span>'+ic(i)+v+'</span>').join('')+'</div></section>'
+ if(G.hero===0&&b.turn===1&&!b.played)h+='<section class="bi-card"><h3>명령 바꾸기</h3><p class="bi-note">첫 카드를 내기 전까지 명령을 바꿀 수 있습니다.</p><div class="bi-orders">'+orders.map((o,j)=>j===6&&!G.deck.some(c=>c.up)?'':btn('order',voice[j]+'<small>'+o+'</small>',j===b.order?'option primary':'option','data-i="'+j+'"')).join('')+'</div></section>'
+ if(r)h+='<section class="bi-card"><h3>'+ic('alert')+'적의 규칙 · '+r[0]+'</h3><p>'+r[1]+'</p></section>'
+ if(t>=0)h+='<section class="bi-card"><h3>'+ic('skull')+'특수 행동 · '+trials[t][0]+'</h3>'
+  +row('clock','주기','2턴부터 '+(G.asc>=14?3:4)+'턴마다 사용합니다. 턴 종료 직전에 예고를 확인하십시오.')
+  +row('st_block','막는 법',trials[t][1]+' 조건을 맞추면 단일 약공격으로 바뀝니다.')
+  +row('st_stun','파훼','<span class="bi-inline">'+pips(e.broke||0,breakNeed())+'<b>'+(e.broke||0)+' / '+breakNeed()+'</b></span><br>'+breakText+(b.boss!=null?' '+breakBonusText[b.boss]:''))
+  +row('flame','2단계',b.boss!=null?phaseMoves[b.boss].join(' — '):'힘 +1, 방어도 8')
+  +((b.boss!=null?bossTips[b.boss]:e.rule!=null?eliteTips[e.rule]:'')?row('bulb','공략',b.boss!=null?bossTips[b.boss]:eliteTips[e.rule]):'')+'</section>'
+ h+='<section class="bi-card"><h3>'+ic('layers')+'전투 자원</h3><div class="bi-tiles">'+(G.hero?'':tile('eye','통찰',b.clue||0,9))+tile('users','사용인',b.crew||0,5)+tile('flame','마성',b.shade||0,6)+tile('hourglass','다음 턴 전체 피해',b.delay||0)+tile('st_block','다음 턴 방어도',b.reserve||0)+'</div></section>'
+ return h+btn('links13',ic('book')+'계통 연계표','quiet padded')
+}
 function brief(){
  const b=G.b,rule=ruleOf(b.foes[0])
  let stat=[trialText(b.foes[0]),b.lead!=null?'연계 대기 · '+paths[G.hero][b.lead]:'',b.crew?'사용인 '+b.crew:'',b.shade?'마성 '+b.shade:'',b.delay?'예약 피해 '+b.delay:'',b.reserve?'예약 방어 '+b.reserve:'',b.boss===3?'태엽 '+b.tally%10+'/10':'',b.boss===0?b.lastType:'',(b.reso||[]).some(Boolean)?'공명 '+b.reso.map((t,j)=>t?paths[G.hero][j]+(t>1?'Ⅱ':''):'').filter(Boolean).join('·'):'',b.foes[0].broke?'파훼 '+b.foes[0].broke+'/'+breakNeed():''].filter(Boolean).join(' · ')
@@ -111,7 +137,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}장</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 18.3</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 18.4</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
@@ -231,7 +257,7 @@ function story(){
 }
 const tag=(txt,cls='')=>`<span class="tag ${cls}">${txt}</span>`
 function marks(e,player=false){
- return [['block','방어','blue'],['strength','힘',''],['weak','약화','red'],['vul','취약','red'],['mark','표식','blue'],['bleed','출혈','red'],['counter','반격','blue'],['stun','기절','red'],['dex','품위','blue'],['ward','가호','blue']].filter(([k])=>e[k]>0).map(([k,v,c])=>tag(v+' '+e[k],c)).join('')+(e.trait?tag({summon:'소환',split:'분열',pollute:'오염'}[e.trait],'purple'):'')+(player?Object.keys(e.pow).map(k=>tag(CARD.find(c=>c.fx[0][0]===k)?.name||'파워','purple')).join(''):'')
+ return [['block','방어','blue'],['strength','힘',''],['weak','약화','red'],['vul','취약','red'],['mark','표식','blue'],['bleed','출혈','red'],['counter','반격','blue'],['stun','기절','red'],['dex','품위','blue'],['ward','가호','blue']].filter(([k])=>e[k]>0).map(([k,v,c])=>tag(ic('st_'+k)+v+' <b>'+e[k]+'</b>',c+' st')).join('')+(e.trait?tag(ic('st_trait')+{summon:'소환',split:'분열',pollute:'오염'}[e.trait],'purple st'):'')+(player?Object.keys(e.pow).map(k=>tag(ic('st_power')+(CARD.find(c=>c.fx[0][0]===k)?.name||'파워'),'purple st')).join(''):'')
 }
 function intentText(e){
  const {k,n,t,total}=intent(e)
@@ -276,7 +302,7 @@ function combat(){
  }).join('')
  const info=c?`<div class="selection"><div><b>${spec(c).name}${c.up?'+':''}</b> ${kw(desc(c))}${linkHint(spec(c))?" <b>"+linkHint(spec(c))+"</b>":""}${p?.guard>0?` <b>방어 +${p.guard}</b>`:''}</div><div>${[DEBT,THREAD].includes(c.id)?'<span class="red">사용 불가</span>':!active?'<span class="red">에너지 부족</span>':target?'적을 선택하십시오':btn('play','사용','primary small')}${btn('cancel','취소','small quiet')}</div></div>`:''
  return `<section class="battle ${b.kind} ${c?'aiming':''}">
- ${brief()}${belt()}<div class="turnline">${btn('history',ic('log')+b.turn+'턴','linkbtn')}<span>·</span>${btn('battleInfo',ic(h?'clock':'gem')+(h?(has(BR+7)?`반격 유지 ${b.counter}`:`추격 ${b.played%3} / 3`):`통찰 ${b.clue} / 9`),'linkbtn')} ${round('help','question','게임 방법')}</div>
+ ${brief()}${belt()}<div class="turnline t18">${btn('history',ic('log')+'<b>'+b.turn+'</b>턴','tl')}<i class="tlsep"></i>${btn('battleInfo',h?(has(BR+7)?ic('st_counter')+'반격 유지 <b>'+b.counter+'</b>':ic('clock')+'추격'+pips(b.played%3,3)):ic('eye')+'통찰'+pips(b.clue,9)+'<b>'+b.clue+'</b>','tl')}<i class="tlsep"></i>${btn('help',ic('question'),'tl tlq','aria-label="게임 방법"')}</div>
  <div class="stage"><div class="player hero${h}"><img class="sprite cast-sprite" draggable="false" src="${battleArtUrl(PLAYER_BATTLE_ART[h])}"><div class="meter"><b>${HERO[h].short}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
  <div class="foes ${b.foes.length>1?'duo':''}">${foes}</div></div>
  <div class="handarea"><div class="leftctrl"><div class="energy" aria-label="에너지 ${b.energy}"><b>${b.energy}</b><span>에너지</span></div>${btn('draw',`${ic('deck')}뽑기 ${b.draw.length}`,'pile')}</div>
@@ -877,7 +903,7 @@ function act(a,i,k,y){
  if(a==='asc'){dialog('asc','승천 단계','<p>일반 난이도에서 현재 최고 단계를 깨면 다음 단계가 열립니다. 주인공별로 기록하며, 단계는 아래 규칙이 모두 겹쳐 적용됩니다. 모든 단계에서 적 체력이 단계당 0.8% 늘어납니다.</p><ol class="asclist">'+ascRules.map((t,j)=>'<li class="'+(j+1<=asc?'on':'')+'"><b>'+(j+1)+'</b><span>'+t+'</span></li>').join('')+'</ol><div class="levels">'+Array.from({length:21},(_,j)=>btn('setAsc',j||'기본',j===asc?'primary':'quiet','data-i="'+j+'" '+(j>unlocks[hero]?'disabled':''))).join('')+'</div>');return}
  if(a==='setAsc'){asc=i;closeModal();render(false);return}
  if(a==='order'&&G.hero===0&&G.b.turn===1&&!G.b.played&&orders[i]){G.b.order=i;G.b.count=0;closeModal();sound('seal');render(false);return}
- if(a==='brief'){let b=G.b,r=ruleOf(b.foes[0]);dialog('brief','오늘의 명령',btn('links13','계통 연계표','quiet padded')+(trialId(b.foes[0])>=0?'<h3>'+trials[trialId(b.foes[0])][0]+'</h3><p>2턴부터 '+(G.asc>=14?3:4)+'턴마다 특수 행동. '+trials[trialId(b.foes[0])][1]+' 조건을 맞추면 단일 약공격으로 바뀝니다. 턴 종료 직전 예고를 확인하십시오.</p><p class="tipline">'+breakText+' 진행 '+(b.foes[0].broke||0)+' / '+breakNeed()+(b.boss!=null?' · '+breakBonusText[b.boss]:'')+'</p><p class="tipline">2단계 · '+(b.boss!=null?phaseMoves[b.boss].join(' — '):'힘 +1, 방어도 8')+'</p><p class="tipline">공략 · '+(b.boss!=null?bossTips[b.boss]:b.foes[0].rule!=null?eliteTips[b.foes[0].rule]:'')+'</p>':'')+(r?'<h3>'+r[0]+'</h3><p>'+r[1]+'</p>':'')+'<h3>'+ (orders[b.order]||'이전 계약')+'</h3><p>'+(b.fulfilled?'달성':b.turn>3?'기한 만료':b.order>=3&&b.order!==5?'진행 중':(b.count||0)+' / 3')+' · '+(b.order===7?'다음 턴 에너지 +1 · 뽑기 +1':G.hero?'카드 1장 뽑기':'통찰 +2, 방어도 +7, 에너지 +1')+'</p><p>사용인 '+(b.crew||0)+' / 5　마성 '+(b.shade||0)+' / 6<br>다음 턴 전체 피해 '+(b.delay||0)+' · 방어도 '+(b.reserve||0)+'</p>'+(G.hero===0&&b.turn===1&&!b.played?'<h3>명령을 내려라</h3><p>첫 카드를 내기 전까지 명령을 바꿀 수 있습니다.</p>'+orders.map((o,j)=>j===6&&!G.deck.some(c=>c.up)?'':btn('order',voice[j]+'<small>'+o+'</small>',j===b.order?'option primary':'option','data-i="'+j+'"')).join(''):''));return}
+ if(a==='brief'){dialog('brief','오늘의 명령',briefDialog());return}
  if(a==='bossGuide'){let [t,n,d]=bosses[bossId()];/* 16.3 — 보스 이름·규칙 이름·그림은 만나기 전까지 감춘다. */dialog('guide','이번 장의 보스','<div class="enemyinfo"><p class="statnote">누가 기다리는지는 보스 지점에 도착해야 알 수 있습니다.</p><h3>특수 규칙</h3><p>'+d+'</p><h3>'+trials[bossId()][0]+'</h3><p>2턴부터 '+(G.asc>=14?3:4)+'턴마다 특수 행동 · '+trials[bossId()][1]+' 시 약공격으로 변경</p><h3>공략</h3><p>'+bossTips[bossId()]+'</p><h3>2단계 · '+phaseMoves[bossId()][0]+'</h3><p>체력이 절반 아래로 처음 내려가면 '+phaseMoves[bossId()][1]+'</p><p class="tipline">'+breakText+'</p></div>');return}
  if(a==='road'){dialog('road','갈림길','<h3>◆ 현상금</h3><p>적의 힘 +2, 시작 방어도 +6. 승리하면 금화 45를 추가로 받고 첫 보상 카드가 강화됩니다. 강적은 두 번째 카드도 강화됩니다.</p><h3>✦ 안식</h3><p>입장할 때 체력 4(승천 3 이상은 2)를 회복한 뒤 표시된 장소를 이용합니다.</p><h3>장별 규칙</h3><p>2·5·8장 안식: 다음 전투 첫 턴 모든 적 표식 2. 3·6장 현상금: 승리 시 유물 1개 추가.</p><p>모든 장의 5번째와 11번째 지점에 등장합니다. 연결선을 따라 다음 방문 장소를 확인하십시오.</p>');return}
  if(a==='seals'){dialog('seals','열세 번째 방','<p>3장 보스 전에 세 곳의 보상을 한 번씩 포기하면 숨은 4장이 열립니다.</p>'+keyNames.map((n,j)=>'<p>'+(G.keys?.includes(j)?'◆ 해제　':'◇ 미해제　')+n+' · '+['휴식 또는 강화','보석함 유물','강적 유물'][j]+'</p>').join(''));return}
