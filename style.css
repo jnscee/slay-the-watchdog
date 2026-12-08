@@ -637,3 +637,42 @@ body.reduce .brief .ordline.fresh{animation:none}
 @media (orientation:landscape) and (max-height:500px){
  .battle{--order-headroom:16px}
 }
+/* 18.1 — 제목 변경: Phantomhive(큰 글자) / Grand Order(이탤릭) / 팬텀하이브: 그랜드 오더 */
+.titlemark.wd16 h1{font-size:clamp(64px,8.6vw,132px)!important;letter-spacing:.01em}
+.wd16 .wd-pre{margin:-.1em 0 .5em;font-size:clamp(22px,2.6vw,38px);letter-spacing:.22em}
+.wd16 .wd-pre span{padding-left:.22em}
+.wd16 .wd-ko{font:700 clamp(15px,1.5vw,21px)/1.2 var(--serif);letter-spacing:.3em;padding-left:.3em;color:#fff3d6;margin-bottom:8px;text-shadow:0 2px 10px #000a}
+@media(max-width:650px){.titlemark.wd16 h1{font-size:clamp(44px,14.6vw,70px)!important}.wd16 .wd-pre{font-size:clamp(18px,5.4vw,24px);letter-spacing:.18em}.wd16 .wd-ko{font-size:15px;letter-spacing:.2em}}
+@media(max-height:500px){.titlemark.wd16 h1{font-size:clamp(40px,11dvh,58px)!important}.wd16 .wd-pre{font-size:15px;margin-bottom:.3em}.wd16 .wd-ko{font-size:13px;margin-bottom:4px}}
+/* ==========================================================================
+   18.1 — 유리를 더 맑게: 뒤 그림이 실제로 비치도록 그늘을 걷고 흰빛 반사와 금선을 살린다.
+   글자가 묻히지 않도록 판 안쪽에 옅은 남색 막과 글자 그림자를 남긴다.
+   ========================================================================== */
+:root{
+ --v-tint:linear-gradient(158deg,#ffffff2e 0%,#ffffff12 30%,#1a26581f 62%,#0a10283d 100%);
+ --v-tint-strong:linear-gradient(158deg,#ffffff2b 0%,#ffffff10 28%,#0d163a61 66%,#070b1c85 100%);
+ --v-blur:blur(16px) saturate(175%) brightness(.9);
+ --v-hi:inset 0 1px 0 #ffffff59,inset 1px 0 0 #ffffff1f,inset 0 -1px 0 #00000047,inset 0 0 26px #ffffff0d;
+ --v-shadow:0 16px 40px #02040c59,0 1px 0 #ffffff14;
+ --glass-line:#f0d9a680
+}
+body:is([data-screen=map],[data-screen=rest],[data-screen=event],[data-screen=reward],[data-screen=shop],[data-screen=treasure],[data-screen=upgrade],[data-screen=remove],[data-screen=blessing],[data-screen=choose],[data-screen=victory],[data-screen=defeat]):before{
+ background:radial-gradient(ellipse at 50% 38%,#0b102633,#0508146b 80%),linear-gradient(0deg,#04061285,transparent 34%)}
+body:is([data-screen=map],[data-screen=rest],[data-screen=event],[data-screen=reward],[data-screen=shop],[data-screen=treasure],[data-screen=upgrade],[data-screen=remove],[data-screen=blessing]) #scene{filter:blur(2px) saturate(.95) brightness(.86)}
+#overlay.open{background:#03050c5e;-webkit-backdrop-filter:blur(5px) saturate(130%);backdrop-filter:blur(5px) saturate(130%)}
+.dialog,.eventbox,.profile,.mapname,.ledger,.selection,.learn,#toast,.statcard,.speech{text-shadow:0 1px 2px #02040c99}
+.dialog{box-shadow:var(--v-hi),0 24px 60px #02040c80,0 0 0 1px #ffffff14!important}
+/* 상단 바·유물 띠·전투 칩도 같은 유리로 */
+.hud,.relicbar,.turnline,.belt,.purse,.good,.pile,.brief .ruleline,.brief .statline,.mapfoot,.maplegend{
+ background:var(--v-tint)!important;-webkit-backdrop-filter:var(--v-blur);backdrop-filter:var(--v-blur);
+ border-color:#f0d9a666!important;box-shadow:var(--v-hi)}
+.hud{border-bottom:1px solid #f0d9a666!important;box-shadow:var(--v-hi),0 8px 24px #02040c40}
+.good,.purse{text-shadow:0 1px 2px #02040c99}
+/* 버튼: 맑은 유리 위에 금선, 주 버튼은 남색 유리 */
+.quiet,.linkbtn,.hudbtn,.circle,.titletile{background:linear-gradient(160deg,#ffffff26,#ffffff0a 45%,#0a102833)!important;-webkit-backdrop-filter:var(--v-blur);backdrop-filter:var(--v-blur);border-color:#f0d9a680!important;box-shadow:var(--v-hi)}
+.quiet:not(:disabled):hover,.linkbtn:not(:disabled):hover,.hudbtn:hover,.circle:hover,.titletile:hover{background:linear-gradient(160deg,#ffffff3d,#ffffff14 45%,#16204838)!important;border-color:#fff3d6!important}
+.primary{background:linear-gradient(160deg,#5b74d6cc,#263a8fd9 55%,#16215ce6)!important;-webkit-backdrop-filter:var(--v-blur);backdrop-filter:var(--v-blur);border-color:#f3dcaa!important;box-shadow:inset 0 1px 0 #ffffff66,inset 0 0 18px #ffffff14,0 8px 22px #02040c59!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .dialog,.eventbox,.profile,.mapname,.ledger,.selection,.learn,#toast,.statcard{background:var(--v-corner),linear-gradient(158deg,#26315ff2,#0d1434f5)!important}
+ .hud,.relicbar,.turnline,.belt,.purse,.good,.pile,.option,.box{background:#131b40ee!important}
+}
