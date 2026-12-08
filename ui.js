@@ -123,7 +123,7 @@ function briefDialog(){
   +row('clock','주기','2턴부터 '+(G.asc>=14?3:4)+'턴마다 사용합니다. 턴 종료 직전에 예고를 확인하십시오.')
   +row('st_block','막는 법',trials[t][1]+' 조건을 맞추면 단일 약공격으로 바뀝니다.')
   +row('st_stun','파훼','<span class="bi-inline">'+pips(e.broke||0,breakNeed())+'<b>'+(e.broke||0)+' / '+breakNeed()+'</b></span><br>'+breakText+(b.boss!=null?' '+breakBonusText[b.boss]:''))
-  +row('flame','2단계',b.boss!=null?phaseMoves[b.boss].join(' — '):'힘 +1, 방어도 8')
+  +row('flame','2단계',(b.boss!=null?phaseMoves[b.boss].join(' — '):'힘 +1, 방어도 8')+(hexOn(b.boss!=null?'bossNight':'eliteNight')?' 뽑을 더미에 악몽 1장이 섞입니다.':''))
   +((b.boss!=null?bossTips[b.boss]:e.rule!=null?eliteTips[e.rule]:'')?row('bulb','공략',b.boss!=null?bossTips[b.boss]:eliteTips[e.rule]):'')+'</section>'
  h+='<section class="bi-card"><h3>'+ic('layers')+'전투 자원</h3><div class="bi-tiles">'+(G.hero?'':tile('eye','통찰',b.clue||0,9))+tile('users','사용인',b.crew||0,5)+tile('flame','마성',b.shade||0,6)+tile('hourglass','다음 턴 전체 피해',b.delay||0)+tile('st_block','다음 턴 방어도',b.reserve||0)+'</div></section>'
  return h+btn('links13',ic('book')+'계통 연계표','quiet padded')
@@ -181,7 +181,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}장</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 20.6</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 20.7</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
@@ -271,6 +271,8 @@ function mapPage(){
  return `<section class="maparea"><div class="mapname"><small class="eng">ACT ${ROMAN_EN[G.act]}　·　${ACTS[G.act][1]}</small><h2 class="acttitle"><i>${G.act+1}장</i> ${ACT_TITLE[G.act][0]}: <span>${ACT_TITLE[G.act][1]}</span></h2><small class="actsub">${ACT_TITLE[G.act][2]}</small>${G.follow!=null?'<small class="caselead">다음 사건 · '+EVENTS[G.follow][0]+'</small>':''}</div>${mapBoard()}<div class="legend">${btn('road','◆ 갈림길','linkbtn roadlink')} ${btn('blazeInfo','🜂 불꽃 강적','linkbtn')} ${btn('routes','◎ 경로 예측','linkbtn')} <em></em> ${btn('bossGuide',ic('crown')+' 보스 〉','linkbtn')}</div></section>`
 }
 function illustration(c){
+ // 20.7 — 방해 카드 세 장은 전용 그림이 없어 미납된 대가·얽힌 실의 그림을 빌려 쓴다(가안).
+ if(c.id>=DOUBT)return illustration({id:[DEBT,THREAD,THREAD][c.id-DOUBT]})
  if(c.id>=68)return ['folio'+Math.floor((c.id-68)/64),(c.id-68)%64]
  const i=c.id
  if(i<4)return ['cards',spec(c).art]
@@ -308,7 +310,7 @@ function marks(e,player=false){
 }
 function intentText(e){
  const {k,n,t,total}=intent(e)
- let label=({weak:'약화 '+n,buff:'힘 +'+n,guard:'방어도 '+n,stun:'기절',multi:`${n} × ${t}`,curse:`${n} · 취약 ${t}`,armor:`${n} · 방어도 ${t}`,heavy:`강타 ${n}`,hit:`공격 ${n}`})[k]
+ let label=({weak:'약화 '+n+(hexOn('doubt')?' · 의심':''),buff:'힘 +'+n,guard:'방어도 '+n,stun:'기절',multi:`${n} × ${t}`,curse:`${n} · 취약 ${t}`+(hexOn('shackle')?' · 족쇄':''),armor:`${n} · 방어도 ${t}`,heavy:`강타 ${n}`,hit:`공격 ${n}`})[k]
  return ic(total?'swords':k==='guard'?'shield':'star')+label
 }
 // 13.2 — 턴 종료 시 받을 피해 예측. 적의 예고(특수 행동 포함)와 방어도, 손에 남은 저주를 합산한다.
@@ -320,7 +322,7 @@ function forecast(){
  const b=G.b;let block=b.block,loss=0
  for(const e of alive()){const t=intent(e);if(!t.total)continue;for(let k=0;k<(t.k==='multi'?t.t:1);k++){const h=Math.min(block,t.n);block-=h;let lost=t.n-h;loss+=lost}}
  const debt=b.hand.filter(c=>c.id===DEBT).length*2+(b.boss===9&&b.turn%3===0&&alive().some(e=>!e.minion)?4:0)
- const contract=has(BR+9)?b.hand.filter(c=>!c.held&&c.id!==THREAD&&c.id!==DEBT).length:0
+ const contract=has(BR+9)?b.hand.filter(c=>!c.held&&c.id!==THREAD&&c.id!==DEBT&&c.id<DOUBT).length:0
  return {loss:loss+debt+contract,attack:alive().some(e=>intent(e).total)}
 }
 function forecastTag(){
@@ -348,7 +350,7 @@ function combat(){
   <div class="meter"><b>${e.name}</b><div class="hpbar"><i style="width:${e.hp/e.max*100}%"></i><span>${e.hp} / ${e.max}</span></div><div class="marks">${marks(e)}</div></div></button>`
  }).join('')
  // 20.1 — 고른 카드의 안내 창: 비용·이름·종류 한 줄, 효과는 문장마다 한 줄, 연계 안내, 단추 줄.
- const info=c?`<div class="selection sel20"><div class="sel-head">${cost(c)<90?`<i class="sel-cost">${spec(c).fx[0][0]==='allIn'?'X':cost(c)}</i>`:''}<b>${spec(c).name}${c.up?'+':''}</b><span class="sel-type t${['공격','스킬','파워'].indexOf(spec(c).type)}">${spec(c).type}</span>${p?.guard>0?`<span class="sel-chip">${ic('st_block')}방어도 +${p.guard}</span>`:''}</div><ul class="sel-lines">${desc(c).split(/(?<=\.)\s+/).filter(Boolean).map(l=>'<li>'+kw(l)+'</li>').join('')}</ul>${linkHint(spec(c))?`<p class="sel-link">${ic('layers')}<span>${linkHint(spec(c))}</span></p>`:''}<div class="sel-act">${[DEBT,THREAD].includes(c.id)?'<span class="red">사용할 수 없는 카드입니다</span>':!active?'<span class="red">에너지가 부족합니다</span>':target?'<span class="sel-how">'+ic('swords')+'적을 누르면 사용합니다</span>':btn('play','사용','primary small')}${btn('cancel','취소','small quiet')}</div></div>`:''
+ const info=c?`<div class="selection sel20"><div class="sel-head">${cost(c)<90?`<i class="sel-cost">${spec(c).fx[0][0]==='allIn'?'X':cost(c)}</i>`:''}<b>${spec(c).name}${c.up?'+':''}</b><span class="sel-type t${['공격','스킬','파워'].indexOf(spec(c).type)}">${spec(c).type}</span>${p?.guard>0?`<span class="sel-chip">${ic('st_block')}방어도 +${p.guard}</span>`:''}</div><ul class="sel-lines">${desc(c).split(/(?<=\.)\s+/).filter(Boolean).map(l=>'<li>'+kw(l)+'</li>').join('')}</ul>${linkHint(spec(c))?`<p class="sel-link">${ic('layers')}<span>${linkHint(spec(c))}</span></p>`:''}<div class="sel-act">${[DEBT,THREAD,DOUBT,NIGHTMARE].includes(c.id)?'<span class="red">사용할 수 없는 카드입니다</span>':!active?'<span class="red">에너지가 부족합니다</span>':target?'<span class="sel-how">'+ic('swords')+'적을 누르면 사용합니다</span>':btn('play','사용','primary small')}${btn('cancel','취소','small quiet')}</div></div>`:''
  return `<section class="battle ${b.kind} ${c?'aiming':''}">
  ${brief()}${belt()}<div class="turnline t18">${btn('history',ic('log')+'<b>'+b.turn+'</b>턴','tl')}<i class="tlsep"></i>${btn('battleInfo',h?(has(BR+7)?ic('st_counter')+'반격 유지 <b>'+b.counter+'</b>':ic('clock')+'추격'+pips(b.played%3,3)):'<span class="tlstack"><span>'+ic('eye')+'통찰'+pips(b.clue,9)+'<b>'+b.clue+'</b></span><span>'+ic('users')+'사용인'+pips(b.crew||0,5)+'<b>'+(b.crew||0)+'</b></span></span>','tl')}<i class="tlsep"></i>${btn('help',ic('question'),'tl tlq','aria-label="게임 방법"')}</div>
  <div class="stage"><div class="player hero${h}"><img class="sprite cast-sprite" draggable="false" src="${battleArtUrl(PLAYER_BATTLE_ART[h])}"><div class="meter"><b>${HERO[h].short}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
@@ -476,6 +478,9 @@ const TERMS={
  '저주':'쓸 수 없거나 손해를 주는 카드입니다. 상점·휴식처·사건에서 지울 수 있습니다.',
  '얽힌 실':'쓸 수 없는 방해 카드입니다. 턴이 끝나면 소멸합니다.',
  '미납된 대가':'손에 남은 채 턴이 끝나면 체력 2를 잃는 저주입니다.',
+ '의심':'쓸 수 없는 저주 카드입니다. 손에 남은 채 턴이 끝나면 약화 1을 받습니다. 3장부터 적이 약화를 걸 때 버린 더미에 들어옵니다.',
+ '족쇄':'비용 1을 내고 써야 사라지는 방해 카드입니다. 효과는 없습니다. 5장부터 취약을 거는 공격으로 체력을 잃으면 뽑을 더미에 들어옵니다.',
+ '악몽':'쓸 수 없는 방해 카드입니다. 뽑으면 에너지 1을 잃고, 턴이 끝나면 소멸합니다. 보스가 2단계에 들어갈 때 뽑을 더미에 들어옵니다.',
  '압수':'기록관 보스가 손의 카드를 빼앗습니다. 먼저 쓰면 피할 수 있습니다.',
  '계통':'카드의 전략 갈래입니다. 카드를 얻어야 도감에 기록됩니다.',
  '연계':'한 턴에 계통 카드 두 장을 이어 내면 턴마다 한 번 추가 효과가 발동합니다.',
@@ -613,7 +618,7 @@ function learnScan(){
  if(G.screen==='combat'&&b){
   if(b.block)found.add('방어도');if(b.clue)found.add('통찰');if(b.counter)found.add('반격');if(b.weak)found.add('약화');if(b.vul)found.add('취약');if(b.lead!=null)found.add('연계');if((b.reso||[]).some(Boolean))found.add('공명')
   for(const e of alive()){if(e.mark)found.add('표식');if(e.bleed)found.add('출혈');if(e.weak)found.add('약화');if(e.vul)found.add('취약');if(e.stun)found.add('기절');if(challenge(e))found.add('특수 행동'),found.add('대응 조건');if(e.half)found.add('2단계');if(e.broke)found.add('파훼')}
-  for(const c of b.hand){if(c.id===THREAD)found.add('얽힌 실');if(c.id===DEBT)found.add('미납된 대가');if(c.held)found.add('보존');if(c.seized)found.add('압수');desc(c).replace(termRe,m=>{found.add(m);return m})}
+  for(const c of b.hand){if(c.id===THREAD)found.add('얽힌 실');if(c.id===DEBT)found.add('미납된 대가');if(c.id===DOUBT)found.add('의심');if(c.id===SHACKLE)found.add('족쇄');if(c.id===NIGHTMARE)found.add('악몽');if(c.held)found.add('보존');if(c.seized)found.add('압수');desc(c).replace(termRe,m=>{found.add(m);return m})}
   if(G.hero&&b.played>=3)found.add('추격')
  }
  if(G.screen==='reward')for(const c of G.reward.cards)desc(c).replace(termRe,m=>{found.add(m);return m})
