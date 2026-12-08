@@ -201,18 +201,27 @@ const enemies=[
  [['curse',5,2],['multi',5,2],['guard',8],['heavy',16]],
  [['multi',3,3],['buff',2],['curse',7,2],['heavy',18]]
 ]
+// 그렐 : 마담 레드 체력 비율(보스 기본 체력에 곱한다)
+const DUO_HP=[.6,.25]
+// 검사 코드가 보스 하나만 있는 전투를 가정할 때 끄는 스위치(게임에서는 항상 켜 둔다).
+let DUO_BOSS=true
 function beginFight(kind){
  G.screen='combat'
  const boss=kind==='boss',elite=kind==='elite',arc=Math.min(G.act,LAST-1),a=tierOf(arc),L=lvl(arc)
  const pattern=encounter(kind,arc)
  const rank=a*3+pattern%3,erank=arc*3+pattern%3
- let units=boss?[[4,3,5,5][a]]:elite?(rank===1?[arc*10+9,arc*10+2]:[sentinels[erank][1]]):lineups[pattern].map(i=>10*arc+i)
+ // 18.5 — 1장 보스전은 그렐과 마담 레드가 함께 나온다(둘을 모두 쓰러뜨려야 끝난다). 마담 레드는 '가면 쓴 귀부인' 자리의 행동을 쓴다.
+ const duo=boss&&arc===0&&DUO_BOSS
+ let units=boss?(duo?[[4,3,5,5][a],6]:[[4,3,5,5][a]]):elite?(rank===1?[arc*10+9,arc*10+2]:[sentinels[erank][1]]):lineups[pattern].map(i=>10*arc+i)
  const B=G.b={kind,pattern,turn:0,hand:[],draw:shuffle(G.deck.map(c=>({...c}))),discard:[],exile:[],block:0,energy:0,played:0,skill:0,clue:0,pow:{},strength:(has(5)?1:0)+(has(21)?2:0)+(G.diff<0?1:0),weak:0,vul:0,counter:0,keep:0,next:0,foes:[],feedback:[],last:'',history:[]}
  units.forEach((id,i)=>{
-  const hp=Math.round((boss?ARCS[arc].hp:elite&&!i?sentinels[erank][2]:district[id][1]*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20))
+  const lead=boss&&!i,side=boss&&i>0
+  const hp=Math.round((lead?ARCS[arc].hp*(duo?DUO_HP[0]:1):side?ARCS[arc].hp*DUO_HP[1]:elite&&!i?sentinels[erank][2]:district[id][1]*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20))
   const mode=boss?0:(a+Math.floor(pattern/3)+i)%3
-  B.foes.push({id,mode,street:!boss,habit:boss||elite&&!i?null:district[id][3],art:boss?null:district[id][4],name:boss?ACTS[arc][2]:elite&&!i?sentinels[erank][0]:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
+  B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],name:lead?ACTS[arc][2]:side?'마담 레드':elite&&!i?sentinels[erank][0]:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
  })
+ // 짝으로 나온 마담 레드는 힘 보정 없이 시작한다(둘이 함께 때리는 만큼 한 명의 피해를 낮춘다).
+ for(const e of B.foes)if(e.partner)e.strength=0
  B.order=pick([0,1,2,3,4,5,7,...(G.deck.some(c=>c.up)?[6]:[])]);B.tally=0;B.count=0;B.clean=true;B.crew=B.shade=B.delay=B.reserve=0
  if(G.scope>0){for(let e of B.foes)e.mark+=2;G.scope--}
  if(has(SNAKE)){const t=pick(B.foes);if(!warded(t,'weak'))t.weak+=2;t.mark+=1}
