@@ -15,7 +15,7 @@ const collect=function(){
   const kit=ARCS[c].kit
   out.chapters.push({title:(c+1)+'장 '+actTitle(c),orig:ACTS[c][0],
    boss:[[ACTS[c][2],BOSS_BATTLE_ART[kit]]].concat(c===0?[['마담 레드(1장 보스의 짝)',CAST_ART['마담 레드']]]:[]),
-   elites:[0,1,2].map(k=>{const n=sentinels[c*3+k][0];return [n,art(n)||rosterArt('elite',c*3+k)]}),
+   elites:[0,1,2].flatMap(k=>{const n=sentinels[c*3+k][0],alt=ELITE_ALT[n];return [[n,art(n)||rosterArt('elite',c*3+k)]].concat(alt?[[alt+'('+n+'의 자리에 번갈아 등장)',art(alt)]]:[])}),
    foes:Array.from({length:10},(_,i)=>{const n=district[c*10+i][0];return [n,art(n)||rosterArt('foe',c*10+i)]})})
  }
  for(let id=0;id<CARD.length;id++){const d=spec({id}),[sheet,tile]=illustration({id});out.cards.push([d.name,d.hero,sheet,tile,id>=68?8:4])}
