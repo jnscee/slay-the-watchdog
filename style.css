@@ -787,3 +787,10 @@ body:is([data-screen=map],[data-screen=rest],[data-screen=event],[data-screen=re
  width:auto;max-width:100%;max-height:none;
  height:calc(min(calc(100% - var(--meterH) - var(--cast-headroom)),var(--cast-width-cap,100vw),var(--cast-height-cap,100dvh)) * var(--k,.9));
  translate:0 calc(var(--lift,0%) * -1)}
+/* 18.6 — 상태 태그 줄: 예상 피해와 상태 태그의 높이와 세로 가운데를 맞춘다. */
+.marks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
+.marks .tag{display:inline-flex;align-items:center;justify-content:center;min-height:22px;line-height:1;padding-top:0;padding-bottom:0;margin:0}
+.marks .tag.forecast{padding-left:9px;padding-right:9px}
+@media(max-width:650px){.marks{gap:3px}.marks .tag{min-height:18px}}
+.marks .tag{box-sizing:border-box;height:24px;min-height:0}
+@media(max-width:650px){.marks .tag{height:19px}}
