@@ -76,7 +76,8 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const ART_VER='20.6'
+const VERSION='20.8'
+const ART_VER='20.8'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
  // 20.6 — 그림을 바꿨을 때 예전 캐시가 보이지 않도록 일반 그림에도 판 번호를 붙인다(그림을 바꾸면 ART_VER를 올린다).
@@ -181,7 +182,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}장</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 20.7</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. ${VERSION}</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
@@ -350,7 +351,7 @@ function combat(){
   <div class="meter"><b>${e.name}</b><div class="hpbar"><i style="width:${e.hp/e.max*100}%"></i><span>${e.hp} / ${e.max}</span></div><div class="marks">${marks(e)}</div></div></button>`
  }).join('')
  // 20.1 — 고른 카드의 안내 창: 비용·이름·종류 한 줄, 효과는 문장마다 한 줄, 연계 안내, 단추 줄.
- const info=c?`<div class="selection sel20"><div class="sel-head">${cost(c)<90?`<i class="sel-cost">${spec(c).fx[0][0]==='allIn'?'X':cost(c)}</i>`:''}<b>${spec(c).name}${c.up?'+':''}</b><span class="sel-type t${['공격','스킬','파워'].indexOf(spec(c).type)}">${spec(c).type}</span>${p?.guard>0?`<span class="sel-chip">${ic('st_block')}방어도 +${p.guard}</span>`:''}</div><ul class="sel-lines">${desc(c).split(/(?<=\.)\s+/).filter(Boolean).map(l=>'<li>'+kw(l)+'</li>').join('')}</ul>${linkHint(spec(c))?`<p class="sel-link">${ic('layers')}<span>${linkHint(spec(c))}</span></p>`:''}<div class="sel-act">${[DEBT,THREAD,DOUBT,NIGHTMARE].includes(c.id)?'<span class="red">사용할 수 없는 카드입니다</span>':!active?'<span class="red">에너지가 부족합니다</span>':target?'<span class="sel-how">'+ic('swords')+'적을 누르면 사용합니다</span>':btn('play','사용','primary small')}${btn('cancel','취소','small quiet')}</div></div>`:''
+ const info=c?`<div class="selection sel20${prefs.noCardHelp?' slim':''}"><div class="sel-head">${cost(c)<90?`<i class="sel-cost">${spec(c).fx[0][0]==='allIn'?'X':cost(c)}</i>`:''}<b>${spec(c).name}${c.up?'+':''}</b><span class="sel-type t${['공격','스킬','파워'].indexOf(spec(c).type)}">${spec(c).type}</span>${p?.guard>0?`<span class="sel-chip">${ic('st_block')}방어도 +${p.guard}</span>`:''}</div>${prefs.noCardHelp?'':`<ul class="sel-lines">${desc(c).split(/(?<=\.)\s+/).filter(Boolean).map(l=>'<li>'+kw(l)+'</li>').join('')}</ul>${linkHint(spec(c))?`<p class="sel-link">${ic('layers')}<span>${linkHint(spec(c))}</span></p>`:''}`}<div class="sel-act">${[DEBT,THREAD,DOUBT,NIGHTMARE].includes(c.id)?'<span class="red">사용할 수 없는 카드입니다</span>':!active?'<span class="red">에너지가 부족합니다</span>':target?'<span class="sel-how">'+ic('swords')+'적을 누르면 사용합니다</span>':btn('play','사용','primary small')}${btn('cancel','취소','small quiet')}</div></div>`:''
  return `<section class="battle ${b.kind} ${c?'aiming':''}">
  ${brief()}${belt()}<div class="turnline t18">${btn('history',ic('log')+'<b>'+b.turn+'</b>턴','tl')}<i class="tlsep"></i>${btn('battleInfo',h?(has(BR+7)?ic('st_counter')+'반격 유지 <b>'+b.counter+'</b>':ic('clock')+'추격'+pips(b.played%3,3)):'<span class="tlstack"><span>'+ic('eye')+'통찰'+pips(b.clue,9)+'<b>'+b.clue+'</b></span><span>'+ic('users')+'사용인'+pips(b.crew||0,5)+'<b>'+(b.crew||0)+'</b></span></span>','tl')}<i class="tlsep"></i>${btn('help',ic('question'),'tl tlq','aria-label="게임 방법"')}</div>
  <div class="stage"><div class="player hero${h}"><img class="sprite cast-sprite" draggable="false" src="${battleArtUrl(PLAYER_BATTLE_ART[h])}"><div class="meter"><b>${HERO[h].short}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
@@ -745,51 +746,57 @@ function fitRelics(){
 function arcNow(){return G.dailyMap?G.dailyArc:Math.min(G.act,LAST-1)}
 // 20.0 — 강적·보스의 대사를 머리 위 말풍선으로 띄운다. when: 0 = 전투 시작, 1 = 2단계 진입.
 function foeSay(i,text){
- const el=$('.battle .foe[data-i="'+i+'"] .sprite');if(!el||!text||G?.screen!=='combat')return
+ const el=$('.battle .foe[data-i="'+i+'"] .sprite');if(!el||!text)return
  const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='foesay';d.textContent=text
  d.style.left=Math.min(innerWidth-150,Math.max(150,r.left+r.width/2))+'px';d.style.top=Math.max(76,r.top+r.height*.08)+'px'
- document.body.append(d);setTimeout(()=>d.remove(),prefs.fast?2400:3800)
+ document.body.append(d);setTimeout(()=>d.remove(),G?.screen!=='combat'?1700:prefs.fast?2400:3800)
 }
+// 20.8 — 그 적이 할 수 있는 대사 묶음. 보스: 시작·2단계·체력 25% 아래·고유 기믹·쓰러질 때, 강적: 시작·절반 아래·쓰러질 때.
+function foeLineSet(e,i){
+ const b=G.b;if(e.minion)return null
+ if(b.kind==='boss'){
+  if(e.partner){const p=PARTNER_LINES[e.name];return p?{start:p[0],down:p[1]}:null}
+  if(e.street)return null
+  const [start,half,low,gim,down]=BOSS_LINES[arcNow()];return {start,half,low,gim,down}
+ }
+ const l=b.kind==='elite'&&i<2?ELITE_LINES[e.name]:null
+ return l?{start:l[0],half:l[1],down:l[2]}:null
+}
+// when: 0 = 전투 시작, 1 = 전투 중(행동이 끝날 때마다 조건을 살핀다). 한 번 한 말은 그 전투에서 다시 하지 않는다.
 function foeLines(when){
- const b=G?.b;if(!b||G.screen!=='combat'||b.kind==='fight')return
+ const b=G?.b;if(!b||b.kind==='fight')return
+ if(!when){if(G.screen!=='combat')return;$$('.foesay').forEach(x=>x.remove())}
+ const fb=(b.feedback||[]).map(it=>String(it.text)),gimFx=b.boss!=null?BOSS_GIM_FX[b.boss]:null
  let k=0
- if(!when)$$('.foesay').forEach(x=>x.remove())
  b.foes.forEach((e,i)=>{
-  if(!e.hp||e.minion)return
-  const set=b.kind==='boss'?(e.partner?PARTNER_LINES[e.name]:e.street?null:BOSS_LINES[arcNow()]):(i<2?ELITE_LINES[e.name]:null)
-  if(!set||!set[when]||(when===1&&(!(arcNow()===LAST-1?e.phase:e.half)||e.said)))return
-  if(when===1)e.said=1
-  setTimeout(()=>foeSay(i,set[when]),k++*1300)
+  const L=foeLineSet(e,i);if(!L)return
+  if(!e.said||typeof e.said!=='object')e.said={half:!!e.said}
+  const last=b.kind==='boss'&&arcNow()===LAST-1
+  const key=!when?(e.hp?'start':null):[
+   ['down',!e.hp],
+   ['half',e.hp>0&&(last?e.phase:(e.half||e.hp<=e.max/2))],
+   ['gim',e.hp>0&&gimFx&&!e.partner&&fb.some(t=>t.includes(gimFx))],
+   ['low',e.hp>0&&e.hp<=e.max*.25&&!(last&&!e.phase)]
+  ].find(([n,ok])=>ok&&L[n]&&!e.said[n])?.[0]
+  if(!key||!L[key]||e.said[key])return
+  e.said[key]=1;setTimeout(()=>foeSay(i,L[key]),k++*1300)
  })
 }
 function closeModal(){modal='';ov.innerHTML='';ov.className=''}
 function dialog(key,title,content,wide=false){
  modal=key;ov.className='open';ov.innerHTML=`<div class="dialog ${wide?'large':''}" role="dialog" aria-modal="true" aria-label="${title}"><div class="dialoghead"><h2>${title}</h2>${round('close','close','닫기')}</div><div class="dialogcontent">${key==='glossary'?content:kw(content)}</div></div>`
 }
-// 19.3 — 설정 창: 소리 / 화면과 진행 / 안내 세 묶음, 켜고 끄는 항목은 스위치로 보인다.
-// 19.3 — 일일 도전 창
-function dailyPage(){
- const day=today(),h=day%2,best=read('best'+day,0),arc=day%LAST,kit=DAILY_KIT(arc)
- const tile=(icon,label,value)=>'<div class="dy-tile">'+ic(icon)+'<em>'+label+'</em><b>'+value+'</b></div>'
- const note=(icon,text)=>'<div>'+ic(icon)+'<span>'+text+'</span></div>'
- return '<div class="dy"><div class="dy-hero"><i class="hp-face f'+h+'"></i><div><small>DAILY CASE · '+day+'</small><strong>'+HERO[h].short+' · '+ROMAN[arc]+'장 한 장 승부</strong><span>'+actTitle(arc)+'</span></div></div>'
-  +'<div class="dy-flow"><span>'+ic('deck')+'준비된 덱</span><i></i><span>'+ic('map')+ROWS+'지점</span><i></i><span>'+ic('skull')+'보스</span><i></i><span>'+ic('crown')+'점수</span></div>'
-  +'<section class="dy-rule"><em>'+ic('alert')+'오늘의 조건</em><p>'+dailyRules[day%3]+'</p></section>'
-  +'<section class="dy-rule"><em>'+ic('gift')+'오늘 지급되는 준비</em><div class="dy-tiles">'+tile('deck','추가 카드',kit.cards+'장')+tile('star','강화',kit.ups+'장')+tile('gem','유물',(kit.relics+(arc>=4?1:0))+'개')+'</div></section>'
-  +'<div class="dy-tiles">'+tile('swords','적','체력 +'+Math.round((DAILY_HARD[0]-DAILY_EASE*arc-1)*100)+'% · 힘 +'+DAILY_HARD[1])+tile('heart','점수','남은 체력 ×5')+tile('crown','오늘의 최고 점수',best?best+'점':'기록 없음')+'</div>'
-  +'<div class="dy-notes">'+note('clock','서울 자정마다 장과 조건이 바뀝니다. 여덟 장이 차례로 돌아옵니다.')+note('users','같은 날에는 누구나 같은 주인공, 같은 덱, 같은 지도로 시작합니다.')+note('flag','이 장의 보스를 쓰러뜨리면 판이 끝나고 점수가 남습니다.')+note('info','유산의 강화와 유품은 적용되지 않습니다.')+'</div>'
-  +btn('dailyStart','도전 시작','primary wide','data-i="'+day+'"')+'</div>'
-}
+// 20.8 — 설정 창: 소리(큰 눈금 막대) / 화면과 진행 / 안내. 켜고 끄는 항목과 바로 가기는 2열 타일이고, 켜진 타일은 금색 테두리로 보인다.
 function settings(){
- const sw=(a,icon,label,note,on,attrs='')=>btn(a,ic(icon)+'<span><b>'+label+'</b><small>'+note+'</small></span><i class="sw'+(on?' on':'')+'"><i></i></i>','set-row',attrs)
- const go=(a,icon,label,note)=>btn(a,ic(icon)+'<span><b>'+label+'</b><small>'+note+'</small></span><i class="set-go">〉</i>','set-row')
- const slider=(k,icon,label)=>`<label class="set-row set-slider">${ic(icon)}<span><b>${label}</b></span><input type="range" data-key="${k}" value="${prefs[k]}" min="0" max="100" aria-label="${label}"><output>${prefs[k]}</output></label>`
- dialog('settings','설정',`<div class="settings set19">
- <section class="set-sec"><h3>${ic('audio')}소리</h3>${slider('sfx','bell','효과음')}${slider('music','audio','배경음악')}${sw('pref','mute','음소거','모든 소리를 끕니다',prefs.mute,'data-k="mute"')}</section>
- <section class="set-sec"><h3>${ic('star')}화면과 진행</h3>${sw('pref','flame','화면 연출','타격 효과와 화면 흔들림',prefs.fx,'data-k="fx"')}${sw('pref','clock','빠른 진행','카드와 적의 동작을 짧게',prefs.fast,'data-k="fast"')}${document.documentElement.requestFullscreen?go('full','expand',document.fullscreenElement?'전체 화면 해제':'전체 화면','브라우저 창을 가득 채웁니다'):''}</section>
- <section class="set-sec"><h3>${ic('book')}안내</h3>${sw('coachToggle','info','튜토리얼 안내','처음 보는 화면에서 말풍선으로 알려 줍니다',coach.on)}${go('tutorial','play','튜토리얼 처음부터','안내를 처음 상태로 되돌립니다')}${go('help','question','게임 방법','전투와 화면 읽는 법')}${go('glossary','book','용어집','게임에서 쓰는 말 풀이')}</section>
+ const tile=(a,icon,label,note,on,attrs='')=>btn(a,'<i class="set-ic">'+ic(icon)+'</i><span><b>'+label+'</b><small>'+note+'</small></span>'+(on==null?'<i class="set-go">〉</i>':'<i class="set-state">'+(on?'켜짐':'꺼짐')+'</i><i class="sw'+(on?' on':'')+'"><i></i></i>'),'set-tile'+(on?' on':'')+(on==null?' go':''),attrs+(on==null?'':' aria-pressed="'+!!on+'"'))
+ const slider=(k,icon,label)=>`<label class="set-slider"><i class="set-ic">${ic(icon)}</i><span class="set-sl"><span><b>${label}</b><output>${prefs[k]}</output></span><input type="range" data-key="${k}" value="${prefs[k]}" min="0" max="100" aria-label="${label}" style="--v:${prefs[k]}%"></span></label>`
+ const sec=(icon,title,sub,body)=>`<section class="set-sec"><h3><i class="set-hic">${ic(icon)}</i><span>${title}<small>${sub}</small></span></h3>${body}</section>`
+ dialog('settings','설정',`<div class="settings set19 set20">
+ ${sec('audio','소리','효과음과 배경음악의 크기',`<div class="set-sliders">${slider('sfx','bell','효과음')}${slider('music','audio','배경음악')}</div><div class="set-grid one">${tile('pref','mute','음소거','모든 소리를 끕니다',!!prefs.mute,'data-k="mute"')}</div>`)}
+ ${sec('star','화면과 진행','전투 화면의 움직임과 안내',`<div class="set-grid">${tile('pref','flame','화면 연출','타격 효과와 화면 흔들림',!!prefs.fx,'data-k="fx"')}${tile('pref','clock','빠른 진행','카드와 적의 동작을 짧게',!!prefs.fast,'data-k="fast"')}${tile('cardHelp','deck','카드 해설','카드를 누르면 효과 풀이 창을 띄웁니다',!prefs.noCardHelp)}${document.documentElement.requestFullscreen?tile('full','expand',document.fullscreenElement?'전체 화면 해제':'전체 화면','브라우저 창을 가득 채웁니다',null):''}</div>`)}
+ ${sec('book','안내','처음 하는 분을 위한 도움말',`<div class="set-grid">${tile('coachToggle','info','튜토리얼 안내','처음 보는 화면에서 말풍선으로 알려 줍니다',!!coach.on)}${tile('tutorial','play','튜토리얼 처음부터','안내를 처음 상태로 되돌립니다',null)}${tile('help','question','게임 방법','전투와 화면 읽는 법',null)}${tile('glossary','book','용어집','게임에서 쓰는 말 풀이',null)}</div>`)}
  ${view==='game'?btn('title','저장하고 타이틀로','primary wide'):''}
- <div class="set-credit"><b>팬텀하이브: 그랜드 오더</b><span>《흑집사》 비공식 팬게임 · 원작 枢やな / SQUARE ENIX</span><span>본편과 별개로 창작한 사건과 대사를 담았습니다.</span><span>배경음악 The Gathering of Heroes -BATTLE 1- · 芳賀敬太 · Fate/Grand Order Original Soundtrack I · ℗ 2017 Aniplex Inc.</span><span>Grand Order (Chaldea Orchestra Version, Live) · Fate/Grand Order Orchestra · ℗ 2019 Aniplex Inc.</span></div></div>`)
+ <details class="set-credit"><summary>${ic('info')}제작 정보 · VER. ${VERSION}</summary><div><b>팬텀하이브: 그랜드 오더</b><span>《흑집사》 비공식 팬게임 · 원작 枢やな / SQUARE ENIX</span><span>본편과 별개로 창작한 사건과 대사를 담았습니다.</span><span>배경음악 The Gathering of Heroes -BATTLE 1- · 芳賀敬太 · Fate/Grand Order Original Soundtrack I · ℗ 2017 Aniplex Inc.</span><span>Grand Order (Chaldea Orchestra Version, Live) · Fate/Grand Order Orchestra · ℗ 2019 Aniplex Inc.</span></div></details></div>`)
 }
 let inspectCards=[],lastList=null
 function browse(key,ttl,cards){
@@ -988,7 +995,7 @@ function fightFeedback(fxType,enemyTurn=false){
  else render(enemyTurn)
  sound(list.some(t=>t.text==='명령 이행')?'pledge':combo?'combo':fxType)
  fly(list)
- if(phased||b.boss===9&&b.foes[0].phase&&!b.foes[0].said)setTimeout(()=>foeLines(1),700)
+ setTimeout(()=>foeLines(1),over?80:650)
  if(broke&&typeof breakCut==='function')breakCut(G.hero,$('.foe:not(.fallen) .sprite'))
  else if(phased&&typeof flourish==='function')flourish('2단계 · '+(b.phaseName||''),G.hero)
  if(enemyTurn&&b.boss!=null&&!over&&b.turn%3===0){sound('omen');burst(...center($('.foe .sprite')),'status')}
@@ -1088,6 +1095,7 @@ function act(a,i,k,y){
  if(a==='copySeed'){try{navigator.clipboard.writeText(seedCode(G.origin)).then(()=>toast('시드를 복사했습니다'),()=>toast('시드 '+seedCode(G.origin)))}catch{toast('시드 '+seedCode(G.origin))};return}
  if(a==='glossary'){dialog('glossary','용어집',glossaryPage(),true);return}
  if(a==='sound'){prefs.mute=!prefs.mute;write('prefs',prefs);render(false);if(!prefs.mute)sound('pick');return}
+ if(a==='cardHelp'){prefs.noCardHelp=!prefs.noCardHelp;write('prefs',prefs);settings();return}
  if(a==='relicToggle'){prefs.relicShut=!prefs.relicShut;write('prefs',prefs);render(false);return}
  if(a==='pref'){prefs[k]=!prefs[k];write('prefs',prefs);document.body.classList.toggle('reduce',!prefs.fx);settings();if(view==='title')render(false);return}
  if(a==='full'){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).then(settings).catch(()=>toast('전체 화면을 지원하지 않습니다.'));return}
@@ -1169,7 +1177,7 @@ function act(a,i,k,y){
  if(a==='buy'){const top=$('.room')?.scrollTop||0;let result=buy(i);if(result!=='remove')toast(result);if(result==='구매 완료')sound('treasure');render(false);if(G.screen==='shop')$('.room').scrollTop=top;return}
 }
 document.addEventListener('input',e=>{
- let k=e.target.dataset.key;if(!k)return;prefs[k]=+e.target.value;e.target.nextElementSibling.value=prefs[k];write('prefs',prefs)
+ let k=e.target.dataset.key;if(!k)return;prefs[k]=+e.target.value;const o=e.target.closest('label')?.querySelector('output');if(o)o.value=prefs[k];e.target.style.setProperty('--v',prefs[k]+'%');write('prefs',prefs)
 })
 document.addEventListener('change',e=>{if(e.target.dataset.key==='sfx')sound('pick')})
 document.addEventListener('click',e=>{
