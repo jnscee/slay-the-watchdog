@@ -83,7 +83,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}막</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 17.5</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 17.6</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
@@ -140,7 +140,7 @@ function tickAuto(){
 function hud(){
  const h=HERO[G.hero],b=G.b
  return `<div class="hud"><div class="vitals"><strong>${h.short}</strong><span class="life">${ic('heart')}${G.hp}<small> / ${G.max}</small></span><span class="money">${ic('coin')}${G.money}</span></div>
- <div class="location"><span>${ROMAN[Math.min(G.act,LAST-1)]}막</span> ${ACTS[Math.min(G.act,LAST-1)][0]} <small>${G.floor+1} / ${G.map.length}</small><i class="actbar"><b style="width:${Math.max(0,(G.floor+1)/G.map.length*100)}%"></b></i></div>
+ <div class="location"><span>${ROMAN[Math.min(G.act,LAST-1)]}막</span> ${actTitle(Math.min(G.act,LAST-1))} <small>${G.floor+1} / ${G.map.length}</small><i class="actbar"><b style="width:${Math.max(0,(G.floor+1)/G.map.length*100)}%"></b></i></div>
  <div class="hudtools">${G.screen==="blessing"?"":autoButton()}${btn('bag',ic('flask')+G.potions.length,'hudbtn','aria-label="소지품"')}${btn('deck',ic('deck')+G.deck.length,'hudbtn','aria-label="보유 덱"')}${G.screen!=='map'?round('maplook','map','지도 보기'):''}${G.screen!=='combat'?round('help','question','게임 방법'):''}${round('settings','gear','설정')}</div></div>
  <div class="relicbar">${G.relics.map((r,i)=>btn('relic',relicIcon(r),'relicmini',`data-i="${r}" title="${relics[r][0]}" aria-label="${relics[r][0]}"`)).join('')}</div>`
 }
@@ -167,7 +167,7 @@ function routeForecast(){
   return {s,count}})
 }
 function mapPage(){
- return `<section class="maparea"><div class="mapname"><small class="eng">ACT ${ROMAN_EN[G.act]}　·　${ACTS[G.act][1]}</small><h2>${ACTS[G.act][0]}</h2>${G.follow!=null?'<small class="caselead">다음 사건 · '+EVENTS[G.follow][0]+'</small>':''}</div>${mapBoard()}<div class="legend">${btn('road','◆ 갈림길','linkbtn roadlink')} ${btn('blazeInfo','🜂 불꽃 강적','linkbtn')} ${btn('routes','◎ 경로 예측','linkbtn')} <em></em> ${btn('bossGuide',ic('crown')+' 보스 〉','linkbtn')}</div></section>`
+ return `<section class="maparea"><div class="mapname"><small class="eng">ACT ${ROMAN_EN[G.act]}　·　${ACTS[G.act][1]}</small><h2 class="acttitle"><i>${G.act+1}막</i> ${ACT_TITLE[G.act][0]}: <span>${ACT_TITLE[G.act][1]}</span></h2><small class="actsub">${ACT_TITLE[G.act][2]}</small>${G.follow!=null?'<small class="caselead">다음 사건 · '+EVENTS[G.follow][0]+'</small>':''}</div>${mapBoard()}<div class="legend">${btn('road','◆ 갈림길','linkbtn roadlink')} ${btn('blazeInfo','🜂 불꽃 강적','linkbtn')} ${btn('routes','◎ 경로 예측','linkbtn')} <em></em> ${btn('bossGuide',ic('crown')+' 보스 〉','linkbtn')}</div></section>`
 }
 function illustration(c){
  if(c.id>=68)return ['folio'+Math.floor((c.id-68)/64),(c.id-68)%64]
@@ -198,7 +198,7 @@ function story(){
  const s=storyLines()[G.line],h=s[0]==='시엘'||s[0]==='시엘 팬텀하이브'?0:s[0]==='세바스찬'||s[0]==='세바스찬 미카엘리스'?1:-1
  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')
  // 16.1 — 시엘·세바스찬이 아닌 인물은 초상 없이 이름판만 보인다.
- return `<section class="story"><div class="chapter">${finished()?'EPILOGUE':`ACT ${ROMAN_EN[G.act]}`}<h2>${finished()?'에필로그':ACTS[G.act][0]}</h2></div>${h>=0?`<img src="art/h${h}.webp" class="storyhero">`:''}<div class="skip">${btn('skip','건너뛰기','linkbtn')}</div>
+ return `<section class="story"><div class="chapter">${finished()?'EPILOGUE':`ACT ${ROMAN_EN[G.act]}`}<h2 class="acttitle">${finished()?'에필로그':`<i>${G.act+1}막</i> ${ACT_TITLE[G.act][0]}: <span>${ACT_TITLE[G.act][1]}</span>`}</h2>${finished()?'':`<small class="actsub">${ACT_TITLE[G.act][2]}</small>`}</div>${h>=0?`<img src="art/h${h}.webp" class="storyhero">`:''}<div class="skip">${btn('skip','건너뛰기','linkbtn')}</div>
  ${btn('line',`<strong>${esc(s[0])}</strong><p>${esc(s[1])}</p><span class="next">◆</span>`,'speech'+(h<0?' other':''))}</section>`
 }
 const tag=(txt,cls='')=>`<span class="tag ${cls}">${txt}</span>`
@@ -419,7 +419,7 @@ function termPop(el){
 // 누구나 아는 말(피해·체력·에너지 등)은 밑줄을 긋지 않고 용어집에만 둔다.
 const TERM_PLAIN=new Set(['피해','체력','에너지','시드','업적','가안'])
 const markRe=new RegExp('('+termKeys.filter(k=>!TERM_PLAIN.has(k)&&k!=='힘').join('|')+'|(?<![가-힣])힘(?![가-힣])|(?<![가-힣])힘(?=[을이은도과의][^가-힣]))','g')
-const MARK_SKIP='.kw,.ordbubble .ow,.ordbubble .oq,.titletile,.tabs,h1,h2,h3,dt,.glossary,.termpop,.titlemark,.hud .location,script,style,textarea,input,.learn b,.coach b,.heading'
+const MARK_SKIP='.kw,.actsub,.ordbubble .ow,.ordbubble .oq,.titletile,.tabs,h1,h2,h3,dt,.glossary,.termpop,.titlemark,.hud .location,script,style,textarea,input,.learn b,.coach b,.heading'
 function markTerms(root){
  if(!root||typeof document.createTreeWalker!=='function')return
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[]
@@ -909,7 +909,7 @@ function act(a,i,k,y){
  if(a==='line'||a==='skip'){nextStory(a==='skip');return}
  if(a==='restart'){dailyDay=0;hero=G.hero;asc=G.asc||0;difficulty=G.diff;G=null;view='choose';render();return}
  if(a==='deck'){browse('deck',`보유 덱 · ${G.deck.length}장`,G.deck);return}
- if(a==='maplook'){dialog('maplook',ACTS[G.act][0],mapBoard(true),true);scrollMap();return}
+ if(a==='maplook'){dialog('maplook',(G.act+1)+'막 '+actTitle(G.act),mapBoard(true),true);scrollMap();return}
  if(a==='bag'){showBag();return}
  if(a==='sets'){dialog('sets','유물 조합','<p>같은 묶음의 서로 다른 유물 2개를 보유하면 발동합니다.</p>'+suites.map(([name,re,effect],j)=>'<h3>'+(suiteOn(j)?'◆ ':'◇ ')+name+' · '+suiteItems[j].filter(has).length+'/2</h3><p>'+effect+'</p><p>'+suiteItems[j].map(id=>has(id)?'<b>◆ '+relics[id][0]+'</b>':relics[id][0]).join(' · ')+'</p>').join('')+btn('bag','소지품으로','quiet padded'));return}
  if(a==='trade'){if(tradeIn(i)){closeModal();render(false);toast('매각 · 금화 +18')}return}
