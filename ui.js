@@ -76,7 +76,7 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const VERSION='1.12'
+const VERSION='1.13'
 const ART_VER='1.11'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -241,7 +241,7 @@ function tickAuto(){
 
 function hud(){
  const h=HERO[G.hero],b=G.b
- return `<div class="hud"><div class="vitals"><strong>${h.short}</strong><span class="life">${ic('heart')}${G.hp}<small> / ${G.max}</small></span><span class="money">${ic('coin')}${G.money}</span></div>
+ return `<div class="hud"><div class="vitals"><strong>${heroLabel()}</strong><span class="life">${ic('heart')}${G.hp}<small> / ${G.max}</small></span><span class="money">${ic('coin')}${G.money}</span></div>
  <div class="location">${G.dailyMap?'<span>일일 도전</span> 뒤섞인 사건':`<span>${ROMAN[arcNow()]}장</span> ${actTitle(arcNow())}`} <small>${G.floor+1} / ${G.map.length}</small><i class="actbar"><b style="width:${Math.max(0,(G.floor+1)/G.map.length*100)}%"></b></i></div>
  <div class="hudtools">${G.screen==="blessing"?"":autoButton()}${btn('bag',ic('flask')+G.potions.length,'hudbtn','aria-label="소지품"')}${btn('deck',ic('deck')+G.deck.length,'hudbtn','aria-label="보유 덱"')}${G.screen!=='map'?round('maplook','map','지도 보기'):''}${G.screen!=='combat'?round('help','question','게임 방법'):''}${round('settings','gear','설정')}</div></div>
  ${G.relics.length?`<div class="relicbar rb20 ${prefs.relicShut?'shut':''}">${btn('relicToggle',ic('gem')+'<b>유물 '+G.relics.length+'</b><i class="rb-arrow"></i>','relictoggle',`aria-expanded="${!prefs.relicShut}" aria-label="유물 ${G.relics.length}개 ${prefs.relicShut?'펼치기':'접기'}"`)}${prefs.relicShut?'':G.relics.map((r,i)=>btn('relic',relicIcon(r),'relicmini',`data-i="${r}" title="${relics[r][0]}" aria-label="${relics[r][0]}"`)).join('')}</div>`:''}`
@@ -354,7 +354,7 @@ function combat(){
  const info=c?`<div class="selection sel20${prefs.noCardHelp?' slim':''}"><div class="sel-head">${cost(c)<90?`<i class="sel-cost">${spec(c).fx[0][0]==='allIn'?'X':cost(c)}</i>`:''}<b>${spec(c).name}${c.up?'+':''}</b><span class="sel-type t${['공격','스킬','파워'].indexOf(spec(c).type)}">${spec(c).type}</span>${p?.guard>0?`<span class="sel-chip">${ic('st_block')}방어도 +${p.guard}</span>`:''}</div>${prefs.noCardHelp?'':`<ul class="sel-lines">${desc(c).split(/(?<=\.)\s+/).filter(Boolean).map(l=>'<li>'+kw(l)+'</li>').join('')}</ul>${linkHint(spec(c))?`<p class="sel-link">${ic('layers')}<span>${linkHint(spec(c))}</span></p>`:''}`}<div class="sel-act">${[DEBT,THREAD,DOUBT,NIGHTMARE].includes(c.id)?'<span class="red">사용할 수 없는 카드입니다</span>':!active?'<span class="red">에너지가 부족합니다</span>':target?'<span class="sel-how">'+ic('swords')+'적을 누르면 사용합니다</span>':btn('play','사용','primary small')}${btn('cancel','취소','small quiet')}</div></div>`:''
  return `<section class="battle ${b.kind} ${c?'aiming':''}">
  ${brief()}${belt()}<div class="turnline t18">${btn('history',ic('log')+'<b>'+b.turn+'</b>턴','tl')}<i class="tlsep"></i>${btn('battleInfo',gauges(),'tl')}<i class="tlsep"></i>${btn('help',ic('question'),'tl tlq','aria-label="게임 방법"')}</div>
- <div class="stage"><div class="player hero${h}"><img class="sprite cast-sprite" draggable="false" src="${battleArtUrl(PLAYER_BATTLE_ART[h])}"><div class="meter"><b>${HERO[h].short}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
+ <div class="stage"><div class="player hero${h}"><img class="sprite cast-sprite" draggable="false" src="${battleArtUrl(PLAYER_BATTLE_ART[h])}"><div class="meter"><b>${heroLabel()}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
  <div class="foes ${b.foes.length>1?'duo':''}">${foes}</div></div>
  <div class="handarea"><div class="leftctrl"><div class="energy" aria-label="에너지 ${b.energy}"><b>${b.energy}</b><span>에너지</span></div>${btn('draw',`${ic('deck')}뽑기 ${b.draw.length}`,'pile')}</div>
  <div class="hand" style="--n:${Math.max(n,1)}">${b.hand.map((c,i)=>card(c,'hand',i,cost(c)>b.energy?'dim':'')).join('')||'<p>손에 남은 카드가 없습니다</p>'}</div>
@@ -757,6 +757,8 @@ function gauges(){
  return '<span class="tlstack">'+rows.join('')+'</span>'
 }
 // 20.0 — 지금 진행 중인 장(일일 도전을 이긴 뒤에도 그 장을 가리킨다).
+// 1.13 — 마지막 장의 보스(시엘 팬텀하이브)와 마주한 동안에는 플레이어 시엘의 이름이 '시엘?'로 보인다.
+function heroLabel(){return G.hero===0&&G.screen==='combat'&&G.b?.boss===9?'시엘?':HERO[G.hero].short}
 function arcNow(){return G.dailyMap?G.dailyArc:Math.min(G.act,LAST-1)}
 // 20.0 — 강적·보스의 대사를 머리 위 말풍선으로 띄운다. when: 0 = 전투 시작, 1 = 2단계 진입.
 function foeSay(i,text){
