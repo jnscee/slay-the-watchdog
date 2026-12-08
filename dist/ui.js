@@ -174,18 +174,21 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}장</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 19.1</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 19.2</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
  let h=HERO[hero]
  return `<section class="choose page">${round('title','home','타이틀로')}${header('주인공 선택','SELECT YOUR CHARACTER')}
  <div class="choosebody"><div class="heropicks">${HERO.map((ch,i)=>btn('hero',`<div class="arc"></div><img alt="${ch.name}" src="art/h${i}.webp"><span>${ch.short}</span>`,'portrait '+(hero===i?'chosen':'')+' hero'+i,`data-i="${i}"`)).join('')}</div>
- <div class="profile"><small class="eng">${h.en}</small><h2>${h.name}</h2><div class="traits">${ic('heart')} ${h.hp+(difficulty<0?14:0)} <em></em> ${h.theme}</div><p>${h.bio}</p>
- ${relicRow(hero)}<div class="chooseextra">${btn('starter',ic('deck')+' 시작 덱 보기 · 10장','linkbtn')}${btn('legacy','유산 · 인장 '+legacy.seals[hero]+' 〉','linkbtn')}</div><div class="chooseextra">${btn('seedSet','시드 · '+(customSeed||'무작위'),'linkbtn')}${btn('custom','커스텀 모드'+(customMods.length?' · '+customMods.length+'개':'')+' 〉','linkbtn')}</div>${legacy.keep[hero]?.length?'<div class="keepnote">유품 · '+legacy.keep[hero].map(c=>spec(c).name+(c.up?'+':'')).join(', ')+'</div>':''}
- <div class="tabs difficulty">${['이야기','일반','악몽'].map((s,i)=>btn('diff',s,i-1===difficulty?'on':'',`data-i="${i-1}"`)).join('')}</div>
+ <div class="profile p19"><header class="pf-head"><small class="eng">${h.en}</small><h2>${h.name}</h2></header>
+ <div class="pf-stats"><div class="pf-stat"><em>${ic('heart')}체력</em><b>${h.hp+(difficulty<0?14:0)}</b></div><div class="pf-stat wide"><em>${ic('star')}핵심 능력</em><div class="pf-chips">${h.theme.split(' · ').map(t=>'<span>'+t+'</span>').join('')}</div></div></div>
+ <p class="pf-bio">${h.bio}</p>
+ <div class="pf-relic"><em>시작 유물</em><div>${relicIcon(hero)}<div><b>${relics[hero][0]}</b><p>${relics[hero][1]}</p></div></div></div>
+ <div class="pf-prep">${btn('starter',ic('deck')+'<span><em>시작 덱</em><b>10장 보기</b></span>','pf-tile')}${btn('legacy',ic('crown')+'<span><em>유산</em><b>인장 '+legacy.seals[hero]+'</b></span>','pf-tile')}${btn('seedSet',ic('key')+'<span><em>시드</em><b>'+(customSeed||'무작위')+'</b></span>','pf-tile')}${btn('custom',ic('gear')+'<span><em>커스텀 모드</em><b>'+(customMods.length?customMods.length+'개 적용':'사용 안 함')+'</b></span>','pf-tile')}</div>${legacy.keep[hero]?.length?'<div class="keepnote">유품 · '+legacy.keep[hero].map(c=>spec(c).name+(c.up?'+':'')).join(', ')+'</div>':''}
+ <div class="pf-diff"><em>난이도</em><div class="tabs difficulty">${['이야기','일반','악몽'].map((s,i)=>btn('diff',s,i-1===difficulty?'on':'',`data-i="${i-1}"`)).join('')}</div>
  <div class="difftext">${['체력 +14, 힘 +1, 적 체력 12% 감소','적 체력 20% 증가 · 장 사이 잃은 체력의 80% 회복','적의 힘 +1, 체력 32% 증가, 장 사이 회복량 감소'][difficulty+1]}</div>
- ${difficulty===0?btn('asc','승천 '+asc+' / 20　·　'+(unlocks[hero]?'단계 선택':'일반 승리 시 해금'),'linkbtn ascend'):''}
+ ${difficulty===0?btn('asc',ic('flame')+'<span><em>승천</em><b>'+asc+' / 20</b></span><i>'+(unlocks[hero]?'단계 선택 〉':'일반 승리 시 해금')+'</i>','pf-tile ascend'):''}</div>
  ${btn('begin','계약 시작','primary wide')}</div></div></section>`
 }
 let autoMode='',autoTimer,autoBusy=false,autoStyle=read('autoStyle',0),autoPace=read('autoPace',1)
@@ -511,7 +514,7 @@ function termPop(el){
 // 누구나 아는 말(피해·체력·에너지 등)은 밑줄을 긋지 않고 용어집에만 둔다.
 const TERM_PLAIN=new Set(['피해','체력','에너지','시드','업적','가안'])
 const markRe=new RegExp('('+termKeys.filter(k=>!TERM_PLAIN.has(k)&&k!=='힘').join('|')+'|(?<![가-힣])힘(?![가-힣])|(?<![가-힣])힘(?=[을이은도과의][^가-힣]))','g')
-const MARK_SKIP='.kw,.actsub,.ordbubble .ow,.ordbubble .oq,.titletile,.tabs,h1,h2,h3,dt,.glossary,.termpop,.titlemark,.hud .location,script,style,textarea,input,.learn b,.coach b,.heading'
+const MARK_SKIP='.kw,.pf-tile,.pf-style,.actsub,.ordbubble .ow,.ordbubble .oq,.titletile,.tabs,h1,h2,h3,dt,.glossary,.termpop,.titlemark,.hud .location,script,style,textarea,input,.learn b,.coach b,.heading'
 function markTerms(root){
  if(!root||typeof document.createTreeWalker!=='function')return
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[]
