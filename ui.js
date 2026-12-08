@@ -61,7 +61,7 @@ const ruleOf=e=>G.b.boss!=null?bosses[G.b.boss].slice(1):eliteRules[e.rule]||hab
 const PLAYER_BATTLE_ART=['player-ciel','player-sebastian']
 const BOSS_BATTLE_ART=[
  'boss-grey','boss-undertaker','boss-agni','boss-agni','boss-joker', // 2·4번 규칙은 게임에서 쓰지 않는다(그림만 채워 둔다)
- 'boss-joker','boss-hilde','boss-grell','boss-undertaker','boss-real-ciel'
+ 'boss-joker','boss-hilde','boss-grell','boss-undertaker-school','boss-real-ciel'
 ]
 const rosterArt=(kind,id)=>kind+'-'+String(id).padStart(2,'0')
 // The named cast shares a 600 × 760 canvas with the same floor and character scale.
@@ -76,8 +76,8 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const VERSION='1.9'
-const ART_VER='1.6'
+const VERSION='1.10'
+const ART_VER='1.10'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
  // 20.6 — 그림을 바꿨을 때 예전 캐시가 보이지 않도록 일반 그림에도 판 번호를 붙인다(그림을 바꾸면 ART_VER를 올린다).
@@ -242,7 +242,7 @@ function tickAuto(){
 function hud(){
  const h=HERO[G.hero],b=G.b
  return `<div class="hud"><div class="vitals"><strong>${h.short}</strong><span class="life">${ic('heart')}${G.hp}<small> / ${G.max}</small></span><span class="money">${ic('coin')}${G.money}</span></div>
- <div class="location"><span>${ROMAN[arcNow()]}장</span> ${actTitle(arcNow())} <small>${G.floor+1} / ${G.map.length}</small><i class="actbar"><b style="width:${Math.max(0,(G.floor+1)/G.map.length*100)}%"></b></i></div>
+ <div class="location">${G.dailyMap?'<span>일일 도전</span> 뒤섞인 사건':`<span>${ROMAN[arcNow()]}장</span> ${actTitle(arcNow())}`} <small>${G.floor+1} / ${G.map.length}</small><i class="actbar"><b style="width:${Math.max(0,(G.floor+1)/G.map.length*100)}%"></b></i></div>
  <div class="hudtools">${G.screen==="blessing"?"":autoButton()}${btn('bag',ic('flask')+G.potions.length,'hudbtn','aria-label="소지품"')}${btn('deck',ic('deck')+G.deck.length,'hudbtn','aria-label="보유 덱"')}${G.screen!=='map'?round('maplook','map','지도 보기'):''}${G.screen!=='combat'?round('help','question','게임 방법'):''}${round('settings','gear','설정')}</div></div>
  ${G.relics.length?`<div class="relicbar rb20 ${prefs.relicShut?'shut':''}">${btn('relicToggle',ic('gem')+'<b>유물 '+G.relics.length+'</b><i class="rb-arrow"></i>','relictoggle',`aria-expanded="${!prefs.relicShut}" aria-label="유물 ${G.relics.length}개 ${prefs.relicShut?'펼치기':'접기'}"`)}${prefs.relicShut?'':G.relics.map((r,i)=>btn('relic',relicIcon(r),'relicmini',`data-i="${r}" title="${relics[r][0]}" aria-label="${relics[r][0]}"`)).join('')}</div>`:''}`
 }
@@ -269,7 +269,7 @@ function routeForecast(){
   return {s,count}})
 }
 function mapPage(){
- return `<section class="maparea"><div class="mapname"><small class="eng">ACT ${ROMAN_EN[G.act]}　·　${ACTS[G.act][1]}</small><h2 class="acttitle"><i>${G.act+1}장</i> ${ACT_TITLE[G.act][0]}: <span>${ACT_TITLE[G.act][1]}</span></h2><small class="actsub">${ACT_TITLE[G.act][2]}</small>${G.follow!=null?'<small class="caselead">다음 사건 · '+EVENTS[G.follow][0]+'</small>':''}</div>${mapBoard()}<div class="legend">${btn('road','◆ 갈림길','linkbtn roadlink')} ${btn('blazeInfo','🜂 불꽃 강적','linkbtn')} ${btn('routes','◎ 경로 예측','linkbtn')} <em></em> ${btn('bossGuide',ic('crown')+' 보스 〉','linkbtn')}</div></section>`
+ return `<section class="maparea"><div class="mapname">${G.dailyMap?`<small class="eng">DAILY CASE　·　${G.daily}</small><h2 class="acttitle"><i>일일 도전</i> 뒤섞인 사건: <span>난이도 ${G.dailyArc+1}단계</span></h2><small class="actsub">모든 장의 적이 섞여 나옵니다</small>`:`<small class="eng">ACT ${ROMAN_EN[G.act]}　·　${ACTS[G.act][1]}</small><h2 class="acttitle"><i>${G.act+1}장</i> ${ACT_TITLE[G.act][0]}: <span>${ACT_TITLE[G.act][1]}</span></h2><small class="actsub">${ACT_TITLE[G.act][2]}</small>`}${G.follow!=null?'<small class="caselead">다음 사건 · '+EVENTS[G.follow][0]+'</small>':''}</div>${mapBoard()}<div class="legend">${btn('road','◆ 갈림길','linkbtn roadlink')} ${btn('blazeInfo','🜂 불꽃 강적','linkbtn')} ${btn('routes','◎ 경로 예측','linkbtn')} <em></em> ${btn('bossGuide',ic('crown')+' 보스 〉','linkbtn')}</div></section>`
 }
 function illustration(c){
  // 20.7 — 방해 카드 세 장은 전용 그림이 없어 미납된 대가·얽힌 실의 그림을 빌려 쓴다(가안).
@@ -773,7 +773,7 @@ function foeLineSet(e,i){
  if(b.kind==='boss'){
   if(e.partner){const p=PARTNER_LINES[e.name];return p?vs({start:p[0],down:p[1]},e.name):null}
   if(e.street)return null
-  const [start,half,low,gim,down]=BOSS_LINES[arcNow()];return vs({start,half,low,gim,down},'boss'+arcNow())
+  const A=b.arc??arcNow(),[start,half,low,gim,down]=BOSS_LINES[A];return vs({start,half,low,gim,down},'boss'+A)
  }
  const l=b.kind==='elite'&&i<2?ELITE_LINES[e.name]:null
  return l?vs({start:l[0],half:l[1],low:ELITE_LOW[e.name],down:l[2]},e.name):null
@@ -787,7 +787,7 @@ function foeLines(when){
  b.foes.forEach((e,i)=>{
   const L=foeLineSet(e,i);if(!L)return
   if(!e.said||typeof e.said!=='object')e.said={half:!!e.said}
-  const last=b.kind==='boss'&&arcNow()===LAST-1
+  const last=b.kind==='boss'&&(b.arc??arcNow())===LAST-1
   const key=!when?(e.hp?'start':null):[
    ['down',!e.hp],
    ['half',e.hp>0&&(last?e.phase:(e.half||e.hp<=e.max/2))],
@@ -803,6 +803,19 @@ function dialog(key,title,content,wide=false){
  modal=key;ov.className='open';ov.innerHTML=`<div class="dialog ${wide?'large':''}" role="dialog" aria-modal="true" aria-label="${title}"><div class="dialoghead"><h2>${title}</h2>${round('close','close','닫기')}</div><div class="dialogcontent">${key==='glossary'?content:kw(content)}</div></div>`
 }
 // 20.8 — 설정 창: 소리(큰 눈금 막대) / 화면과 진행 / 안내. 켜고 끄는 항목과 바로 가기는 2열 타일이고, 켜진 타일은 금색 테두리로 보인다.
+// 1.10 — 일일 도전 안내 창(20.8에서 실수로 지워졌던 것을 되살리고, 적이 섞여 나오는 규칙에 맞게 고쳤다).
+function dailyPage(){
+ const day=today(),h=day%2,best=read('best'+day,0),arc=day%LAST,kit=DAILY_KIT(arc)
+ const tile=(icon,label,value)=>'<div class="dy-tile">'+ic(icon)+'<em>'+label+'</em><b>'+value+'</b></div>'
+ const note=(icon,text)=>'<div>'+ic(icon)+'<span>'+text+'</span></div>'
+ return '<div class="dy"><div class="dy-hero"><i class="hp-face f'+h+'"></i><div><small>DAILY CASE · '+day+'</small><strong>'+HERO[h].short+' · 뒤섞인 사건</strong><span>난이도 '+(arc+1)+'단계 · 모든 장의 적이 섞여 나옵니다</span></div></div>'
+  +'<div class="dy-flow"><span>'+ic('deck')+'준비된 덱</span><i></i><span>'+ic('map')+ROWS+'지점</span><i></i><span>'+ic('skull')+'보스</span><i></i><span>'+ic('crown')+'점수</span></div>'
+  +'<section class="dy-rule"><em>'+ic('alert')+'오늘의 조건</em><p>'+dailyRules[day%3]+'</p></section>'
+  +'<section class="dy-rule"><em>'+ic('gift')+'오늘 지급되는 준비</em><div class="dy-tiles">'+tile('deck','추가 카드',kit.cards+'장')+tile('star','강화',kit.ups+'장')+tile('gem','유물',(kit.relics+(arc>=4?1:0))+'개')+'</div></section>'
+  +'<div class="dy-tiles">'+tile('swords','적','체력 +'+Math.round((DAILY_HARD[0]-DAILY_EASE*arc-1)*100)+'% · 힘 +'+DAILY_HARD[1])+tile('heart','점수','남은 체력 ×5')+tile('crown','오늘의 최고 점수',best?best+'점':'기록 없음')+'</div>'
+  +'<div class="dy-notes">'+note('clock','서울 자정마다 난이도 단계와 조건이 바뀝니다. 여덟 단계가 차례로 돌아옵니다.')+note('users','같은 날에는 누구나 같은 주인공, 같은 덱, 같은 지도로 시작합니다.')+note('flag','싸움마다 여덟 장의 적 가운데 무작위로 나오고, 마지막 보스도 그날 정해진 한 명입니다. 보스를 쓰러뜨리면 판이 끝나고 점수가 남습니다.')+note('info','유산의 강화와 유품은 적용되지 않습니다.')+'</div>'
+  +btn('dailyStart','도전 시작','primary wide','data-i="'+day+'"')+'</div>'
+}
 function settings(){
  const tile=(a,icon,label,note,on,attrs='')=>btn(a,'<i class="set-ic">'+ic(icon)+'</i><span><b>'+label+'</b><small>'+note+'</small></span>'+(on==null?'<i class="set-go">〉</i>':'<i class="set-state">'+(on?'켜짐':'꺼짐')+'</i><i class="sw'+(on?' on':'')+'"><i></i></i>'),'set-tile'+(on?' on':'')+(on==null?' go':''),attrs+(on==null?'':' aria-pressed="'+!!on+'"'))
  const slider=(k,icon,label)=>`<label class="set-slider"><i class="set-ic">${ic(icon)}</i><span class="set-sl"><span><b>${label}</b><output>${prefs[k]}</output></span><input type="range" data-key="${k}" value="${prefs[k]}" min="0" max="100" aria-label="${label}" style="--v:${prefs[k]}%"></span></label>`

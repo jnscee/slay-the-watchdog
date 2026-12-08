@@ -28,7 +28,7 @@ function newRun(h,diff=0,seed=(Math.random()*4294967295>>>0)||2026,asc=0){
 const tierOf=a=>ARCS[Math.min(a,LAST-1)].src
 const lvl=a=>Math.min(7,a*.75)
 function makeMap(){
- G.boss=ARCS[Math.min(G.act,LAST-1)].kit
+ G.boss=ARCS[G.dailyMap&&G.dailyBoss!=null?G.dailyBoss:Math.min(G.act,LAST-1)].kit
  G.floor=-1;G.path=[];G.loc=null;G.map=[]
  // 20.0 — 한 장은 8지점(7 + 보스)이다. 두 장을 이으면 슬레이 더 스파이어의 한 막과 비슷한 흐름이 된다:
  // 홀수 장(앞 절반)은 전투로 시작해 5번째 지점부터 강적이 나오고, 짝수 장(뒤 절반)은 보물로 시작해 강적이 더 자주 나온다. 보스 앞은 언제나 휴식이다.
@@ -206,22 +206,27 @@ const enemies=[
 ]
 // 그렐 : 마담 레드 체력 비율(보스 기본 체력에 곱한다)
 const DUO_HP=[.6,.25]
+// 장마다 오르는 체력·강적 체력·공격의 배율(data.js의 성장 상수와 같은 식). 일일 도전에서 다른 장의 적을 오늘의 단계에 맞출 때 쓴다.
+const GROW_HP=a=>1+.07*a+.04*a*a,GROW_EL=a=>1+.06*a+.035*a*a,GROW_HIT=a=>1+.03*a+.018*a*a
 // 검사 코드가 보스 하나만 있는 전투를 가정할 때 끄는 스위치(게임에서는 항상 켜 둔다).
 let DUO_BOSS=true
 function beginFight(kind){
  G.screen='combat'
- const boss=kind==='boss',elite=kind==='elite',arc=Math.min(G.act,LAST-1),a=tierOf(arc),L=lvl(arc)
- const pattern=encounter(kind,arc)
- const rank=a*3+pattern%3,erank=arc*3+pattern%3
+ const boss=kind==='boss',elite=kind==='elite',arc=Math.min(G.act,LAST-1)
+ // 1.10 — 일일 도전은 싸움마다 여덟 장 가운데 한 장의 적을 무작위로 불러온다(src). 세기는 오늘의 단계(arc)에 맞춘다.
+ const src=G.dailyMap?(boss?G.dailyBoss??arc:Math.floor(rand()*LAST)):arc,a=tierOf(src),L=lvl(arc)
+ const fitHp=GROW_HP(arc)/GROW_HP(src),fitEl=GROW_EL(arc)/GROW_EL(src),fitHit=GROW_HIT(arc)/GROW_HIT(src)
+ const pattern=encounter(kind,src)
+ const rank=a*3+pattern%3,erank=src*3+pattern%3
  // 18.5 — 1장 보스전은 그렐과 마담 레드가 함께 나온다(둘을 모두 쓰러뜨려야 끝난다). 마담 레드는 '가면 쓴 귀부인' 자리의 행동을 쓴다.
- const duo=boss&&arc===0&&DUO_BOSS
- let units=boss?(duo?[[4,3,5,5][a],6]:[[4,3,5,5][a]]):elite?(rank===1||ELITE_PAIR[sentinels[erank][0]]?[arc*10+9,arc*10+2]:[sentinels[erank][1]]):lineups[pattern].map(i=>10*arc+i)
- const B=G.b={kind,pattern,turn:0,hand:[],draw:shuffle(G.deck.map(c=>({...c}))),discard:[],exile:[],block:0,energy:0,played:0,skill:0,clue:0,pow:{},strength:(has(5)?1:0)+(has(21)?2:0)+(G.diff<0?1:0),weak:0,vul:0,counter:0,keep:0,next:0,foes:[],feedback:[],last:'',history:[]}
+ const duo=boss&&src===0&&DUO_BOSS
+ let units=boss?(duo?[[4,3,5,5][a],6]:[[4,3,5,5][a]]):elite?(rank===1||ELITE_PAIR[sentinels[erank][0]]?[src*10+9,src*10+2]:[sentinels[erank][1]]):lineups[pattern].map(i=>10*src+i)
+ const B=G.b={kind,pattern,turn:0,hand:[],draw:shuffle(G.deck.map(c=>({...c}))),discard:[],exile:[],block:0,energy:0,played:0,skill:0,clue:0,pow:{},strength:(has(5)?1:0)+(has(21)?2:0)+(G.diff<0?1:0),weak:0,vul:0,counter:0,keep:0,next:0,foes:[],feedback:[],last:'',history:[],arc:src}
  units.forEach((id,i)=>{
   const lead=boss&&!i,side=boss&&i>0,twin=elite?ELITE_PAIR[sentinels[erank][0]]:null
-  const hp=Math.round((lead?ARCS[arc].hp*(duo?DUO_HP[0]:1):side?ARCS[arc].hp*DUO_HP[1]:twin?sentinels[erank][2]*.6:elite&&!i?sentinels[erank][2]:district[id][1]*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20)*(G.dailyMap?DAILY_HARD[0]-DAILY_EASE*arc:1))
+  const hp=Math.round((lead?ARCS[arc].hp*(duo?DUO_HP[0]:1):side?ARCS[arc].hp*DUO_HP[1]:twin?sentinels[erank][2]*.6*fitEl:elite&&!i?sentinels[erank][2]*fitEl:district[id][1]*fitHp*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20)*(G.dailyMap?DAILY_HARD[0]-DAILY_EASE*arc:1))
   const mode=boss?0:(a+Math.floor(pattern/3)+i)%3
-  B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],name:lead?ACTS[arc][2]:side?'마담 레드':elite&&!i?sentinels[erank][0]:twin&&i===1?twin:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
+  B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],hs:src!==arc&&!lead?fitHit:undefined,name:lead?ACTS[src][2]:side?'마담 레드':elite&&!i?sentinels[erank][0]:twin&&i===1?twin:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
  })
  // 짝으로 나온 마담 레드는 힘 보정 없이 시작한다(둘이 함께 때리는 만큼 한 명의 피해를 낮춘다).
  for(const e of B.foes)if(e.partner)e.strength=0
@@ -235,8 +240,8 @@ function beginFight(kind){
   e.strength+=(G.dailyMap?DAILY_HARD[1]:0)+Number(G.dailyRule===0)+(has(BR+3)?1:0)+Math.floor((G.asc||0)/8)
   if(G.asc>=20&&boss)e.strength+=2
  }
- B.boss=boss?(G.boss??ARCS[arc].kit):null
- if(boss)B.foes[0].name=ACTS[arc][2]
+ B.boss=boss?(G.boss??ARCS[src].kit):null
+ if(boss)B.foes[0].name=ACTS[src][2]
  if(G.asc>=4&&elite)B.foes[0].block+=5
  if(G.asc>=9&&boss)B.foes[0].block+=10
  if(G.asc>=13&&elite)B.discard.push(newCard(THREAD))
@@ -265,6 +270,7 @@ function intent(e){
  const a=lvl(Math.min(G.act,LAST-1)),b=G.b,boss=b.kind==='boss'
  const patterns=boss&&e.minion?enemies[0]:boss?SCORE[b.boss??ARCS[Math.min(G.act,LAST-1)].kit]:e.street?(e.rule!=null?eliteMoves[e.rule]:streetMoves[e.id]):e.mode===1?tactics[e.id]:e.mode===2?[enemies[e.id][0],tactics[e.id][2],tactics[e.id][1],enemies[e.id][1]]:enemies[e.id]
  let [k,n,t=1]=patterns[e.index%patterns.length]
+ if(e.hs&&!boss&&(k==='hit'||k==='heavy'||k==='multi'||k==='curse'))n=Math.max(1,Math.round(n*e.hs))
  // 20.0 — 아그니 '삼사라': 절반 아래에서는 단일 공격이 두 번 타격이 된다.
  if(b.boss===3&&e.half&&!e.minion&&(k==='hit'||k==='heavy')){n=Math.round(n*.6);k='multi';t=2}
  if(G.asc>=(boss?19:e.rule!=null?18:17)&&e.index%4===2){k='armor';n=Math.round(10+a*2);t=9}
@@ -742,7 +748,8 @@ function bless(i){
  if(i===3){let c=rollCard(3,[],'neutral');c.up=true;G.deck.push(c,newCard(DEBT))}
  G.screen='story'
 }
-// 20.0 — 일일 도전은 한 장짜리 판이다. 날짜가 오늘의 장(8개가 차례로 돈다)과 조건(3개)을 정하고,
+// 20.0 — 일일 도전은 8지점짜리 판이다. 날짜가 오늘의 단계(8개가 차례로 돈다. 준비된 덱의 크기와 적의 세기)와 조건(3개)을 정하고,
+// 1.10부터 적은 장을 가리지 않고 섞여 나온다(싸움마다 무작위 장, 보스도 시드로 뽑은 한 명).
 // 그 장에 맞는 '준비된 덱'(카드·강화·유물·최대 체력)을 시드로 뽑아 준다. 시드가 같으므로 누구나 같은 덱으로 시작한다.
 // 한 장만 하는 판은 지치기 전에 끝나므로 적을 더 세게 둔다: 체력 ×(1.6 − 0.04×장), 힘 +2. (오토 측정: /home/claude/play/daily_sim.cjs)
 const DAILY_HARD=[1.6,2],DAILY_EASE=.04
@@ -750,7 +757,7 @@ const DAILY_KIT=a=>({cards:Math.round(2+a*3.5),ups:Math.round(1+a*2.5),relics:Ma
 function setDaily(day){
  G.daily=day;G.dailyRule=Number(day)%3;G.dailyMap=true
  const arc=G.dailyArc=Number(day)%LAST,kit=DAILY_KIT(arc)
- G.act=arc
+ G.act=arc;G.dailyBoss=Math.floor(rand()*LAST)
  for(let i=0;i<kit.trim;i++){const k=G.deck.findIndex(c=>c.id===G.hero*34);if(k>=0)G.deck.splice(k,1)}
  const got=[];for(let i=0;i<kit.cards;i++){const c=rollCard(i%4===3?3:i%2?2:1,got);got.push(c.id);G.deck.push(c)}
  for(let i=0;i<kit.ups;i++){const list=G.deck.filter(c=>!c.up&&c.id!==DEBT);if(list.length)pick(list).up=true}
