@@ -16,7 +16,7 @@ function check(){
  console.log('PASS: hero selection, maps, story, 10 combat renders, rewards, 365 cards')
 }
 function checkBattleArt(){
- const bossArt=['boss-grell','boss-agni','boss-joker','boss-grey','boss-undertaker','boss-undertaker','boss-hilde','boss-real-ciel']
+ const bossArt=['boss-grell','boss-agni','boss-joker','boss-grey','boss-undertaker','boss-undertaker-school','boss-hilde','boss-real-ciel']
  const assets=new Set()
  for(const [hero,file] of ['player-ciel','player-sebastian'].entries()){
   newRun(hero,0,1220);beginFight('fight')
