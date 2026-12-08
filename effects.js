@@ -87,10 +87,18 @@ function sound(k){
  }
 }
 const canvas=$('#fx'),pen=canvas.getContext('2d')
-let W,H,ratio,parts=[],aim=null,prevTime=0,ambient=[]
+let W,H,ratio,parts=[],aim=null,prevTime=0,dirty=true,aimDrawn=0
 function size(){
- W=innerWidth;H=innerHeight;ratio=Math.min(devicePixelRatio,2);canvas.width=W*ratio;canvas.height=H*ratio;pen.setTransform(ratio,0,0,ratio,0,0)
- ambient=Array.from({length:Math.round(Math.min(56,W/20))},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.4,t:Math.random()*7,petal:i%6===0}))
+ W=innerWidth;H=innerHeight;ratio=1;canvas.width=W*ratio;canvas.height=H*ratio;pen.setTransform(ratio,0,0,ratio,0,0)
+ ambientDom()
+}
+// 19.3 — 떠다니는 먼지와 꽃잎은 캔버스에서 빼고 CSS 애니메이션 요소로 그린다.
+// 캔버스를 매 프레임 전체 화면으로 다시 그리던 것이 렉의 주된 원인이었다. 이제 캔버스는 연출이 있을 때만 그린다.
+function ambientDom(){
+ let box=document.getElementById('ambient')
+ if(!box){box=document.createElement('div');box.id='ambient';box.setAttribute('aria-hidden','true');document.body.append(box)}
+ const n=Math.round(Math.min(lite?6:12,W/60))
+ box.innerHTML=Array.from({length:n},(_,i)=>{const petal=i%5===0,d=(petal?18:24)+Math.random()*18;return '<i class="'+(petal?'petal':'mote')+'" style="left:'+(Math.random()*100).toFixed(1)+'%;--s:'+(petal?1:(.6+Math.random()*1.6)).toFixed(2)+';--sway:'+((Math.random()-.5)*60).toFixed(0)+'px;animation-duration:'+d.toFixed(1)+'s;animation-delay:-'+(Math.random()*d).toFixed(1)+'s"></i>'}).join('')
 }
 size();addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,250));visualViewport?.addEventListener('resize',size)
 function center(el){if(!el)return [W/2,H/2];const b=el.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]}
@@ -135,19 +143,17 @@ function comet(x0,y0,x1,y1,col,ms){
  parts.push({x:x0,y:y0,x0,y0,x1,y1,age:0,dur:ms/1000,col,type:'comet',r:7})
 }
 function paint(t){
+ // 그릴 것이 없으면 매 프레임 돌지 않고 0.05초마다만 확인한다(브라우저가 쉬는 화면에서 프레임을 만들지 않도록).
+ if(!parts.length&&!aim&&!dirty){setTimeout(()=>requestAnimationFrame(paint),50);prevTime=t;return}
  requestAnimationFrame(paint)
  if(t-prevTime<15||document.hidden)return
  let dt=Math.min(.06,(t-prevTime)/1000);prevTime=t
+ // 그릴 것이 없으면 캔버스를 건드리지 않는다(마지막으로 한 번만 지운다).
+ if(!parts.length&&!aim){if(dirty){pen.clearRect(0,0,W,H);dirty=false}return}
+ dirty=true
+ // 조준선만 떠 있을 때에는 초당 12번만 다시 그린다(점선이 흐르는 정도면 충분하고, 전체 화면 캔버스를 매 프레임 올리지 않는다).
+ if(!parts.length&&aim){if(t-aimDrawn<80)return;aimDrawn=t}
  pen.clearRect(0,0,W,H)
- if(prefs.fx)for(let o of ambient){
-  o.t+=dt;o.y+=(o.petal?20:-7)*dt;o.x+=Math.sin(o.t)*8*dt-(o.petal?7:0)*dt
-  if(o.y< -10)o.y=H+5;if(o.y>H+12)o.y=-5;if(o.x< -12)o.x=W+5
-  pen.save();pen.translate(o.x,o.y);pen.rotate(o.t);pen.globalAlpha=.34+.24*Math.sin(o.t*2)
-  pen.fillStyle=o.petal?'#b01b3c':'#cfd9ff';pen.beginPath()
-  if(o.petal){pen.scale(.4+.6*Math.sin(o.t),1);pen.moveTo(-7,0);pen.bezierCurveTo(-3,-6,4,-4,8,0);pen.quadraticCurveTo(0,7,-7,0)}
-  else pen.arc(0,0,o.r,0,7)
-  pen.fill();pen.restore()
- }
  const born=[]
  parts=parts.filter(p=>(p.age+=dt)<p.dur)
  for(let o of parts){
