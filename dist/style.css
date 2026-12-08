@@ -1522,3 +1522,20 @@ body.reduce .card.curse{animation:none}
 @media(orientation:landscape) and (max-height:520px){
  .room .eventbox .eventart{width:min(30%,calc(100dvh - 130px));margin:18px 6px 18px 24px}
 }
+
+/* 1.1 — 렉 수정
+   · 원인: backdrop-filter(배경 흐림)를 쓰는 판이 한 화면에 하나라도 있으면, 숨 쉬는 캐릭터·떠다니는 예고·지도 지점의 맥박·타이틀의 꽃잎 같은
+     끝없이 도는 애니메이션과 전투 연출 때문에 매 프레임 그 판 뒤를 다시 흐리게 계산했다(측정: 흐림을 끄면 화면에 따라 CPU 1/3, 애니메이션을 끄면 1/10).
+   · 수정: 배경 흐림을 모두 끄고 판의 바탕을 '살짝 비치는 남색 유리'로 바꾼다. 지도 지점의 맥박은 box-shadow 대신 opacity로 돈다.
+   · 새 칸에 backdrop-filter를 쓰지 않는다. */
+*,*:before,*:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root{
+ --v-tint:linear-gradient(158deg,#4a5aa8b3 0%,#2c3a82ad 30%,#1a2460b8 62%,#0d1338c9 100%);
+ --v-tint-strong:linear-gradient(158deg,#3f4e9cc7 0%,#263276c4 28%,#141c50d1 66%,#0a0f30de 100%);
+ --glass-bg:var(--v-tint)}
+.hud{background:linear-gradient(180deg,#ffffff17,#ffffff05 60%),linear-gradient(180deg,#141c4ad9,#0a1030cf)!important}
+#overlay.open{background:#03050cb8!important}
+.node.active{animation:none!important;box-shadow:0 0 16px #efb56e70}
+.node.active:before{content:'';position:absolute;inset:-4px;border-radius:inherit;box-shadow:0 0 26px 4px #ffc570b0;opacity:0;pointer-events:none;will-change:opacity;animation:nodeglow 2.3s ease-in-out infinite}
+@keyframes nodeglow{50%{opacity:1}}
+body.reduce .node.active:before{animation:none}
