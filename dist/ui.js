@@ -65,6 +65,8 @@ function enemyArt(e){
  const battle=G.b
  if(e.minion&&e.name==='그림자 하수인')return 'summon-shadow'
  if(battle.boss!=null&&!e.minion)return BOSS_BATTLE_ART[battle.boss]
+ const base=e.name.replace(/의 분신$/,'')
+ if(CAST_ART[base])return CAST_ART[base]
  if(battle.kind==='elite'&&e.idx===0&&!e.minion){
   if(battle.duel&&e.name===bosses[7][0])return BOSS_BATTLE_ART[7]
   if(battle.duel&&e.name===bosses[3][0])return BOSS_BATTLE_ART[3]
@@ -99,7 +101,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}장</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 17.7</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 18.0</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){

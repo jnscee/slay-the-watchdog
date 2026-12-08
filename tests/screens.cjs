@@ -37,6 +37,7 @@ function checkBattleArt(){
    beginFight(kind);assert.equal(G.b.pattern,pattern)
    for(const e of G.b.foes){
     if(kind==='boss')expectArt(e,bossArt[chapter])
+    else if(CAST_ART[e.name])expectArt(e,CAST_ART[e.name])
     else if(kind==='elite'&&e.idx===0)expectArt(e,numbered('elite',chapter*3+pattern%3))
     else expectArt(e,numbered('foe',e.id))
    }
@@ -50,8 +51,9 @@ function checkBattleArt(){
  }
  G.act=2;beginFight('fight')
  const parent=G.b.foes[0]
- spawn(parent,parent.name+'의 분신',5);expectArt(G.b.foes.at(-1),numbered('foe',parent.id))
+ spawn(parent,parent.name+'의 분신',5);expectArt(G.b.foes.at(-1),CAST_ART[parent.name]||numbered('foe',parent.id))
  spawn(parent,'그림자 하수인',5);expectArt(G.b.foes.at(-1),'summon-shadow')
+ for(const file of Object.values(CAST_ART))assets.add(file)
  for(const file of assets)assert(hasArt(file),'Missing battle sprite: '+file+'.webp')
  console.log('PASS: combat art for 8 chapters, 80 ordinary enemies, 24 elites, event duels, summons and both heroes')
 }
