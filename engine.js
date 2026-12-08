@@ -30,13 +30,16 @@ const lvl=a=>Math.min(7,a*.75)
 function makeMap(){
  G.boss=ARCS[Math.min(G.act,LAST-1)].kit
  G.floor=-1;G.path=[];G.loc=null;G.map=[]
- const routes=[['fight','fight','fight'],['event','fight','shop','fight'],['fight','fight','fight'],['elite','shop','rest','elite'],['treasure','treasure','treasure'],['fight','fight','elite','fight'],['shop','elite','event'],['elite','fight','rest','event'],['rest','rest'],['boss']]
- {
-  routes.splice(2,0,['unknown','fight','event'],['fight','shop','unknown'])
-  routes.splice(7,0,['elite','unknown','rest'],['fight','event','fight'],['shop','elite','unknown','fight'])
-  // 9.0(14.3) — 장마다 다른 성격: 1장은 사건, 2장은 상점, 3장은 강적과 휴식이 조금 더 자주 나온다.
+ // 20.0 — 한 장은 8지점(7 + 보스)이다. 두 장을 이으면 슬레이 더 스파이어의 한 막과 비슷한 흐름이 된다:
+ // 홀수 장(앞 절반)은 전투로 시작해 5번째 지점부터 강적이 나오고, 짝수 장(뒤 절반)은 보물로 시작해 강적이 더 자주 나온다. 보스 앞은 언제나 휴식이다.
+ const second=G.act%2===1
+ const routes=G.dailyMap?[['fight','fight','fight'],['fight','unknown','event'],['treasure','treasure'],['elite','shop','fight'],['unknown','elite','event'],['shop','elite','rest'],['rest','rest'],['boss']]
+ :second?[['treasure','treasure','treasure'],['fight','unknown','fight','event'],['elite','shop','fight','unknown'],['fight','event','elite'],['shop','elite','unknown','rest'],['elite','fight','event'],['rest','rest'],['boss']]
+ :[['fight','fight','fight'],['fight','unknown','fight','event'],['unknown','fight','shop'],['fight','event','unknown','fight'],['elite','shop','rest','fight'],['elite','fight','unknown'],['rest','rest'],['boss']]
+ if(!G.dailyMap){
+  // 9.0(14.3) — 장마다 다른 성격: 사건, 상점, 강적과 휴식이 조금 더 자주 나온다.
   const theme=[['unknown','event','event','rest','fight'],['unknown','shop','event','rest','elite','fight'],['unknown','elite','rest','elite','fight']][G.act%3]
-  for(let i of [3,5,8,9,10,11,12])if(rand()<.6)routes[i][0]=pick(theme)
+  for(let i of [2,3,5])if(rand()<.6)routes[i][0]=pick(theme)
  }
  routes.forEach((r,y)=>{
    const row=shuffle(r).map((type,x)=>({type,x,y,p:(x+.5)/r.length+(rand()-.5)*.06,next:[]}))
@@ -46,9 +49,9 @@ function makeMap(){
     const near=(a,list)=>list.slice().sort((b,c)=>Math.abs(a.p-b.p)-Math.abs(a.p-c.p))[0]
     for(const a of prev){link(a,near(a,row));for(const b of row)if(Math.abs(a.p-b.p)<.32&&rand()<.62)link(a,b)}
     for(const b of row)link(near(b,prev),b)
-   if([4,10].includes(y)){
+   if(y===4&&!G.dailyMap){
     const x=Math.floor(rand()*(row.length-1)),risk=row[x],calm=row[x+1]
-    risk.type=y===4?'fight':'elite';risk.sign='red'
+    risk.type=second?'elite':'fight';risk.sign='red'
     calm.type=pick(['shop','event','rest']);calm.sign='blue'
     for(const from of prev)if(from.next.includes(x)||from.next.includes(x+1)){link(from,risk);link(from,calm)}
    }
@@ -58,7 +61,7 @@ function makeMap(){
    // 9.0(14.3) — 지도 다듬기: 앞 4줄에는 강적이 없고, 이어진 두 지점이 같은 휴식·상점·강적이 되지 않게 바꾼다(보스 앞 휴식 줄과 갈림길은 제외).
  {
   const last=G.map.length-2
-  G.map.slice(0,4).flat().forEach(n=>{if(n.type==='elite'&&!n.sign)n.type='fight'})
+  G.map.slice(0,G.dailyMap?3:second?1:4).flat().forEach(n=>{if(n.type==='elite'&&!n.sign)n.type='fight'})
   for(let y=1;y<G.map.length-1;y++)if(y!==last)for(const n of G.map[y]){
    if(n.sign||!['rest','shop','elite'].includes(n.type))continue
    if(G.map[y-1].some(p=>p.next.includes(n.x)&&p.type===n.type))n.type=n.type==='elite'?'fight':pick(['fight','event','unknown'])
@@ -67,7 +70,7 @@ function makeMap(){
  // 9.0(14) — 장마다 강적 하나가 '불꽃'으로 표시된다. 체력 25%·힘 +1, 이기면 유물 1개와 금화 40을 더 준다.
  {const list=G.map.flat().filter(n=>n.type==='elite'&&!n.sign);if(list.length)pick(list).blaze=true;if(G.allBlaze)list.forEach(n=>n.blaze=true)}
  // 13.0(14.1) — 승천 1: 장마다 일반 전투 하나가 강적으로 바뀐다.
- if(G.asc>=1){const list=G.map.slice(5,12).flat().filter(n=>n.type==='fight'&&!n.sign);if(list.length)pick(list).type='elite'}
+ if(G.asc>=1){const list=G.map.slice(2,6).flat().filter(n=>n.type==='fight'&&!n.sign);if(list.length)pick(list).type='elite'}
 }
 function accessible(n){return n.y===G.floor+1&&(n.y===0||G.map[G.floor][G.path[G.floor]].next.includes(n.x))}
 function rollCard(rar=0,exclude=[],source="core"){
@@ -212,13 +215,13 @@ function beginFight(kind){
  const rank=a*3+pattern%3,erank=arc*3+pattern%3
  // 18.5 — 1장 보스전은 그렐과 마담 레드가 함께 나온다(둘을 모두 쓰러뜨려야 끝난다). 마담 레드는 '가면 쓴 귀부인' 자리의 행동을 쓴다.
  const duo=boss&&arc===0&&DUO_BOSS
- let units=boss?(duo?[[4,3,5,5][a],6]:[[4,3,5,5][a]]):elite?(rank===1?[arc*10+9,arc*10+2]:[sentinels[erank][1]]):lineups[pattern].map(i=>10*arc+i)
+ let units=boss?(duo?[[4,3,5,5][a],6]:[[4,3,5,5][a]]):elite?(rank===1||ELITE_PAIR[sentinels[erank][0]]?[arc*10+9,arc*10+2]:[sentinels[erank][1]]):lineups[pattern].map(i=>10*arc+i)
  const B=G.b={kind,pattern,turn:0,hand:[],draw:shuffle(G.deck.map(c=>({...c}))),discard:[],exile:[],block:0,energy:0,played:0,skill:0,clue:0,pow:{},strength:(has(5)?1:0)+(has(21)?2:0)+(G.diff<0?1:0),weak:0,vul:0,counter:0,keep:0,next:0,foes:[],feedback:[],last:'',history:[]}
  units.forEach((id,i)=>{
-  const lead=boss&&!i,side=boss&&i>0
-  const hp=Math.round((lead?ARCS[arc].hp*(duo?DUO_HP[0]:1):side?ARCS[arc].hp*DUO_HP[1]:elite&&!i?sentinels[erank][2]:district[id][1]*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20))
+  const lead=boss&&!i,side=boss&&i>0,twin=elite?ELITE_PAIR[sentinels[erank][0]]:null
+  const hp=Math.round((lead?ARCS[arc].hp*(duo?DUO_HP[0]:1):side?ARCS[arc].hp*DUO_HP[1]:twin?sentinels[erank][2]*.6:elite&&!i?sentinels[erank][2]:district[id][1]*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20)*(G.dailyMap?DAILY_HARD[0]-DAILY_EASE*arc:1))
   const mode=boss?0:(a+Math.floor(pattern/3)+i)%3
-  B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],name:lead?ACTS[arc][2]:side?'마담 레드':elite&&!i?sentinels[erank][0]:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
+  B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],name:lead?ACTS[arc][2]:side?'마담 레드':elite&&!i?sentinels[erank][0]:twin&&i===1?twin:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
  })
  // 짝으로 나온 마담 레드는 힘 보정 없이 시작한다(둘이 함께 때리는 만큼 한 명의 피해를 낮춘다).
  for(const e of B.foes)if(e.partner)e.strength=0
@@ -229,7 +232,7 @@ function beginFight(kind){
  B.strength+=(G.drill||0)+(G.glass?2:0)
  for(let e of B.foes){
   e.max=e.hp=Math.ceil(e.hp*(1+(G.asc||0)*.008))
-  e.strength+=Number(G.dailyRule===0)+(has(BR+3)?1:0)+Math.floor((G.asc||0)/8)
+  e.strength+=(G.dailyMap?DAILY_HARD[1]:0)+Number(G.dailyRule===0)+(has(BR+3)?1:0)+Math.floor((G.asc||0)/8)
   if(G.asc>=20&&boss)e.strength+=2
  }
  B.boss=boss?(G.boss??ARCS[arc].kit):null
@@ -259,8 +262,10 @@ function draw(n){
 function intent(e){
  if(e.stun)return {k:'stun',n:0,t:0,total:0}
  const a=lvl(Math.min(G.act,LAST-1)),b=G.b,boss=b.kind==='boss'
- const patterns=boss?SCORE[b.boss??ARCS[Math.min(G.act,LAST-1)].kit]:e.street?(e.rule!=null?eliteMoves[e.rule]:streetMoves[e.id]):e.mode===1?tactics[e.id]:e.mode===2?[enemies[e.id][0],tactics[e.id][2],tactics[e.id][1],enemies[e.id][1]]:enemies[e.id]
+ const patterns=boss&&e.minion?enemies[0]:boss?SCORE[b.boss??ARCS[Math.min(G.act,LAST-1)].kit]:e.street?(e.rule!=null?eliteMoves[e.rule]:streetMoves[e.id]):e.mode===1?tactics[e.id]:e.mode===2?[enemies[e.id][0],tactics[e.id][2],tactics[e.id][1],enemies[e.id][1]]:enemies[e.id]
  let [k,n,t=1]=patterns[e.index%patterns.length]
+ // 20.0 — 아그니 '삼사라': 절반 아래에서는 단일 공격이 두 번 타격이 된다.
+ if(b.boss===3&&e.half&&!e.minion&&(k==='hit'||k==='heavy')){n=Math.round(n*.6);k='multi';t=2}
  if(G.asc>=(boss?19:e.rule!=null?18:17)&&e.index%4===2){k='armor';n=Math.round(10+a*2);t=9}
  const special=challenge(e)
  if(special){
@@ -270,7 +275,7 @@ function intent(e){
  }
  if(e.habit==='hunt'&&e.hp<=e.max/2||e.habit==='tune'&&alive().length>1)n+=2
  if(k==='buff'||k==='guard'||k==='weak')return {k,n:k==='guard'?Math.round(n+a*3):n,t,total:0}
- let dmg=(b.boss===5&&b.turn%3===0&&!e.vul?7:0)+n-(b.foes.length>1?1:0)+Math.round(k==='multi'?a:a*2)+(b.kind==='elite'?2:0)+e.strength+(G.diff<0?0:(boss?2:1))
+ let dmg=(b.boss===5&&!e.minion&&b.turn%3===0&&!e.vul?7:0)+(b.boss===0&&b.attacks>=3?5:0)+n-(b.foes.length>1?1:0)+Math.round(k==='multi'?a:a*2)+(b.kind==='elite'?2:0)+e.strength+(G.diff<0?0:(boss?2:1))
  dmg=Math.max(1,Math.floor(dmg*(e.weak?.75:1)*(b.vul?1.5:1)))
  return {k,n:dmg,t,total:dmg*(k==='multi'?t:1)}
 }
@@ -439,6 +444,8 @@ function useCard(i,j,picks=[]){
 function endTurn(){
  if(G.screen!=='combat')return
  const b=G.b;b.feedback=[]
+ // 20.0 — 기숙학교의 언더테이커 '벌점'
+ if(b.boss===8&&b.played>=5){b.discard.push(newCard(THREAD));fx(0,'벌점','status')}
  // 8.0(14) — 파훼. 특수 행동 턴에 대응 조건을 두 번 채우면 그 턴 기절과 취약 2.
  for(const e of alive()){const t=challenge(e);if(t?.met){e.broke=(e.broke||0)+1;if(e.broke>=breakNeed()){e.broke=0;e.stun=Math.max(e.stun,1);e.vul+=2;fx(e.idx,'파훼!','combo');b.staggered=(b.staggered||0)+1;G.stats.breaks=(G.stats.breaks||0)+1;const extra=breakBonus(e);note(e.name+' 파훼 · 기절, 취약 2'+(extra?' · '+extra:''))}}}
  const intents=b.foes.map(intent)
@@ -466,6 +473,7 @@ function endTurn(){
      let lost=n-h
      if(lost&&has(12)&&!b.shieldUsed){lost=Math.max(0,lost-3);b.shieldUsed=true}
      if(lost)loseHp(lost);else fx(-1,'방어','block')
+     b.cut=!!lost
      note(e.name+' · 피해 '+lost)
      if(lost&&e.habit==='coin'&&e.loot==null){e.loot=Math.min(8,G.money);G.money-=e.loot}
      if(lost&&e.habit==='drain')e.hp=Math.min(e.max,e.hp+3)
@@ -473,11 +481,14 @@ function endTurn(){
      if(b.counter&&G.hp&&!(e.rule===7&&b.turn%3===0))hurt(e,b.counter,true)
     }
     if(k==='curse'&&e.hp)debuffPlayer('vul',t)
+    // 20.0 — 캄파니아호의 언더테이커 '시네마틱 레코드'
+    if(b.boss===1&&k==='heavy'&&b.cut&&b.draw.length){b.exile.push(b.draw.pop());fx(-1,'기록 절단','status')}
     if(k==='armor'&&e.hp)e.block+=t
    }
    if(k==='heavy'&&e.habit==='charge')e.strength+=2
    if(e.habit==='chime'&&b.turn%3===0||e.habit==='sew'&&b.turn===2)b.discard.push(newCard(THREAD))
    if(k!=='stun')e.index++
+   bossExtra(e,k)
    if(e.hp&&e.trait==='pollute'&&k!=='stun'&&(k==='hit'||k==='multi'||k==='heavy'||k==='curse'||k==='armor')){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(THREAD));fx(e.idx,'오염','status')}
    if(e.hp&&e.trait==='summon'&&b.turn%3===0&&alive().length<4)spawn(e,'그림자 하수인',Math.round(6+G.act*3))
    for(let key of ['mark','vul','weak'])e[key]=Math.max(0,e[key]-1)
@@ -507,6 +518,8 @@ function checkEnd(){
  if(elite)G.stats.elites++
  if(G.parcel>0){heal(8);G.parcel--}
  if(b.duel)grantRelic(rollRelic())
+ // 20.0 — 일일 도전은 그 장의 보스를 쓰러뜨리면 바로 끝난다.
+ if(boss&&G.dailyMap){G.act=LAST;G.screen='victory';return true}
  if(boss&&G.act===LAST-1){G.screen='story';G.act++;G.line=0;return true}
  let cash=(boss?85:elite?42:16)+Math.floor(rand()*10)+(has(6)?15:0)
  if(G.sign==='red')cash+=45
@@ -653,7 +666,7 @@ function react(data){
  case 2:if(data.type==='스킬'&&b.skill===2)e.strength++;break
  case 3:if(b.tally%10===0){b.energy=0;e.strength++;fx(0,'과부하')};break
  case 4:if(data.type==='공격'&&!b.attacks&&!e.weak)e.block+=9;break
- case 6:if(b.played>=4)loseHp(2);break
+ case 6:if(b.played>=gasFrom())loseHp(2);break
  case 9:if(e.phase&&b.played===4)e.strength+=2;break
  }
  b.lastType=data.type
@@ -725,10 +738,24 @@ function bless(i){
  if(i===3){let c=rollCard(3,[],'neutral');c.up=true;G.deck.push(c,newCard(DEBT))}
  G.screen='story'
 }
+// 20.0 — 일일 도전은 한 장짜리 판이다. 날짜가 오늘의 장(8개가 차례로 돈다)과 조건(3개)을 정하고,
+// 그 장에 맞는 '준비된 덱'(카드·강화·유물·최대 체력)을 시드로 뽑아 준다. 시드가 같으므로 누구나 같은 덱으로 시작한다.
+// 한 장만 하는 판은 지치기 전에 끝나므로 적을 더 세게 둔다: 체력 ×(1.6 − 0.04×장), 힘 +2. (오토 측정: /home/claude/play/daily_sim.cjs)
+const DAILY_HARD=[1.6,2],DAILY_EASE=.04
+const DAILY_KIT=a=>({cards:Math.round(2+a*3.5),ups:Math.round(1+a*2.5),relics:Math.round(1+a*1.3),hp:a*6,trim:Math.min(3,a>>1)})
 function setDaily(day){
- G.daily=day;G.dailyRule=Number(day)%3
+ G.daily=day;G.dailyRule=Number(day)%3;G.dailyMap=true
+ const arc=G.dailyArc=Number(day)%LAST,kit=DAILY_KIT(arc)
+ G.act=arc
+ for(let i=0;i<kit.trim;i++){const k=G.deck.findIndex(c=>c.id===G.hero*34);if(k>=0)G.deck.splice(k,1)}
+ const got=[];for(let i=0;i<kit.cards;i++){const c=rollCard(i%4===3?3:i%2?2:1,got);got.push(c.id);G.deck.push(c)}
+ for(let i=0;i<kit.ups;i++){const list=G.deck.filter(c=>!c.up&&c.id!==DEBT);if(list.length)pick(list).up=true}
+ for(let i=0;i<kit.relics;i++)grantRelic(rollRelic([BR+2,BR+5]))
+ if(arc>=4)grantRelic(SNAKE)
+ G.max+=kit.hp;G.hp=G.max
  if(G.dailyRule===1)G.money=180
  if(G.dailyRule===2)G.deck.push(newCard(neutral+3,true),newCard(neutral+4,true),newCard(DEBT))
+ makeMap()
 }
 
 // 7.0 — the second discipline resolves the pair, even across a turn boundary.
@@ -838,7 +865,7 @@ const phaseMoves=[
  ['금서','뽑을 더미에 얽힌 실 1장을 섞고 방어도 10.'],
  ['계약의 여백','힘 +1, 방어도 8.']]
 function phaseTwo(e){
- const b=G.b;if(!e||e.hp<=0||e.half||e.hp>e.max/2||!(b.kind==='boss'||b.kind==='elite'&&e.idx===0))return
+ const b=G.b;if(!e||e.minion||e.hp<=0||e.half||e.hp>e.max/2||!(b.kind==='boss'||b.kind==='elite'&&e.idx===0))return
  e.half=true
  const i=b.kind==='boss'?b.boss:null,[name]=i!=null?phaseMoves[i]:['2단계']
  if(i==null||i===9){e.strength+=1;e.block+=8}
@@ -861,10 +888,22 @@ function spawn(src,name,hp){
 }
 function warded(e,k){if(!['weak','vul','stun'].includes(k)||!(e.ward>0))return false;e.ward--;fx(e.idx,'가호','block');return true}
 function debuffPlayer(k,n){const b=G.b;if(b.ward>0){b.ward--;fx(-1,'가호','block');return}b[k]+=n;fx(-1,(k==='weak'?'약화 ':'취약 ')+n,'status')}
+// 20.0 — 보스의 고유 기믹 가운데 적 차례에 일어나는 것들.
+const gasFrom=()=>(G.b.turn||1)>3?3:4
+function bossExtra(e,k){
+ const b=G.b;if(b.kind!=='boss'||e.minion||e.partner||!e.hp||!G.hp)return
+ if(b.boss===5&&b.turn%3===0&&alive().length<3){spawn(e,'곡예 단원',Math.round(12+G.act*3));const m=b.foes.at(-1);m.strength=0;m.street=true;m.id=0}
+ if(b.boss===9&&b.turn%3===0){loseHp(4);e.hp=Math.min(e.max,e.hp+8);fx(e.idx,'수혈','status');note(e.name+' 수혈 · 체력 −4')}
+ if(b.boss===7){
+  const red=b.foes.find(x=>x.partner)
+  if(red&&!red.hp&&!e.rage){e.rage=true;e.strength+=3;fx(e.idx,'공모 · 힘 +3','status')}
+  if(red&&red.hp&&e.hp<=e.max/2&&!e.mended){e.mended=true;e.hp=Math.min(e.max,e.hp+15);fx(e.idx,'+15','heal')}
+ }
+}
 function trialId(e){return G.b.boss??(e.rule==null?-1:e.rule+10)}
 function challenge(e){
  const b=G.b,i=trialId(e)
- if(i<0||e.stun||b.turn<2||(b.turn-2)%(G.asc>=14?3:4))return null
+ if(i<0||e.minion||e.stun||b.turn<2||(b.turn-2)%(G.asc>=14?3:4))return null
  const met=[b.alternate,b.attacks>=2,!b.skill&&b.played>=2,b.energy>=1&&b.played>=2,e.weak||e.vul,b.block>=10,b.played===1||b.played===2,b.block>=12,!b.hand.some(c=>c.seized),b.fulfilled||b.linkUsed,b.riposte,alive().length===1||alive().every(t=>t.mark),b.firstType==='스킬',b.hand.length<=2,b.played===3,!b.energy,b.block>=8,b.attacks===1,b.alternate][i]
  const [name,goal,k]=trials[i]
  return {name,goal,k,met:!!met}

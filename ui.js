@@ -47,7 +47,8 @@ const pathHelp=[
  ['비용이 0인 은수저를 만들어 추격을 앞당깁니다. 손패가 가득 차면 생성되지 않습니다.','직전 턴에 체력을 잃지 않으면 추가 효과를 얻습니다. 첫 턴부터 유효합니다.','마성을 최대 6까지 모은 뒤 공격과 방어 양쪽에 활용합니다.','적의 체력을 포식 기준까지 낮추면 처치와 함께 최대 체력이 1 증가합니다.','방어도를 쌓아 반격으로 바꾸거나, 반격 수치를 직접 공격에 사용합니다.','카드 비용으로 에너지를 남김없이 썼을 때 추가 피해를 줍니다.','세 번째 턴 안에 시엘의 명령을 완수하면 전투가 끝날 때까지 이행 카드가 강화됩니다.']]
 let dailyDay=0
 function today(){return Number(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replace(/\D/g,''))}
-function score(){return G.steps*20+G.stats.elites*50+G.stats.kills*5+(G.screen==='victory'?500:0)+0}
+// 20.0 — 일일 도전은 이겼을 때 남은 체력도 점수가 된다(체력 1당 5점).
+function score(){return G.steps*20+G.stats.elites*50+G.stats.kills*5+(G.screen==='victory'?500+(G.daily?G.hp*5:0):0)+0}
 function blessingPage(){
  return `<section class="room single"><div class="eventbox"><div class="eventart art castpic" style="--x:100%;--y:100%"></div><article>${header('여왕의 친서','ROYAL WARRANT')}<p>${G.daily?'오늘의 조건 · '+dailyRules[G.dailyRule]:'런던으로 출발하기 전, 하나를 선택하십시오.'}</p>${blessings.map(([t,d],i)=>btn('bless',t+'<small>'+d+'</small>','option','data-i="'+i+'"')).join('')}</article></div></section>`
 }
@@ -82,7 +83,7 @@ function battleArtUrl(art){
 const ELITE_BATTLE_ART=new Map(sentinels.map(([name],i)=>[name,rosterArt('elite',i)]))
 function enemyArt(e){
  const battle=G.b
- if(e.minion&&e.name==='그림자 하수인')return 'summon-shadow'
+ if(e.minion&&(e.name==='그림자 하수인'||e.name==='곡예 단원'))return 'summon-shadow'
  if(e.partner&&CAST_ART[e.name])return CAST_ART[e.name]
  if(battle.boss!=null&&!e.minion)return BOSS_BATTLE_ART[battle.boss]
  const base=e.name.replace(/의 분신$/,'')
@@ -115,6 +116,7 @@ function briefDialog(){
   +'<div class="bi-prize"><em>'+ic('gift')+'보상</em>'+prize.map(([i,v])=>'<span>'+ic(i)+v+'</span>').join('')+'</div></section>'
  if(G.hero===0&&b.turn===1&&!b.played)h+='<section class="bi-card"><h3>명령 바꾸기</h3><p class="bi-note">첫 카드를 내기 전까지 명령을 바꿀 수 있습니다.</p><div class="bi-orders">'+orders.map((o,j)=>j===6&&!G.deck.some(c=>c.up)?'':btn('order',voice[j]+'<small>'+o+'</small>',j===b.order?'option primary':'option','data-i="'+j+'"')).join('')+'</div></section>'
  if(r)h+='<section class="bi-card"><h3>'+ic('alert')+'적의 규칙 · '+r[0]+'</h3><p>'+r[1]+'</p></section>'
+ if(b.boss!=null&&BOSS_EXTRA[b.boss])h+='<section class="bi-card"><h3>'+ic('flame')+'고유 기믹 · '+BOSS_EXTRA[b.boss][0]+'</h3><p>'+BOSS_EXTRA[b.boss][1]+'</p></section>'
  if(t>=0)h+='<section class="bi-card"><h3>'+ic('skull')+'특수 행동 · '+trials[t][0]+'</h3>'
   +row('clock','주기','2턴부터 '+(G.asc>=14?3:4)+'턴마다 사용합니다. 턴 종료 직전에 예고를 확인하십시오.')
   +row('st_block','막는 법',trials[t][1]+' 조건을 맞추면 단일 약공격으로 바뀝니다.')
@@ -156,7 +158,7 @@ function setsDialog(){
 }
 function brief(){
  const b=G.b,rule=ruleOf(b.foes[0])
- let stat=[trialText(b.foes[0]),b.lead!=null?'연계 대기 · '+paths[G.hero][b.lead]:'',b.shade?'마성 '+b.shade:'',b.delay?'예약 피해 '+b.delay:'',b.reserve?'예약 방어 '+b.reserve:'',b.boss===3?'태엽 '+b.tally%10+'/10':'',b.boss===0?b.lastType:'',(b.reso||[]).some(Boolean)?'공명 '+b.reso.map((t,j)=>t?paths[G.hero][j]+(t>1?'Ⅱ':''):'').filter(Boolean).join('·'):'',b.foes[0].broke?'파훼 '+b.foes[0].broke+'/'+breakNeed():''].filter(Boolean).join(' · ')
+ let stat=[trialText(b.foes[0]),b.lead!=null?'연계 대기 · '+paths[G.hero][b.lead]:'',b.shade?'마성 '+b.shade:'',b.delay?'예약 피해 '+b.delay:'',b.reserve?'예약 방어 '+b.reserve:'',b.boss===3?'태엽 '+b.tally%10+'/10':'',b.boss===6?'가스 '+gasFrom()+'장째부터':'',b.boss===8?'벌점 '+Math.min(5,b.played)+'/5':'',b.boss===9&&b.turn%3===0?'이번 턴 수혈':'',b.boss===0&&b.attacks>=3?'빈틈 +5':'',b.boss===0?b.lastType:'',(b.reso||[]).some(Boolean)?'공명 '+b.reso.map((t,j)=>t?paths[G.hero][j]+(t>1?'Ⅱ':''):'').filter(Boolean).join('·'):'',b.foes[0].broke?'파훼 '+b.foes[0].broke+'/'+breakNeed():''].filter(Boolean).join(' · ')
  // 17.5 — 명령은 시엘의 얼굴이 붙은 말풍선으로 따로 보인다: 누가 내린 명령인지, 무엇을 해야 하는지, 진행, 보상. 적의 규칙과 전투 상태는 그 아래 줄이다.
  const goal=ORDER_CHIP[b.order]||'명령',state=b.fulfilled?'달성':b.turn>3?'기한 만료':b.order>=3&&b.order!==5?'진행 중':(b.count||0)+' / 3'
  const prize=b.order===7?'다음 턴 에너지 +1, 카드 1장 더 뽑기':G.hero?'카드 1장 뽑기':'통찰 +2, 방어도 +7, 에너지 +1'
@@ -174,7 +176,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}장</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 19.3.1</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 20.0</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
@@ -234,7 +236,7 @@ function tickAuto(){
 function hud(){
  const h=HERO[G.hero],b=G.b
  return `<div class="hud"><div class="vitals"><strong>${h.short}</strong><span class="life">${ic('heart')}${G.hp}<small> / ${G.max}</small></span><span class="money">${ic('coin')}${G.money}</span></div>
- <div class="location"><span>${ROMAN[Math.min(G.act,LAST-1)]}장</span> ${actTitle(Math.min(G.act,LAST-1))} <small>${G.floor+1} / ${G.map.length}</small><i class="actbar"><b style="width:${Math.max(0,(G.floor+1)/G.map.length*100)}%"></b></i></div>
+ <div class="location"><span>${ROMAN[arcNow()]}장</span> ${actTitle(arcNow())} <small>${G.floor+1} / ${G.map.length}</small><i class="actbar"><b style="width:${Math.max(0,(G.floor+1)/G.map.length*100)}%"></b></i></div>
  <div class="hudtools">${G.screen==="blessing"?"":autoButton()}${btn('bag',ic('flask')+G.potions.length,'hudbtn','aria-label="소지품"')}${btn('deck',ic('deck')+G.deck.length,'hudbtn','aria-label="보유 덱"')}${G.screen!=='map'?round('maplook','map','지도 보기'):''}${G.screen!=='combat'?round('help','question','게임 방법'):''}${round('settings','gear','설정')}</div></div>
  <div class="relicbar">${G.relics.map((r,i)=>btn('relic',relicIcon(r),'relicmini',`data-i="${r}" title="${relics[r][0]}" aria-label="${relics[r][0]}"`)).join('')}</div>`
 }
@@ -312,7 +314,7 @@ const breakText='특수 행동 턴에 조건을 두 번(승천 12부터 세 번)
 function forecast(){
  const b=G.b;let block=b.block,loss=0
  for(const e of alive()){const t=intent(e);if(!t.total)continue;for(let k=0;k<(t.k==='multi'?t.t:1);k++){const h=Math.min(block,t.n);block-=h;let lost=t.n-h;loss+=lost}}
- const debt=b.hand.filter(c=>c.id===DEBT).length*2
+ const debt=b.hand.filter(c=>c.id===DEBT).length*2+(b.boss===9&&b.turn%3===0&&alive().some(e=>!e.minion)?4:0)
  const contract=has(BR+9)?b.hand.filter(c=>!c.held&&c.id!==THREAD&&c.id!==DEBT).length:0
  return {loss:loss+debt+contract,attack:alive().some(e=>intent(e).total)}
 }
@@ -514,7 +516,7 @@ function termPop(el){
 // 누구나 아는 말(피해·체력·에너지 등)은 밑줄을 긋지 않고 용어집에만 둔다.
 const TERM_PLAIN=new Set(['피해','체력','에너지','시드','업적','가안'])
 const markRe=new RegExp('('+termKeys.filter(k=>!TERM_PLAIN.has(k)&&k!=='힘').join('|')+'|(?<![가-힣])힘(?![가-힣])|(?<![가-힣])힘(?=[을이은도과의][^가-힣]))','g')
-const MARK_SKIP='.kw,.rc-chips,.cg-mode,.set-row b,.hp-st b,.dy-hero,.lg-stat em,.pf-tile,.pf-style,.actsub,.ordbubble .ow,.ordbubble .oq,.titletile,.tabs,h1,h2,h3,dt,.glossary,.termpop,.titlemark,.hud .location,script,style,textarea,input,.learn b,.coach b,.heading'
+const MARK_SKIP='.kw,.foesay,.dy-flow,.rc-chips,.cg-mode,.set-row b,.hp-st b,.dy-hero,.lg-stat em,.pf-tile,.pf-style,.actsub,.ordbubble .ow,.ordbubble .oq,.titletile,.tabs,h1,h2,h3,dt,.glossary,.termpop,.titlemark,.hud .location,script,style,textarea,input,.learn b,.coach b,.heading'
 function markTerms(root){
  if(!root||typeof document.createTreeWalker!=='function')return
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[]
@@ -664,7 +666,7 @@ function checkAchv(){
  if((G.stats.breaks||0)>=5)unlock('break5')
  if(G.legacy?.keep?.length)unlock('legacy')
  if(end&&G.daily)unlock('daily')
- if(win&&!G.assisted&&!seeded){unlock('firstWin');unlock(G.hero?'winSeb':'winCiel');if(G.asc>=5)unlock('asc5');if(G.asc>=10)unlock('asc10');if(G.asc>=20)unlock('asc20');if(G.deck.length<=12)unlock('thin');if(G.deck.some(c=>c.id===DEBT))unlock('debtWin')}
+ if(win&&!G.assisted&&!seeded&&!G.daily){unlock('firstWin');unlock(G.hero?'winSeb':'winCiel');if(G.asc>=5)unlock('asc5');if(G.asc>=10)unlock('asc10');if(G.asc>=20)unlock('asc20');if(G.deck.length<=12)unlock('thin');if(G.deck.some(c=>c.id===DEBT))unlock('debtWin')}
 }
 function achvPage(){
  const n=ACHV.filter(a=>achv[a[0]]).length
@@ -714,6 +716,27 @@ function helpPage(){
  +'<section class="hp-sec"><h3>'+ic('gear')+'단축키와 마우스</h3><div class="hp-keys">'+key('1 ~ 9','카드 고르기')+key('E','턴 종료')+key('Esc','취소')+key('Enter','고른 카드 내기')+key('오른쪽 클릭','뒤로 가기')+'</div></section>'
  +btn('glossary',ic('book')+'용어집 보기','quiet padded')+'</div>'
 }
+// 20.0 — 지금 진행 중인 장(일일 도전을 이긴 뒤에도 그 장을 가리킨다).
+function arcNow(){return G.dailyMap?G.dailyArc:Math.min(G.act,LAST-1)}
+// 20.0 — 강적·보스의 대사를 머리 위 말풍선으로 띄운다. when: 0 = 전투 시작, 1 = 2단계 진입.
+function foeSay(i,text){
+ const el=$('.battle .foe[data-i="'+i+'"] .sprite');if(!el||!text||G?.screen!=='combat')return
+ const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='foesay';d.textContent=text
+ d.style.left=Math.min(innerWidth-150,Math.max(150,r.left+r.width/2))+'px';d.style.top=Math.max(76,r.top+r.height*.08)+'px'
+ document.body.append(d);setTimeout(()=>d.remove(),prefs.fast?2400:3800)
+}
+function foeLines(when){
+ const b=G?.b;if(!b||G.screen!=='combat'||b.kind==='fight')return
+ let k=0
+ if(!when)$$('.foesay').forEach(x=>x.remove())
+ b.foes.forEach((e,i)=>{
+  if(!e.hp||e.minion)return
+  const set=b.kind==='boss'?(e.partner?PARTNER_LINES[e.name]:e.street?null:BOSS_LINES[arcNow()]):(i<2?ELITE_LINES[e.name]:null)
+  if(!set||!set[when]||(when===1&&(!(arcNow()===LAST-1?e.phase:e.half)||e.said)))return
+  if(when===1)e.said=1
+  setTimeout(()=>foeSay(i,set[when]),k++*1300)
+ })
+}
 function closeModal(){modal='';ov.innerHTML='';ov.className=''}
 function dialog(key,title,content,wide=false){
  modal=key;ov.className='open';ov.innerHTML=`<div class="dialog ${wide?'large':''}" role="dialog" aria-modal="true" aria-label="${title}"><div class="dialoghead"><h2>${title}</h2>${round('close','close','닫기')}</div><div class="dialogcontent">${key==='glossary'?content:kw(content)}</div></div>`
@@ -721,12 +744,15 @@ function dialog(key,title,content,wide=false){
 // 19.3 — 설정 창: 소리 / 화면과 진행 / 안내 세 묶음, 켜고 끄는 항목은 스위치로 보인다.
 // 19.3 — 일일 도전 창
 function dailyPage(){
- const day=today(),h=day%2,best=read('best'+day,0)
+ const day=today(),h=day%2,best=read('best'+day,0),arc=day%LAST,kit=DAILY_KIT(arc)
  const tile=(icon,label,value)=>'<div class="dy-tile">'+ic(icon)+'<em>'+label+'</em><b>'+value+'</b></div>'
- return '<div class="dy"><div class="dy-hero"><i class="hp-face f'+h+'"></i><div><small>DAILY CASE · '+day+'</small><strong>오늘의 주인공 · '+HERO[h].short+'</strong></div></div>'
+ const note=(icon,text)=>'<div>'+ic(icon)+'<span>'+text+'</span></div>'
+ return '<div class="dy"><div class="dy-hero"><i class="hp-face f'+h+'"></i><div><small>DAILY CASE · '+day+'</small><strong>'+HERO[h].short+' · '+ROMAN[arc]+'장 한 장 승부</strong><span>'+actTitle(arc)+'</span></div></div>'
+  +'<div class="dy-flow"><span>'+ic('deck')+'준비된 덱</span><i></i><span>'+ic('map')+ROWS+'지점</span><i></i><span>'+ic('skull')+'보스</span><i></i><span>'+ic('crown')+'점수</span></div>'
   +'<section class="dy-rule"><em>'+ic('alert')+'오늘의 조건</em><p>'+dailyRules[day%3]+'</p></section>'
-  +'<div class="dy-tiles">'+tile('swords','난이도','일반')+tile('key','시드','모두 같음')+tile('crown','오늘의 최고 점수',best?best+'점':'기록 없음')+'</div>'
-  +'<div class="dy-notes"><div>'+ic('clock')+'<span>서울 자정마다 조건이 바뀝니다.</span></div><div>'+ic('users')+'<span>같은 날에는 누구나 같은 주인공과 같은 시드로 시작합니다.</span></div><div>'+ic('info')+'<span>유산의 강화와 유품은 적용되지 않습니다.</span></div></div>'
+  +'<section class="dy-rule"><em>'+ic('gift')+'오늘 지급되는 준비</em><div class="dy-tiles">'+tile('deck','추가 카드',kit.cards+'장')+tile('star','강화',kit.ups+'장')+tile('gem','유물',(kit.relics+(arc>=4?1:0))+'개')+'</div></section>'
+  +'<div class="dy-tiles">'+tile('swords','적','체력 +'+Math.round((DAILY_HARD[0]-DAILY_EASE*arc-1)*100)+'% · 힘 +'+DAILY_HARD[1])+tile('heart','점수','남은 체력 ×5')+tile('crown','오늘의 최고 점수',best?best+'점':'기록 없음')+'</div>'
+  +'<div class="dy-notes">'+note('clock','서울 자정마다 장과 조건이 바뀝니다. 여덟 장이 차례로 돌아옵니다.')+note('users','같은 날에는 누구나 같은 주인공, 같은 덱, 같은 지도로 시작합니다.')+note('flag','이 장의 보스를 쓰러뜨리면 판이 끝나고 점수가 남습니다.')+note('info','유산의 강화와 유품은 적용되지 않습니다.')+'</div>'
   +btn('dailyStart','도전 시작','primary wide','data-i="'+day+'"')+'</div>'
 }
 function settings(){
@@ -831,7 +857,7 @@ function reportPage(){
  const card=(label,value,sub,icon)=>'<div class="statcard">'+ic(icon)+'<small>'+label+'</small><b>'+value+'</b>'+(sub?'<em>'+sub+'</em>':'')+'</div>'
  const best=Math.max(0,...all.filter(r=>r.win).map(r=>r.asc||0))
  const avg=all.length?Math.round(all.reduce((s,r)=>s+r.steps,0)/all.length):0
- const head='<div class="statcards">'+card('최근 수동 도전',all.length,'기록 최대 40개','clock')+card('승리',all.filter(r=>r.win).length,pct(all.filter(r=>r.win).length,all.length)+'%','crown')+card('평균 도달 지점',avg,(15*LAST)+'지점 중','map')+card('최고 승천 승리',best,'단계','star')+card('업적',ACHV.filter(a=>achv[a[0]]).length,'/ '+ACHV.length,'bell')+'</div>'
+ const head='<div class="statcards">'+card('최근 수동 도전',all.length,'기록 최대 40개','clock')+card('승리',all.filter(r=>r.win).length,pct(all.filter(r=>r.win).length,all.length)+'%','crown')+card('평균 도달 지점',avg,(ROWS*LAST)+'지점 중','map')+card('최고 승천 승리',best,'단계','star')+card('업적',ACHV.filter(a=>achv[a[0]]).length,'/ '+ACHV.length,'bell')+'</div>'
  dialog('report','플레이 통계',head+'<p>아래 영웅별 통계는 13.0부터 이 브라우저에서 끝낸 수동 일반 도전만 모읍니다. 오토·일일·승천·커스텀·시드 지정·유산 사용 판은 빠집니다.</p>'+db.heroes.map((h,i)=>{
  const foes=Object.entries(h.foes).sort((a,b)=>b[1][2]-a[1][2]||b[1][1]/b[1][0]-a[1][1]/a[1][0]).slice(0,3)
  const cards=Object.entries(h.choices).sort((a,b)=>b[1][1]-a[1][1]||b[1][0]-a[1][0]).slice(0,5)
@@ -850,9 +876,9 @@ function comparePage(i){
 
 // 19.3 — 플레이 기록 창: 요약 칸 → 바로 가기 → 기록 카드(결과 표·주인공·조건 칩·도달 지점 막대·처치·날짜)
 function showRecords(){
- const wins=records.filter(r=>r.win).length,total=15*LAST
+ const wins=records.filter(r=>r.win).length,total=ROWS*LAST
  const tile=(icon,label,value)=>'<div class="rc-tile">'+ic(icon)+'<em>'+label+'</em><b>'+value+'</b></div>'
- const row=(r,i)=>btn('journal','<i class="rc-res">'+(r.win?'승리':'패배')+'</i><span class="rc-main"><b>'+HERO[r.hero].short+'</b><span class="rc-chips">'+[['이야기','일반','악몽'][r.diff+1],r.asc?'승천 '+r.asc:'',r.daily?'일일 · '+r.score+'점':'',r.assisted?'오토':''].filter(Boolean).map(t=>'<i>'+t+'</i>').join('')+'</span><span class="rc-prog"><i style="width:'+Math.min(100,r.steps/total*100)+'%"></i></span><small>'+r.steps+'번째 지점 · 처치 '+r.stats.kills+'</small></span><small class="rc-date">'+new Date(r.time).toLocaleDateString('ko-KR')+'</small>','record rc-row '+(r.win?'win':'lose'),'data-i="'+i+'"')
+ const row=(r,i)=>btn('journal','<i class="rc-res">'+(r.win?'승리':'패배')+'</i><span class="rc-main"><b>'+HERO[r.hero].short+'</b><span class="rc-chips">'+[['이야기','일반','악몽'][r.diff+1],r.asc?'승천 '+r.asc:'',r.daily?'일일 · '+r.score+'점':'',r.assisted?'오토':''].filter(Boolean).map(t=>'<i>'+t+'</i>').join('')+'</span><span class="rc-prog"><i style="width:'+Math.min(100,r.steps/(r.daily?ROWS:total)*100)+'%"></i></span><small>'+r.steps+'번째 지점 · 처치 '+r.stats.kills+'</small></span><small class="rc-date">'+new Date(r.time).toLocaleDateString('ko-KR')+'</small>','record rc-row '+(r.win?'win':'lose'),'data-i="'+i+'"')
  dialog('records','플레이 기록','<div class="rc">'
   +'<div class="rc-tiles">'+tile('log','최근 도전',records.length+'회')+tile('crown','승리',wins+'회')+tile('star','승률',records.length?Math.round(100*wins/records.length)+'%':'—')+tile('bell','업적',ACHV.filter(a=>achv[a[0]]).length+' / '+ACHV.length)+'</div>'
   +'<div class="rc-links">'+btn('report',ic('map')+'플레이 통계','quiet padded')+btn('achv',ic('bell')+'업적','quiet padded')+(records.length?btn('exportLog',ic('mail')+'기록 내보내기','quiet padded'):'')+'</div>'
@@ -877,7 +903,7 @@ let legacy=read('legacy13',null)
 if(!legacy||!Array.isArray(legacy.seals))legacy={seals:[0,0],lv:[{},{}],keep:[[],[]],found:[0,0],runs:[0,0]}
 const saveLegacy=()=>write('legacy13',legacy)
 function sealsFor(g){
- const win=g.screen==='victory',bosses=Math.min(4,g.act+(win?1:0))
+ const win=g.screen==='victory',bosses=g.daily?(win?1:0):Math.min(4,g.act+(win?1:0))
  return Math.max(1,Math.round((g.steps+3*(g.stats?.elites||0)+12*bosses+(win?30:0))*(1+(g.asc||0)/10)*(g.diff<0?.6:g.diff>0?1.4:1)))
 }
 function applyLegacy(){
@@ -937,6 +963,7 @@ function fightFeedback(fxType,enemyTurn=false){
  else render(enemyTurn)
  sound(list.some(t=>t.text==='명령 이행')?'pledge':combo?'combo':fxType)
  fly(list)
+ if(phased||b.boss===9&&b.foes[0].phase&&!b.foes[0].said)setTimeout(()=>foeLines(1),700)
  if(broke&&typeof breakCut==='function')breakCut(G.hero,$('.foe:not(.fallen) .sprite'))
  else if(phased&&typeof flourish==='function')flourish('2단계 · '+(b.phaseName||''),G.hero)
  if(enemyTurn&&b.boss!=null&&!over&&b.turn%3===0){sound('omen');burst(...center($('.foe .sprite')),'status')}
@@ -1006,7 +1033,7 @@ function act(a,i,k,y){
  if(a==='setAsc'){asc=i;closeModal();render(false);return}
  if(a==='order'&&G.hero===0&&G.b.turn===1&&!G.b.played&&orders[i]){G.b.order=i;G.b.count=0;closeModal();sound('seal');render(false);return}
  if(a==='brief'){dialog('brief','오늘의 명령',briefDialog());return}
- if(a==='bossGuide'){let [t,n,d]=bosses[bossId()];/* 16.3 — 보스 이름·규칙 이름·그림은 만나기 전까지 감춘다. */dialog('guide','이번 장의 보스','<div class="enemyinfo"><p class="statnote">누가 기다리는지는 보스 지점에 도착해야 알 수 있습니다.</p><h3>특수 규칙</h3><p>'+d+'</p><h3>'+trials[bossId()][0]+'</h3><p>2턴부터 '+(G.asc>=14?3:4)+'턴마다 특수 행동 · '+trials[bossId()][1]+' 시 약공격으로 변경</p><h3>공략</h3><p>'+bossTips[bossId()]+'</p><h3>2단계 · '+phaseMoves[bossId()][0]+'</h3><p>체력이 절반 아래로 처음 내려가면 '+phaseMoves[bossId()][1]+'</p><p class="tipline">'+breakText+'</p></div>');return}
+ if(a==='bossGuide'){let [t,n,d]=bosses[bossId()];/* 16.3 — 보스 이름·규칙 이름·그림은 만나기 전까지 감춘다. */dialog('guide','이번 장의 보스','<div class="enemyinfo"><p class="statnote">누가 기다리는지는 보스 지점에 도착해야 알 수 있습니다.</p><h3>특수 규칙</h3><p>'+d+'</p><h3>'+trials[bossId()][0]+'</h3><p>2턴부터 '+(G.asc>=14?3:4)+'턴마다 특수 행동 · '+trials[bossId()][1]+' 시 약공격으로 변경</p>'+(BOSS_EXTRA[bossId()]?'<h3>고유 기믹</h3><p>'+BOSS_EXTRA[bossId()][1]+'</p>':'')+'<h3>공략</h3><p>'+bossTips[bossId()]+'</p><h3>2단계 · '+phaseMoves[bossId()][0]+'</h3><p>체력이 절반 아래로 처음 내려가면 '+phaseMoves[bossId()][1]+'</p><p class="tipline">'+breakText+'</p></div>');return}
  if(a==='road'){dialog('road','갈림길','<h3>◆ 현상금</h3><p>적의 힘 +2, 시작 방어도 +6. 승리하면 금화 45를 추가로 받고 첫 보상 카드가 강화됩니다. 강적은 두 번째 카드도 강화됩니다.</p><h3>✦ 안식</h3><p>입장할 때 체력 4(승천 3 이상은 2)를 회복한 뒤 표시된 장소를 이용합니다.</p><h3>장별 규칙</h3><p>2·5·8장 안식: 다음 전투 첫 턴 모든 적 표식 2. 3·6장 현상금: 승리 시 유물 1개 추가.</p><p>모든 장의 5번째와 11번째 지점에 등장합니다. 연결선을 따라 다음 방문 장소를 확인하십시오.</p>');return}
  if(a==='seals'){dialog('seals','열세 번째 방','<p>3장 보스 전에 세 곳의 보상을 한 번씩 포기하면 숨은 4장이 열립니다.</p>'+keyNames.map((n,j)=>'<p>'+(G.keys?.includes(j)?'◆ 해제　':'◇ 미해제　')+n+' · '+['휴식 또는 강화','보석함 유물','강적 유물'][j]+'</p>').join(''));return}
  if(a==='key'){if(takeKey(i)){sound('seal');render();toast('봉인 해제 · '+G.keys.length+'/3')}return}
@@ -1076,7 +1103,7 @@ function act(a,i,k,y){
  if(a==='confirmDrop'){G.potions.splice(i,1);save();showBag();render(false);return}
  if(a==='relic'){dialog('relic','보유 유물',G.relics.map(relicRow).join(''));return}
  if(a==='node'){
-  if(enterNode(y,i)){if(G.screen==='combat')startEntry();render();if(G.screen==='combat'){sound(G.loc==='boss'?'omen':'turn');talk();if(G.loc==='fight'&&G.floor!==0)toast('전투 시작')}else sound('pick')}
+  if(enterNode(y,i)){if(G.screen==='combat')startEntry();render();if(G.screen==='combat'){sound(G.loc==='boss'?'omen':'turn');talk();setTimeout(()=>foeLines(0),500);if(G.loc==='fight'&&G.floor!==0)toast('전투 시작')}else sound('pick')}
   return
  }
  if(a==='battleInfo'){dialog('battleinfo',HERO[G.hero].theme,relicRow(G.hero)+helpPage());return}
