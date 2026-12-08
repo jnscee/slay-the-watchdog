@@ -155,3 +155,8 @@
 - 16.7: 타이틀 로고 재디자인(.titlemark.wd16: 'Slay the' 이탤릭 + 'Watchdog' 디스플레이체 + '흑집사 비공식 팬게임'). 글꼴 변수 --display = Saol Display(사용자가 준 onlinewebfonts 주소, 아티팩트에서는 보안 규칙으로 막힘) → Playfair Display(art/playfair-400*.woff2, OFL, 라이선스 art/playfair-license.txt) → Georgia. Saol Display는 유료 상업 서체이므로 정식 라이선스를 받으면 woff2를 art/에 넣고 @font-face 주소를 그 파일로 바꾼다.
 - 16.8: 배경 음악 세 곡(effects.js bgmFiles·bgmKey): 타이틀·메뉴 menu, 게임 중 play, 보스 전투 boss. 사용자의 R2 주소를 먼저 쓰고, 불러오지 못하면(아티팩트는 외부 음원 차단) art/menu.mp3·art/bgm.mp3로 넘어간다. 공개 저장소에는 art/*.mp3가 없다. 깃허브 페이지는 gh-pages 브랜치(dist 안쪽 파일)로 배포한다.
 - 16.9: 마우스 오른쪽 클릭은 뒤로 가기(ui.js 끝 contextmenu): 창 닫기 → 처음 보는 말 닫기 → 카드 선택 취소 → 강화·제거 화면에서 돌아가기 → 주인공 선택에서 타이틀로. 글자 칸 안에서는 원래 메뉴를 둔다.
+
+## 17.0 한글 글꼴·오른쪽 클릭
+
+- 한글 세리프는 Google Fonts 웹폰트 고운바탕(Gowun Batang 400·700, index.html의 stylesheet 링크)을 먼저 쓴다. 불러오지 못하면 art/noto-serif-kr-700.woff2(Noto Serif KR 굵게, 한글 11,172자, OFL)로 대신한다. 예전 nocturne.woff는 717자뿐이라 빠진 글자가 다른 서체로 섞여 깨져 보였으므로 지웠다.
+- 오른쪽 클릭으로 돌아갈 곳이 없는 화면(지도, 사건, 상점, 보상 등)에서는 '이 화면에서는 뒤로 갈 곳이 없습니다.' 안내를 띄운다. 스크립트와 CSS 주소에 ?v=17.0을 붙여 예전 캐시를 쓰지 않게 했다.

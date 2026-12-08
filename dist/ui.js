@@ -71,7 +71,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}막</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('tutorial','question','튜토리얼')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 16.9</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 17.0</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
@@ -979,5 +979,6 @@ document.addEventListener('contextmenu',e=>{
    if(G.screen==='upgrade'||G.screen==='remove'){act('goback');return}
   }
   if(view==='choose'){act('title');return}
+  if(typeof toast==='function')toast('오른쪽 클릭 · 이 화면에서는 뒤로 갈 곳이 없습니다.')
  }catch{}
 })
