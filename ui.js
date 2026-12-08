@@ -76,8 +76,8 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const VERSION='21.0'
-const ART_VER='20.8'
+const VERSION='21.1'
+const ART_VER='21.1'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
  // 20.6 — 그림을 바꿨을 때 예전 캐시가 보이지 않도록 일반 그림에도 판 번호를 붙인다(그림을 바꾸면 ART_VER를 올린다).
@@ -285,7 +285,7 @@ function illustration(c){
 }
 function card(c,a='',i=0,cl='',disabled=false){
  const [sheet,tile]=illustration(c),grid=c.id>=68?8:4,d=spec(c),sel=selected===i&&a==='hand',cnt=G?.b?.hand.length||1,rot=(i-(cnt-1)/2)*Math.min(3.1,17/cnt)
- const dl=desc(c).length;return `<button class="card h${d.hero} r${d.rarity} ${dl>72?"d3":dl>52?"d2":dl>32?"d1":"d0"} ${sel?'selected':''} ${cl} ${c.up?'plus':''} ${d.draft?'draft':''} ${d.type==='저주'?'curse':d.type==='상태'?'hexed':''}" ${a?`data-a="${a}" data-i="${i}"`:'tabindex="-1"'} style="--sheet:url(art/${sheet}.webp);--size:${grid*100}%;--x:${(tile%grid)*100/(grid-1)}%;--y:${Math.floor(tile/grid)*100/(grid-1)}%;--rot:${rot}deg;--lift:${Math.abs(rot)**1.5*.69}px;--delay:${i*33}ms" ${disabled?'disabled':''}><span class="cost">${d.fx[0][0]==="allIn"?"X":cost(c)>=90?"×":cost(c)}</span><span class="cardname ${d.name.length>=8?"narrow":""}">${d.name}${c.up?'+':''}</span><span class="art"></span><span class="ctype">${c.seized?'압수 예정':c.held?'보존':c.temporary?'복제 · 소멸':d.path?d.path+' · '+d.type:d.type}</span>${resoBadge(c,a)}<span class="desc full">${desc(c)}</span><span class="desc dsum">${descShort(c)}</span><span class="rar">${['◆','◆','◆ ◆','◆ ◆ ◆'][d.rarity]}</span></button>`
+ const dl=desc(c).length;return `<button class="card h${d.hero} r${d.rarity} ${dl>72?"d3":dl>52?"d2":dl>32?"d1":"d0"} ${sel?'selected':''} ${cl} ${c.up?'plus':''} ${d.draft?'draft':''} ${d.type==='저주'?'curse':d.type==='상태'?'hexed':''}" ${a?`data-a="${a}" data-i="${i}"`:'tabindex="-1"'} style="--sheet:url(art/${sheet}.webp?v=${ART_VER});--size:${grid*100}%;--x:${(tile%grid)*100/(grid-1)}%;--y:${Math.floor(tile/grid)*100/(grid-1)}%;--rot:${rot}deg;--lift:${Math.abs(rot)**1.5*.69}px;--delay:${i*33}ms" ${disabled?'disabled':''}><span class="cost">${d.fx[0][0]==="allIn"?"X":cost(c)>=90?"×":cost(c)}</span><span class="cardname ${d.name.length>=8?"narrow":""}">${d.name}${c.up?'+':''}</span><span class="art"></span><span class="ctype">${c.seized?'압수 예정':c.held?'보존':c.temporary?'복제 · 소멸':d.path?d.path+' · '+d.type:d.type}</span>${resoBadge(c,a)}<span class="desc full">${desc(c)}</span><span class="desc dsum">${descShort(c)}</span><span class="rar">${['◆','◆','◆ ◆','◆ ◆ ◆'][d.rarity]}</span></button>`
 }
 // 7.0(14.1) — 보상·상점 카드에 지금 덱의 공명 진행도를 미리 보여 준다.
 function resoBadge(c,a){
