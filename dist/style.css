@@ -626,3 +626,14 @@ body.reduce .brief .ordline.fresh{animation:none}
 .acttitle span{white-space:nowrap}
 .actsub{display:block;margin-top:6px;font-family:var(--serif);font-size:clamp(13px,1.5vw,17px);letter-spacing:.32em;color:#e6cb91;opacity:.92}
 .actsub:before,.actsub:after{content:'—';margin:0 .6em;opacity:.55;letter-spacing:0}
+
+/* 가로 화면에서 주인공의 머리 위로 명령 말풍선의 자리를 확보한다. */
+@media (orientation:landscape){
+ .battle .player .sprite{max-height:calc(100% - var(--meterH) - var(--order-headroom,32px))}
+}
+@media (orientation:landscape) and (min-height:501px) and (max-width:899px){
+ .battle{--order-headroom:108px}
+}
+@media (orientation:landscape) and (max-height:500px){
+ .battle{--order-headroom:16px}
+}

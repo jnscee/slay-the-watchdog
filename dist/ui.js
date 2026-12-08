@@ -54,9 +54,25 @@ const keyBtn=k=>false&&!G.keys?.includes(k)?btn('key',ic('key')+' '+keyNames[k]+
 const bossId=()=>G.boss??ARCS[Math.min(G.act,LAST-1)].kit
 const ROMAN=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ'],ROMAN_EN=['I','II','III','IV','V','VI','VII','VIII']
 const ruleOf=e=>G.b.boss!=null?bosses[G.b.boss].slice(1):eliteRules[e.rule]||habits[e.habit]
-// 17.5 — 원작 인물 보스 가운데 초상이 있는 그렐(7)·아그니(3)·언더테이커(1·8)는 가안 괴물 그림 대신 초상 액자(art/p*.webp)를 쓴다.
-const BOSS_FACE={7:'p7',3:'p3',1:'p1',8:'p8'}
-const enemyArt=e=>G.b.boss!=null&&BOSS_FACE[G.b.boss]&&!e.minion?BOSS_FACE[G.b.boss]:G.b.boss!=null&&G.b.boss<9?'b'+G.b.boss:G.b.boss===9?'m31':(e.street?'m':'e')+e.id
+const PLAYER_BATTLE_ART=['player-ciel','player-sebastian']
+const BOSS_BATTLE_ART=[
+ 'boss-grey','boss-undertaker','b2','boss-agni','b4',
+ 'boss-joker','boss-hilde','boss-grell','boss-undertaker','boss-real-ciel'
+]
+const rosterArt=(kind,id)=>kind+'-'+String(id).padStart(2,'0')
+const ELITE_BATTLE_ART=new Map(sentinels.map(([name],i)=>[name,rosterArt('elite',i)]))
+function enemyArt(e){
+ const battle=G.b
+ if(e.minion&&e.name==='그림자 하수인')return 'summon-shadow'
+ if(battle.boss!=null&&!e.minion)return BOSS_BATTLE_ART[battle.boss]
+ if(battle.kind==='elite'&&e.idx===0&&!e.minion){
+  if(battle.duel&&e.name===bosses[7][0])return BOSS_BATTLE_ART[7]
+  if(battle.duel&&e.name===bosses[3][0])return BOSS_BATTLE_ART[3]
+  const eliteArt=ELITE_BATTLE_ART.get(e.name)
+  if(eliteArt)return eliteArt
+ }
+ return e.street?rosterArt('foe',e.id):'e'+e.id
+}
 const ORDER_CHIP=['공격 카드 3장 사용','스킬 카드 3장 사용','한 턴에 카드 3장 사용','방어도 12 이상 확보','에너지를 남기지 않기','공격과 스킬을 번갈아 3장','강화 카드 1장 사용','한 턴을 무피해로 끝내기']
 // 17.5 — 전투 화면 안의 소지품 띠. 칸을 누르면 효과를 확인하고 바로 쓸 수 있다. 빈 칸도 보여서 몇 개까지 들 수 있는지 알 수 있다.
 function belt(){
@@ -248,7 +264,7 @@ function combat(){
  const info=c?`<div class="selection"><div><b>${spec(c).name}${c.up?'+':''}</b> ${kw(desc(c))}${linkHint(spec(c))?" <b>"+linkHint(spec(c))+"</b>":""}${p?.guard>0?` <b>방어 +${p.guard}</b>`:''}</div><div>${[DEBT,THREAD].includes(c.id)?'<span class="red">사용 불가</span>':!active?'<span class="red">에너지 부족</span>':target?'적을 선택하십시오':btn('play','사용','primary small')}${btn('cancel','취소','small quiet')}</div></div>`:''
  return `<section class="battle ${b.kind} ${c?'aiming':''}">
  ${brief()}${belt()}<div class="turnline">${btn('history',ic('log')+b.turn+'턴','linkbtn')}<span>·</span>${btn('battleInfo',ic(h?'clock':'gem')+(h?(has(BR+7)?`반격 유지 ${b.counter}`:`추격 ${b.played%3} / 3`):`통찰 ${b.clue} / 9`),'linkbtn')} ${round('help','question','게임 방법')}</div>
- <div class="stage"><div class="player hero${h}"><img class="sprite" draggable="false" src="art/h${h}.webp"><div class="meter"><b>${HERO[h].short}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
+ <div class="stage"><div class="player hero${h}"><img class="sprite" draggable="false" src="art/${PLAYER_BATTLE_ART[h]}.webp"><div class="meter"><b>${HERO[h].short}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
  <div class="foes ${b.foes.length>1?'duo':''}">${foes}</div></div>
  <div class="handarea"><div class="leftctrl"><div class="energy" aria-label="에너지 ${b.energy}"><b>${b.energy}</b><span>에너지</span></div>${btn('draw',`${ic('deck')}뽑기 ${b.draw.length}`,'pile')}</div>
  <div class="hand" style="--n:${Math.max(n,1)}">${b.hand.map((c,i)=>card(c,'hand',i,cost(c)>b.energy?'dim':'')).join('')||'<p>손에 남은 카드가 없습니다</p>'}</div>
