@@ -1414,3 +1414,12 @@ details.set-credit>div{display:grid;gap:3px;padding:0 12px 12px;font-size:11.5px
 @media(max-width:700px){.selection.sel20.slim{flex-wrap:wrap}}
 .set20 .set-slider>span.set-sl{flex:1 1 auto!important}
 .set20 .set-slider input[type=range]{width:100%!important;margin:0!important}
+
+/* 20.9 — 턴 표시 줄의 부가 게이지(마성·연계 대기·예약 피해·예약 방어·공명) */
+.tlstack>span{white-space:nowrap}
+.tlstack>span.sub{font-size:.92em;opacity:.95}
+.tlstack .tlv{font-style:normal;font-weight:600;color:#ffe7a8;margin-left:2px}
+.tlstack>span>b{min-width:1.2em;text-align:right}
+.turnline.t18{align-items:flex-start}
+.turnline.t18>.tl,.turnline.t18>.tlsep{align-self:center}
+.turnline.t18{border-radius:18px!important}

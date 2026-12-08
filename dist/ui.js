@@ -76,7 +76,7 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const VERSION='20.8'
+const VERSION='20.9'
 const ART_VER='20.8'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -164,7 +164,7 @@ function setsDialog(){
 }
 function brief(){
  const b=G.b,rule=ruleOf(b.foes[0])
- let stat=[trialText(b.foes[0]),b.lead!=null?'연계 대기 · '+paths[G.hero][b.lead]:'',b.shade?'마성 '+b.shade:'',b.delay?'예약 피해 '+b.delay:'',b.reserve?'예약 방어 '+b.reserve:'',b.boss===3?'태엽 '+b.tally%10+'/10':'',b.boss===6?'가스 '+gasFrom()+'장째부터':'',b.boss===8?'벌점 '+Math.min(5,b.played)+'/5':'',b.boss===9&&b.turn%3===0?'이번 턴 수혈':'',b.boss===0&&b.attacks>=3?'빈틈 +5':'',b.boss===0?b.lastType:'',(b.reso||[]).some(Boolean)?'공명 '+b.reso.map((t,j)=>t?paths[G.hero][j]+(t>1?'Ⅱ':''):'').filter(Boolean).join('·'):'',b.foes[0].broke?'파훼 '+b.foes[0].broke+'/'+breakNeed():''].filter(Boolean).join(' · ')
+ let stat=[trialText(b.foes[0]),b.boss===3?'태엽 '+b.tally%10+'/10':'',b.boss===6?'가스 '+gasFrom()+'장째부터':'',b.boss===8?'벌점 '+Math.min(5,b.played)+'/5':'',b.boss===9&&b.turn%3===0?'이번 턴 수혈':'',b.boss===0&&b.attacks>=3?'빈틈 +5':'',b.boss===0?b.lastType:'',b.foes[0].broke?'파훼 '+b.foes[0].broke+'/'+breakNeed():''].filter(Boolean).join(' · ')
  // 17.5 — 명령은 시엘의 얼굴이 붙은 말풍선으로 따로 보인다: 누가 내린 명령인지, 무엇을 해야 하는지, 진행, 보상. 적의 규칙과 전투 상태는 그 아래 줄이다.
  const goal=ORDER_CHIP[b.order]||'명령',state=b.fulfilled?'달성':b.turn>3?'기한 만료':b.order>=3&&b.order!==5?'진행 중':(b.count||0)+' / 3'
  const prize=b.order===7?'다음 턴 에너지 +1, 카드 1장 더 뽑기':G.hero?'카드 1장 뽑기':'통찰 +2, 방어도 +7, 에너지 +1'
@@ -353,7 +353,7 @@ function combat(){
  // 20.1 — 고른 카드의 안내 창: 비용·이름·종류 한 줄, 효과는 문장마다 한 줄, 연계 안내, 단추 줄.
  const info=c?`<div class="selection sel20${prefs.noCardHelp?' slim':''}"><div class="sel-head">${cost(c)<90?`<i class="sel-cost">${spec(c).fx[0][0]==='allIn'?'X':cost(c)}</i>`:''}<b>${spec(c).name}${c.up?'+':''}</b><span class="sel-type t${['공격','스킬','파워'].indexOf(spec(c).type)}">${spec(c).type}</span>${p?.guard>0?`<span class="sel-chip">${ic('st_block')}방어도 +${p.guard}</span>`:''}</div>${prefs.noCardHelp?'':`<ul class="sel-lines">${desc(c).split(/(?<=\.)\s+/).filter(Boolean).map(l=>'<li>'+kw(l)+'</li>').join('')}</ul>${linkHint(spec(c))?`<p class="sel-link">${ic('layers')}<span>${linkHint(spec(c))}</span></p>`:''}`}<div class="sel-act">${[DEBT,THREAD,DOUBT,NIGHTMARE].includes(c.id)?'<span class="red">사용할 수 없는 카드입니다</span>':!active?'<span class="red">에너지가 부족합니다</span>':target?'<span class="sel-how">'+ic('swords')+'적을 누르면 사용합니다</span>':btn('play','사용','primary small')}${btn('cancel','취소','small quiet')}</div></div>`:''
  return `<section class="battle ${b.kind} ${c?'aiming':''}">
- ${brief()}${belt()}<div class="turnline t18">${btn('history',ic('log')+'<b>'+b.turn+'</b>턴','tl')}<i class="tlsep"></i>${btn('battleInfo',h?(has(BR+7)?ic('st_counter')+'반격 유지 <b>'+b.counter+'</b>':ic('clock')+'추격'+pips(b.played%3,3)):'<span class="tlstack"><span>'+ic('eye')+'통찰'+pips(b.clue,9)+'<b>'+b.clue+'</b></span><span>'+ic('users')+'사용인'+pips(b.crew||0,5)+'<b>'+(b.crew||0)+'</b></span></span>','tl')}<i class="tlsep"></i>${btn('help',ic('question'),'tl tlq','aria-label="게임 방법"')}</div>
+ ${brief()}${belt()}<div class="turnline t18">${btn('history',ic('log')+'<b>'+b.turn+'</b>턴','tl')}<i class="tlsep"></i>${btn('battleInfo',gauges(),'tl')}<i class="tlsep"></i>${btn('help',ic('question'),'tl tlq','aria-label="게임 방법"')}</div>
  <div class="stage"><div class="player hero${h}"><img class="sprite cast-sprite" draggable="false" src="${battleArtUrl(PLAYER_BATTLE_ART[h])}"><div class="meter"><b>${HERO[h].short}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
  <div class="foes ${b.foes.length>1?'duo':''}">${foes}</div></div>
  <div class="handarea"><div class="leftctrl"><div class="energy" aria-label="에너지 ${b.energy}"><b>${b.energy}</b><span>에너지</span></div>${btn('draw',`${ic('deck')}뽑기 ${b.draw.length}`,'pile')}</div>
@@ -741,6 +741,18 @@ function fitRelics(){
   const on=bar&&bar.offsetParent
   document.documentElement.style.setProperty('--relicx',(on?Math.max(0,bar.offsetHeight-one):0)+'px')
   document.documentElement.style.setProperty('--relich',(on?bar.offsetHeight:0)+'px')})
+}
+// 20.9 — 턴 표시 줄의 주인공 게이지 묶음. 주 게이지(통찰·추격) 아래에 부가 게이지를 모두 쌓는다:
+// 시엘은 사용인, 세바스찬은 마성, 그리고 둘 다 연계 대기·예약 피해·예약 방어·공명(있을 때만).
+function gauges(){
+ const b=G.b,h=G.hero,row=(icon,label,body,cls='')=>'<span class="'+cls+'">'+ic(icon)+label+body+'</span>',num=n=>'<b>'+n+'</b>'
+ const rows=h?[has(BR+7)?row('st_counter','반격 유지',num(b.counter)):row('clock','추격',pips(b.played%3,3)+num(b.played%3+' / 3')),row('moon','마성',pips(b.shade||0,6)+num(b.shade||0))]
+  :[row('eye','통찰',pips(b.clue,9)+num(b.clue)),row('users','사용인',pips(b.crew||0,5)+num(b.crew||0))]
+ if(b.lead!=null)rows.push(row('layers','연계 대기','<i class="tlv">'+paths[h][b.lead]+'</i>','sub'))
+ if(b.delay)rows.push(row('hourglass','예약 피해',num(b.delay),'sub'))
+ if(b.reserve)rows.push(row('st_block','예약 방어',num(b.reserve),'sub'))
+ if((b.reso||[]).some(Boolean))rows.push(row('star','공명','<i class="tlv">'+b.reso.map((t,j)=>t?paths[h][j]+(t>1?'Ⅱ':''):'').filter(Boolean).join('·')+'</i>','sub'))
+ return '<span class="tlstack">'+rows.join('')+'</span>'
 }
 // 20.0 — 지금 진행 중인 장(일일 도전을 이긴 뒤에도 그 장을 가리킨다).
 function arcNow(){return G.dailyMap?G.dailyArc:Math.min(G.act,LAST-1)}
