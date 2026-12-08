@@ -8,7 +8,7 @@ function test(){
  // 지도: 앞 4줄 강적 없음, 이어진 같은 특수 장소 없음(보스 앞 휴식 줄·갈림길 제외), 막별 성격
  const kinds=[{},{},{}]
  for(let s=1;s<=300;s++)for(let a=0;a<3;a++){
-  newRun(s%2,0,s*7919);G.act=a;makeMap()
+  newRun(s%2,0,s*7919);G.act=[0,4,2][a];makeMap()
   G.map.slice(0,4).flat().forEach(n=>assert(n.type!=='elite'||n.sign,'early elite'))
   const last=G.map.length-2
   for(let y=1;y<G.map.length-1;y++)if(y!==last)for(const n of G.map[y])if(!n.sign&&['rest','shop','elite'].includes(n.type))assert(!G.map[y-1].some(p=>p.next.includes(n.x)&&p.type===n.type),'repeat '+n.type)

@@ -27,12 +27,12 @@ const tests = function(){
     newRun(seed%2,0,seed*15943)
     for(let a=0;a<LAST;a++){
       G.act=a;makeMap()
-      assert.equal(G.map.length,15)
+      assert.equal(G.map.length,8)
       G.map.slice(0,-1).forEach((r,i)=>{
         for(let n of r){assert(n.next.length);for(let j of n.next)assert(G.map[i+1][j])}
         for(let n of G.map[i+1])assert(r.some(x=>x.next.includes(n.x)))
       })
-      assert.equal(G.map[14][0].type,'boss')
+      assert.equal(G.map[7][0].type,'boss')
     }
   }
   for(let h of [0,1]){

@@ -23,7 +23,7 @@ function test(){
  }
  for(let j=0;j<suites.length;j++){newRun(0,0,55);G.relics=suiteItems[j].slice(0,2);assert(suiteOn(j))}
  newRun(1,0,989);G.screen='map';G.map[0][0].type='shop';enterNode(0,0);assert.equal(G.shop.filter(x=>x.sale).length,1);G.potions=[1,2];assert(tradeIn(0));assert(!tradeIn(0))
- for(let y of [4,10]){let a=G.map[y].filter(n=>n.sign);assert.equal(a.length,2);assert(G.map[y-1].some(n=>a.every(d=>n.next.includes(d.x))))}
+ for(let y of [4]){let a=G.map[y].filter(n=>n.sign);assert.equal(a.length,2);assert(G.map[y-1].some(n=>a.every(d=>n.next.includes(d.x))))}
  const id=CARD.findIndex(d=>d.name==='인쇄 원판')
  beginFight('boss');G.b.hand=[newCard(id),newCard(id),newCard(1)];assert.deepEqual(manipulation(0).cards.map(c=>c.id),[1])
  const result=computeCase(0,1,130047*199217>>>0,3,2,47,true);assert(result.steps>0)
