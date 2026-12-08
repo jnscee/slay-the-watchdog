@@ -124,6 +124,21 @@ function briefDialog(){
  h+='<section class="bi-card"><h3>'+ic('layers')+'전투 자원</h3><div class="bi-tiles">'+(G.hero?'':tile('eye','통찰',b.clue||0,9))+tile('users','사용인',b.crew||0,5)+tile('flame','마성',b.shade||0,6)+tile('hourglass','다음 턴 전체 피해',b.delay||0)+tile('st_block','다음 턴 방어도',b.reserve||0)+'</div></section>'
  return h+btn('links13',ic('book')+'계통 연계표','quiet padded')
 }
+// 18.8 — 적 정보 창: 그림과 등급·체력 막대, 다음 행동, 지금 걸린 상태(뜻 포함), 성향·규칙을 칸으로 나눠 보인다.
+function enemyDialog(e){
+ const b=G.b,it=intent(e),lead=e.idx===0&&!e.minion
+ const rank=e.minion?'하수인':e.partner?'보스':b.boss!=null&&lead?'보스':b.kind==='elite'&&lead?'강적':'일반'
+ const what={weak:'주인공에게 약화 '+it.n+'을 겁니다.',buff:'힘을 '+it.n+' 올립니다.',guard:'방어도 '+it.n+'을 얻습니다.',stun:'기절해서 행동하지 못합니다.',multi:it.n+' 피해로 '+it.t+'번 공격합니다.',curse:it.n+' 피해를 주고 취약 '+it.t+'를 겁니다.',armor:it.n+' 피해를 주고 방어도 '+it.t+'를 얻습니다.',heavy:it.n+' 피해의 강한 공격을 합니다.',hit:it.n+' 피해로 공격합니다.'}[it.k]||''
+ const list=[['block','방어도','blue'],['strength','힘',''],['weak','약화','red'],['vul','취약','red'],['mark','표식','blue'],['bleed','출혈','red'],['counter','반격','blue'],['stun','기절','red'],['dex','품위','blue'],['ward','가호','blue']].filter(([k])=>e[k]>0)
+ const trait=e.trait?{summon:'소환',split:'분열',pollute:'오염'}[e.trait]:'',rule=ruleOf(e)
+ return '<div class="ei"><div class="ei-top"><div class="ei-pic"><img style="--tone:'+(e.street?0:[0,38,-42][e.mode||0])+'deg" src="'+battleArtUrl(enemyArt(e))+'" alt=""></div><div class="ei-main"><span class="ei-rank r-'+(rank==='보스'?'boss':rank==='강적'?'elite':'norm')+'">'+rank+'</span>'
+  +'<div class="ei-hp"><em>'+ic('heart')+'체력</em><b>'+e.hp+'<small> / '+e.max+'</small></b><i class="ei-bar"><i style="width:'+Math.max(0,e.hp/e.max*100)+'%"></i></i></div>'
+  +'<div class="ei-next'+(it.total?' atk':'')+'"><em>다음 행동</em><strong>'+intentText(e)+'</strong><span>'+what+'</span>'+(it.total?'<b class="ei-dmg">'+ic('swords')+'합계 '+it.total+'</b>':'')+'</div></div></div>'
+  +'<section class="ei-sec"><h3>'+ic('layers')+'지금 걸린 상태</h3>'+(list.length?list.map(([k,v,c])=>'<div class="ei-st '+c+'">'+ic('st_'+k)+'<b>'+v+' '+e[k]+'</b><span>'+(TERMS[v]||'')+'</span></div>').join(''):'<p class="ei-none">걸린 상태가 없습니다.</p>')+'</section>'
+  +(trait?'<section class="ei-sec"><h3>'+ic('st_trait')+'성향 · '+trait+'</h3><p>'+(TERMS[trait]||'')+'</p></section>':'')
+  +(rule?'<section class="ei-sec"><h3>'+ic('alert')+'규칙 · '+rule[0]+'</h3><p>'+rule[1]+'</p></section>':'')
+  +(lead&&trialId(e)>=0?btn('brief',ic('skull')+'특수 행동과 공략 보기','quiet padded'):'')+'</div>'
+}
 function brief(){
  const b=G.b,rule=ruleOf(b.foes[0])
  let stat=[trialText(b.foes[0]),b.lead!=null?'연계 대기 · '+paths[G.hero][b.lead]:'',b.crew?'사용인 '+b.crew:'',b.shade?'마성 '+b.shade:'',b.delay?'예약 피해 '+b.delay:'',b.reserve?'예약 방어 '+b.reserve:'',b.boss===3?'태엽 '+b.tally%10+'/10':'',b.boss===0?b.lastType:'',(b.reso||[]).some(Boolean)?'공명 '+b.reso.map((t,j)=>t?paths[G.hero][j]+(t>1?'Ⅱ':''):'').filter(Boolean).join('·'):'',b.foes[0].broke?'파훼 '+b.foes[0].broke+'/'+breakNeed():''].filter(Boolean).join(' · ')
@@ -144,7 +159,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}장</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 18.7</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 18.8</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
@@ -992,7 +1007,7 @@ function act(a,i,k,y){
  }
  if(a==='hand'){selectCard(i);return}
  if(a==='foe'){
-  if(selected<0){let e=G.b.foes[i];dialog('enemy',e.name,`<div class="enemyinfo"><img style="--tone:${e.street?0:[0,38,-42][e.mode||0]}deg" src="${battleArtUrl(enemyArt(e))}"><p>다음 행동　${intentText(e)}</p><p>체력 ${e.hp} / ${e.max}</p><div>${marks(e)}</div>${ruleOf(e)?'<p>'+ruleOf(e).join(' · ')+'</p>':''}</div>`)}
+  if(selected<0){dialog('enemy',G.b.foes[i].name,enemyDialog(G.b.foes[i]))}
   else if(spec(G.b.hand[selected]).target)play(i);else play()
   return
  }
