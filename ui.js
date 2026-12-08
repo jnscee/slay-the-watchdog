@@ -71,7 +71,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}막</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('tutorial','question','튜토리얼')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 16.8</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 16.9</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
@@ -965,3 +965,19 @@ render()
 
 
 matchMedia('(orientation:portrait) and (max-width:1000px)').addEventListener('change',()=>{if(G?.screen==='map')render(false);if(modal==='maplook')act('maplook')})
+// 16.9 — 마우스 오른쪽 클릭은 뒤로 가기: 창 닫기 → 처음 보는 말 닫기 → 카드 선택 취소 → 강화·제거 화면에서 돌아가기 → 주인공 선택에서 타이틀로.
+// 글자 칸(기록 내보내기, 시드 입력) 안에서는 원래 메뉴를 그대로 둔다. 뒤로 갈 곳이 없으면 아무것도 하지 않는다.
+document.addEventListener('contextmenu',e=>{
+ if(['INPUT','TEXTAREA'].includes(e.target?.tagName))return
+ e.preventDefault()
+ try{
+  const learn=document.querySelector('.learn')
+  if(modal){closeModal();return}
+  if(learn){learn.click();return}
+  if(view==='game'&&G){
+   if(selected>=0){act('cancel');return}
+   if(G.screen==='upgrade'||G.screen==='remove'){act('goback');return}
+  }
+  if(view==='choose'){act('title');return}
+ }catch{}
+})
