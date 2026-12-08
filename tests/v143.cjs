@@ -26,7 +26,7 @@ function test(){
  assert.equal(ascRules.length,20)
  // 튜토리얼: 화면별 안내와 용어 풀이 대상
  for(const k of ['blessing','map','combat','reward','rest','shop','event'])assert(COACH[k].length>=1)
- assert.equal(COACH.combat.length,8)
+ assert.equal(COACH.combat.length,9)
  for(const list of Object.values(COACH))for(const [,title,text] of list)assert(title&&(typeof text==='function'?text():text).length>20)
  assert(coach.on&&typeof coach.done==='object')
  G=null;newRun(0,0,1103);G.screen='combat';view='game';beginFight('fight');for(const e of alive())e.mark=2;learnQueue=[];coach.learned={};showLearn=()=>{};learnScan();assert(learnQueue.includes('표식'));assert(learnQueue.includes('통찰'))
