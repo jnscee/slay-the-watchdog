@@ -864,3 +864,11 @@ body:is([data-screen=map],[data-screen=rest],[data-screen=event],[data-screen=re
 .sx-all summary::-webkit-details-marker{display:none}
 .sx-all summary:before{content:'▸ '}.sx-all[open] summary:before{content:'▾ '}
 .sx-all>div{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+/* 19.0 — 그림이 칸 모양에 맞춰 찌그러지지 않게: 칸을 꽉 채우는 정사각형으로 그리고 넘치는 부분은 잘라 낸다(시트의 한 칸은 모두 정사각형). */
+.card .art,.eventart{container-type:size;overflow:hidden}
+.card .art:before{inset:auto;left:50%;top:50%;translate:-50% -50%;width:max(100cqw,100cqh);height:max(100cqw,100cqh)}
+.eventart{position:relative;background-image:none!important}
+.eventart:before{content:'';position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100cqw,100cqh);height:max(100cqw,100cqh);background:url(art/cards.webp) var(--x) var(--y)/400% 400% no-repeat}
+.eventart.castpic:before{background-image:url(art/cast.webp)}
+/* 19.0 — 주인공 초상(h0·h1)은 같은 판(768×1024)에 같은 축척으로 서 있으므로 두 칸을 똑같이 놓는다. */
+.portrait.hero0 img{left:50%;width:112%}
