@@ -162,3 +162,4 @@
 - 오른쪽 클릭으로 돌아갈 곳이 없는 화면(지도, 사건, 상점, 보상 등)에서는 '이 화면에서는 뒤로 갈 곳이 없습니다.' 안내를 띄운다. 스크립트와 CSS 주소에 ?v=17.0을 붙여 예전 캐시를 쓰지 않게 했다.
 - 17.1: 오른쪽 클릭 뒤로 가기는 ui.js 끝의 goBack()이다. window의 contextmenu(캡처)와 오른쪽 버튼 pointerup 두 경로로 부르고 backDone으로 중복을 막는다. 튜토리얼 말풍선도 오른쪽 클릭으로 넘긴다. 깃허브 페이지는 index.html을 10분 동안 캐시하므로 배포 직후에는 타이틀의 VER 표시로 판을 확인한다.
 - 17.2: 산세리프는 웹폰트 프리텐다드('Pretendard Variable', jsDelivr npm pretendard@1.3.9 dynamic-subset)를 먼저 쓰고, 불러오지 못하면 기기 기본 고딕으로 대신한다. 17.0에서 @font-face의 font-family까지 'Gowun Batang',Nocturne로 바뀌어 예비 글꼴(Noto Serif KR)이 무효였던 실수를 고쳤다. @font-face의 font-family에는 이름을 하나만 쓴다.
+- 17.3: 오른쪽 클릭으로 돌아갈 곳이 없는 화면에서는 아무 안내도 띄우지 않는다(17.0의 안내 문구 삭제).
