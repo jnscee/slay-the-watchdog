@@ -1539,3 +1539,63 @@ body.reduce .card.curse{animation:none}
 .node.active:before{content:'';position:absolute;inset:-4px;border-radius:inherit;box-shadow:0 0 26px 4px #ffc570b0;opacity:0;pointer-events:none;will-change:opacity;animation:nodeglow 2.3s ease-in-out infinite}
 @keyframes nodeglow{50%{opacity:1}}
 body.reduce .node.active:before{animation:none}
+
+/* 1.2 — 라우의 골동품점 다시 짜기 · 주인공 선택의 시엘 위치 */
+.room.sh12{gap:12px;justify-content:flex-start}
+@media(min-width:861px){.room.sh12{padding-top:calc(var(--relich,0px) + 20px)!important}}
+.sh-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;width:min(1180px,100%);text-align:left;padding:0 4px 10px;border-bottom:1px solid #e6cb9173;position:relative}
+.sh-head:after{content:'';position:absolute;left:0;bottom:-4px;width:100%;height:1px;background:linear-gradient(90deg,#e6cb9160,transparent 70%)}
+.sh-title small{display:block;font:italic 400 15px var(--display,Georgia),Georgia,serif;letter-spacing:.34em;color:#e6cb91;text-shadow:0 1px 3px #02040ccc}
+.sh-title h2{margin:2px 0 0;font:700 clamp(30px,4.2vw,52px)/1.15 var(--serif);letter-spacing:.06em;color:#fff3d6;background:linear-gradient(180deg,#fff7e2,#e9cf96 70%,#b8955a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 3px #02040ce6)}
+.sh-purse{display:inline-flex;align-items:center;gap:10px;margin:0 0 4px;padding:8px 18px 8px 26px;color:#3a2a14;background:linear-gradient(160deg,#f6ead0,#e3cfa3);clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);filter:drop-shadow(0 4px 8px #02040cb0);rotate:-1.5deg;flex:none}
+.sh-purse .ico{width:22px;height:22px;color:#9a6a1c}
+.sh-purse span{display:grid;line-height:1.1;text-align:left}
+.sh-purse small{font:600 11px var(--serif);letter-spacing:.2em;color:#7a5c2c}
+.sh-purse b{font:700 24px Georgia,serif;color:#2c1e0c}
+.sh-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:14px;width:min(1180px,100%);align-items:start;text-align:left}
+.sh-col{display:grid;gap:10px;align-content:start;min-width:0;padding:14px 16px 16px;border-radius:10px;border:1px solid #e6cb9173;background:var(--v-corner),linear-gradient(160deg,#1a2456eb,#0b1130f2);box-shadow:0 10px 26px #02040c99,inset 0 1px 0 #ffffff26}
+.sh-h{display:flex;align-items:baseline;gap:12px;margin:0;padding-bottom:8px;border-bottom:1px solid #e6cb9140;font:700 18px var(--serif);letter-spacing:.14em;color:#fbefd3}
+.sh-h span:before{content:'◆';font-size:10px;color:#e6cb91;margin-right:8px;vertical-align:middle}
+.sh-h small{margin-left:auto;font:500 12.5px 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;letter-spacing:0;color:#c9cdea;text-align:right}
+.sh-sub{margin:4px 0 -2px;font:600 12px var(--serif);letter-spacing:.28em;color:#e6cb91;display:flex;align-items:center;gap:10px}
+.sh-sub:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#e6cb9150,transparent)}
+.sh12 .merch16{grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:16px 12px;max-width:none;padding:4px 0 0;margin:0}
+.sh12 .ware{padding:0;gap:8px}
+.sh12 .ware .card{max-width:172px}
+.sh12 .ware .card:disabled{opacity:1}
+.sh12 .ware.dim .card,.sh12 .ware.poor .card{filter:none}
+.sh12 .ware.sold{position:relative}
+.sh12 .ware.sold .card{filter:grayscale(.85) brightness(.5);opacity:1}
+.sh12 .ware.sold:after{content:'판매 완료';position:absolute;left:50%;top:38%;translate:-50% -50%;rotate:-12deg;padding:5px 14px;border:2px solid #f0b9a8;border-radius:4px;font:700 17px var(--serif);letter-spacing:.2em;color:#ffd9cc;background:#5a1326d9;white-space:nowrap;pointer-events:none}
+.sh12 .goods16{grid-template-columns:1fr;gap:7px;max-width:none;margin:0}
+.sh12 .good{min-height:60px;padding:9px 12px!important;background:#0b1230eb!important;border:1px solid #e6cb9159!important;border-radius:8px;text-shadow:none;opacity:1!important}
+.sh12 .good:not(:disabled):hover{background:#18246aeb!important;border-color:#ffe7a8!important}
+.sh12 .good .gtext b{color:#fff3da;font-size:16px}
+.sh12 .good .gtext small{color:#dfe2f5;font-size:13px;line-height:1.45}
+.sh12 .good.sold{filter:grayscale(.8) brightness(.62)}
+.sh12 .price{min-width:76px;padding:5px 12px;border-radius:4px;font:700 16px Georgia,serif;color:#2c1e0c;background:linear-gradient(170deg,#f6ead0,#e0c88f);border:1px solid #fff3d0;box-shadow:0 2px 6px #02040c99;text-shadow:none;opacity:1!important}
+.sh12 .price .ico{color:#9a6a1c}
+.sh12 .price.sale{background:linear-gradient(170deg,#ffe3d6,#f2b9a2);border-color:#fff}
+.sh12 .price.sale i{background:#8e2440;color:#fff}
+.sh12 .price.poor{background:linear-gradient(170deg,#4a1a2c,#2c0f1c);color:#ffb9a8;border-color:#c96a6a}
+.sh12 .price.poor .ico{color:#ffb9a8}
+.sh12 .price.sold{background:#1a2044;color:#aab0cf;border-color:#5a6190;font:600 13px var(--serif);letter-spacing:.1em}
+.sh12 .ware.sold .price{visibility:hidden}
+.sh-foot{width:min(1180px,100%);justify-content:flex-end!important;margin:4px 0 10px!important}
+@media(max-width:860px){
+ .sh-body{grid-template-columns:1fr}
+ .sh-head{align-items:center}
+ .sh-title small{font-size:11px;letter-spacing:.26em}
+ .sh-purse{padding:6px 12px 6px 20px}.sh-purse b{font-size:20px}
+ .sh-col{padding:12px 12px 14px}
+ .sh-h{flex-wrap:wrap;font-size:16px}.sh-h small{font-size:12px}
+ .sh12 .merch16{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sh12 .merch16 .ware:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
+ .sh-foot{justify-content:stretch!important}.sh-foot .padded{flex:1}
+}
+/* 주인공 선택: 시엘을 위로 올린다(크기를 조금 키워 아래쪽 빈틈이 생기지 않게 한다) */
+.portrait.hero0 img{height:93%!important;width:128%!important;bottom:10%!important}
+@media(max-width:900px){.portrait.hero0 img{bottom:14%!important;height:90%!important}}
+@media(min-width:1100px){.sh-body{grid-template-columns:minmax(0,1fr) 350px}.sh12 .merch16{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 10px}}
+@media(min-width:861px) and (max-width:1099px){.sh12 .merch16{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.portrait.hero0 img{height:90%!important}

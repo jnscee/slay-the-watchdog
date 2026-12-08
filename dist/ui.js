@@ -76,7 +76,7 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const VERSION='1.1'
+const VERSION='1.2'
 const ART_VER='21.2'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -382,21 +382,23 @@ function reward(){
  <div class="shopexit rw-foot">${deckDecision()&&r.cards.length?btn('skipCard','카드만 건너뛰기','quiet padded'):''}${deckDecision()&&r.cards.length&&!r.choices.length?'':btn('leaveReward',r.cards.length||r.choices.length?'남은 보상 건너뛰기':boss?'다음 이야기':'지도로 돌아가기','primary padded')}</div></section>`
 }
 function shop(){
- // 16.5 — 상점 정리: 카드는 상자 없이 진열하고 아래에 가격표, 유물·소지품·서비스는 한 겹짜리 줄.
+ // 1.2 — 상점 다시 짜기: 제목 + 소지금 꼬리표, 왼쪽 '카드' 판과 오른쪽 '유물·소지품·서비스' 판. 살 수 없는 물건도 또렷이 보이고 가격표만 붉어진다.
  const it=G.shop
- const price=v=>`<span class="price${v.sale&&!v.sold?' sale':''}">${v.sold?'판매 완료':(v.sale?'<i>특가</i>':'')+ic('coin')+v.price}</span>`
+ const state=v=>v.sold?' sold':v.price>G.money?' poor':''
+ const price=v=>`<span class="price${v.sale&&!v.sold?' sale':''}${state(v)}">${v.sold?'판매 완료':(v.sale?'<i>특가</i>':'')+ic('coin')+v.price}</span>`
  const good=(v,j)=>{
   const relic=v.kind==='relic',name=relic?relics[v.i][0]:v.kind==='remove'?'카드 제거':v.kind==='belt'?'약상자 확장':potions[v.i][0]
   const text=relic?relics[v.i][1]:v.kind==='remove'?'덱에서 카드 1장을 지웁니다.':v.kind==='belt'?'이번 판 동안 소지품을 4개까지 들 수 있습니다.':potions[v.i][1]
   const icon=relic?relicIcon(v.i):ic(v.kind==='remove'?'deck':'flask')
-  return btn('buy',`<span class="gicon${relic?' jewelframe':''}">${icon}</span><span class="gtext"><b>${name}</b><small>${text}</small></span>${price(v)}`,'good',`data-i="${j+5}" ${v.sold||G.money<v.price?'disabled':''}`)
+  return btn('buy',`<span class="gicon${relic?' jewelframe':''}">${icon}</span><span class="gtext"><b>${name}</b><small>${text}</small></span>${price(v)}`,'good'+state(v),`data-i="${j+5}" ${v.sold||G.money<v.price?'disabled':''}`)
  }
  const goods=it.slice(5).map((v,j)=>[v,j])
- const group=(title,list)=>list.length?`<h3 class="shophead"><span>${title}</span></h3><div class="goods16">${list.map(([v,j])=>good(v,j)).join('')}</div>`:''
- return `<section class="room shop shop16">${header('라우의 골동품점','THE EMPORIUM')}<p class="purse">${ic('coin')}<b>${G.money}</b><small>소지금</small></p>
- <h3 class="shophead"><span>카드</span></h3><div class="merch16">${it.slice(0,5).map((v,i)=>`<div class="ware${v.sold||v.price>G.money?' dim':''}">${card(v.c,'buy',i,'',v.sold||v.price>G.money)}${price(v)}</div>`).join('')}</div>
- ${group('유물',goods.filter(([v])=>v.kind==='relic'))}${group('소지품',goods.filter(([v])=>v.kind==='potion'||v.kind==='belt'))}${group('서비스',goods.filter(([v])=>v.kind==='remove'))}
- <div class="shopexit">${!G.traded&&G.potions.length?btn('bag','소지품 매각 · 18금화','quiet padded'):''}${btn('return','상점 나가기','primary padded')}</div></section>`
+ const group=(title,list)=>list.length?`<h4 class="sh-sub"><span>${title}</span></h4><div class="goods16">${list.map(([v,j])=>good(v,j)).join('')}</div>`:''
+ const left=it.filter(v=>!v.sold).length
+ return `<section class="room shop shop16 sh12"><header class="sh-head"><div class="sh-title"><small>THE EMPORIUM</small><h2>라우의 골동품점</h2></div><p class="sh-purse">${ic('coin')}<span><small>소지금</small><b>${G.money}</b></span></p></header>
+ <div class="sh-body"><div class="sh-col sh-cards"><h3 class="sh-h"><span>카드</span><small>${G.shopBuys>=2?'단골 할인 15% 적용 중':'두 번째로 살 때부터 남은 물건이 15% 할인됩니다.'}</small></h3><div class="merch16">${it.slice(0,5).map((v,i)=>`<div class="ware${state(v)}">${card(v.c,'buy',i,'',v.sold||v.price>G.money)}${price(v)}</div>`).join('')}</div></div>
+ <div class="sh-col sh-goods"><h3 class="sh-h"><span>진열장</span><small>남은 물건 ${left}개</small></h3>${group('유물',goods.filter(([v])=>v.kind==='relic'))}${group('소지품',goods.filter(([v])=>v.kind==='potion'||v.kind==='belt'))}${group('서비스',goods.filter(([v])=>v.kind==='remove'))}</div></div>
+ <div class="shopexit sh-foot">${!G.traded&&G.potions.length?btn('bag','소지품 매각 · 18금화','quiet padded'):''}${btn('return','상점 나가기','primary padded')}</div></section>`
 }
 function room(){
  const k=G.screen
