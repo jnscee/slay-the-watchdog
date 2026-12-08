@@ -71,7 +71,7 @@ function title(){
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}막</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('tutorial','question','튜토리얼')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 17.0</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 17.1</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
@@ -967,18 +967,32 @@ render()
 matchMedia('(orientation:portrait) and (max-width:1000px)').addEventListener('change',()=>{if(G?.screen==='map')render(false);if(modal==='maplook')act('maplook')})
 // 16.9 — 마우스 오른쪽 클릭은 뒤로 가기: 창 닫기 → 처음 보는 말 닫기 → 카드 선택 취소 → 강화·제거 화면에서 돌아가기 → 주인공 선택에서 타이틀로.
 // 글자 칸(기록 내보내기, 시드 입력) 안에서는 원래 메뉴를 그대로 둔다. 뒤로 갈 곳이 없으면 아무것도 하지 않는다.
-document.addEventListener('contextmenu',e=>{
- if(['INPUT','TEXTAREA'].includes(e.target?.tagName))return
- e.preventDefault()
+// 17.1: contextmenu가 오지 않는 환경(마우스 제스처 확장 등)을 위해 오른쪽 버튼을 뗄 때에도 같은 동작을 한다.
+function goBack(){
  try{
-  const learn=document.querySelector('.learn')
+  const learn=document.querySelector('.learn'),tip=document.querySelector('.coach [data-a="coachNext"]')
   if(modal){closeModal();return}
   if(learn){learn.click();return}
+  if(tip){tip.click();return}
   if(view==='game'&&G){
    if(selected>=0){act('cancel');return}
    if(G.screen==='upgrade'||G.screen==='remove'){act('goback');return}
   }
   if(view==='choose'){act('title');return}
-  if(typeof toast==='function')toast('오른쪽 클릭 · 이 화면에서는 뒤로 갈 곳이 없습니다.')
- }catch{}
-})
+  if(typeof toast==='function')toast('이 화면에서는 뒤로 갈 곳이 없습니다.')
+ }catch(err){console.error(err)}
+}
+let backDown=0,backDone=0
+const backField=e=>['INPUT','TEXTAREA'].includes(e.target?.tagName)
+window.addEventListener('contextmenu',e=>{
+ if(backField(e))return
+ e.preventDefault()
+ if(Date.now()-backDone<350)return
+ backDone=Date.now();goBack()
+},true)
+window.addEventListener('pointerdown',e=>{if(e.button===2)backDown=Date.now()},true)
+window.addEventListener('pointerup',e=>{
+ if(e.button!==2||backField(e))return
+ const t=backDown
+ setTimeout(()=>{if(backDone<t){backDone=Date.now();goBack()}},120)
+},true)

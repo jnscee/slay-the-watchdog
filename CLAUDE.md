@@ -160,3 +160,4 @@
 
 - 한글 세리프는 Google Fonts 웹폰트 고운바탕(Gowun Batang 400·700, index.html의 stylesheet 링크)을 먼저 쓴다. 불러오지 못하면 art/noto-serif-kr-700.woff2(Noto Serif KR 굵게, 한글 11,172자, OFL)로 대신한다. 예전 nocturne.woff는 717자뿐이라 빠진 글자가 다른 서체로 섞여 깨져 보였으므로 지웠다.
 - 오른쪽 클릭으로 돌아갈 곳이 없는 화면(지도, 사건, 상점, 보상 등)에서는 '이 화면에서는 뒤로 갈 곳이 없습니다.' 안내를 띄운다. 스크립트와 CSS 주소에 ?v=17.0을 붙여 예전 캐시를 쓰지 않게 했다.
+- 17.1: 오른쪽 클릭 뒤로 가기는 ui.js 끝의 goBack()이다. window의 contextmenu(캡처)와 오른쪽 버튼 pointerup 두 경로로 부르고 backDone으로 중복을 막는다. 튜토리얼 말풍선도 오른쪽 클릭으로 넘긴다. 깃허브 페이지는 index.html을 10분 동안 캐시하므로 배포 직후에는 타이틀의 VER 표시로 판을 확인한다.
