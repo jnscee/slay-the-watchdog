@@ -1,5 +1,5 @@
-@font-face{font-family:Nocturne;src:url(art/nocturne.woff) format('woff');font-weight:400 900;font-display:swap}
-:root{color-scheme:dark;--g:#e8cca0;--gold:#f7dcac;--muted:#bbb7ce;--ink:#101426;--glass:#101326ea;--line:#ccb28861;--serif:Nocturne,'Nanum Myeongjo','Times New Roman',serif;--hud:62px;--handH:clamp(195px,33dvh,340px)}
+@font-face{font-family:'Gowun Batang',Nocturne;src:url(art/noto-serif-kr-700.woff2) format('woff2');font-weight:400 900;font-display:swap}
+:root{color-scheme:dark;--g:#e8cca0;--gold:#f7dcac;--muted:#bbb7ce;--ink:#101426;--glass:#101326ea;--line:#ccb28861;--serif:'Gowun Batang',Nocturne,'Nanum Myeongjo','Times New Roman',serif;--hud:62px;--handH:clamp(195px,33dvh,340px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body,#app{margin:0;width:100%;height:100%;overflow:hidden}
 body{background:#0a1021;color:#f8f4ed;font:16px/1.55 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;user-select:none}
@@ -568,3 +568,5 @@ button.primary.wide{padding:10px 18px!important}
  .wd16 .wd-sub{font-size:12px;letter-spacing:.3em;gap:9px}
 }
 @media(max-height:500px){.titlemark.wd16 h1{font-size:clamp(44px,12dvh,64px)!important}.wd16 .wd-pre{font-size:17px}}
+
+/* 17.0 — 한글 세리프는 웹폰트 고운바탕(Google Fonts). 불러오지 못하면 게임 안의 Noto Serif KR(Nocturne)로 대신한다. */
