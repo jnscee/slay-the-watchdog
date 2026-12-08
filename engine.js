@@ -730,8 +730,9 @@ function applyPlan({k,n,cards},picks){
 function eventView(){
  let ev=EVENTS[G.event].slice()
  if(G.event>=castStart&&G.event<castStart+10){
-  ev.push(G.hero?['집사의 재량','강화된 인쇄 원판 획득','personal']:['백작의 거래','금화 35와 다음 전투 에너지 1','personal'])
-  if(G.relics.length>=5&&G.deck.some(c=>c.up))ev.push(['가문의 증표 제시','유물 5개와 강화 카드 보유 · 기억의 서랍+ 획득','heir'])
+  // 1.12 — 덧붙는 선택지의 설명을 문장으로 풀어 쓴다(무엇을 얻는지, 왜 이 선택지가 나왔는지).
+  ev.push(G.hero?['집사의 재량','공용 카드 「인쇄 원판+」를 덱에 넣습니다. 손패 1장을 복제하는 카드입니다.','personal']:['백작의 거래','금화를 35 받고, 다음 전투의 첫 턴에 에너지를 1 더 얻습니다.','personal'])
+  if(G.relics.length>=5&&G.deck.some(c=>c.up))ev.push(['가문의 증표 제시','공용 카드 「기억의 서랍+」를 덱에 넣습니다. 버린 카드 1장을 손으로 가져오고 방어도를 7 얻는 카드입니다. 유물이 5개 이상이고 강화한 카드가 있을 때에만 나오는 선택지입니다.','heir'])
  }
  return ev
 }
