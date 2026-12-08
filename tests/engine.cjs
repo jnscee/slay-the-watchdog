@@ -4,8 +4,8 @@ const path = require('node:path')
 const assert = require('node:assert/strict')
 const code = ['data.js','engine.js'].map(name=>fs.readFileSync(path.join(__dirname,'..','dist',name),'utf8')).join('\n')
 const tests = function(){
-  assert.equal(CARD.length,369)
-  assert.equal(new Set(CARD.map(c=>c.name)).size,369)
+  assert.equal(CARD.length,372)
+  assert.equal(new Set(CARD.map(c=>c.name)).size,372)
   for(let i=0;i<THREAD;i++)for(let up of [false,true]){
     newRun(CARD[i].hero,0,903+i)
     G.act=2
@@ -48,7 +48,7 @@ const tests = function(){
     G.screen='map';G.map[1][G.map[0][0].next[0]].type='event';enterNode(1,G.map[0][0].next[0]);assert.equal(G.screen,'event')
     G.hp=1;G.relics.push(11);beginFight('elite');loseHp(5);assert(G.hp>0&&!has(11));loseHp(500);checkEnd();assert.equal(G.screen,'defeat')
   }
-  assert.equal(new Set(CARD.map(c=>JSON.stringify(c.fx))).size,369)
+  assert.equal(new Set(CARD.map(c=>JSON.stringify(c.fx))).size,372)
   assert.equal(new Set(relics.map(r=>r[0])).size,199)
   assert.equal(potions.length,29);assert.equal(EVENTS.length,87)
   for(let j=0;j<EVENTS.length;j++)for(let k=0;k<2;k++){

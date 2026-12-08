@@ -12,7 +12,9 @@ function suite(){
    newRun(h,0,221);const card=rollCard(r,[],src);assert.equal(spec(card).rarity,r);assert(src==='neutral'?card.id>=neutral:pools[h][src].includes(card.id))
   }
  }
- for(let i=neutral;i<CARD.length;i++)for(let up of [false,true]){
+ // 20.7 — 방해 카드: 의심·악몽은 쓸 수 없고, 족쇄는 비용 1로 써서 없앤다. 의심은 손에 남으면 약화 1.
+ {let b=start('족쇄');assert(useCard(0,0));assert(b.exile.some(c=>c.id===SHACKLE));b=start('의심');assert(!useCard(0,0));const w=b.weak;endTurn();assert(G.b.weak>=w);b=start('악몽');assert(!useCard(0,0))}
+ for(let i=neutral;i<DOUBT;i++)for(let up of [false,true]){
   let b=start(CARD[i].name);b.hand[0].up=up;b.discard.push(newCard(1));assert(useCard(0,0,[1]));assert(!desc(newCard(i,up)).includes('undefined'));endTurn()
  }
  let b=start('세 수 앞');let before=JSON.stringify(G);assert.deepEqual(manipulation(0).cards.map(c=>c.id),[2,1,0]);assert.equal(before,JSON.stringify(G));useCard(0,0,[2,0]);assert.equal(b.hand.at(-1).id,0);assert.equal(b.draw.at(-1).id,2)
