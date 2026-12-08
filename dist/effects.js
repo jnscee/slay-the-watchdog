@@ -13,12 +13,23 @@ let ctx,noisebuf,beat=0,musicClock
 const chords=[[50,57,62,65,69,74],[46,53,58,62,65,69],[43,50,55,58,62,67],[45,52,57,61,64,69],[50,57,62,65,69,74],[48,55,60,64,67,72],[46,53,58,62,65,70],[45,52,57,61,64,69]]
 // 13.2 — 배경음악 파일. 화면 종류마다 파일을 지정하고, 같은 파일이면 끊김 없이 이어서 재생한다.
 // 파일이 없거나 불러오지 못하면 그 화면에서는 기존 합성 음악으로 돌아간다.
-const bgmFiles={play:'art/bgm.mp3',menu:'art/menu.mp3'},tracks={}
+// 17.0 — 배경 음악: 화면마다 곡을 고르고, 주소 목록의 앞에서부터 재생한다. 불러오지 못한 주소는 건너뛴다.
+// 아티팩트는 외부 음원을 막으므로 게임 안 파일(art/*.mp3)이 대신 재생된다. 공개 저장소에는 게임 안 파일이 없다.
+const BGM_HOST='https://pub-c0954cee5b6a4971833a3b23234b92ba.r2.dev/'
+const bgmFiles={
+ menu:[BGM_HOST+'Caldea%20(Babylonia%20Version)%20-%20Fate_Grand%20Order.mp3','art/menu.mp3'],
+ play:[BGM_HOST+'The%20Gathering%20of%20Heroes%20-BATTLE%201-%20-%20Haga%20Keita.mp3','art/bgm.mp3'],
+ boss:[BGM_HOST+'Iron%20Dignity%20-FATAL%20BATTLE%201-%20-%20Haga%20Keita.mp3','art/bgm.mp3']
+},tracks={}
+function bgmKey(){
+ if(typeof view==='undefined'||view!=='game'||!G||['victory','defeat'].includes(G.screen))return 'menu'
+ return G.screen==='combat'&&G.b?.kind==='boss'?'boss':'play'
+}
 function bgmSync(){
  try{
-  const key=typeof view!=='undefined'&&view==='game'&&G&&!['victory','defeat'].includes(G.screen)?'play':'menu',src=bgmFiles[key]
   const on=!!ctx&&!prefs.mute&&prefs.music>0&&!document.hidden
-  if(on&&!tracks[src]){const t=tracks[src]={el:new Audio(src)};t.el.loop=true;t.el.preload='auto';t.el.addEventListener('error',()=>{t.failed=true})}
+  const src=bgmFiles[bgmKey()].find(u=>!tracks[u]?.failed)
+  if(on&&src&&!tracks[src]){const t=tracks[src]={el:new Audio(src)};t.el.loop=true;t.el.preload='auto';t.el.addEventListener('error',()=>{t.failed=true;t.el.pause();setTimeout(bgmSync,50)})}
   let ok=false
   for(const [s,t] of Object.entries(tracks)){
    t.el.volume=Math.min(1,prefs.music/100*.75)
