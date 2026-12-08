@@ -286,6 +286,7 @@ function startTurn(){
  b.block=(b.keep?b.block:0)+(p.barrier||0)+(b.turn===1?((has(4)?10:0)+(has(21)?6:0)):0);b.keep=0
  b.energy=3+Number(G.dailyRule===0&&b.turn===1)+Number(has(BR))+Number(has(BR+1))+b.next+(p.recur||0)+(has(3)&&b.turn===1?1:0)+(has(9)&&b.turn%3===0?1:0)+(has(14)?1:0)+Number(has(BR+6))+Number(has(BR+9));b.next=0
  b.counter=(has(BR+7)?Math.min(20,b.counter||0):0)+(p.retaliate||0)+(has(20)?3:0)
+ if(b.boss===6&&b.turn===4)fx(0,'짙어지는 가스','status')
  b.clue=Math.min(9,b.clue+(G.hero===0&&!has(BR+6)?1:0)+(p.focus||0))
  for(let e of alive())e.mark+=p.opening||0
  if(b.turn===1){b.block+=G.shelter||0;b.energy+=G.ahead||0;G.shelter=0;G.ahead=0}
@@ -448,6 +449,7 @@ function endTurn(){
  const b=G.b;b.feedback=[]
  // 20.0 — 기숙학교의 언더테이커 '벌점'
  if(b.boss===8&&b.played>=5){b.discard.push(newCard(THREAD));fx(0,'벌점','status')}
+ if(b.boss===0&&b.attacks>=3&&alive().length)fx(0,'빈틈 찌르기 +5','status')
  // 8.0(14) — 파훼. 특수 행동 턴에 대응 조건을 두 번 채우면 그 턴 기절과 취약 2.
  for(const e of alive()){const t=challenge(e);if(t?.met){e.broke=(e.broke||0)+1;if(e.broke>=breakNeed()){e.broke=0;e.stun=Math.max(e.stun,1);e.vul+=2;fx(e.idx,'파훼!','combo');b.staggered=(b.staggered||0)+1;G.stats.breaks=(G.stats.breaks||0)+1;const extra=breakBonus(e);note(e.name+' 파훼 · 기절, 취약 2'+(extra?' · '+extra:''))}}}
  const intents=b.foes.map(intent)

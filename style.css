@@ -1357,3 +1357,60 @@ button.endturn.et20.ready{animation:etglow 1.8s ease-in-out infinite}
 .rw20 .rw-tile b,.rw20 .rw-tile.heal b{font:700 25px/1 var(--display,Georgia),serif!important;color:#1c1830!important;text-shadow:none!important}
 .rw20 .rw-tile.blaze b{font:700 17px/1.2 var(--serif)!important;color:#1c1830!important;text-shadow:none!important}
 @media(max-width:700px){.rw20 .rw-gains{gap:10px 14px!important}.rw20 .rw-tile,.rw20 .rw-tile.heal,.rw20 .rw-tile.blaze{padding:8px 15px 8px 28px!important}.rw20 .rw-tile b,.rw20 .rw-tile.heal b{font-size:21px!important}.rw20 .rw-tile.blaze b{font-size:15px!important}.rw20 .rw-tile .ico{width:22px!important;height:22px!important}}
+
+/* ==========================================================================
+   20.8 — 설정 창 다시 정리(묶음 머리표, 눈금 막대, 2열 타일), 카드 해설 끄기용 얇은 줄
+   ========================================================================== */
+.set20{gap:14px}
+.set20 .set-sec{padding:14px 14px 14px;background:linear-gradient(165deg,#1b245299,#0b103099)}
+.set20 .set-sec h3{gap:11px;margin:0 0 12px;padding-bottom:11px;border-bottom:1px solid #e6cb9133}
+.set-hic{flex:none;display:grid;place-items:center;width:34px;height:34px;rotate:45deg;border:1px solid #e6cb91;background:#0b1030;box-shadow:inset 0 0 0 3px #0b1030,inset 0 0 0 4px #e6cb9159}
+.set20 .set-hic .ico{rotate:-45deg;width:16px;height:16px;color:#ffe7a8}
+.set20 .set-sec h3>span{display:grid;gap:1px;font-family:var(--serif);font-size:17px;letter-spacing:.06em;color:#fff6dd;margin-left:4px}
+.set20 .set-sec h3 small{font-family:var(--sans,inherit);font-size:12px;font-weight:400;letter-spacing:0;color:#cfc6b0}
+.set-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#33407f,#0b1030 72%);border:1px solid #e6cb9173}
+.set20 .set-ic .ico{width:17px;height:17px;margin:0;color:#e6cb91}
+.set-sliders{display:grid;gap:10px}
+.set20 .set-slider{display:flex;align-items:center;gap:12px;width:auto;min-height:0;padding:10px 12px;border:1px solid #e6cb9140;border-radius:8px;background:#0b103099;cursor:default}
+.set-sl{flex:1;min-width:0;display:grid;gap:7px}
+.set-sl>span{display:flex;align-items:baseline;justify-content:space-between}
+.set-sl b{font-size:15px;font-weight:600;color:#fff}
+.set20 .set-sl output{margin:0;min-width:0;font:700 19px/1 var(--display,Georgia),serif;color:#ffe7a8;font-variant-numeric:tabular-nums}
+.set20 .set-sl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;margin:0;height:8px;border-radius:4px;outline-offset:6px;cursor:pointer;
+ background:linear-gradient(90deg,#f3dca6,#b99a5b) 0/var(--v,50%) 100% no-repeat,repeating-linear-gradient(90deg,#ffffff26 0 1px,transparent 1px 10%),#050818;border:1px solid #e6cb9159}
+.set20 .set-sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;rotate:45deg;background:linear-gradient(135deg,#fff6dd,#e6cb91);border:2px solid #141a40;box-shadow:0 0 0 1px #e6cb91,0 2px 6px #000a;cursor:pointer}
+.set20 .set-sl input[type=range]::-moz-range-thumb{width:16px;height:16px;rotate:45deg;border-radius:0;background:linear-gradient(135deg,#fff6dd,#e6cb91);border:2px solid #141a40;box-shadow:0 0 0 1px #e6cb91;cursor:pointer}
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.set-grid.one{grid-template-columns:1fr;margin-top:10px}
+.set20 .set-tile{position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:11px;row-gap:8px;width:100%;min-height:0;margin:0;padding:11px 12px;text-align:left;border:1px solid #e6cb9140;border-radius:8px;background:#0b103099;box-shadow:none;color:#f7ecd0;font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.set20 .set-tile>span{min-width:0;display:grid;gap:2px}
+.set20 .set-tile b{font-size:15px;font-weight:600;color:#fff;margin:0}
+.set20 .set-tile small{font-size:12px;line-height:1.45;color:#cfc6b0;opacity:1}
+.set20 .set-tile .sw{grid-column:3;grid-row:1}
+.set-state{grid-column:1/-1;grid-row:2;justify-self:start;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.1em;padding:2px 10px;border-radius:999px;border:1px solid #8c91a880;color:#b9bdd0;background:#05081899}
+.set20 .set-tile.on{border-color:#e6cb91;background:linear-gradient(165deg,#2a367a99,#0d143699)}
+.set20 .set-tile.on .set-ic{border-color:#ffe7a8;box-shadow:0 0 0 3px #e6cb9126}
+.set20 .set-tile.on .set-ic .ico{color:#ffe7a8}
+.set20 .set-tile.on .set-state{border-color:#e6cb91;color:#141a33;background:#e6cb91}
+.set20 .set-tile:hover{border-color:#ffe7a8;background:#1a2459b3}
+.set20 .set-tile.go{grid-template-rows:auto}
+.set20 .set-tile.go .set-go{grid-column:3;font-size:15px}
+.set-grid.one .set-tile{grid-template-rows:auto;grid-template-columns:auto 1fr auto auto}
+.set-grid.one .set-state{grid-column:3;grid-row:1}
+.set-grid.one .sw{grid-column:4!important}
+details.set-credit{padding:0;border:1px dashed #e6cb9140;border-radius:8px;text-align:left}
+details.set-credit summary{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;font-size:12.5px;color:#d9c9a4;list-style:none}
+details.set-credit summary::-webkit-details-marker{display:none}
+details.set-credit summary .ico{width:14px;height:14px;margin:0;color:#e6cb91}
+details.set-credit summary:after{content:'';margin-left:auto;width:6px;height:6px;border-right:1.5px solid #e6cb91;border-bottom:1.5px solid #e6cb91;rotate:45deg;transition:rotate .15s}
+details.set-credit[open] summary:after{rotate:-135deg}
+details.set-credit>div{display:grid;gap:3px;padding:0 12px 12px;font-size:11.5px;line-height:1.5;color:#c9c3b3;text-align:center}
+@media(max-width:520px){.set-grid{grid-template-columns:1fr}.set20 .set-tile{grid-template-rows:auto;grid-template-columns:auto 1fr auto auto}.set20 .set-tile .set-state{grid-column:3;grid-row:1}.set20 .set-tile .sw{grid-column:4}}
+/* 카드 해설을 끈 경우: 이름과 단추만 있는 얇은 줄 */
+.selection.sel20.slim{width:auto!important;min-width:min(320px,90vw);flex-direction:row!important;align-items:center!important;gap:14px!important;padding:8px 12px!important}
+.sel20.slim .sel-head{flex:1;border:0;padding:0}
+.sel20.slim .sel-act{flex:none}
+.sel20.slim .sel-how,.sel20.slim .sel-act .red{margin-right:8px}
+@media(max-width:700px){.selection.sel20.slim{flex-wrap:wrap}}
+.set20 .set-slider>span.set-sl{flex:1 1 auto!important}
+.set20 .set-slider input[type=range]{width:100%!important;margin:0!important}
