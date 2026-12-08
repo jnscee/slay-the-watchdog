@@ -182,3 +182,5 @@
 - 그림(저장소에 추가된 133장): 주인공 player-ciel·player-sebastian, 보스 boss-*(7장), 일반 적 foe-00~79(district 순서), 강적 elite-00~23(sentinels 순서), 소환수 summon-shadow, 원작 인물 cast-*(19장). ui.js enemyArt()가 고른다. tests/screens.cjs가 8장 전부의 그림 연결과 파일 존재를 검사한다.
 - 원작 인물 적: data.js ARCS의 이름을 바꾸고 CAST_ART(이름 → 그림 파일)로 잇는다. 수치와 행동은 그 자리의 것을 그대로 쓴다. 1장 강적 마담 레드·드루이트 자작, 2장 강적 소마, 3장 강적 비스트·윌리엄(도르 유지)과 일반 적 웬디·점보·대거·피터, 4장 강적 찰스 핍스, 5장 강적 로널드 녹스, 6장 일반 적 로렌스 블루어, 7장 일반 적 안네·그레테, 8장 강적 브라바트 스카이와 일반 적 스타라이트 포 네 명.
 - 아직 쓰지 않는 그림: cast-sieglinde, cast-snake(둘 다 아군 쪽 인물이라 적으로 넣지 않았다). 예전 p1·p3·p7·p8 초상 액자와 b*·m*·e* 가안 그림은 더 이상 전투에 쓰이지 않는다.
+- 18.1: 게임 제목을 '팬텀하이브: 그랜드 오더'(영문 Phantomhive: Grand Order)로 바꿨다. 타이틀 로고는 h1 'Phantomhive' + .wd-pre 'Grand Order' + .wd-ko 한글 제목 + .wd-sub '흑집사 비공식 팬게임'이다. 저장소 이름과 주소(slay-the-watchdog), 저장 키 접두사(nocturne.)는 그대로다.
+- 18.1 디자인: style.css 끝 '18.1 — 유리를 더 맑게' 블록이 --v-tint·--v-tint-strong·--v-blur·--v-hi를 다시 정해 뒤 그림이 더 비치게 한다. 방 화면의 배경 그늘을 줄였고, HUD·유물 띠·전투 칩·소지품 띠·가격표·버튼에도 같은 유리를 입혔다. 글자가 묻히지 않도록 큰 판에는 글자 그림자를 둔다. backdrop-filter를 지원하지 않으면 불투명 남색으로 대신한다.

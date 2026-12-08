@@ -97,11 +97,11 @@ const toolsBar=()=>`<div class="tools">${round('sound',prefs.mute?'mute':'audio'
 function title(){
  // 15.0 — 타이틀 정리: 장식을 줄이고, 시작 버튼 하나만 크게, 나머지는 작은 유리 타일로 묶는다.
  const tile=(a,icon,label)=>btn(a,ic(icon)+'<span>'+label+'</span>','titletile')
- return `<section class="titlepage t15">${toolsBar()}<div class="brand"><div class="titlemark wd16"><div class="wd-pre"><i></i><span>Slay the</span><i></i></div><h1>Watchdog</h1><div class="wd-sub"><b></b><span>흑집사 비공식 팬게임</span><b></b></div></div>
+ return `<section class="titlepage t15">${toolsBar()}<div class="brand"><div class="titlemark wd16"><h1>Phantomhive</h1><div class="wd-pre"><i></i><span>Grand Order</span><i></i></div><div class="wd-ko">팬텀하이브: 그랜드 오더</div><div class="wd-sub"><b></b><span>흑집사 비공식 팬게임</span><b></b></div></div>
  <nav class="mainmenu">${saved?btn('resume',`${ic('play')}<span>이어하기<small>${HERO[saved.hero].short} · ${Math.min(LAST,saved.act+1)}장</small></span>`,'mainbtn primary'):''}
  ${btn('new',`${ic('swords')}<span>새 게임</span>`,'mainbtn '+(saved?'':'primary'))}
  <div class="titletiles">${tile('daily','clock','일일 도전')}${tile('legacy','crown','유산')}${tile('catalog','deck','카드 도감')}${tile('records','log','플레이 기록')}</div></nav>
- </div><footer><span>비공식 팬게임</span><span>VER. 18.0</span></footer></section>`
+ </div><footer><span>비공식 팬게임</span><span>VER. 18.1</span></footer></section>`
 }
 function header(name,en){return `<header class="heading"><small>${en}</small><h2>${name}</h2>${ornament}</header>`}
 function choose(){
