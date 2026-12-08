@@ -1502,3 +1502,23 @@ details.set-credit>div{display:grid;gap:3px;padding:0 12px 12px;font-size:11.5px
 .card.hexed.dim{filter:saturate(.8) brightness(.85)}
 @media(prefers-reduced-motion:reduce){.card.curse{animation:none}}
 body.reduce .card.curse{animation:none}
+
+/* 1.0 — 사건·친서·휴식 화면의 그림 액자 */
+.room .eventbox{align-items:center}
+.room .eventbox .eventart{--fr:#e9cf96;flex:0 0 auto;width:min(38%,350px);height:auto;aspect-ratio:1;align-self:center;margin:clamp(22px,3vw,42px) clamp(4px,.8vw,12px) clamp(22px,3vw,42px) clamp(24px,3.2vw,46px);border:0;border-radius:3px;
+ box-shadow:0 0 0 1px var(--fr),0 0 0 3px #0a0f2c,0 0 0 9px #1b2456,0 0 0 10px #c9a86a,0 0 0 11px #05081a,0 24px 46px #02040cc0,0 0 70px #8f9bff26}
+.room .eventbox .eventart:before{filter:saturate(1.04) contrast(1.03)}
+.room .eventbox .eventart:after{content:'';position:absolute;inset:0;border:0;pointer-events:none;border-radius:inherit;
+ box-shadow:inset 0 0 0 1px #fff2,inset 0 0 46px #0a0f30b8,inset 0 -30px 40px -20px #070b24cc;
+ background:
+ linear-gradient(var(--fr),var(--fr)) 10px 10px/26px 1px no-repeat,linear-gradient(var(--fr),var(--fr)) 10px 10px/1px 26px no-repeat,
+ linear-gradient(var(--fr),var(--fr)) calc(100% - 10px) 10px/26px 1px no-repeat,linear-gradient(var(--fr),var(--fr)) calc(100% - 10px) 10px/1px 26px no-repeat,
+ linear-gradient(var(--fr),var(--fr)) 10px calc(100% - 10px)/26px 1px no-repeat,linear-gradient(var(--fr),var(--fr)) 10px calc(100% - 10px)/1px 26px no-repeat,
+ linear-gradient(var(--fr),var(--fr)) calc(100% - 10px) calc(100% - 10px)/26px 1px no-repeat,linear-gradient(var(--fr),var(--fr)) calc(100% - 10px) calc(100% - 10px)/1px 26px no-repeat,
+ linear-gradient(152deg,#ffffff38 0,#ffffff0d 22%,transparent 40%)}
+@media(orientation:portrait) and (max-width:1000px){
+ .room .eventbox .eventart{width:min(50vw,210px);margin:26px auto 2px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .room .eventbox .eventart{width:min(30%,calc(100dvh - 130px));margin:18px 6px 18px 24px}
+}
