@@ -73,7 +73,7 @@ function makeMap(){
  if(G.asc>=1){const list=G.map.slice(2,6).flat().filter(n=>n.type==='fight'&&!n.sign);if(list.length)pick(list).type='elite'}
 }
 function accessible(n){return n.y===G.floor+1&&(n.y===0||G.map[G.floor][G.path[G.floor]].next.includes(n.x))}
-const CIEL_LEAN=.3
+const CIEL_LEAN=.3,CIEL_MATE=.12
 function cielNeed(){
  const n=ks=>G.deck.filter(c=>CARD[c.id].fx.some(f=>ks.includes(f[0]))).length
  const gen=n(['clue']),sp=n(CIEL_SPEND),dl=n(CIEL_DELAY),bu=n(CIEL_BURST),need=[]
@@ -99,7 +99,10 @@ function rollCard(rar=0,exclude=[],source="core"){
   if(match.length)id=pick(match)
  }
  // 1.53 — 시엘: 덱에 모자란 짝(통찰을 쓰는 카드, 예약 피해, 체크메이트)이 있으면 보상 카드가 그쪽으로 기운다.
- if(source==='core'&&G.hero===0){const need=cielNeed();if(need&&rand()<CIEL_LEAN){const m=list.filter(i=>CARD[i].fx.some(f=>need.includes(f[0])));if(m.length)id=pick(m)}}
+ // 1.70 — 예약 피해 카드가 2장 이상인데 터뜨릴 카드(체크메이트)가 없으면, 등급과 상관없이 CIEL_MATE 확률로 체크메이트가 나온다(희귀 1장뿐이라 등급을 맞추면 거의 나오지 않았다).
+ if(source==='core'&&G.hero===0){const need=cielNeed(),mate=need&&need.includes('burst')?pool.core.filter(i=>!exclude.includes(i)&&CARD[i].fx.some(f=>f[0]==='burst')):[]
+  if(mate.length&&rand()<CIEL_MATE){id=pick(mate);rar=CARD[id].rarity}
+  else if(need&&rand()<CIEL_LEAN){const m=list.filter(i=>CARD[i].fx.some(f=>need.includes(f[0])));if(m.length)id=pick(m)}}
  return newCard(id,rar<3&&rand()<Math.min(.5,G.act*.07))
 }
 function rollRelic(exclude=[]){return pick(relics.map((_,i)=>i).filter(i=>(i>1&&i<BR||restRelics.includes(i))&&!has(i)&&!exclude.includes(i)))}
@@ -225,7 +228,7 @@ const CHAPTER_HEAL=[.45,.35,0],WALL_FROM=2,WALL_HP=1.15
 // 1.34 — 일반·악몽에서 적 전체의 압박: 4장부터 힘 +1, 7장부터 힘 +2, 4장부터 모든 적의 체력 ×1.1
 const FOE_STR=[3,6],FOE_HP_FROM=3,FOE_HP=1.1
 // 1.35 — 마지막 보스(거울): 통찰이 spend 이상이면 전부 써서 통찰마다 perClue 피해, 명령은 3턴 동안 체력 goal 깎기
-const MIRROR={spend:5,perClue:2,goal:12}
+const MIRROR={spend:5,perClue:2,goal:12,markCap:5}
 // 1.41 — 캄파니아호 언더테이커의 데스 사이즈: 최대 체력의 이 비율까지 회복
 const SCYTHE_HEAL=.8,JOKER_MARK=3,JOKER_UP=5,JOKER_CALL=4
 const NM_EARLY=1,NM_TRAIT=.35,NM_STR_FROM=2
@@ -723,7 +726,7 @@ function react(data){
  case 0:if(b.lastType===data.type)e.block+=5;break
  case 2:if(data.type==='스킬'&&b.skill===2)e.strength++;break
  case 3:if(b.tally%10===0){b.energy=0;e.strength++;fx(0,'과부하')};break
- case 4:if(data.type==='공격'&&!b.attacks&&!e.weak)e.block+=9;break
+ case 4:if(data.type==='공격'&&!b.attacks&&!e.weak&&b.firstType!=='스킬')e.block+=9;break
  case 6:if(b.played>=gasFrom())loseHp(2);break
  case 9:if(e.phase&&b.played===4)e.strength+=2;break
  }
@@ -894,7 +897,7 @@ function linkPlay(d){
 // 8.0 — announced moves are recalculated after every play.
 const trials=[
  ['가면 파열','서로 다른 유형을 연속 사용','heavy'],['실 끊기','공격 2장 사용','multi'],['백지 부고','스킬을 쓰지 않고 2장 사용','curse'],
- ['역회전','에너지 1 이상 남기고 2장 사용','armor'],['어긋난 궤도','약화 또는 취약 부여','multi'],['착지 지점','방어도 10 확보','heavy'],
+ ['역회전','에너지 1 이상 남기고 2장 사용','armor'],['어긋난 궤도','카드를 4장 이상 사용','multi'],['착지 지점','방어도 10 확보','heavy'],
  ['침묵의 마디','카드를 1~2장만 사용','curse'],['멎은 종','방어도 12 확보','heavy'],['압수 해제','압수 예정 카드를 손에서 제거','armor'],['마지막 조항','명령 달성 또는 계통 연계 발동','multi'],
  ['방패 틈','스킬 후 공격','armor'],['행렬 분산','동료가 없거나 모든 적에 표식','multi'],['입장권','첫 카드로 스킬 사용','heavy'],
  ['매듭 풀기','손패를 2장 이하로 줄이기','curse'],['가짜 표','카드를 정확히 3장 사용','armor'],['동력 차단','에너지를 전부 소모','heavy'],
@@ -966,7 +969,7 @@ function bossExtra(e,k){
   // 통찰: 공격에 썼으면 비우고, 매 턴 1 모은다. 표식: 홀수 턴마다 주인공에게 1. 명령: 3턴 동안 주인공의 체력을 MIRROR.goal 이상 깎으면 통찰 +2·사용인 +1. 사용인: 수마다 방어도 3.
   if((e.clue||0)>=MIRROR.spend&&(k==='hit'||k==='heavy'||k==='multi'||k==='curse'||k==='armor')){fx(e.idx,'통찰 '+e.clue+' 소모','status');e.clue=0}
   e.clue=Math.min(9,(e.clue||0)+1)
-  if(b.turn%2===1){b.mark=(b.mark||0)+1;fx(-1,'표식 1','status')}
+  if(b.turn%2===1&&(b.mark||0)<MIRROR.markCap){b.mark=(b.mark||0)+1;fx(-1,'표식 1','status')}
   if(b.turn%3===0){
    if((e.ordHit||0)>=MIRROR.goal){e.clue=Math.min(9,e.clue+2);e.crew=Math.min(5,(e.crew||0)+1);fx(e.idx,'명령 달성 · 통찰 +2 · 사용인 +1','status');note(e.name+' 명령 달성')}
    else{fx(e.idx,'명령 실패','block');note(e.name+' 명령 실패')}
@@ -994,7 +997,7 @@ function trialId(e){return G.b.boss??(e.rule==null?-1:e.rule+10)}
 function challenge(e){
  const b=G.b,i=trialId(e)
  if(i<0||e.minion||e.stun||b.turn<2||(b.turn-2)%(G.asc>=14?3:4))return null
- const met=[b.alternate,b.attacks>=2,!b.skill&&b.played>=2,b.energy>=1&&b.played>=2,e.weak||e.vul,b.block>=10,b.played===1||b.played===2,b.block>=12,!b.hand.some(c=>c.seized),b.fulfilled||b.linkUsed,b.riposte,alive().length===1||alive().every(t=>t.mark),b.firstType==='스킬',b.hand.length<=2,b.played===3,!b.energy,b.block>=8,b.attacks===1,b.alternate][i]
+ const met=[b.alternate,b.attacks>=2,!b.skill&&b.played>=2,b.energy>=1&&b.played>=2,b.played>=4,b.block>=10,b.played===1||b.played===2,b.block>=12,!b.hand.some(c=>c.seized),b.fulfilled||b.linkUsed,b.riposte,alive().length===1||alive().every(t=>t.mark),b.firstType==='스킬',b.hand.length<=2,b.played===3,!b.energy,b.block>=8,b.attacks===1,b.alternate][i]
  const [name,goal,k]=trials[i]
  return {name,goal,k,met:!!met}
 }

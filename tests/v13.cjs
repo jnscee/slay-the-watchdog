@@ -12,7 +12,7 @@ function test(){
   newRun(0,0,1104);G.act=Math.min(3,Math.floor((i<10?i:i-10)/3));G.boss=i<10?i:0;beginFight(i<10?'boss':'elite')
   let b=G.b,e=b.foes[0];if(i>=10)e.rule=i-10
   assert.equal(challenge(e),null);b.turn=2;assert.equal(challenge(e).name,trials[i][0])
-  b.firstType='스킬';b.riposte=b.alternate=b.fulfilled=true;b.hand=[];b.attacks=i===17?1:2;b.played=i===14?3:2;b.block=15;b.energy=i===15?0:1;e.weak=1;alive().forEach(x=>x.mark=1)
+  b.firstType='스킬';b.riposte=b.alternate=b.fulfilled=true;b.hand=[];b.attacks=i===17?1:2;b.played=i===14?3:i===4?4:2;b.block=15;b.energy=i===15?0:1;e.weak=1;alive().forEach(x=>x.mark=1)
   assert(challenge(e).met,'counter '+i);assert.equal(intent(e).k,'hit')
  }
  for(let j of [0,3,6])for(let k=0;k<2;k++){
