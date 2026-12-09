@@ -76,7 +76,7 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const VERSION='1.34'
+const VERSION='1.35'
 const ART_VER='1.11'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -164,7 +164,7 @@ function setsDialog(){
 }
 function brief(){
  const b=G.b,rule=ruleOf(b.foes[0])
- let stat=[trialText(b.foes[0]),b.boss===3?'태엽 '+b.tally%10+'/10':'',b.boss===6?'가스 '+gasFrom()+'장째부터':'',b.boss===8?'벌점 '+Math.min(5,b.played)+'/5':'',b.boss===9&&b.turn%3===0?'이번 턴 수혈':'',b.boss===0&&b.attacks>=3?'빈틈 +5':'',b.boss===0?b.lastType:'',b.foes[0].broke?'파훼 '+b.foes[0].broke+'/'+breakNeed():''].filter(Boolean).join(' · ')
+ let stat=[trialText(b.foes[0]),b.boss===3?'태엽 '+b.tally%10+'/10':'',b.boss===6?'가스 '+gasFrom()+'장째부터':'',b.boss===8?'벌점 '+Math.min(5,b.played)+'/5':'',b.boss===9?'명령 '+Math.min(12,b.foes[0].ordHit||0)+'/12 · 통찰 '+(b.foes[0].clue||0)+' · 사용인 '+(b.foes[0].crew||0):'',b.boss===0&&b.attacks>=3?'빈틈 +5':'',b.boss===0?b.lastType:'',b.foes[0].broke?'파훼 '+b.foes[0].broke+'/'+breakNeed():''].filter(Boolean).join(' · ')
  // 17.5 — 명령은 시엘의 얼굴이 붙은 말풍선으로 따로 보인다: 누가 내린 명령인지, 무엇을 해야 하는지, 진행, 보상. 적의 규칙과 전투 상태는 그 아래 줄이다.
  const goal=ORDER_CHIP[b.order]||'명령',state=b.fulfilled?'달성':b.turn>3?'기한 만료':b.order>=3&&b.order!==5?'진행 중':(b.count||0)+' / 3'
  const prize=b.order===7?'다음 턴 에너지 +1, 카드 1장 더 뽑기':G.hero?'카드 1장 뽑기':'통찰 +2, 방어도 +7, 에너지 +1'
@@ -317,13 +317,13 @@ function intentText(e){
 }
 // 13.2 — 턴 종료 시 받을 피해 예측. 적의 예고(특수 행동 포함)와 방어도, 손에 남은 저주를 합산한다.
 // 8.0(14) — 보스·강적별 공략 요령(창작 문구)
-const bossTips=['공격과 스킬을 번갈아 내면 방어도를 주지 않고 가면 파열 대응 조건도 함께 채웁니다.','실이 쌓이기 전에 짧게 끝내는 덱이 유리합니다. 실 끊기 턴에는 공격 2장을 내십시오.','한 턴에 스킬은 한 장까지만 내십시오. 백지 부고 턴에는 공격만 2장 냅니다.','누적 장수를 세어 10장째를 턴의 마지막 카드로 맞추십시오. 역회전 턴에는 에너지 1을 남깁니다.','약화를 먼저 걸면 반사가 꺼집니다. 첫 공격은 가벼운 카드로 방어도를 비우게 하십시오.','세 번째 턴 직전에 취약을 걸어 두십시오. 착지 지점 턴에는 방어도 10을 확보합니다.','세 장 안에 끝나는 고비용 카드가 강합니다. 침묵의 마디 턴에는 1~2장만 내십시오.','매 턴 방어도를 조금이라도 남기십시오. 멎은 종 턴에는 12를 쌓으면 약공격으로 바뀝니다.','손 왼쪽 카드부터 먼저 쓰거나 보존하십시오. 압수 해제 대응 조건도 같은 방법으로 채웁니다.','부활한 뒤에는 한 턴에 세 장까지만 쓰는 편이 안전합니다. 명령이나 연계로 마지막 조항을 채우십시오.']
+const bossTips=['공격과 스킬을 번갈아 내면 방어도를 주지 않고 가면 파열 대응 조건도 함께 채웁니다.','실이 쌓이기 전에 짧게 끝내는 덱이 유리합니다. 실 끊기 턴에는 공격 2장을 내십시오.','한 턴에 스킬은 한 장까지만 내십시오. 백지 부고 턴에는 공격만 2장 냅니다.','누적 장수를 세어 10장째를 턴의 마지막 카드로 맞추십시오. 역회전 턴에는 에너지 1을 남깁니다.','약화를 먼저 걸면 반사가 꺼집니다. 첫 공격은 가벼운 카드로 방어도를 비우게 하십시오.','세 번째 턴 직전에 취약을 걸어 두십시오. 착지 지점 턴에는 방어도 10을 확보합니다.','세 장 안에 끝나는 고비용 카드가 강합니다. 침묵의 마디 턴에는 1~2장만 내십시오.','매 턴 방어도를 조금이라도 남기십시오. 멎은 종 턴에는 12를 쌓으면 약공격으로 바뀝니다.','손 왼쪽 카드부터 먼저 쓰거나 보존하십시오. 압수 해제 대응 조건도 같은 방법으로 채웁니다.','3턴 동안 체력을 12 넘게 잃지 않으면 상대의 명령이 실패합니다. 통찰이 5가 되기 전 턴에 방어도를 넉넉히 쌓으십시오. 부활한 뒤에는 한 턴에 세 장까지만 쓰는 편이 안전합니다.']
 const eliteTips=['방어도를 넘는 큰 한 방, 또는 출혈·예약 피해처럼 방어도를 거치지 않는 피해가 좋습니다.','본체를 먼저 노리거나 전체 공격으로 함께 마무리해 원한을 피하십시오.','파워 카드는 승부가 기운 뒤로 미루십시오.','두 번째 턴이 끝나기 전에 화력을 모으고, 소멸 카드는 실을 지우는 데 아껴 두십시오.','한 턴에 세 장까지만 쓰거나 네 번째 카드는 공격이 아닌 카드로 고르십시오.','체력 절반 근처에서는 큰 피해를 모아 한 번에 넘겨 쓰러뜨리십시오.','방어도를 넉넉히 쌓아 체력 피해를 막으면 회복도 막힙니다.','세 번째 턴마다 반격이 무시되니 그 턴에는 방어도로 막으십시오.','기절이 통하지 않으니 약화를 겹쳐 피해를 줄이십시오.']
 const breakText='특수 행동 턴에 조건을 두 번(승천 12부터 세 번) 채우면 파훼: 그 턴 기절, 취약 2, 보스마다 추가 효과.'
 function forecast(){
  const b=G.b;let block=b.block,loss=0
  for(const e of alive()){const t=intent(e);if(!t.total)continue;for(let k=0;k<(t.k==='multi'?t.t:1);k++){const h=Math.min(block,t.n);block-=h;let lost=t.n-h;loss+=lost}}
- const debt=b.hand.filter(c=>c.id===DEBT).length*2+(b.boss===9&&b.turn%3===0&&alive().some(e=>!e.minion)?4:0)
+ const debt=b.hand.filter(c=>c.id===DEBT).length*2
  const contract=has(BR+9)?b.hand.filter(c=>!c.held&&c.id!==THREAD&&c.id!==DEBT&&c.id<DOUBT).length:0
  return {loss:loss+debt+contract,attack:alive().some(e=>intent(e).total)}
 }
