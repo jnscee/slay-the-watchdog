@@ -1642,3 +1642,7 @@ body.reduce .node.active:before{animation:none}
 @media(orientation:landscape) and (max-height:640px){.gimcut{top:20%;min-height:56px;padding-block:7px}.gimcut span{font-size:12px;line-height:1.35}}
 @media(prefers-reduced-motion:reduce){.gimcut{animation-name:gimcutfade}}
 @keyframes gimcutfade{0%,100%{opacity:0}10%,88%{opacity:1}}
+/* 1.59 — 특수 행동 예고 띠: 기믹 띠와 같은 모양에 금빛 테두리(막을 수 있다는 뜻). mid는 되풀이될 때의 짧은 길이. */
+.gimcut.mid{animation-duration:2.2s}
+.gimcut.trial{border-block-color:#ffe3ab;background:linear-gradient(260deg,#4a2a10f2,#33200ff0 46%,#221609cc 78%,#1a110600);box-shadow:0 0 28px #c9963a55}
+.gimcut.trial small{color:#ffe3ab}

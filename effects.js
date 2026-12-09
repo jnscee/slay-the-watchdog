@@ -267,18 +267,19 @@ function flourish(label,h=G.hero){
 }
 // 1.58 — 보스의 기믹 연출: 화면 오른쪽에서 들어오는 붉은 띠에 기믹 이름과 한 줄 풀이를 보인다.
 // 그 전투에서 처음 일어날 때에는 풀이까지 길게, 그다음부터는 이름만 짧게 보인다. 연출을 꺼 두면 알림 글로 대신한다.
-function gimmickCut(title,text,long=true){
+// long: true = 풀이까지 3.4초, 'mid' = 풀이까지 2.2초(되풀이되는 특수 행동 예고), false = 이름만 1.3초. tag는 띠 위의 작은 글자.
+function gimmickCut(title,text,long=true,tag0='보스의 기믹'){
  if(!prefs.fx){if(long&&typeof toast==='function')toast(title+' · '+text);return}
  document.querySelectorAll('.gimcut').forEach(x=>x.remove())
  const line=document.createElement('div')
- line.className='gimcut'+(long&&text?' long':'')
- const tag=document.createElement('small');tag.textContent='보스의 기믹'
+ line.className='gimcut'+(long&&text?(long==='mid'?' mid':' long'):'')+(tag0.includes('특수')?' trial':'')
+ const tag=document.createElement('small');tag.textContent=tag0
  const name=document.createElement('b');name.textContent=title
  line.append(tag,name)
  if(long&&text){const p=document.createElement('span');p.textContent=text;line.append(p)}
  document.body.append(line)
  line.addEventListener('animationend',()=>line.remove(),{once:true})
- setTimeout(()=>line.remove(),long?3600:1500)
+ setTimeout(()=>line.remove(),long===true?3600:long?2400:1500)
 }
 function sendCard(i,j,kind){
  const el=$$('.hand .card')[i]
