@@ -943,6 +943,8 @@ function bossExtra(e,k){
    e.ordHit=0
   }
   if(e.crew){e.block+=3*e.crew;fx(e.idx,'+'+3*e.crew,'block')}
+  // 수혈: 3턴마다 주인공의 체력 4를 빼앗아 8을 회복한다(방어도로 막을 수 없다).
+  if(b.turn%3===0&&G.hp){loseHp(4);e.hp=Math.min(e.max,e.hp+8);fx(e.idx,'수혈','status');note(e.name+' 수혈 · 체력 −4')}
  }
  // 1.32 — 캄파니아호의 언더테이커: 2단계에 들어간 바로 다음 차례에 데스 사이즈를 꺼낸다(한 번).
  if(b.boss===1&&e.scythe===1){e.scythe=2;e.hp=e.max;e.strength+=3;fx(e.idx,'데스 사이즈 · 힘 +3','status');fx(e.idx,'체력 전부 회복','heal');note(e.name+' 데스 사이즈 · 체력 전부 회복 · 힘 +3')}
