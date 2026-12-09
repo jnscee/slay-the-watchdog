@@ -19,10 +19,13 @@ const BGM_HOST='https://pub-c0954cee5b6a4971833a3b23234b92ba.r2.dev/'
 const bgmFiles={
  menu:[BGM_HOST+'Caldea%20(Babylonia%20Version)%20-%20Fate_Grand%20Order.mp3','art/menu.mp3'],
  play:[BGM_HOST+'The%20Gathering%20of%20Heroes%20-BATTLE%201-%20-%20Haga%20Keita.mp3','art/bgm.mp3'],
- boss:[BGM_HOST+'Iron%20Dignity%20-FATAL%20BATTLE%201-%20-%20Haga%20Keita.mp3','art/bgm.mp3']
+ boss:[BGM_HOST+'Iron%20Dignity%20-FATAL%20BATTLE%201-%20-%20Haga%20Keita.mp3','art/bgm.mp3'],
+ // 1.46 — 라우의 골동품점(상점)
+ shop:[BGM_HOST+'36_China%20Event%20%5BSC-88%5D.mp3','art/bgm.mp3']
 },tracks={}
 function bgmKey(){
  if(typeof view==='undefined'||view!=='game'||!G||['victory','defeat'].includes(G.screen))return 'menu'
+ if(G.screen==='shop')return 'shop'
  return G.screen==='combat'&&G.b?.kind==='boss'?'boss':'play'
 }
 function bgmSync(){
