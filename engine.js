@@ -227,6 +227,10 @@ const CHAPTER_HEAL=[.45,.35,0],WALL_FROM=2,WALL_HP=1.15
 // 1.31 — 악몽의 압박: 적 성향·가호·방해 카드가 한 장 일찍, 성향 확률 35%, 3장부터 적의 힘 +1 추가
 // 1.34 — 일반·악몽에서 적 전체의 압박: 4장부터 힘 +1, 7장부터 힘 +2, 4장부터 모든 적의 체력 ×1.1
 const FOE_STR=[3,6],FOE_HP_FROM=3,FOE_HP=1.1
+// 1.71 — 일반 전투에서 적이 둘 이상이면 장에 따라 붙는 힘을 절반만 받는다(힘은 타격마다 붙어서, 적이 둘이고 여러 번 때리는 후반 일반 전투가 강적·보스보다 훨씬 아팠다).
+const PACK_STR=.5
+// 같은 조건(일반 전투, 적 둘 이상)에서 적의 공격 피해에 곱하는 값. 장 번호(0부터) 순서. 3장부터 일반 전투의 턴당 피해가 강적·보스를 넘어서던 것을 강적보다 조금 높은 선으로 맞춘다.
+const PACK_HIT=[1,1,.85,.85,.85,.7,.7,.7]
 // 1.35 — 마지막 보스(거울): 통찰이 spend 이상이면 전부 써서 통찰마다 perClue 피해, 명령은 3턴 동안 체력 goal 깎기
 const MIRROR={spend:5,perClue:2,goal:12,markCap:5}
 // 1.41 — 캄파니아호 언더테이커의 데스 사이즈: 최대 체력의 이 비율까지 회복
@@ -254,11 +258,12 @@ function beginFight(kind){
  const duo=boss&&src===0&&DUO_BOSS
  let units=boss?(duo?[[4,3,5,5][a],6]:[[4,3,5,5][a]]):elite?canon(rank===1||twinName?[src*10+9,src*10+2]:[sentinels[erank][1]]):canon(lineups[pattern].map(i=>10*src+i))
  const B=G.b={kind,pattern,turn:0,hand:[],draw:shuffle(G.deck.map(c=>({...c}))),discard:[],exile:[],block:0,energy:0,played:0,skill:0,clue:0,pow:{},strength:(has(5)?1:0)+(has(21)?2:0)+(G.diff<0?1:0),weak:0,vul:0,counter:0,keep:0,next:0,foes:[],feedback:[],last:'',history:[],arc:src}
+ if(!boss&&!elite&&units.length>1&&G.diff>=0)B.pack=PACK_HIT[arc]
  units.forEach((id,i)=>{
   const lead=boss&&!i,side=boss&&i>0,twin=twinName
   const hp=Math.round((lead?(fin?FINALE.hp:ARCS[arc].hp)*(duo?DUO_HP[0]:1):side?ARCS[arc].hp*DUO_HP[1]:twin?sentinels[erank][2]*.6*fitEl:elite&&!i?sentinels[erank][2]*fitEl:district[id][1]*fitHp*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20)*(G.diff>=0&&arc>=FOE_HP_FROM?FOE_HP:1)*(G.diff>=0&&arc>=WALL_FROM&&(lead||side||elite&&!i||twin)?WALL_HP:1)*(G.dailyMap?DAILY_HARD[0]-DAILY_EASE*arc:1))
   const mode=boss?0:(a+Math.floor(pattern/3)+i)%3
-  B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],hs:src!==arc&&!lead?fitHit:undefined,name:lead?ACTS[src][2]:side?'마담 레드':elite&&!i?eliteName:twin&&i===1?twin:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff>0&&arc>=NM_STR_FROM?1:0)+(G.diff>=0?Number(arc>=FOE_STR[0])+Number(arc>=FOE_STR[1]):0)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
+  B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],hs:src!==arc&&!lead?fitHit:undefined,name:lead?ACTS[src][2]:side?'마담 레드':elite&&!i?eliteName:twin&&i===1?twin:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff>0&&arc>=NM_STR_FROM?1:0)+Math.floor(((G.diff>=0?Number(arc>=FOE_STR[0])+Number(arc>=FOE_STR[1]):0)+(G.diff<0?0:Math.round(L)+(L>=1?1:0)))*(!boss&&!elite&&units.length>1?PACK_STR:1))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
  })
  // 짝으로 나온 마담 레드는 힘 보정 없이 시작한다(둘이 함께 때리는 만큼 한 명의 피해를 낮춘다).
  for(const e of B.foes)if(e.partner)e.strength=0
@@ -327,7 +332,7 @@ function intent(e){
  if(b.boss===9&&!e.minion){n+=(b.mark||0);if((e.clue||0)>=MIRROR.spend)n+=Math.ceil((e.clue||0)*MIRROR.perClue/(k==='multi'?t:1))}
  // 1.42 — 조커의 '공격 +7'은 공격 전체에 한 번 붙는다(여러 번 때리는 공격은 타격 수로 나눈다).
  let dmg=(b.boss===5&&!e.minion&&b.turn%3===0&&!e.vul&&(e.mark||0)<JOKER_MARK?Math.round(JOKER_UP/(k==='multi'?t:1)):0)+(b.boss===0&&b.attacks>=3?5:0)+n-(b.foes.length>1?1:0)+Math.round(k==='multi'?a:a*2)+(b.kind==='elite'?2:0)+e.strength+(G.diff<0?0:(boss?2:1))
- dmg=Math.max(1,Math.floor(dmg*(e.weak?.75:1)*(b.vul?1.5:1)))
+ dmg=Math.max(1,Math.floor(dmg*(b.pack||1)*(e.weak?.75:1)*(b.vul?1.5:1)))
  return {k,n:dmg,t,total:dmg*(k==='multi'?t:1)}
 }
 function startTurn(){
