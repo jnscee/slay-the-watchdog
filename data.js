@@ -992,7 +992,7 @@ const VS_LINES={
 const ELITE_PAIR={'웬디':'피터'}
 // 1.62 — 8장의 숨은 보스: 블라바트 스카이(8장 보스)를 쓰러뜨리면 이야기(STORY_FINALE)가 나오고 이어서 싸운다.
 // FINALE = {이름, 보스 규칙 번호, 기본 체력, 싸우기 전에 돌아오는 체력(최대 체력의 비율)}. 이야기는 소유자가 쓴 초안을 다듬은 것이다(1.63).
-const FINALE={name:'시엘 팬텀하이브',kit:9,hp:370,heal:.3}
+const FINALE={name:'시엘 팬텀하이브',kit:9,hp:370,heal:.5}
 const FINALE_WHO='시엘 팬텀하이브 '
 // 1.64 — 셋째 값은 그 줄의 연출(ui.js storyCue와 style.css의 .story.fx-*). 주인공 시엘의 이름은 이 이야기부터 '시엘?'로 적는다(G.unmasked).
 const STORY_FINALE=[
