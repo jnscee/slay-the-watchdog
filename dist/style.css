@@ -2138,3 +2138,6 @@ html body .bw-out:hover:not(:disabled){background:var(--rf-hi);border-color:var(
 .bw-out small{font-size:12px;line-height:1.5;color:var(--rf-body)}
 .bw .bw-note{font-size:12.5px;color:var(--rf-soft);margin:16px 0 10px}
 @media(max-width:520px){.bw-outs{grid-template-columns:1fr}html body .bw-out{grid-template-columns:auto 1fr;justify-items:start;text-align:left;gap:3px 12px;padding:12px}.bw-out .pico{grid-row:1/4}.bw-out b{margin:0}.bw-chips{justify-content:flex-start}.bw-item .pico{width:54px;height:54px}}
+/* 1.78 — 주인공 선택: 주인공을 바꿔도 칸의 위치가 움직이지 않게, 글 길이가 다른 칸(소개 글 · 시작 유물)에 고정 높이를 준다. 색만 바뀐다. */
+html body .profile.p19 .pf-relic{min-height:106px;box-sizing:border-box}
+html body .profile.p19 .pf-relic p,html body .profile.p19 .pf-relic small{min-height:3.1em}
