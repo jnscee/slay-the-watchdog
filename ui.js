@@ -67,7 +67,8 @@ const rosterArt=(kind,id)=>kind+'-'+String(id).padStart(2,'0')
 // The named cast shares a 600 × 760 canvas with the same floor and character scale.
 const CAST_BATTLE_ART=new Set([
  ...PLAYER_BATTLE_ART,...BOSS_BATTLE_ART.filter(art=>art.startsWith('boss-')),
- ...Object.values(CAST_ART),'cast-snake','cast-sieglinde',
+ // 1.61 — CAST_ART에는 일반 그림(foe-NN·elite-NN)을 빌려 쓰는 이름도 있으므로, 600×760 판으로 받은 그림만 고른다.
+ ...Object.values(CAST_ART).filter(a=>/^(cast-|foe-[a-z])/.test(a)),'cast-snake','cast-sieglinde','summon-acrobat',
  ...[6,7,8,12,15,16,17,18].map(id=>rosterArt('elite',id))
 ])
 // 18.5 — 일반 그림(여백 없이 잘린 foe-NN·elite-NN)은 인물 그림(600×760 공용 판)과 같은 축척으로 맞춘다.
@@ -77,8 +78,8 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.60'
-const ART_VER='1.11'
+const VERSION='1.00',BUILD='1.61'
+const ART_VER='1.61'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
  // 20.6 — 그림을 바꿨을 때 예전 캐시가 보이지 않도록 일반 그림에도 판 번호를 붙인다(그림을 바꾸면 ART_VER를 올린다).
@@ -87,7 +88,8 @@ function battleArtUrl(art){
 const ELITE_BATTLE_ART=new Map(sentinels.map(([name],i)=>[name,rosterArt('elite',i)]))
 function enemyArt(e){
  const battle=G.b
- if(e.minion&&(e.name==='그림자 하수인'||e.name==='곡예 단원'))return 'summon-shadow'
+ if(e.minion&&e.name==='곡예 단원')return 'summon-acrobat'
+ if(e.minion&&e.name==='그림자 하수인')return 'summon-shadow'
  // 1.38 — 6장 보스가 부르는 비자르 돌은 스칼렛 폭스 학생의 그림을 쓴다(소유자 지시).
  if(e.minion&&e.name==='비자르 돌')return rosterArt('foe',59)
  if(e.partner&&CAST_ART[e.name])return CAST_ART[e.name]
@@ -127,7 +129,7 @@ function briefDialog(){
   +row('clock','주기','2턴부터 '+(G.asc>=14?3:4)+'턴마다 사용합니다. 턴 종료 직전에 예고를 확인하십시오.')
   +row('st_block','막는 법',trials[t][1]+' 조건을 맞추면 단일 약공격으로 바뀝니다.')
   +row('st_stun','파훼','<span class="bi-inline">'+pips(e.broke||0,breakNeed())+'<b>'+(e.broke||0)+' / '+breakNeed()+'</b></span><br>'+breakText+(b.boss!=null?' '+breakBonusText[b.boss]:''))
-  +row('flame','2단계',(b.boss!=null?phaseMoves[b.boss].join(' — '):'힘 +1, 방어도 8')+(hexOn(b.boss!=null?'bossNight':'eliteNight')?' 뽑을 더미에 악몽 1장이 섞입니다.':''))
+  +row('flame','체력 절반 아래',(b.boss!=null?phaseMoves[b.boss].join(' — '):'힘 +1, 방어도 8')+(hexOn(b.boss!=null?'bossNight':'eliteNight')?' 뽑을 더미에 악몽 1장이 섞입니다.':''))
   +((b.boss!=null?bossTips[b.boss]:e.rule!=null?eliteTips[e.rule]:'')?row('bulb','공략',b.boss!=null?bossTips[b.boss]:eliteTips[e.rule]):'')+'</section>'
  h+='<section class="bi-card"><h3>'+ic('layers')+'전투 자원</h3><div class="bi-tiles">'+(G.hero?'':tile('eye','통찰',b.clue||0,9))+tile('users','사용인',b.crew||0,5)+tile('flame','마성',b.shade||0,6)+tile('hourglass','다음 턴 전체 피해',b.delay||0)+tile('st_block','다음 턴 방어도',b.reserve||0)+'</div></section>'
  return h+btn('links13',ic('book')+'계통 연계표','quiet padded')
@@ -275,8 +277,8 @@ function mapPage(){
  return `<section class="maparea"><div class="mapname">${G.dailyMap?`<small class="eng">DAILY CASE　·　${G.daily}</small><h2 class="acttitle"><i>일일 도전</i> 뒤섞인 사건: <span>난이도 ${G.dailyArc+1}단계</span></h2><small class="actsub">모든 장의 적이 섞여 나옵니다</small>`:`<small class="eng">ACT ${ROMAN_EN[G.act]}　·　${ACTS[G.act][1]}</small><h2 class="acttitle"><i>${G.act+1}장</i> ${ACT_TITLE[G.act][0]}: <span>${ACT_TITLE[G.act][1]}</span></h2><small class="actsub">${ACT_TITLE[G.act][2]}</small>`}${G.follow!=null?'<small class="caselead">다음 사건 · '+EVENTS[G.follow][0]+'</small>':''}</div>${mapBoard()}<div class="legend">${btn('road','◆ 갈림길','linkbtn roadlink')} ${btn('blazeInfo','🜂 불꽃 강적','linkbtn')} ${btn('routes','◎ 경로 예측','linkbtn')} <em></em> ${btn('bossGuide',ic('crown')+' 보스 〉','linkbtn')}</div></section>`
 }
 function illustration(c){
- // 20.7 — 방해 카드 세 장은 전용 그림이 없어 미납된 대가·얽힌 실의 그림을 빌려 쓴다(가안).
- if(c.id>=DOUBT)return illustration({id:c.id>=HEX0?(spec(c).type==='저주'?DEBT:THREAD):[DEBT,THREAD,THREAD][c.id-DOUBT]})
+ // 1.61 — 방해 카드 열한 장은 전용 시트(art/hex.webp, 4×4칸)를 쓴다: 0~7 장별 방해 카드, 8 의심, 9 족쇄, 10 악몽.
+ if(c.id>=DOUBT)return ['hex',c.id>=HEX0?c.id-HEX0:8+c.id-DOUBT]
  if(c.id>=68)return ['folio'+Math.floor((c.id-68)/64),(c.id-68)%64]
  const i=c.id
  if(i<4)return ['cards',spec(c).art]
@@ -287,7 +289,7 @@ function illustration(c){
  return ['sebB',i-53]
 }
 function card(c,a='',i=0,cl='',disabled=false){
- const [sheet,tile]=illustration(c),grid=c.id>=68?8:4,d=spec(c),sel=selected===i&&a==='hand',cnt=G?.b?.hand.length||1,rot=(i-(cnt-1)/2)*Math.min(3.1,17/cnt)
+ const [sheet,tile]=illustration(c),grid=sheet==='hex'?4:c.id>=68?8:4,d=spec(c),sel=selected===i&&a==='hand',cnt=G?.b?.hand.length||1,rot=(i-(cnt-1)/2)*Math.min(3.1,17/cnt)
  const dl=desc(c).length;return `<button class="card h${d.hero} r${d.rarity} ${dl>72?"d3":dl>52?"d2":dl>32?"d1":"d0"} ${sel?'selected':''} ${cl} ${c.up?'plus':''} ${d.draft?'draft':''} ${d.type==='저주'?'curse':d.type==='상태'?'hexed':''}" ${a?`data-a="${a}" data-i="${i}"`:'tabindex="-1"'} style="--sheet:url(art/${sheet}.webp?v=${ART_VER});--size:${grid*100}%;--x:${(tile%grid)*100/(grid-1)}%;--y:${Math.floor(tile/grid)*100/(grid-1)}%;--rot:${rot}deg;--lift:${Math.abs(rot)**1.5*.69}px;--delay:${i*33}ms" ${disabled?'disabled':''}><span class="cost">${d.fx[0][0]==="allIn"?"X":cost(c)>=90?"×":cost(c)}</span><span class="cardname ${d.name.length>=8?"narrow":""}">${d.name}${c.up?'+':''}</span><span class="art"></span><span class="ctype">${c.seized?'압수 예정':c.held?'보존':c.temporary?'복제 · 소멸':d.path?d.path+' · '+d.type:d.type}</span>${resoBadge(c,a)}<span class="desc full">${desc(c)}</span><span class="desc dsum">${descShort(c)}</span><span class="rar">${['◆','◆','◆ ◆','◆ ◆ ◆'][d.rarity]}</span></button>`
 }
 // 7.0(14.1) — 보상·상점 카드에 지금 덱의 공명 진행도를 미리 보여 준다.
@@ -496,7 +498,7 @@ const TERMS={
  '미납된 대가':'손에 남은 채 턴이 끝나면 체력 2를 잃는 저주입니다.',
  '의심':'쓸 수 없는 저주 카드입니다. 손에 남은 채 턴이 끝나면 약화 1을 받습니다. 적이 약화를 걸 때 버린 더미에 들어옵니다.',
  '족쇄':'비용 1을 내고 써야 사라지는 방해 카드입니다. 효과는 없습니다. 2장부터 적이 취약을 거는 공격을 하면 막아 내도 뽑을 더미에 들어옵니다.',
- '악몽':'쓸 수 없는 방해 카드입니다. 뽑으면 에너지 1을 잃고, 턴이 끝나면 소멸합니다. 보스가 2단계에 들어갈 때, 3장부터는 강적이 2단계에 들어갈 때에도 뽑을 더미에 들어옵니다.',
+ '악몽':'쓸 수 없는 방해 카드입니다. 뽑으면 에너지 1을 잃고, 턴이 끝나면 소멸합니다. 보스의 체력이 절반 아래로 처음 내려갈 때, 3장부터는 강적의 체력이 절반 아래로 처음 내려갈 때에도 뽑을 더미에 들어옵니다.',
  '핏자국':'1장의 방해 카드입니다. 쓸 수 없고, 손에 남은 채 턴이 끝나면 체력 2를 잃습니다.',
  '매운 연기':'2장의 방해 카드입니다. 쓸 수 없고, 손에 남은 채 턴이 끝나면 취약 1을 받습니다.',
  '눈속임':'3장의 방해 카드입니다. 뽑으면 손에 있는 다른 카드 1장을 무작위로 버리고, 턴이 끝나면 소멸합니다.',
@@ -514,7 +516,6 @@ const TERMS={
  '특수 행동':'보스와 강적이 몇 턴마다 쓰는 강한 행동입니다. 적 머리 위에 예고됩니다.',
  '대응 조건':'특수 행동 턴에 맞추면 그 행동이 약공격으로 바뀌는 조건입니다.',
  '파훼':'대응 조건을 두 번(승천 12부터 세 번) 맞추면 적이 그 턴 기절하고 취약 2를 받습니다. 보스마다 추가 효과가 있습니다.',
- '2단계':'보스와 강적이 체력 절반 아래로 처음 내려갈 때 쓰는 전용 행동입니다.',
  '강적':'일반 전투보다 강한 적입니다. 이기면 유물을 줍니다.',
  '불꽃 강적':'장마다 하나 있는 더 강한 강적입니다. 이기면 유물 1개와 금화 40을 더 받습니다.',
  '현상금':'◆ 표시 갈림길입니다. 적이 강하지만 보상이 큽니다.',
@@ -642,7 +643,7 @@ function learnScan(){
  const found=new Set,b=G.b
  if(G.screen==='combat'&&b){
   if(b.block)found.add('방어도');if(b.clue)found.add('통찰');if(b.counter)found.add('반격');if(b.weak)found.add('약화');if(b.vul)found.add('취약');if(b.lead!=null)found.add('연계');if((b.reso||[]).some(Boolean))found.add('공명')
-  for(const e of alive()){if(e.mark)found.add('표식');if(e.bleed)found.add('출혈');if(e.weak)found.add('약화');if(e.vul)found.add('취약');if(e.stun)found.add('기절');if(challenge(e))found.add('특수 행동'),found.add('대응 조건');if(e.half)found.add('2단계');if(e.broke)found.add('파훼')}
+  for(const e of alive()){if(e.mark)found.add('표식');if(e.bleed)found.add('출혈');if(e.weak)found.add('약화');if(e.vul)found.add('취약');if(e.stun)found.add('기절');if(challenge(e))found.add('특수 행동'),found.add('대응 조건');if(e.broke)found.add('파훼')}
   for(const c of b.hand){if(c.id===THREAD)found.add('얽힌 실');if(c.id===DEBT)found.add('미납된 대가');if(c.id===DOUBT)found.add('의심');if(c.id===SHACKLE)found.add('족쇄');if(c.id===NIGHTMARE)found.add('악몽');if(c.id>=HEX0)found.add(spec(c).name);if(c.held)found.add('보존');if(c.seized)found.add('압수');desc(c).replace(termRe,m=>{found.add(m);return m})}
   if(G.hero&&b.played>=3)found.add('추격')
  }
@@ -693,7 +694,7 @@ const ACHV=[
  ['firstWin','첫 계약 이행','처음으로 판을 이깁니다'],['winCiel','도련님의 승리','시엘로 이깁니다'],['winSeb','집사의 승리','세바스찬으로 이깁니다'],
  ['asc5','오르는 계단','승천 5 이상에서 이깁니다'],['asc10','높은 탑','승천 10 이상에서 이깁니다'],['asc20','열세 번째 종','승천 20에서 이깁니다'],
  ['snake','스네이크의 합류','4장 팬텀하이브 저택 살인사건을 해결합니다'],['blaze3','불꽃 사냥꾼','한 판에 불꽃 강적 3명을 쓰러뜨립니다'],['break5','수 읽기','한 판에 파훼를 5번 합니다'],
- ['resoII','완전한 공명','공명 2단계를 발동합니다'],['thin','가벼운 가방','덱 12장 이하로 이깁니다'],['debtWin','빚진 승리','저주를 가진 채 이깁니다'],
+ ['resoII','완전한 공명','공명을 두 배로 발동합니다'],['thin','가벼운 가방','덱 12장 이하로 이깁니다'],['debtWin','빚진 승리','저주를 가진 채 이깁니다'],
  ['rich','저택의 금고','금화 500을 모읍니다'],['daily','오늘의 도전','일일 도전을 끝냅니다'],['tutorial','첫 수업','전투 안내를 끝까지 봅니다'],['legacy','이어진 계약','유품을 들고 판을 시작합니다']]
 let achv=read('achv14',null);if(!achv||typeof achv!=='object')achv={}
 function unlock(id){if(achv[id])return;achv[id]=Date.now();write('achv14',achv);const a=ACHV.find(x=>x[0]===id);if(a&&typeof toast==='function')toast('업적 달성 · '+a[1])}
@@ -1045,7 +1046,7 @@ function gimmickCue(list){
  const b=G.b;if(!b||b.boss==null)return null
  const t=list.map(it=>String(it.text)),has=s=>t.some(x=>x.includes(s))
  if(has('데스 사이즈 ·'))return ['scythe','데스 사이즈','체력을 최대 체력의 80%까지 회복하고 힘을 3 얻었습니다. 체력이 절반 아래로 내려간 바로 다음 차례에 한 번 일어납니다.']
- if(t.some(x=>x.startsWith('2단계')))return ['phase',b.phaseName||phaseMoves[b.boss]?.[0]||'격앙','보스의 체력이 절반 아래로 내려갔습니다. '+(phaseMoves[b.boss]?.[1]||'')]
+ if(list.some(it=>it.phase))return ['phase',b.phaseName||phaseMoves[b.boss]?.[0]||'격앙','보스의 체력이 절반 아래로 내려갔습니다. '+(phaseMoves[b.boss]?.[1]||'')]
  if(b.boss===9&&has('명령 달성'))return ['order','명령 달성','보스가 3턴 동안 체력을 12 이상 깎아서 통찰 2와 사용인 1을 얻었습니다. 사용인 한 명마다 매 턴 방어도를 3 얻습니다.']
  const key=b.boss===3?'삼사라':BOSS_GIM_FX[b.boss],ex=BOSS_EXTRA[b.boss]
  if(key&&ex&&has(key))return ['gim',ex[0],BOSS_GIM_NOTE[b.boss]||ex[1]]
@@ -1055,14 +1056,14 @@ function fightFeedback(fxType,enemyTurn=false){
  updateEntry();const b=G.b,over=G.screen!=='combat',list=b.feedback
  selected=-1;aim=null
  let combo=list.some(it=>it.kind==='combo')
- const broke=list.some(it=>it.text==='파훼!'),phased=list.some(it=>String(it.text).startsWith('2단계'))
+ const broke=list.some(it=>it.text==='파훼!'),phased=list.some(it=>it.phase)
  if(over){locked=true;save()}
  else render(enemyTurn)
  sound(list.some(t=>t.text==='명령 이행')?'pledge':combo?'combo':fxType)
  fly(list)
  setTimeout(()=>foeLines(1),over?80:650)
  if(broke&&typeof breakCut==='function')breakCut(G.hero,$('.foe:not(.fallen) .sprite'))
- else if(phased&&b.boss==null&&typeof flourish==='function')flourish('2단계 · '+(b.phaseName||''),G.hero)
+ else if(phased&&b.boss==null&&typeof flourish==='function')flourish(b.phaseName||'격앙',G.hero)
  {let wait=broke?900:120
   const cue=gimmickCue(list);if(cue&&typeof gimmickCut==='function'){b.gimSeen??={};const first=!b.gimSeen[cue[0]];b.gimSeen[cue[0]]=1;setTimeout(()=>gimmickCut(cue[1],cue[2],first),wait);if(first)sound('omen');wait+=first?3500:1400}
   // 1.59 — 특수 행동 예고: 적의 차례가 끝나고 새 턴이 시작될 때, 이번 턴에 특수 행동이 예고되어 있으면 이름과 대응 조건을 띠로 알린다.
@@ -1135,7 +1136,7 @@ function act(a,i,k,y){
  if(a==='setAsc'){asc=i;closeModal();render(false);return}
  if(a==='order'&&G.hero===0&&G.b.turn===1&&!G.b.played&&orders[i]){G.b.order=i;G.b.count=0;closeModal();sound('seal');render(false);return}
  if(a==='brief'){dialog('brief','오늘의 명령',briefDialog());return}
- if(a==='bossGuide'){let [t,n,d]=bosses[bossId()];/* 16.3 — 보스 이름·규칙 이름·그림은 만나기 전까지 감춘다. */dialog('guide','이번 장의 보스','<div class="enemyinfo"><p class="statnote">누가 기다리는지는 보스 지점에 도착해야 알 수 있습니다.</p><h3>특수 규칙</h3><p>'+d+'</p><h3>'+trials[bossId()][0]+'</h3><p>2턴부터 '+(G.asc>=14?3:4)+'턴마다 특수 행동 · '+trials[bossId()][1]+' 시 약공격으로 변경</p>'+(BOSS_EXTRA[bossId()]?'<h3>고유 기믹</h3><p>'+BOSS_EXTRA[bossId()][1]+'</p>':'')+'<h3>공략</h3><p>'+bossTips[bossId()]+'</p><h3>2단계 · '+phaseMoves[bossId()][0]+'</h3><p>체력이 절반 아래로 처음 내려가면 '+phaseMoves[bossId()][1]+'</p><p class="tipline">'+breakText+'</p></div>');return}
+ if(a==='bossGuide'){let [t,n,d]=bosses[bossId()];/* 16.3 — 보스 이름·규칙 이름·그림은 만나기 전까지 감춘다. */dialog('guide','이번 장의 보스','<div class="enemyinfo"><p class="statnote">누가 기다리는지는 보스 지점에 도착해야 알 수 있습니다.</p><h3>특수 규칙</h3><p>'+d+'</p><h3>'+trials[bossId()][0]+'</h3><p>2턴부터 '+(G.asc>=14?3:4)+'턴마다 특수 행동 · '+trials[bossId()][1]+' 시 약공격으로 변경</p>'+(BOSS_EXTRA[bossId()]?'<h3>고유 기믹</h3><p>'+BOSS_EXTRA[bossId()][1]+'</p>':'')+'<h3>공략</h3><p>'+bossTips[bossId()]+'</p><h3>체력 절반 아래 · '+phaseMoves[bossId()][0]+'</h3><p>체력이 절반 아래로 처음 내려가면 '+phaseMoves[bossId()][1]+'</p><p class="tipline">'+breakText+'</p></div>');return}
  if(a==='road'){dialog('road','갈림길','<h3>◆ 현상금</h3><p>적의 힘 +2, 시작 방어도 +6. 승리하면 금화 45를 추가로 받고 첫 보상 카드가 강화됩니다. 강적은 두 번째 카드도 강화됩니다.</p><h3>✦ 안식</h3><p>입장할 때 체력 4(승천 3 이상은 2)를 회복한 뒤 표시된 장소를 이용합니다.</p><h3>장별 규칙</h3><p>2·5·8장 안식: 다음 전투 첫 턴 모든 적 표식 2. 3·6장 현상금: 승리 시 유물 1개 추가.</p><p>모든 장의 5번째와 11번째 지점에 등장합니다. 연결선을 따라 다음 방문 장소를 확인하십시오.</p>');return}
  if(a==='seals'){dialog('seals','열세 번째 방','<p>3장 보스 전에 세 곳의 보상을 한 번씩 포기하면 숨은 4장이 열립니다.</p>'+keyNames.map((n,j)=>'<p>'+(G.keys?.includes(j)?'◆ 해제　':'◇ 미해제　')+n+' · '+['휴식 또는 강화','보석함 유물','강적 유물'][j]+'</p>').join(''));return}
  if(a==='key'){if(takeKey(i)){sound('seal');render();toast('봉인 해제 · '+G.keys.length+'/3')}return}
