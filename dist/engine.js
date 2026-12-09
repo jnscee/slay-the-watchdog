@@ -577,7 +577,7 @@ function checkEnd(){
  // 20.0 — 일일 도전은 그 장의 보스를 쓰러뜨리면 바로 끝난다.
  if(boss&&G.dailyMap){G.act=LAST;G.screen='victory';return true}
  // 1.62 — 8장의 보스(블라바트)를 쓰러뜨리면 숨은 보스가 나온다: 체력을 조금 돌려받고 이야기를 본 뒤 바로 이어서 싸운다.
- if(boss&&G.act===LAST-1&&!b.finale){heal(Math.ceil(G.max*FINALE.heal));G.interlude=true;G.line=0;G.screen='story';return true}
+ if(boss&&G.act===LAST-1&&!b.finale){heal(Math.ceil(G.max*FINALE.heal));G.interlude=true;G.unmasked=true;G.line=0;G.screen='story';return true}
  if(boss&&G.act===LAST-1){G.screen='story';G.act++;G.line=0;return true}
  let cash=(boss?85:elite?42:16)+Math.floor(rand()*10)+(has(6)?15:0)
  if(G.sign==='red')cash+=45

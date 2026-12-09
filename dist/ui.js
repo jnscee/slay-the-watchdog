@@ -68,7 +68,7 @@ const rosterArt=(kind,id)=>kind+'-'+String(id).padStart(2,'0')
 const CAST_BATTLE_ART=new Set([
  ...PLAYER_BATTLE_ART,...BOSS_BATTLE_ART.filter(art=>/^(boss-|cast-)/.test(art)),
  // 1.61 — CAST_ART에는 일반 그림(foe-NN·elite-NN)을 빌려 쓰는 이름도 있으므로, 600×760 판으로 받은 그림만 고른다.
- ...Object.values(CAST_ART).filter(a=>/^(cast-|foe-[a-z])/.test(a)),'cast-snake','cast-sieglinde','summon-acrobat',
+ ...Object.values(CAST_ART).filter(a=>/^(cast-|foe-[a-z])/.test(a)),'cast-snake','cast-sieglinde','summon-acrobat','foe-bizarre-student',
  ...[6,7,8,12,15,16,17,18].map(id=>rosterArt('elite',id))
 ])
 // 18.5 — 일반 그림(여백 없이 잘린 foe-NN·elite-NN)은 인물 그림(600×760 공용 판)과 같은 축척으로 맞춘다.
@@ -78,8 +78,8 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.63'
-const ART_VER='1.61'
+const VERSION='1.00',BUILD='1.64'
+const ART_VER='1.64'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
  // 20.6 — 그림을 바꿨을 때 예전 캐시가 보이지 않도록 일반 그림에도 판 번호를 붙인다(그림을 바꾸면 ART_VER를 올린다).
@@ -90,8 +90,8 @@ function enemyArt(e){
  const battle=G.b
  if(e.minion&&e.name==='곡예 단원')return 'summon-acrobat'
  if(e.minion&&e.name==='그림자 하수인')return 'summon-shadow'
- // 1.38 — 6장 보스가 부르는 비자르 돌은 스칼렛 폭스 학생의 그림을 쓴다(소유자 지시).
- if(e.minion&&e.name==='비자르 돌')return rosterArt('foe',59)
+ // 1.64 — 6장 보스가 부르는 비자르 돌은 전용 그림(학생 차림)을 쓴다.
+ if(e.minion&&e.name==='비자르 돌')return 'foe-bizarre-student'
  if(e.partner&&CAST_ART[e.name])return CAST_ART[e.name]
  if(battle.boss!=null&&!e.minion)return BOSS_BATTLE_ART[battle.boss]
  const base=e.name.replace(/의 분신$/,'')
@@ -118,7 +118,7 @@ function briefDialog(){
  const prize=b.order===7?[['bolt','다음 턴 에너지 +1'],['layers','카드 1장 더 뽑기']]:G.hero?[['layers','카드 1장 뽑기']]:[['eye','통찰 +2'],['st_block','방어도 +7'],['bolt','에너지 +1']]
  const row=(icon,label,body)=>'<div class="bi-row">'+ic(icon)+'<span><em>'+label+'</em>'+body+'</span></div>'
  const tile=(icon,label,n,max)=>'<div class="bi-tile">'+ic(icon)+'<em>'+label+'</em><b>'+n+(max?'<small> / '+max+'</small>':'')+'</b>'+(max?'<i class="bi-bar"><i style="width:'+Math.min(100,n/max*100)+'%"></i></i>':'')+'</div>'
- let h='<section class="bi-card bi-order'+(b.fulfilled?' done':late?' late':'')+'"><div class="bi-head"><i class="ordface"></i><div><small>시엘의 명령</small><strong>'+(voice[b.order]||'')+'</strong></div><span class="bi-state">'+(b.fulfilled?'달성':late?'기한 만료':'진행 중')+'</span></div>'
+ let h='<section class="bi-card bi-order'+(b.fulfilled?' done':late?' late':'')+'"><div class="bi-head"><i class="ordface"></i><div><small>'+cielName()+'의 명령</small><strong>'+(voice[b.order]||'')+'</strong></div><span class="bi-state">'+(b.fulfilled?'달성':late?'기한 만료':'진행 중')+'</span></div>'
   +'<p class="bi-goal">'+ic('flag')+'3턴 안에 '+(ORDER_CHIP[b.order]||orders[b.order]||'명령 수행')+'</p>'
   +'<div class="bi-track"><em>기한</em>'+[1,2,3].map(n=>'<i class="'+(b.turn>n?'past':b.turn===n?'now':'')+'">'+n+'턴</i>').join('')+(turnBased?'':'<em class="gap">진행</em>'+pips(b.count||0,3)+'<b>'+(b.count||0)+' / 3</b>')+'</div>'
   +'<div class="bi-prize"><em>'+ic('gift')+'보상</em>'+prize.map(([i,v])=>'<span>'+ic(i)+v+'</span>').join('')+'</div></section>'
@@ -174,7 +174,7 @@ function brief(){
  const goal=ORDER_CHIP[b.order]||'명령',state=b.fulfilled?'달성':b.turn>3?'기한 만료':b.order>=3&&b.order!==5?'진행 중':(b.count||0)+' / 3'
  const prize=b.order===7?'다음 턴 에너지 +1, 카드 1장 더 뽑기':G.hero?'카드 1장 뽑기':'통찰 +2, 방어도 +7, 에너지 +1'
  const fresh=!b.briefSeen;b.briefSeen=1
- return btn('brief','<span><i class="ordline'+(b.fulfilled?' done':b.turn>3?' late':'')+(fresh?' fresh':'')+'"><i class="ordface"></i><i class="ordbubble"><span class="ow">'+'시엘의 명령'+'</span><span class="oq">'+(voice[b.order]||'')+'</span><span class="og">3턴 안에 '+goal+'</span><span class="os">'+(b.fulfilled?'달성 · 보상을 받았습니다':b.turn>3?'기한 만료':'진행 '+state+' · 보상 '+prize)+'</span></i></i>'+(rule?'<i class="ruleline">적의 규칙 · '+rule[0]+'</i>':'')+(stat?'<i class="statline">'+stat+'</i>':'')+'</span>','brief')
+ return btn('brief','<span><i class="ordline'+(b.fulfilled?' done':b.turn>3?' late':'')+(fresh?' fresh':'')+'"><i class="ordface"></i><i class="ordbubble"><span class="ow">'+cielName()+'의 명령'+'</span><span class="oq">'+(voice[b.order]||'')+'</span><span class="og">3턴 안에 '+goal+'</span><span class="os">'+(b.fulfilled?'달성 · 보상을 받았습니다':b.turn>3?'기한 만료':'진행 '+state+' · 보상 '+prize)+'</span></i></i>'+(rule?'<i class="ruleline">적의 규칙 · '+rule[0]+'</i>':'')+(stat?'<i class="statline">'+stat+'</i>':'')+'</span>','brief')
 }
 let view='title',hero=0,difficulty=0,selected=-1,libraryHero=0,libraryType='전체',libraryPlus=false,modal='',locked=false,drag=null,ignoreClick=0,details=null
 let records=read('records',[]),saved=read('run',null)
@@ -304,11 +304,12 @@ function cardGrid(cards,a='inspect',test=()=>false){return `<div class="cardgrid
 function relicIcon(i){const k=relicArt[i]??i;return `<span aria-hidden="true" class="jewel ${k!==i?'draft':''}" style="background-image:url(art/folio${5+Math.floor(k/64)}.webp);background-position:${k%8*100/7}% ${Math.floor(k%64/8)*100/7}%"></span>`}
 function relicRow(i){return `<div class="relicrow">${relicIcon(i)}<div><b>${relics[i][0]}</b><p>${relics[i][1]}</p></div></div>`}
 function story(){
- const s=storyLines()[G.line],h=s[0]==='시엘'||s[0]==='시엘 팬텀하이브'?0:s[0]==='세바스찬'||s[0]==='세바스찬 미카엘리스'?1:-1
+ const s=storyLines()[G.line],cue=(s[2]||'').split(' ').filter(Boolean),who=s[0]==='시엘'?cielName():s[0],h=s[0]==='시엘'||s[0]==='시엘?'||s[0]==='시엘 팬텀하이브'?0:s[0]==='세바스찬'||s[0]==='세바스찬 미카엘리스'?1:-1
  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')
  // 16.1 — 시엘·세바스찬이 아닌 인물은 초상 없이 이름판만 보인다.
- return `<section class="story"><div class="chapter">${finished()?'EPILOGUE':`ACT ${ROMAN_EN[G.act]}`}<h2 class="acttitle">${finished()?'에필로그':`<i>${G.act+1}장</i> ${ACT_TITLE[G.act][0]}: <span>${ACT_TITLE[G.act][1]}</span>`}</h2>${finished()?'':`<small class="actsub">${ACT_TITLE[G.act][2]}</small>`}</div><div class="storyduo" aria-hidden="true"><img src="art/h0.webp" class="sd sd0 ${h===0?'on':'off'}" alt=""><img src="art/h1.webp" class="sd sd1 ${h===1?'on':'off'}" alt=""></div><div class="skip">${btn('skip','건너뛰기','linkbtn')}</div>
- ${btn('line',`<strong>${esc(s[0])}</strong><p>${esc(s[1])}</p><span class="next">◆</span>`,'speech'+(h<0?' other':''))}</section>`
+ if(cue.length&&storyCueAt!==G.line){storyCueAt=G.line;setTimeout(()=>storyCue(cue),40)}
+ return `<section class="story ${cue.map(c=>'fx-'+c).join(' ')}"><i class="stfx" aria-hidden="true"></i><i class="stflash" aria-hidden="true"></i><div class="chapter">${finished()?'EPILOGUE':`ACT ${ROMAN_EN[G.act]}`}<h2 class="acttitle">${finished()?'에필로그':`<i>${G.act+1}장</i> ${ACT_TITLE[G.act][0]}: <span>${ACT_TITLE[G.act][1]}</span>`}</h2>${finished()?'':`<small class="actsub">${ACT_TITLE[G.act][2]}</small>`}</div><div class="storyduo" aria-hidden="true"><img src="art/h0.webp" class="sd sd0 ${h===0?'on':'off'}" alt=""><img src="art/h1.webp" class="sd sd1 ${h===1?'on':'off'}" alt=""></div><div class="skip">${btn('skip','건너뛰기','linkbtn')}</div>
+ ${btn('line',`<strong>${esc(who)}</strong><p>${esc(s[1])}</p><span class="next">◆</span>`,'speech'+(h<0?' other':''))}</section>`
 }
 const tag=(txt,cls='')=>`<span class="tag ${cls}">${txt}</span>`
 function marks(e,player=false){
@@ -781,7 +782,21 @@ function gauges(){
 }
 // 20.0 — 지금 진행 중인 장(일일 도전을 이긴 뒤에도 그 장을 가리킨다).
 // 1.13 — 마지막 장의 보스(시엘 팬텀하이브)와 마주한 동안에는 플레이어 시엘의 이름이 '시엘?'로 보인다.
-function heroLabel(){return G.hero===0&&G.screen==='combat'&&G.b?.boss===9?'시엘?':HERO[G.hero].short}
+// 1.64 — 숨은 보스가 나타난 뒤(G.unmasked)로는 주인공 시엘의 이름을 어디에서나 '시엘?'로 적는다.
+function cielName(){return G?.unmasked||G?.screen==='combat'&&G.b?.boss===9?'시엘?':'시엘'}
+function heroLabel(){return G.hero===0?cielName():HERO[G.hero].short}
+// 이야기 줄의 연출: 소리와 흔들림은 여기서, 화면 효과는 .story.fx-* 클래스가 맡는다. 같은 줄에서 한 번만 일어난다.
+let storyCueAt=-1
+function storyCue(cue){
+ const has=k=>cue.includes(k)
+ if(has('enter'))sound('omen')
+ if(has('jolt')){sound('harm');shake(9)}
+ if(has('blue'))sound('seal')
+ if(has('white')){sound('power');shake(14)}
+ if(has('pale'))sound('bad')
+ if(has('violet')){sound('pledge');shake(5)}
+ if(has('bow'))sound('start')
+}
 function arcNow(){return G.dailyMap?G.dailyArc:Math.min(G.act,LAST-1)}
 // 20.0 — 강적·보스의 대사를 머리 위 말풍선으로 띄운다. when: 0 = 전투 시작, 1 = 2단계 진입.
 function foeSay(i,text){
@@ -1039,7 +1054,7 @@ function resetTitle(){closeModal();view='title';G=null;selected=-1;render()}
 function nextStory(skip=false){
  if(skip||++G.line>=storyLines().length){
   // 1.62 — 숨은 보스 등장 이야기가 끝나면 바로 그 싸움으로 들어간다.
-  if(G.interlude){closeModal();selected=-1;startFinale();startEntry();render();sound('omen');setTimeout(()=>foeLines(0),500);return}
+  if(G.interlude){storyCueAt=-1;closeModal();selected=-1;startFinale();startEntry();render();sound('omen');setTimeout(()=>foeLines(0),500);return}
   if(finished()){changeScene('victory');sound('win')}else{checkpoint();changeScene('map')}
  }else render(false)
 }

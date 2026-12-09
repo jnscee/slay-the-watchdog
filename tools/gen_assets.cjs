@@ -45,7 +45,7 @@ D.chapters.forEach(c=>{
   c.elites.map(([n,f])=>{use(f,c.title+' 강적');return fig(f,'강적 · '+n,size(f))}).join('')+
   c.foes.map(([n,f])=>{use(f,c.title+' 일반 적');return fig(f,n,size(f))}).join(''))
 })
-use('summon-shadow','소환수');use('summon-acrobat','소환수')
+use('summon-shadow','소환수');use('summon-acrobat','소환수');use('foe-bizarre-student','소환수')
 sec('전투 · 소환수','3장부터 "소환" 성향의 적이 부르는 그림자 하수인입니다.',fig('summon-shadow','그림자 하수인','일반 그림 · 몸 높이 '+(D.fit['summon-shadow']??1)))
 // 3) 배경·화면
 const scenes=[['title','타이틀·승리·패배 화면 배경'],['whitechapel','배경 · 1장, 7장'],['expo','배경 · 2장, 3장, 5장'],['hall','배경 · 4장, 6장, 8장, 주인공 선택 화면(기본 배경)'],['h0','시엘 초상 · 주인공 선택, 이야기 화면'],['h1','세바스찬 초상 · 주인공 선택, 이야기 화면'],['e2','브라우저 탭 아이콘(파비콘)'],['ui-damask','UI 무늬(다마스크) · 판 배경'],['ui-divider','UI 구분 장식 · 제목 아래'],['ui-plate','UI 금속판 · 큰 버튼 바탕'],['ui-frame','UI 액자 테두리']]
