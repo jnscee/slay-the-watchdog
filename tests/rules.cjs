@@ -20,7 +20,7 @@ function tests(){
   }
   // 16.0 — 8막: 막마다 정해진 보스, 비밀막 없음, 마지막 막의 시엘을 두 번 쓰러뜨리면 엔딩.
   newRun(h,0,481);G.screen='rest';assert(!takeKey(0))
-  for(let a=0;a<LAST;a++){newRun(h,0,600+a);G.act=a;makeMap();G.loc='boss';beginFight('boss');assert.equal(G.b.boss,ARCS[a].kit);assert.equal(G.b.foes[0].name,ACTS[a][2]);assert.equal(G.b.foes[0].max,Math.ceil(ARCS[a].hp*1.2))}
+  for(let a=0;a<LAST;a++){newRun(h,0,600+a);G.act=a;makeMap();G.loc='boss';beginFight('boss');assert.equal(G.b.boss,ARCS[a].kit);assert.equal(G.b.foes[0].name,ACTS[a][2]);assert.equal(G.b.foes[0].max,Math.round(ARCS[a].hp*1.2*(a>=WALL_FROM?WALL_HP:1)))}
   // 18.5 — 1장 보스전은 그렐과 마담 레드가 함께 나오고, 둘을 모두 쓰러뜨려야 끝난다.
   DUO_BOSS=true;newRun(h,0,481);G.act=0;G.loc='boss';beginFight('boss')
   assert.deepEqual(G.b.foes.map(e=>e.name),[ACTS[0][2],'마담 레드']);assert(G.b.foes[1].partner&&G.b.foes[1].street&&!G.b.foes[0].street)
