@@ -77,7 +77,7 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.51'
+const VERSION='1.00',BUILD='1.52'
 const ART_VER='1.11'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -421,17 +421,26 @@ function room(){
  }
  return `<section class="room single"><div class="eventbox"><div class="eventart art ${k==="event"&&G.event>=castStart?"castpic":""}" style="--x:${art%4*100/3}%;--y:${Math.floor(art/4)*100/3}%"></div><article>${contents}</article></div></section>`
 }
+// 1.52 — 이어하기: 장에 들어올 때의 상태(G.ckpt)로 그 장의 첫 지점부터 다시 한다. 한 판에 한 번, 일일 도전에는 없다.
+const canRetry=()=>!!G&&G.screen==='defeat'&&!!G.ckpt&&!G.retried&&!G.noRetry&&!G.daily
+function checkpoint(){if(!G||G.daily||G.retried)return;const {ckpt,journal,...rest}=G;try{G.ckpt=JSON.stringify(rest)}catch(e){G.ckpt=null}}
+function chapterRetry(){if(!canRetry())return;const j=G.journal,pj=G.partialJournal,as=G.assisted;G=JSON.parse(G.ckpt);G.journal=j||[];if(as)G.assisted=true;if(pj)G.partialJournal=true;G.retried=true;G.ckpt=null;G.b=null;G.reward=null;G.screen='map';selected=-1;closeModal();save();render()}
+function retryPage(){
+ return `<section class="room finale">${header('계약 유예','O N E　M O R E')}<p>${G.act+1}장, ${G.steps}번째 지점에서 체력이 0이 되었습니다.</p><p>${G.act+1}장에 들어올 때의 덱과 유물, 체력으로 이 장의 첫 지점부터 다시 시작할 수 있습니다. 이어하기는 한 판에 한 번만 쓸 수 있습니다.</p>
+ <div class="endingbuttons">${btn('deck',ic('deck')+' 지금 덱','quiet padded')}${btn('chapterRetry','이어하기 · '+(G.act+1)+'장 처음부터','primary padded')}${btn('endRun','여기서 끝내기','quiet padded')}</div></section>`
+}
 function finish(){
+ if(canRetry())return retryPage()
  const win=G.screen==='victory'
  return `<section class="room finale">${header(win?'계약 이행':'계약 종료',win?'D A W N':'G A M E　O V E R')}<p>${G.daily?(win?'오늘의 일일 도전을 마쳤습니다. 점수 '+score()+'점.':'일일 도전 '+G.steps+'번째 지점에서 체력이 0이 되어 도전이 끝났습니다. 점수 '+score()+'점.'):win?HERO[G.hero].short+(G.hero?'으로':'로')+' 판을 이겼습니다.':(G.act+1)+'장, '+G.steps+'번째 지점에서 체력이 0이 되어 판이 끝났습니다.'}</p>
  ${G.assisted?'<p>오토 사용 · 수동 통계 제외</p>':''}<p class="seedline">시드 ${seedCode(G.origin)} ${btn('copySeed','복사','quiet small')}${G.custom?' · 커스텀 '+G.custom.map(k=>MODS.find(m=>m[0]===k)[1]).join(', '):''}${G.seeded?' · 시드 지정':''}</p><div class="legacyend"><p>${ic('bell')} 인장 +${G.sealGain||0} · 보유 ${legacy.seals[G.hero]}　${btn('legacy','유산 강화 〉','linkbtn')}</p><p>${(legacy.keep[G.hero]||[]).length?'유품 · '+legacy.keep[G.hero].map(c=>spec(c).name+(c.up?'+':'')).join(', '):'유품을 남기면 다음 판의 시작 덱에 들어갑니다.'}　${btn('bequestPick','유품 고르기 〉','linkbtn')}</p></div>${G.daily?'<p>일일 도전 '+G.daily+' · '+score()+'점</p>':''}<div class="results">${(()=>{const total=G.totalNodes??15*LAST;return [['도달 지점',G.steps+' / '+total,'map',G.steps/total],['처치한 적',G.stats.kills,'swords',Math.min(1,G.stats.kills/40)],['강적',G.stats.elites||0,'crown',Math.min(1,(G.stats.elites||0)/6)],['사용한 카드',G.stats.plays,'deck',Math.min(1,G.stats.plays/400)],['누적 피해',G.stats.damage,'heart',Math.min(1,G.stats.damage/4000)]].map(([l,v,i,p])=>`<div>${ic(i)}<small>${l}</small><b>${v}</b><i class="meterbar"><em style="width:${Math.round(p*100)}%"></em></i></div>`).join('')})()}</div>
- <div class="endingbuttons">${btn('deck',ic('deck')+' 최종 덱','quiet padded')}${G.daily?btn('title','타이틀로','primary padded'):btn('restart','다시 도전','primary padded')+btn('title','타이틀로','quiet padded')}</div></section>`
+ <div class="endingbuttons">${btn('deck',ic('deck')+' 최종 덱','quiet padded')}${G.daily?btn('title','타이틀로','primary padded'):btn('restart','새 게임','primary padded')+btn('title','타이틀로','quiet padded')}</div></section>`
 }
 function save(){
  if(!G||view!=='game')return
  discover();checkAchv()
- if(['victory','defeat'].includes(G.screen)){
-  if(!G.recorded){if(!G.custom&&!G.seeded)awardLegacy();else G.sealGain=0;if(G.daily&&!G.assisted)write('best'+G.daily,Math.max(score(),read('best'+G.daily,0)));if(!G.daily&&!G.assisted&&!G.custom&&!G.seeded&&G.screen==='victory'&&G.diff>=0){unlocks[G.hero]=Math.max(unlocks[G.hero],Math.min(20,(G.asc||0)+1));write('asc3',unlocks)}G.recorded=true;records.unshift({ruleset:G.ruleset||6,custom:G.custom||null,seeded:!!G.seeded,legacy:!!(G.legacy&&(Object.values(G.legacy.lv).some(Boolean)||G.legacy.keep.length)),assisted:!!G.assisted,blessing:G.blessing,journal:G.journal,partial:G.partialJournal,origin:G.origin,act:G.act,daily:G.daily,score:score(),asc:G.asc,hidden:G.hidden,hero:G.hero,diff:G.diff,steps:G.steps,win:G.screen==='victory',time:Date.now(),stats:G.stats,deck:G.deck,relics:G.relics});records=records.slice(0,40);if(!write('records',records))toast('기록을 저장할 공간이 부족합니다.');ledger()}
+ if(['victory','defeat'].includes(G.screen)&&!canRetry()){
+  if(!G.recorded){if(!G.custom&&!G.seeded)awardLegacy();else G.sealGain=0;if(G.daily&&!G.assisted)write('best'+G.daily,Math.max(score(),read('best'+G.daily,0)));if(!G.daily&&!G.assisted&&!G.custom&&!G.seeded&&G.screen==='victory'&&G.diff>=0){unlocks[G.hero]=Math.max(unlocks[G.hero],Math.min(20,(G.asc||0)+1));write('asc3',unlocks)}G.recorded=true;records.unshift({ruleset:G.ruleset||6,custom:G.custom||null,seeded:!!G.seeded,legacy:!!(G.legacy&&(Object.values(G.legacy.lv).some(Boolean)||G.legacy.keep.length)),assisted:!!G.assisted,retried:!!G.retried,blessing:G.blessing,journal:G.journal,partial:G.partialJournal,origin:G.origin,act:G.act,daily:G.daily,score:score(),asc:G.asc,hidden:G.hidden,hero:G.hero,diff:G.diff,steps:G.steps,win:G.screen==='victory',time:Date.now(),stats:G.stats,deck:G.deck,relics:G.relics});records=records.slice(0,40);if(!write('records',records))toast('기록을 저장할 공간이 부족합니다.');ledger()}
   saved=null;write('run',null)
  }else{saved=G;if(!write('run',G))toast('이 브라우저에서 자동 저장을 사용할 수 없습니다.')}
 }
@@ -1027,7 +1036,7 @@ function changeScene(s){closeModal();G.screen=s;selected=-1;render()}
 function resetTitle(){closeModal();view='title';G=null;selected=-1;render()}
 function nextStory(skip=false){
  if(skip||++G.line>=storyLines().length){
-  if(finished()){changeScene('victory');sound('win')}else changeScene('map')
+  if(finished()){changeScene('victory');sound('win')}else{checkpoint();changeScene('map')}
  }else render(false)
 }
 function fightFeedback(fxType,enemyTurn=false){
@@ -1169,6 +1178,8 @@ function act(a,i,k,y){
  if(a==='listback'){lastList?.();return}
  if(!G)return
  if(a==='line'||a==='skip'){nextStory(a==='skip');return}
+ if(a==='chapterRetry'){chapterRetry();return}
+ if(a==='endRun'){G.noRetry=true;G.ckpt=null;save();render();return}
  if(a==='restart'){dailyDay=0;hero=G.hero;asc=G.asc||0;difficulty=G.diff;G=null;view='choose';render();return}
  if(a==='deck'){browse('deck',`보유 덱 · ${G.deck.length}장`,G.deck);return}
  if(a==='maplook'){dialog('maplook',(G.act+1)+'장 '+actTitle(G.act),mapBoard(true),true);scrollMap();return}
