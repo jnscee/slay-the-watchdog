@@ -29,7 +29,7 @@ function suite(){
   newRun(1,0,19921*i+1);G.act=a;G.floor=i%7;beginFight('fight');for(let e of alive()){seen.add(e.id);assert(habits[e.habit]);assert(Number.isFinite(intent(e).total))}
   beginFight('elite');elite.add(G.b.foes[0].rule)
  }
- assert(seen.size>=72,'foes '+seen.size);assert.equal(elite.size,9)
+ {const kept=new Set(ARCS.flatMap((arc,a)=>arc.foes.map(f=>a*10+f[1])));assert.equal(kept.size,50);for(const id of seen)assert(kept.has(id),'removed foe '+id);assert.equal(seen.size,kept.size,'foes '+seen.size)}assert.equal(elite.size,9)
  for(let h of [0,1])for(let i=castStart;i<castStart+10;i++){
   newRun(h,0,100);G.relics.push(2,3,4,5);bless(2);G.event=i;assert.equal(eventView().length,6);assert(resolveEvent(2))
  }
