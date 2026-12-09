@@ -76,7 +76,7 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const VERSION='1.35'
+const VERSION='1.36'
 const ART_VER='1.11'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -164,7 +164,7 @@ function setsDialog(){
 }
 function brief(){
  const b=G.b,rule=ruleOf(b.foes[0])
- let stat=[trialText(b.foes[0]),b.boss===3?'태엽 '+b.tally%10+'/10':'',b.boss===6?'가스 '+gasFrom()+'장째부터':'',b.boss===8?'벌점 '+Math.min(5,b.played)+'/5':'',b.boss===9?'명령 '+Math.min(12,b.foes[0].ordHit||0)+'/12 · 통찰 '+(b.foes[0].clue||0)+' · 사용인 '+(b.foes[0].crew||0):'',b.boss===0&&b.attacks>=3?'빈틈 +5':'',b.boss===0?b.lastType:'',b.foes[0].broke?'파훼 '+b.foes[0].broke+'/'+breakNeed():''].filter(Boolean).join(' · ')
+ let stat=[trialText(b.foes[0]),b.boss===3?'태엽 '+b.tally%10+'/10':'',b.boss===6?'가스 '+gasFrom()+'장째부터':'',b.boss===8?'벌점 '+Math.min(5,b.played)+'/5':'',b.boss===9?'명령 '+Math.min(12,b.foes[0].ordHit||0)+'/12 · 통찰 '+(b.foes[0].clue||0)+' · 사용인 '+(b.foes[0].crew||0)+(b.turn%3===0?' · 이번 턴 수혈':''):'',b.boss===0&&b.attacks>=3?'빈틈 +5':'',b.boss===0?b.lastType:'',b.foes[0].broke?'파훼 '+b.foes[0].broke+'/'+breakNeed():''].filter(Boolean).join(' · ')
  // 17.5 — 명령은 시엘의 얼굴이 붙은 말풍선으로 따로 보인다: 누가 내린 명령인지, 무엇을 해야 하는지, 진행, 보상. 적의 규칙과 전투 상태는 그 아래 줄이다.
  const goal=ORDER_CHIP[b.order]||'명령',state=b.fulfilled?'달성':b.turn>3?'기한 만료':b.order>=3&&b.order!==5?'진행 중':(b.count||0)+' / 3'
  const prize=b.order===7?'다음 턴 에너지 +1, 카드 1장 더 뽑기':G.hero?'카드 1장 뽑기':'통찰 +2, 방어도 +7, 에너지 +1'
@@ -323,7 +323,7 @@ const breakText='특수 행동 턴에 조건을 두 번(승천 12부터 세 번)
 function forecast(){
  const b=G.b;let block=b.block,loss=0
  for(const e of alive()){const t=intent(e);if(!t.total)continue;for(let k=0;k<(t.k==='multi'?t.t:1);k++){const h=Math.min(block,t.n);block-=h;let lost=t.n-h;loss+=lost}}
- const debt=b.hand.filter(c=>c.id===DEBT).length*2
+ const debt=b.hand.filter(c=>c.id===DEBT).length*2+(b.boss===9&&b.turn%3===0&&alive().some(e=>!e.minion)?4:0)
  const contract=has(BR+9)?b.hand.filter(c=>!c.held&&c.id!==THREAD&&c.id!==DEBT&&c.id<DOUBT).length:0
  return {loss:loss+debt+contract,attack:alive().some(e=>intent(e).total)}
 }
