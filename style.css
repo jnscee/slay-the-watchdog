@@ -1625,3 +1625,9 @@ body.reduce .node.active:before{animation:none}
 .baglist .relicrow p,.baglist .bottle p{margin:4px 0 0;overflow-wrap:anywhere}
 .baglist .relicrow .relicicon,.baglist .relicrow>:first-child{flex:none}
 @media(max-width:650px){.dialog{background:linear-gradient(160deg,#151d4af4,#0b1030f6)!important}}
+
+/* 1.49 — 더미 단추 이름이 길어졌으므로 모바일 세로에서는 아이콘을 빼고 글자를 줄여 한 줄에 겹치지 않게 한다 */
+@media(orientation:portrait) and (max-width:650px){
+ .battle .pile{font-size:11px;padding:5px 5px;letter-spacing:-.02em}
+ .battle .pile .ico{display:none}
+}
