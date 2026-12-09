@@ -5,7 +5,7 @@ function legacyScoreCard(c){let v=[0,0,1,3][spec(c).rarity]||0;let match=spec(c)
 // 표식·사용인·예약 피해처럼 시엘 계통에 많은 효과를 1점으로 계산했다(승천 15 진단 참고).
 const cardWeight={draw:1.4,heal:1.8,energy:1.7,guard:.7,sweep:1.4,bleed:1.7,fin:2,hit:1,clue:1,twice:2,triple:3,counter:.8,
  exhaust:0,lose:-1,mark:1.5,markAll:2.5,weak:2,vul:2.5,weakAll:3,vulAll:3.5,stun:8,strip:4,barrier:5,focus:6,method:5,opening:5,
- retaliate:3,momentum:2,bloodlust:3,poise:6,recur:10,economy:8,pristine:3,strength:4,next:1.7,bank:1.4,reserve:.6,delay:1.2,
+ retaliate:3,momentum:2,bloodlust:3,poise:6,recur:10,economy:8,pristine:3,strength:4,next:1.7,bank:1.4,reserve:.6,delay:1.2,burst:.1,
  crew:3,escort:2,rally:2,predict:1,expose:1.5,execute:.5,feast:.5,profit:2,dividend:1.5,gold:.3,hunt:1.6,pierce:1.1,verdict:3,
  pledge:1,plan:2,ambush:.7,chain:.7,grace:.5,silver:4,duty:1.3,shade:2,abyss:3,veil:2,flawless:.6,precise:1.3,punctual:1.2,
  blood:1.5,bleedAll:2.5,echo:2.5,rush:2.5,leech:.3,keep:3,clean:2,riposte:4,returnHit:3,doubleCounter:5,grow:4,dodge:.8,
