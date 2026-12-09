@@ -236,6 +236,8 @@ let DUO_BOSS=true
 function beginFight(kind){
  G.screen='combat'
  const boss=kind==='boss',elite=kind==='elite',arc=Math.min(G.act,LAST-1)
+ // 1.62 — 숨은 보스전(G.finale): 8장 보스 다음에 이어지는 싸움. 규칙·이름·체력은 FINALE의 것을 쓴다.
+ const fin=boss&&!!G.finale&&!G.dailyMap;G.finale=false
  // 1.10 — 일일 도전은 싸움마다 여덟 장 가운데 한 장의 적을 무작위로 불러온다(src). 세기는 오늘의 단계(arc)에 맞춘다.
  const src=G.dailyMap?(boss?G.dailyBoss??arc:Math.floor(rand()*LAST)):arc,a=tierOf(src),L=lvl(arc)
  const fitHp=GROW_HP(arc)/GROW_HP(src),fitEl=GROW_EL(arc)/GROW_EL(src),fitHit=GROW_HIT(arc)/GROW_HIT(src)
@@ -251,7 +253,7 @@ function beginFight(kind){
  const B=G.b={kind,pattern,turn:0,hand:[],draw:shuffle(G.deck.map(c=>({...c}))),discard:[],exile:[],block:0,energy:0,played:0,skill:0,clue:0,pow:{},strength:(has(5)?1:0)+(has(21)?2:0)+(G.diff<0?1:0),weak:0,vul:0,counter:0,keep:0,next:0,foes:[],feedback:[],last:'',history:[],arc:src}
  units.forEach((id,i)=>{
   const lead=boss&&!i,side=boss&&i>0,twin=twinName
-  const hp=Math.round((lead?ARCS[arc].hp*(duo?DUO_HP[0]:1):side?ARCS[arc].hp*DUO_HP[1]:twin?sentinels[erank][2]*.6*fitEl:elite&&!i?sentinels[erank][2]*fitEl:district[id][1]*fitHp*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20)*(G.diff>=0&&arc>=FOE_HP_FROM?FOE_HP:1)*(G.diff>=0&&arc>=WALL_FROM&&(lead||side||elite&&!i||twin)?WALL_HP:1)*(G.dailyMap?DAILY_HARD[0]-DAILY_EASE*arc:1))
+  const hp=Math.round((lead?(fin?FINALE.hp:ARCS[arc].hp)*(duo?DUO_HP[0]:1):side?ARCS[arc].hp*DUO_HP[1]:twin?sentinels[erank][2]*.6*fitEl:elite&&!i?sentinels[erank][2]*fitEl:district[id][1]*fitHp*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20)*(G.diff>=0&&arc>=FOE_HP_FROM?FOE_HP:1)*(G.diff>=0&&arc>=WALL_FROM&&(lead||side||elite&&!i||twin)?WALL_HP:1)*(G.dailyMap?DAILY_HARD[0]-DAILY_EASE*arc:1))
   const mode=boss?0:(a+Math.floor(pattern/3)+i)%3
   B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],hs:src!==arc&&!lead?fitHit:undefined,name:lead?ACTS[src][2]:side?'마담 레드':elite&&!i?eliteName:twin&&i===1?twin:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff>0&&arc>=NM_STR_FROM?1:0)+(G.diff>=0?Number(arc>=FOE_STR[0])+Number(arc>=FOE_STR[1]):0)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
  })
@@ -267,8 +269,9 @@ function beginFight(kind){
   e.strength+=(G.dailyMap?DAILY_HARD[1]:0)+Number(G.dailyRule===0)+(has(BR+3)?1:0)+Math.floor((G.asc||0)/8)
   if(G.asc>=20&&boss)e.strength+=2
  }
- B.boss=boss?(G.boss??ARCS[src].kit):null
- if(boss)B.foes[0].name=ACTS[src][2]
+ B.boss=boss?(fin?FINALE.kit:G.boss??ARCS[src].kit):null
+ if(boss)B.foes[0].name=fin?FINALE.name:ACTS[src][2]
+ if(fin)B.finale=true
  if(G.asc>=4&&elite)B.foes[0].block+=5
  if(G.asc>=9&&boss)B.foes[0].block+=10
  if(G.asc>=13&&elite)B.discard.push(newCard(THREAD))
@@ -573,6 +576,8 @@ function checkEnd(){
  if(b.duel)grantRelic(rollRelic())
  // 20.0 — 일일 도전은 그 장의 보스를 쓰러뜨리면 바로 끝난다.
  if(boss&&G.dailyMap){G.act=LAST;G.screen='victory';return true}
+ // 1.62 — 8장의 보스(블라바트)를 쓰러뜨리면 숨은 보스가 나온다: 체력을 조금 돌려받고 이야기를 본 뒤 바로 이어서 싸운다.
+ if(boss&&G.act===LAST-1&&!b.finale){heal(Math.ceil(G.max*FINALE.heal));G.interlude=true;G.line=0;G.screen='story';return true}
  if(boss&&G.act===LAST-1){G.screen='story';G.act++;G.line=0;return true}
  let cash=(boss?85:elite?42:16)+Math.floor(rand()*10)+(has(6)?15:0)
  if(G.sign==='red')cash+=45
@@ -734,7 +739,10 @@ function takeKey(k){
  else return false
  G.keys.push(k);return true
 }
+// 1.62 — 숨은 보스 등장 이야기가 끝났을 때 부른다: 바로 그 보스전으로 들어간다.
+function startFinale(){G.interlude=false;G.finale=true;G.loc='boss';beginFight('boss')}
 function storyLines(){
+ if(G.interlude)return STORY_FINALE
  const i=Math.min(G.act,LAST),o=STORY_SOURCE[i]
  // 원작 대사가 들어 있으면 그 장은 원작 대사로 보여 준다.
  return o&&o.lines.length?o.lines.map(l=>[l[0],l[1]]):STORY[i]
@@ -886,14 +894,14 @@ function linkPlay(d){
 // 8.0 — announced moves are recalculated after every play.
 const trials=[
  ['가면 파열','서로 다른 유형을 연속 사용','heavy'],['실 끊기','공격 2장 사용','multi'],['백지 부고','스킬을 쓰지 않고 2장 사용','curse'],
- ['역회전','에너지 1 이상 남기고 2장 사용','armor'],['거울 균열','약화 또는 취약 부여','multi'],['착지 지점','방어도 10 확보','heavy'],
+ ['역회전','에너지 1 이상 남기고 2장 사용','armor'],['어긋난 궤도','약화 또는 취약 부여','multi'],['착지 지점','방어도 10 확보','heavy'],
  ['침묵의 마디','카드를 1~2장만 사용','curse'],['멎은 종','방어도 12 확보','heavy'],['압수 해제','압수 예정 카드를 손에서 제거','armor'],['마지막 조항','명령 달성 또는 계통 연계 발동','multi'],
  ['방패 틈','스킬 후 공격','armor'],['행렬 분산','동료가 없거나 모든 적에 표식','multi'],['입장권','첫 카드로 스킬 사용','heavy'],
  ['매듭 풀기','손패를 2장 이하로 줄이기','curse'],['가짜 표','카드를 정확히 3장 사용','armor'],['동력 차단','에너지를 전부 소모','heavy'],
  ['금식','방어도 8 확보','multi'],['무음','공격을 1장만 사용','curse'],['교대','서로 다른 유형을 연속 사용','heavy']]
 // 8.0(14.1) — 보스별 파훼 보너스와 2단계 행동. 승천 12부터 파훼에 조건 3회가 필요하다.
 const breakNeed=()=>G.asc>=12?3:2
-const breakBonusText=['가면이 벗겨져 방어도를 모두 잃습니다','버린 더미의 얽힌 실을 모두 끊습니다','부고가 찢겨 힘 2를 잃습니다','태엽이 풀려 누적 장수가 0이 됩니다','거울이 깨져 약화 3을 받습니다','곡예단장이 떨어져 다음 턴도 행동하지 못합니다','성가가 끊겨 체력 8을 회복합니다','종이 멎어 힘 2를 잃습니다','압수가 풀리고 카드 2장을 뽑습니다','계약서가 찢겨 취약 3을 더 받습니다']
+const breakBonusText=['가면이 벗겨져 방어도를 모두 잃습니다','버린 더미의 얽힌 실을 모두 끊습니다','부고가 찢겨 힘 2를 잃습니다','태엽이 풀려 누적 장수가 0이 됩니다','별의 가호가 끊겨 약화 3을 받습니다','곡예단장이 떨어져 다음 턴도 행동하지 못합니다','성가가 끊겨 체력 8을 회복합니다','종이 멎어 힘 2를 잃습니다','압수가 풀리고 카드 2장을 뽑습니다','계약서가 찢겨 취약 3을 더 받습니다']
 function breakBonus(e){
  const b=G.b,i=b.boss;if(i==null){e.block=0;return '방어도 소멸'}
  if(i===0)e.block=0
@@ -914,7 +922,7 @@ const phaseMoves=[
  ['데스 사이즈','버린 더미에 얽힌 실 2장을 넣고 힘 +1. 바로 다음 차례에 데스 사이즈를 꺼내 체력을 최대 체력의 80%까지 회복하고 힘 +3.'],
  ['검은 날개','주인공에게 약화 2.'],
  ['과열','힘 +2.'],
- ['거울 분열','방어도 20.'],
+ ['유성우','방어도 20.'],
  ['그물 없는 곡예','주인공에게 취약 2.'],
  ['성가 합창','최대 체력의 30%를 회복하고 힘 +3.'],
  ['만종','힘 +1, 주인공 손패 1장을 무작위로 버립니다.'],
@@ -951,6 +959,8 @@ function debuffPlayer(k,n){const b=G.b;if(b.ward>0){b.ward--;fx(-1,'가호','blo
 const gasFrom=()=>(G.b.turn||1)>3?3:4
 function bossExtra(e,k){
  const b=G.b;if(b.kind!=='boss'||e.minion||e.partner||!e.hp||!G.hp)return
+ // 1.62 — 블라바트 '별의 축복': 3턴마다 방어도 10, 주인공에게 약화 1.
+ if(b.boss===4&&b.turn%3===0){e.block+=10;fx(e.idx,'별의 축복','status');debuffPlayer('weak',1);note(e.name+' 별의 축복')}
  if(b.boss===5&&b.turn%JOKER_CALL===0&&alive().length<3){spawn(e,'곡예 단원',Math.round(12+G.act*3));const m=b.foes.at(-1);m.strength=0;m.street=true;m.id=0}
  if(b.boss===9){
   // 통찰: 공격에 썼으면 비우고, 매 턴 1 모은다. 표식: 홀수 턴마다 주인공에게 1. 명령: 3턴 동안 주인공의 체력을 MIRROR.goal 이상 깎으면 통찰 +2·사용인 +1. 사용인: 수마다 방어도 3.

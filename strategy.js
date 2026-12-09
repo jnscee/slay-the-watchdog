@@ -64,6 +64,7 @@ function turn(style){let b=G.b,opt=selectMove(style);if(opt){used.add(b.hand[opt
   newRun(h,diff,origin,ascent)
   bless(gift);let chosenCards=[];let t=0;while(!finished()&&G.hp>0){
    if(++t>16000)throw Error('Loop '+G.screen)
+   if(G.screen==='story'&&G.interlude){startFinale();continue}
    if(G.screen==='story')G.screen='map'
    if(G.screen==='map'){
     let nxt=G.map[G.floor+1].filter(accessible);assert(nxt.length)

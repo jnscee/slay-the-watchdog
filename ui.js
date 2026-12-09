@@ -60,13 +60,13 @@ const ROMAN=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ'],ROMAN_EN=['I','II'
 const ruleOf=e=>G.b.boss!=null?bosses[G.b.boss].slice(1):eliteRules[e.rule]||habits[e.habit]
 const PLAYER_BATTLE_ART=['player-ciel','player-sebastian']
 const BOSS_BATTLE_ART=[
- 'boss-grey','boss-undertaker','boss-agni','boss-agni','boss-joker', // 2·4번 규칙은 게임에서 쓰지 않는다(그림만 채워 둔다)
+ 'boss-grey','boss-undertaker','boss-agni','boss-agni','cast-blavat', // 2번 규칙은 게임에서 쓰지 않는다(그림만 채워 둔다). 4번은 8장 보스 블라바트 스카이.
  'boss-joker','boss-hilde','boss-grell','boss-undertaker-school','boss-real-ciel'
 ]
 const rosterArt=(kind,id)=>kind+'-'+String(id).padStart(2,'0')
 // The named cast shares a 600 × 760 canvas with the same floor and character scale.
 const CAST_BATTLE_ART=new Set([
- ...PLAYER_BATTLE_ART,...BOSS_BATTLE_ART.filter(art=>art.startsWith('boss-')),
+ ...PLAYER_BATTLE_ART,...BOSS_BATTLE_ART.filter(art=>/^(boss-|cast-)/.test(art)),
  // 1.61 — CAST_ART에는 일반 그림(foe-NN·elite-NN)을 빌려 쓰는 이름도 있으므로, 600×760 판으로 받은 그림만 고른다.
  ...Object.values(CAST_ART).filter(a=>/^(cast-|foe-[a-z])/.test(a)),'cast-snake','cast-sieglinde','summon-acrobat',
  ...[6,7,8,12,15,16,17,18].map(id=>rosterArt('elite',id))
@@ -78,7 +78,7 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.61'
+const VERSION='1.00',BUILD='1.62'
 const ART_VER='1.61'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -137,7 +137,7 @@ function briefDialog(){
 // 18.8 — 적 정보 창: 그림과 등급·체력 막대, 다음 행동, 지금 걸린 상태(뜻 포함), 성향·규칙을 칸으로 나눠 보인다.
 function enemyDialog(e){
  const b=G.b,it=intent(e),lead=e.idx===0&&!e.minion
- const rank=e.minion?'하수인':e.partner?'보스':b.boss!=null&&lead?'보스':b.kind==='elite'&&lead?'강적':'일반'
+ const rank=e.minion?'하수인':e.partner?'보스':b.finale&&lead?'???':b.boss!=null&&lead?'보스':b.kind==='elite'&&lead?'강적':'일반'
  const what={weak:'주인공에게 약화 '+it.n+'을 겁니다.',buff:'힘을 '+it.n+' 올립니다.',guard:'방어도 '+it.n+'을 얻습니다.',stun:'기절해서 행동하지 못합니다.',multi:it.n+' 피해로 '+it.t+'번 공격합니다.',curse:it.n+' 피해를 주고 취약 '+it.t+'를 겁니다.',armor:it.n+' 피해를 주고 방어도 '+it.t+'를 얻습니다.',heavy:it.n+' 피해의 강한 공격을 합니다.',hit:it.n+' 피해로 공격합니다.'}[it.k]||''
  const list=[['block','방어도','blue'],['strength','힘',''],['weak','약화','red'],['vul','취약','red'],['mark','표식','blue'],['bleed','출혈','red'],['counter','반격','blue'],['stun','기절','red'],['dex','품위','blue'],['ward','가호','blue']].filter(([k])=>e[k]>0)
  const trait=e.trait?{summon:'소환',split:'분열',pollute:'오염'}[e.trait]:'',rule=ruleOf(e)
@@ -322,7 +322,7 @@ function intentText(e){
 }
 // 13.2 — 턴 종료 시 받을 피해 예측. 적의 예고(특수 행동 포함)와 방어도, 손에 남은 저주를 합산한다.
 // 8.0(14) — 보스·강적별 공략 요령(창작 문구)
-const bossTips=['공격과 스킬을 번갈아 내면 방어도를 주지 않고 가면 파열 대응 조건도 함께 채웁니다.','실이 쌓이기 전에 짧게 끝내는 덱이 유리합니다. 실 끊기 턴에는 공격 2장을 내십시오.','한 턴에 스킬은 한 장까지만 내십시오. 백지 부고 턴에는 공격만 2장 냅니다.','누적 장수를 세어 10장째를 턴의 마지막 카드로 맞추십시오. 역회전 턴에는 에너지 1을 남깁니다.','약화를 먼저 걸면 반사가 꺼집니다. 첫 공격은 가벼운 카드로 방어도를 비우게 하십시오.','세 번째 턴이 오기 전에 취약을 걸거나 표식을 3 이상 쌓아 두십시오. 착지 지점 턴에는 방어도 10을 확보합니다.','세 장 안에 끝나는 고비용 카드가 강합니다. 침묵의 마디 턴에는 1~2장만 내십시오.','매 턴 방어도를 조금이라도 남기십시오. 멎은 종 턴에는 12를 쌓으면 약공격으로 바뀝니다.','손 왼쪽 카드부터 먼저 쓰거나 보존하십시오. 압수 해제 대응 조건도 같은 방법으로 채웁니다.','3턴 동안 체력을 12 넘게 잃지 않으면 상대의 명령이 실패합니다. 통찰이 5가 되기 전 턴에 방어도를 넉넉히 쌓으십시오. 부활한 뒤에는 한 턴에 세 장까지만 쓰는 편이 안전합니다.']
+const bossTips=['공격과 스킬을 번갈아 내면 방어도를 주지 않고 가면 파열 대응 조건도 함께 채웁니다.','실이 쌓이기 전에 짧게 끝내는 덱이 유리합니다. 실 끊기 턴에는 공격 2장을 내십시오.','한 턴에 스킬은 한 장까지만 내십시오. 백지 부고 턴에는 공격만 2장 냅니다.','누적 장수를 세어 10장째를 턴의 마지막 카드로 맞추십시오. 역회전 턴에는 에너지 1을 남깁니다.','약화를 먼저 걸면 별의 가호가 꺼집니다. 첫 공격은 가벼운 카드로 방어도를 비우게 하십시오.','세 번째 턴이 오기 전에 취약을 걸거나 표식을 3 이상 쌓아 두십시오. 착지 지점 턴에는 방어도 10을 확보합니다.','세 장 안에 끝나는 고비용 카드가 강합니다. 침묵의 마디 턴에는 1~2장만 내십시오.','매 턴 방어도를 조금이라도 남기십시오. 멎은 종 턴에는 12를 쌓으면 약공격으로 바뀝니다.','손 왼쪽 카드부터 먼저 쓰거나 보존하십시오. 압수 해제 대응 조건도 같은 방법으로 채웁니다.','3턴 동안 체력을 12 넘게 잃지 않으면 상대의 명령이 실패합니다. 통찰이 5가 되기 전 턴에 방어도를 넉넉히 쌓으십시오. 부활한 뒤에는 한 턴에 세 장까지만 쓰는 편이 안전합니다.']
 const eliteTips=['방어도를 넘는 큰 한 방, 또는 출혈·예약 피해처럼 방어도를 거치지 않는 피해가 좋습니다.','본체를 먼저 노리거나 전체 공격으로 함께 마무리해 원한을 피하십시오.','파워 카드는 승부가 기운 뒤로 미루십시오.','두 번째 턴이 끝나기 전에 화력을 모으고, 소멸 카드는 실을 지우는 데 아껴 두십시오.','한 턴에 세 장까지만 쓰거나 네 번째 카드는 공격이 아닌 카드로 고르십시오.','체력 절반 근처에서는 큰 피해를 모아 한 번에 넘겨 쓰러뜨리십시오.','방어도를 넉넉히 쌓아 체력 피해를 막으면 회복도 막힙니다.','세 번째 턴마다 반격이 무시되니 그 턴에는 방어도로 막으십시오.','기절이 통하지 않으니 약화를 겹쳐 피해를 줄이십시오.']
 const breakText='특수 행동 턴에 조건을 두 번(승천 12부터 세 번) 채우면 파훼: 그 턴 기절, 취약 2, 보스마다 추가 효과.'
 function forecast(){
@@ -798,7 +798,7 @@ function foeLineSet(e,i){
  if(b.kind==='boss'){
   if(e.partner){const p=PARTNER_LINES[e.name];return p?vs({start:p[0],down:p[1]},e.name):null}
   if(e.street)return null
-  const A=b.arc??arcNow(),[start,half,low,gim,down]=BOSS_LINES[A];return vs({start,half,low,gim,down},'boss'+A)
+  const A=b.finale?LAST:b.arc??arcNow(),[start,half,low,gim,down]=BOSS_LINES[A];return vs({start,half,low,gim,down},'boss'+A)
  }
  if(b.kind==='fight')return FOE_LINES[e.name]?{start:FOE_LINES[e.name]}:null
  const l=b.kind==='elite'&&i<2?ELITE_LINES[e.name]:null
@@ -813,7 +813,7 @@ function foeLines(when){
  b.foes.forEach((e,i)=>{
   const L=foeLineSet(e,i);if(!L)return
   if(!e.said||typeof e.said!=='object')e.said={half:!!e.said}
-  const last=b.kind==='boss'&&(b.arc??arcNow())===LAST-1
+  const last=b.kind==='boss'&&b.boss===9
   const key=!when?(e.hp?'start':null):[
    ['down',!e.hp],
    ['half',e.hp>0&&(last?e.phase:(e.half||e.hp<=e.max/2))],
@@ -1038,6 +1038,8 @@ function changeScene(s){closeModal();G.screen=s;selected=-1;render()}
 function resetTitle(){closeModal();view='title';G=null;selected=-1;render()}
 function nextStory(skip=false){
  if(skip||++G.line>=storyLines().length){
+  // 1.62 — 숨은 보스 등장 이야기가 끝나면 바로 그 싸움으로 들어간다.
+  if(G.interlude){closeModal();selected=-1;startFinale();startEntry();render();sound('omen');setTimeout(()=>foeLines(0),500);return}
   if(finished()){changeScene('victory');sound('win')}else{checkpoint();changeScene('map')}
  }else render(false)
 }
