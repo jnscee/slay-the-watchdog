@@ -76,7 +76,7 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const VERSION='1.33'
+const VERSION='1.34'
 const ART_VER='1.11'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -195,7 +195,7 @@ function choose(){
  <div class="pf-relic"><em>시작 유물</em><div>${relicIcon(hero)}<div><b>${relics[hero][0]}</b><p>${relics[hero][1]}</p></div></div></div>
  <div class="pf-prep">${btn('starter',ic('deck')+'<span><em>시작 덱</em><b>10장 보기</b></span>','pf-tile')}${btn('legacy',ic('crown')+'<span><em>유산</em><b>인장 '+legacy.seals[hero]+'</b></span>','pf-tile')}${btn('seedSet',ic('key')+'<span><em>시드</em><b>'+(customSeed||'무작위')+'</b></span>','pf-tile')}${btn('custom',ic('gear')+'<span><em>커스텀 모드</em><b>'+(customMods.length?customMods.length+'개 적용':'사용 안 함')+'</b></span>','pf-tile')}</div>${legacy.keep[hero]?.length?'<div class="keepnote">유품 · '+legacy.keep[hero].map(c=>spec(c).name+(c.up?'+':'')).join(', ')+'</div>':''}
  <div class="pf-diff"><em>난이도</em><div class="tabs difficulty">${['이야기','일반','악몽'].map((s,i)=>btn('diff',s,i-1===difficulty?'on':'',`data-i="${i-1}"`)).join('')}</div>
- <div class="difftext">${['체력 +14, 힘 +1, 적 체력 12% 감소','적 체력 20% 증가 · 장 사이 잃은 체력의 45% 회복 · 3장부터 보스와 강적의 체력 15% 증가','적의 힘 +1(3장부터 +2), 체력 32% 증가 · 장 사이 회복 없음 · 3장부터 보스와 강적의 체력 15% 증가 · 적 성향과 방해 카드가 한 장 일찍 등장'][difficulty+1]}</div>
+ <div class="difftext">${['체력 +14, 힘 +1, 적 체력 12% 감소','적 체력 20% 증가 · 장 사이 잃은 체력의 45% 회복 · 3장부터 적의 체력 10% 증가와 힘 +1(6장부터 +2), 보스와 강적의 체력 15% 증가','일반의 강화에 더해 적의 힘 +1(3장부터 +2), 체력 32% 증가 · 장 사이 회복 없음 · 적 성향과 방해 카드가 한 장 일찍 등장'][difficulty+1]}</div>
  ${difficulty===0?btn('asc',ic('flame')+'<span><em>승천</em><b>'+asc+' / 20</b></span><i>'+(unlocks[hero]?'단계 선택 〉':'일반 승리 시 해금')+'</i>','pf-tile ascend'):''}</div>
  ${btn('begin','계약 시작','primary wide')}</div></div></section>`
 }
