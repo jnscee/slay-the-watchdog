@@ -1026,6 +1026,8 @@ const CIEL_CORE_ADD=['나이트 도약','폰의 진군','퀸의 희생','비숍�
 for(const n of CIEL_CORE_ADD){const i=CARD.findIndex(c=>c.name===n&&c.hero===0);if(i>=0&&!pools[0].core.includes(i)){pools[0].core.push(i);pools[0].side=pools[0].side.filter(x=>x!==i)}}
 // 시엘의 보상 보정에 쓰는 효과 묶음: 통찰을 쓰는 카드, 예약 피해를 거는 카드, 예약 피해를 터뜨리는 카드.
 const CIEL_SPEND=['fin','verdict','pledge'],CIEL_DELAY=['delay'],CIEL_BURST=['burst']
+// 1.54 — 짝 보정을 넓혔다: [쌓는 효과, 쓰는 효과, 쌓는 카드 몇 장마다 쓰는 카드 한 장]. 한쪽을 집으면 반대쪽이 보상에 더 나온다.
+const CIEL_PAIRS=[[['mark','markAll','opening'],['expose','hunt'],3],[['crew'],['escort','rally'],2],[['gold'],['profit','dividend'],3]]
 const castStart=EVENTS.length
 EVENTS.push(
  ['라우의 뒷거래','“백작, 봉투는 뜯지 않는 편이 비싸게 팔려.” 라우가 손끝으로 저울을 눌렀다.',['봉투를 뜯는다','다음 사건에서 밀수품 추적','smuggle'],['그대로 넘긴다','금화 48 획득','money']],
