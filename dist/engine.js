@@ -374,6 +374,8 @@ function useCard(i,j,picks=[]){
    case 'allIn':{let x=b.energy;b.energy=0;if(x)all(t=>hurt(t,n*x));break}
    case 'link':hurt(e,(e.mark+e.bleed)*n);break
    case 'delay':case 'reserve':b[k]=(b[k]||0)+n;break
+   // 1.26 — 체크메이트: 걸어 둔 예약 피해의 n%를 지금 바로 모든 적에게 주고 예약을 비운다.
+   case 'burst':if(b.delay){const d=Math.round(b.delay*n/100);b.delay=0;all(t=>hurt(t,d,true));fx(-1,'체크메이트 · '+d,'combo')}break
    case 'crew':b.crew=Math.min(5,(b.crew||0)+n);break
    case 'escort':guard(n*(b.crew||0));break
    case 'rally':if(b.crew)hurt(e,n*b.crew);break

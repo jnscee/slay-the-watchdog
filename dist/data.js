@@ -1,7 +1,7 @@
 
 'use strict'
 const HERO=[
- {name:'시엘 팬텀하이브',short:'시엘',en:'CIEL PHANTOMHIVE',style:'여왕의 번견',hp:72,theme:'통찰 · 표식 · 명령',bio:'상대의 약점을 짚고 통찰을 모읍니다. 수를 읽었다면 단 한 번의 명령으로 판을 끝내십시오.',quote:'“이 판의 다음 수는 내가 정해.”',deck:[0,0,0,0,1,1,1,1,2,3]},
+ {name:'시엘 팬텀하이브',short:'시엘',en:'CIEL PHANTOMHIVE',style:'여왕의 번견',hp:78,theme:'통찰 · 표식 · 명령',bio:'상대의 약점을 짚고 통찰을 모읍니다. 수를 읽었다면 단 한 번의 명령으로 판을 끝내십시오.',quote:'“이 판의 다음 수는 내가 정해.”',deck:[0,0,0,0,1,1,1,1,2,3]},
  {name:'세바스찬 미카엘리스',short:'세바스찬',en:'SEBASTIAN MICHAELIS',style:'팬텀하이브가의 집사',hp:78,theme:'연계 · 반격 · 출혈',bio:'한 턴에 카드를 연달아 사용해 추격을 발동합니다. 적이 움직일 때는 반격으로 맞받아치십시오.',quote:'“마지막 한 분까지, 정중히 모시지요.”',deck:[34,34,34,34,35,35,35,35,36,37]}
 ]
 const CARD=[]
@@ -12,7 +12,7 @@ function add(name,cost,art,rarity,str,plusCost){
 }
 // Each effect stores its base and upgraded value. The order is also the resolution order.
 add('첫 수',1,0,0,'hit/6/9')
-add('경계',1,3,0,'guard/5/8')
+add('경계',1,3,0,'guard/6/9')
 add('약점 간파',1,1,0,'mark/2/3 hit/5/7 clue/1')
 add('명령이다',2,5,0,'hit/9/12 fin/5/7')
 add('사전 조사',0,4,1,'clue/2/3 draw/1')
@@ -38,7 +38,7 @@ add('압수',1,7,2,'strip hit/10/14 draw/1')
 add('왕의 방패',1,3,2,'barrier/4/6')
 add('까마귀의 눈',1,6,2,'focus/1/2')
 add('절대 명령',2,4,3,'sweep/12/16 verdict/5/7')
-add('체크메이트',3,5,3,'hit/20/26 fin/9/11')
+add('체크메이트',3,5,3,'hit/20/26 burst/100/150')
 add('당주의 자격',2,1,3,'method/2/3')
 add('진실의 대가',0,7,3,'lose/4 clue/4/6 draw/3 exhaust')
 add('검은 왕',2,0,3,'opening/2/3')
@@ -135,6 +135,7 @@ echo:'이번 턴에 낸 카드 1장마다 모든 적에게 피해를 # 줍니다
 recur:'매 턴 에너지를 # 더 얻습니다',
 ambush:'이번 턴의 첫 카드로 내면 피해를 # 줍니다',
 delay:'다음 턴 시작에 모든 적에게 피해를 # 줍니다',
+burst:'걸어 둔 예약 피해의 #%를 지금 바로 모든 적에게 줍니다',
 reserve:'다음 턴 시작에 방어도를 # 얻습니다',
 stack:'뽑을 더미 위 카드를 최대 #장 골라 뽑을 순서를 정합니다',
 payback:'피해를 # 줍니다. 적이 공격할 예정이면 한 번 더 줍니다',
@@ -386,7 +387,7 @@ for(let h=0;h<2;h++){
  ['시간차',0,2,'reserve/6/8 exhaust','체스'],
  ['백의 성곽',2,3,'barrier/3/4 reserve/10/10','체스'],
  ['끝내기',2,3,'delay/20/27 plan/2/2','체스'],
- ['외통수',3,3,'stun/1/1 delay/33/45 exhaust','체스'],
+ ['더블 체크',3,3,'stun/1/1 delay/33/45 exhaust','체스'],
  ['판을 뒤집다',2,3,'cycle/5/7 next/2/2 reserve/8/8 exhaust','체스'],
  ['피니안의 삽',1,1,'hit/7/10 fin/3/3','명령'],
  ['메이린의 시야',1,1,'markAll/2/3 clue/1/1','명령'],
@@ -778,7 +779,7 @@ const SCORE=[
  'multi5:3 curse9:2 guard14 heavy21 buff2','hit13 weak1 multi6:3 armor13:8','curse10:1 multi5:3 buff2 heavy19','multi6:3 armor11:10 weak1 heavy21'
 ].map(row=>row.split(' ').map(move=>{let [,k,n,t]=move.match(/([a-z]+)(\d+)(?::(\d+))?/);return [k,+n,+(t||1)]}))
 Object.assign(PLAIN,{
- delay:'다음 턴 전체 피해 #',reserve:'다음 턴 방어도 #',crew:'사용인 +# (최대 5)',escort:'사용인당 방어도 #',rally:'사용인당 피해 #',predict:'공격 예고 시 방어 #, 그 외 피해 #',pledge:'통찰 2를 써서 피해 #, 부족하면 절반',expose:'표식을 지워 개당 피해 #',profit:'금화 30당 피해 # (최대 5배)',dividend:'금화 30당 방어 # (최대 5배)',execute:'남은 체력 # 이하면 처형',spend:'금화 # 소모',silver:'은수저 #장 생성',flawless:'직전 턴 무피해면 방어 #',precise:'피해 #, 직전 턴 무피해면 추가 5',pristine:'무피해 턴 종료 시 힘 +#',shade:'마성 +# (최대 6)',abyss:'마성당 피해 #',veil:'마성당 방어 #',feast:'남은 체력 # 이하면 포식, 최대 체력 +1',returnHit:'반격 수치 × # 피해',punctual:'피해 #, 에너지가 딱 0이면 추가 6',duty:'피해 #, 명령 달성 시 추가 7',tangle:'사용 불가 · 턴 종료 시 소멸',debt:'사용 불가 · 손에 남으면 체력 2 감소'})
+ delay:'다음 턴 전체 피해 #',burst:'예약 피해 #% 즉시 발동',reserve:'다음 턴 방어도 #',crew:'사용인 +# (최대 5)',escort:'사용인당 방어도 #',rally:'사용인당 피해 #',predict:'공격 예고 시 방어 #, 그 외 피해 #',pledge:'통찰 2를 써서 피해 #, 부족하면 절반',expose:'표식을 지워 개당 피해 #',profit:'금화 30당 피해 # (최대 5배)',dividend:'금화 30당 방어 # (최대 5배)',execute:'남은 체력 # 이하면 처형',spend:'금화 # 소모',silver:'은수저 #장 생성',flawless:'직전 턴 무피해면 방어 #',precise:'피해 #, 직전 턴 무피해면 추가 5',pristine:'무피해 턴 종료 시 힘 +#',shade:'마성 +# (최대 6)',abyss:'마성당 피해 #',veil:'마성당 방어 #',feast:'남은 체력 # 이하면 포식, 최대 체력 +1',returnHit:'반격 수치 × # 피해',punctual:'피해 #, 에너지가 딱 0이면 추가 6',duty:'피해 #, 명령 달성 시 추가 7',tangle:'사용 불가 · 턴 종료 시 소멸',debt:'사용 불가 · 손에 남으면 체력 2 감소'})
 const THREAD=CARD.length,DEBT=THREAD+1,SPOON=THREAD+2
 for(let [name,f,suit] of [['얽힌 실','tangle',15],['미납된 대가','debt',3],['은수저','hit/4/6 exhaust',8]]){
  add(name,suit===8?0:99,0,0,f);Object.assign(CARD.at(-1),{hero:-1,suit,type:suit===8?'공격':suit===3?'저주':'상태'})
@@ -1010,6 +1011,8 @@ const pools=[0,1].map(h=>{
  for(let i of own.filter(i=>chooseOps.includes(CARD[i].fx[0][0])))if(!base.includes(i))base.push(i)
  return {core:base,side:own.filter(i=>!base.includes(i))}
 })
+// 1.26 — 체크메이트(기본 희귀 카드, ID 27)는 체스 계통의 마무리다: 걸어 둔 예약 피해를 그 자리에서 터뜨린다. 보상 주머니(pools)를 만든 뒤에 계통을 붙여서, 기본 주머니의 자리와 체스 계통의 뽑기 칸이 밀리지 않게 한다.
+{const c=CARD.find(c=>c.name==='체크메이트'&&c.hero===0);c.path='체스';c.suit=paths[0].indexOf('체스')}
 const castStart=EVENTS.length
 EVENTS.push(
  ['라우의 뒷거래','“백작, 봉투는 뜯지 않는 편이 비싸게 팔려.” 라우가 손끝으로 저울을 눌렀다.',['봉투를 뜯는다','다음 사건에서 밀수품 추적','smuggle'],['그대로 넘긴다','금화 48 획득','money']],

@@ -3,7 +3,7 @@ const code=['data','engine'].map(f=>fs.readFileSync(__dirname+'/../dist/'+f+'.js
 function tests(){
  for(let h of [0,1]){
   assert.equal(paths[h].length,7)
-  assert.equal(CARD.filter(c=>c.hero===h&&c.path).length,122)
+  assert.equal(CARD.filter(c=>c.hero===h&&c.path).length,122+(h?0:1))
   for(let a=0;a<=20;a++){
    newRun(h,0,110203,a);beginFight('fight')
    assert.equal(G.deck.length,10+Number(a>=10))
