@@ -77,7 +77,7 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.57'
+const VERSION='1.00',BUILD='1.58'
 const ART_VER='1.11'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -1040,6 +1040,17 @@ function nextStory(skip=false){
   if(finished()){changeScene('victory');sound('win')}else{checkpoint();changeScene('map')}
  }else render(false)
 }
+// 1.58 — 이번 피드백에 보스의 기믹이 들어 있으면 [열쇠, 이름, 풀이]를 돌려준다(2단계, 데스 사이즈, 고유 기믹, 마지막 보스의 명령 달성).
+function gimmickCue(list){
+ const b=G.b;if(!b||b.boss==null)return null
+ const t=list.map(it=>String(it.text)),has=s=>t.some(x=>x.includes(s))
+ if(has('데스 사이즈 ·'))return ['scythe','데스 사이즈','체력을 최대 체력의 80%까지 회복하고 힘을 3 얻었습니다. 2단계에 들어간 바로 다음 차례에 한 번 일어납니다.']
+ if(t.some(x=>x.startsWith('2단계')))return ['phase','2단계 · '+(b.phaseName||''),'보스의 체력이 절반 아래로 내려갔습니다. '+(phaseMoves[b.boss]?.[1]||'')]
+ if(b.boss===9&&has('명령 달성'))return ['order','명령 달성','보스가 3턴 동안 체력을 12 이상 깎아서 통찰 2와 사용인 1을 얻었습니다. 사용인 한 명마다 매 턴 방어도를 3 얻습니다.']
+ const key=b.boss===3?'삼사라':BOSS_GIM_FX[b.boss],ex=BOSS_EXTRA[b.boss]
+ if(key&&ex&&has(key))return ['gim',ex[0],BOSS_GIM_NOTE[b.boss]||ex[1]]
+ return null
+}
 function fightFeedback(fxType,enemyTurn=false){
  updateEntry();const b=G.b,over=G.screen!=='combat',list=b.feedback
  selected=-1;aim=null
@@ -1051,7 +1062,8 @@ function fightFeedback(fxType,enemyTurn=false){
  fly(list)
  setTimeout(()=>foeLines(1),over?80:650)
  if(broke&&typeof breakCut==='function')breakCut(G.hero,$('.foe:not(.fallen) .sprite'))
- else if(phased&&typeof flourish==='function')flourish('2단계 · '+(b.phaseName||''),G.hero)
+ else if(phased&&b.boss==null&&typeof flourish==='function')flourish('2단계 · '+(b.phaseName||''),G.hero)
+ {const cue=gimmickCue(list);if(cue&&typeof gimmickCut==='function'){b.gimSeen??={};const first=!b.gimSeen[cue[0]];b.gimSeen[cue[0]]=1;setTimeout(()=>gimmickCut(cue[1],cue[2],first),broke?900:120);if(first)sound('omen')}}
  if(enemyTurn&&b.boss!=null&&!over&&b.turn%3===0){sound('omen');burst(...center($('.foe .sprite')),'status')}
  if(enemyTurn){
   $$('.foe:not(.fallen) .sprite').forEach((el,i)=>animate(el,[{translate:'0 0'},{translate:'-36px 0'},{translate:'0 0'}],350,i*90))

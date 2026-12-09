@@ -265,6 +265,21 @@ function flourish(label,h=G.hero){
  line.addEventListener('animationend',()=>line.remove(),{once:true})
  setTimeout(()=>line.remove(),1500)
 }
+// 1.58 — 보스의 기믹 연출: 화면 오른쪽에서 들어오는 붉은 띠에 기믹 이름과 한 줄 풀이를 보인다.
+// 그 전투에서 처음 일어날 때에는 풀이까지 길게, 그다음부터는 이름만 짧게 보인다. 연출을 꺼 두면 알림 글로 대신한다.
+function gimmickCut(title,text,long=true){
+ if(!prefs.fx){if(long&&typeof toast==='function')toast(title+' · '+text);return}
+ document.querySelectorAll('.gimcut').forEach(x=>x.remove())
+ const line=document.createElement('div')
+ line.className='gimcut'+(long&&text?' long':'')
+ const tag=document.createElement('small');tag.textContent='보스의 기믹'
+ const name=document.createElement('b');name.textContent=title
+ line.append(tag,name)
+ if(long&&text){const p=document.createElement('span');p.textContent=text;line.append(p)}
+ document.body.append(line)
+ line.addEventListener('animationend',()=>line.remove(),{once:true})
+ setTimeout(()=>line.remove(),long?3600:1500)
+}
 function sendCard(i,j,kind){
  const el=$$('.hand .card')[i]
  if(!prefs.fx||!el)return

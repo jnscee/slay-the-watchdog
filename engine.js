@@ -936,6 +936,7 @@ function phaseTwo(e){
  if(i===8){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(THREAD));e.block+=30;e.strength+=3;for(let n=0;n<2&&alive().length<4;n++){spawn(e,'비자르 돌',Math.round(e.max*.08));const m=b.foes.at(-1);m.strength=Math.max(0,e.strength-4);m.street=true;m.id=0}}
  if(hexOn(b.kind==='boss'?'bossNight':'eliteNight')){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(NIGHTMARE));fx(-1,'악몽','status')}
  fx(e.idx,'2단계 · '+name,'status');note(e.name+' 2단계 · '+name);b.phaseName=name
+ if(i===3)fx(e.idx,'삼사라','status')
 }
 // 14.4 — 상태 효과 확장. 품위: 카드로 얻는 방어도 +N(이번 전투). 가호: 약화·취약·기절을 한 번 막는다.
 function spawn(src,name,hp){
