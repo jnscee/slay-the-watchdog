@@ -1011,7 +1011,7 @@ const STORY_FINALE=[
 ]
 // 1.56 — 일반 적 가운데 전투가 시작될 때 한마디 하는 적(이름 → 대사, 창작 대사).
 const FOE_LINES={'녹색 마녀':'외지인이로구나! 자, 이 몸과 놀자꾸나!'}
-const CAST_ART={'도르':'elite-06','마담 레드':'cast-madam-red','드루이트 자작':'cast-druitt','소마 아스만 카다르':'cast-soma','스네이크':'cast-snake','웬디':'cast-wendy','피터':'cast-peter','점보':'elite-07','대거':'elite-08','비스트':'cast-beast','윌리엄 T. 스피어스':'cast-william','찰스 핍스':'cast-phipps','로널드 녹스':'cast-ronald','로렌스 블루어':'cast-bluewer','안네 드레반츠':'cast-anne','그레테 힐버트':'cast-grete','녹색 마녀':'cast-sieglinde','늑대 사나이':'elite-19','가면 쓴 후원자 부인':'cast-masked-lady','비자르 돌(남)':'foe-bizarre-m','라우':'cast-lau','란마오':'cast-ranmao','뱀?!':'cast-mamba','비자르 돌(여)':'foe-bizarre-f','그린 라이온 학생':'foe-green-lion','사파이어 아울 학생':'foe-sapphire-owl','바이올렛 울프 학생':'foe-violet-wolf','블라바트 스카이':'cast-blavat','스타라이트 포 · 그린힐':'cast-idol-greenhill','스타라이트 포 · 레드먼드':'cast-idol-redmond','스타라이트 포 · 블루어':'cast-idol-bluewer','스타라이트 포 · 바이올렛':'cast-idol-violet'}
+const CAST_ART={'도르':'elite-06','마담 레드':'cast-madam-red','드루이트 자작':'cast-druitt','소마 아스만 카다르':'cast-soma','스네이크':'cast-snake','웬디':'cast-wendy','피터':'cast-peter','점보':'elite-07','대거':'elite-08','비스트':'cast-beast','윌리엄 T. 스피어스':'cast-william','찰스 핍스':'cast-phipps','로널드 녹스':'cast-ronald','로렌스 블루어':'cast-bluewer','안네 드레반츠':'cast-anne','그레테 힐버트':'cast-grete','녹색 마녀':'cast-sieglinde','늑대 인간':'elite-19','가면 쓴 후원자 부인':'cast-masked-lady','비자르 돌(남)':'foe-bizarre-m','라우':'cast-lau','란마오':'cast-ranmao','뱀?!':'cast-mamba','비자르 돌(여)':'foe-bizarre-f','그린 라이온 학생':'foe-green-lion','사파이어 아울 학생':'foe-sapphire-owl','바이올렛 울프 학생':'foe-violet-wolf','블라바트 스카이':'cast-blavat','스타라이트 포 · 그린힐':'cast-idol-greenhill','스타라이트 포 · 레드먼드':'cast-idol-redmond','스타라이트 포 · 블루어':'cast-idol-bluewer','스타라이트 포 · 바이올렛':'cast-idol-violet'}
 // 1.56 — 장마다 원작에 나올 만한 적만 남겼다(소유자 지시).
 // foes: [이름, 수치 틀 번호(0~9)] — 그 장에 나오는 일반 적. 수치와 행동은 틀(baseD)의 것을 쓰고, 그림은 foe-(장×10+틀 번호) 또는 CAST_ART다.
 // extra: 지도에는 나오지 않지만 수치가 필요한 줄(1장 보스의 짝 마담 레드가 '가면 쓴 귀부인'의 행동을 쓴다).
@@ -1023,7 +1023,7 @@ const ARCS=[
  {src:1,kit:0,hp:180,foes:[['사냥터의 테리어',0],['편지를 나르는 새',2],['저택 경비병',3],['복도의 백자 천사',5],['난간을 타는 침입자',7],['금 간 전신 거울',8]],elites:[['찰스 핍스'],['라우','란마오'],['뱀?!']]},
  {src:1,kit:1,hp:250,foes:[['선실의 애완견',0],['연회장의 무희',1],['갑판의 바닷새',2],['선박 경비원',3],['비자르 돌(남)',5],['비자르 돌(여)',4]],elites:[['리안 스토커'],['로널드 녹스'],['아우로라 학회 신도']]},
  {src:2,kit:8,hp:400,foes:[['교정의 사냥개',0],['성가대원',1],['시계탑 까마귀',2],['합창 지휘 교사',4],['기숙사 사감',7],['노교수',8],['스칼렛 폭스 학생',9],['그린 라이온 학생',6],['사파이어 아울 학생',5],['바이올렛 울프 학생',3]],elites:[['에드거 레드먼드','로렌스 블루어'],['허먼 그린힐'],['그레고리 바이올렛']]},
- {src:2,kit:6,hp:470,foes:[['숲의 늑대',0],['저주받은 숲의 까마귀',2],['숲의 경비병',3],['늑대 사나이',7],['노파',8],['녹색 마녀',4]],elites:[['볼프람 겔츠너'],['안네 드레반츠'],['그레테 힐버트']]},
+ {src:2,kit:6,hp:470,foes:[['숲의 늑대',0],['저주받은 숲의 까마귀',2],['숲의 경비병',3],['늑대 인간',7],['노파',8],['녹색 마녀',4]],elites:[['볼프람 겔츠너'],['안네 드레반츠'],['그레테 힐버트']]},
  {src:2,kit:4,hp:250,foes:[['교단의 사냥개',0],['스피어 뮤직홀 성가대',1],['푸른 까마귀',2],['별자리 점술사',8]],elites:[['스타라이트 포 · 블루어'],['스타라이트 포 · 그린힐','스타라이트 포 · 레드먼드'],['스타라이트 포 · 바이올렛']]}
 ]
 // 1.56 — FOE_CANON[장×10+틀 번호] = 실제로 나오는 적의 번호, ELITE_POOL[장×3+자리] = 그 자리에 나오는 이름들.
