@@ -213,6 +213,8 @@ const CHAPTER_HEAL=[.45,.35,0],WALL_FROM=2,WALL_HP=1.15
 const FOE_STR=[3,6],FOE_HP_FROM=3,FOE_HP=1.1
 // 1.35 — 마지막 보스(거울): 통찰이 spend 이상이면 전부 써서 통찰마다 perClue 피해, 명령은 3턴 동안 체력 goal 깎기
 const MIRROR={spend:5,perClue:2,goal:12}
+// 1.41 — 캄파니아호 언더테이커의 데스 사이즈: 최대 체력의 이 비율까지 회복
+const SCYTHE_HEAL=.8
 const NM_EARLY=1,NM_TRAIT=.35,NM_STR_FROM=2
 // 장마다 오르는 체력·강적 체력·공격의 배율(data.js의 성장 상수와 같은 식). 일일 도전에서 다른 장의 적을 오늘의 단계에 맞출 때 쓴다.
 const GROW_HP=a=>1+.07*a+.04*a*a,GROW_EL=a=>1+.06*a+.035*a*a,GROW_HIT=a=>1+.03*a+.018*a*a
@@ -893,7 +895,7 @@ function breakBonus(e){
 // 8.0(14.2) — 보스마다 다른 2단계 행동. 강적 본체는 공통 2단계(힘 +1, 방어도 8).
 const phaseMoves=[
  ['가면 교체','방어도 15를 얻고 몸에 남은 표식을 모두 지웁니다.'],
- ['데스 사이즈','버린 더미에 얽힌 실 2장을 넣고 힘 +1. 바로 다음 차례에 데스 사이즈를 꺼내 체력을 전부 회복하고 힘 +3.'],
+ ['데스 사이즈','버린 더미에 얽힌 실 2장을 넣고 힘 +1. 바로 다음 차례에 데스 사이즈를 꺼내 체력을 최대 체력의 80%까지 회복하고 힘 +3.'],
  ['검은 날개','주인공에게 약화 2.'],
  ['과열','힘 +2.'],
  ['거울 분열','방어도 20.'],
@@ -947,7 +949,7 @@ function bossExtra(e,k){
   if(b.turn%3===0&&G.hp){loseHp(4);e.hp=Math.min(e.max,e.hp+8);fx(e.idx,'수혈','status');note(e.name+' 수혈 · 체력 −4')}
  }
  // 1.32 — 캄파니아호의 언더테이커: 2단계에 들어간 바로 다음 차례에 데스 사이즈를 꺼낸다(한 번).
- if(b.boss===1&&e.scythe===1){e.scythe=2;e.hp=e.max;e.strength+=3;fx(e.idx,'데스 사이즈 · 힘 +3','status');fx(e.idx,'체력 전부 회복','heal');note(e.name+' 데스 사이즈 · 체력 전부 회복 · 힘 +3')}
+ if(b.boss===1&&e.scythe===1){e.scythe=2;e.hp=Math.max(e.hp,Math.round(e.max*SCYTHE_HEAL));e.strength+=3;fx(e.idx,'데스 사이즈 · 힘 +3','status');fx(e.idx,'체력 회복','heal');note(e.name+' 데스 사이즈 · 체력 '+Math.round(SCYTHE_HEAL*100)+'%까지 회복 · 힘 +3')}
  if(b.boss===7){
   const red=b.foes.find(x=>x.partner)
   if(red&&!red.hp&&!e.rage){e.rage=true;e.strength+=3;fx(e.idx,'공모 · 힘 +3','status')}
