@@ -306,9 +306,12 @@ function fly(items){
 function flourish(label,h=G.hero){
  if(!prefs.fx)return
  const line=document.createElement('div')
- line.className='cutin cut'+h
+ line.className='cutin cf cut'+(h?1:0)
+ // 1.81 — 컷인은 타이틀 그림(art/title.webp)에서 그 주인공의 얼굴 자리를 잘라 쓴다(자리는 style.css의 --ex·--ey).
+ const face=document.createElement('span');face.className='cutwin'
+ const pic=document.createElement('img');pic.src='art/title.webp?v='+(typeof ART_VER!=='undefined'?ART_VER:'');pic.alt='';pic.className='cutface';face.append(pic)
  const name=document.createElement('b');name.textContent=label
- line.append(name);document.body.append(line)
+ line.append(face,name);document.body.append(line)
  line.addEventListener('animationend',()=>line.remove(),{once:true})
  setTimeout(()=>line.remove(),1500)
 }
