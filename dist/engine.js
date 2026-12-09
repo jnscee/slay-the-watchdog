@@ -211,6 +211,8 @@ const CHAPTER_HEAL=[.45,.35,0],WALL_FROM=2,WALL_HP=1.15
 // 1.31 — 악몽의 압박: 적 성향·가호·방해 카드가 한 장 일찍, 성향 확률 35%, 3장부터 적의 힘 +1 추가
 // 1.34 — 일반·악몽에서 적 전체의 압박: 3장부터 힘 +1, 6장부터 힘 +2, 3장부터 모든 적의 체력 ×1.1
 const FOE_STR=[2,5],FOE_HP_FROM=2,FOE_HP=1.1
+// 1.35 — 마지막 보스(거울): 통찰이 spend 이상이면 전부 써서 통찰마다 perClue 피해, 명령은 3턴 동안 체력 goal 깎기
+const MIRROR={spend:5,perClue:2,goal:12}
 const NM_EARLY=1,NM_TRAIT=.35,NM_STR_FROM=2
 // 장마다 오르는 체력·강적 체력·공격의 배율(data.js의 성장 상수와 같은 식). 일일 도전에서 다른 장의 적을 오늘의 단계에 맞출 때 쓴다.
 const GROW_HP=a=>1+.07*a+.04*a*a,GROW_EL=a=>1+.06*a+.035*a*a,GROW_HIT=a=>1+.03*a+.018*a*a
@@ -298,6 +300,8 @@ function intent(e){
  }
  if(e.habit==='hunt'&&e.hp<=e.max/2||e.habit==='tune'&&alive().length>1)n+=2
  if(k==='buff'||k==='guard'||k==='weak')return {k,n:k==='guard'?Math.round(n+a*3):n,t,total:0}
+ // 1.35 — 마지막 장의 보스는 시엘과 같은 방식으로 싸운다: 주인공에게 쌓인 표식만큼 타격마다 피해가 늘고, 통찰이 5 이상이면 전부 써서 이번 공격이 강해진다.
+ if(b.boss===9&&!e.minion){n+=(b.mark||0);if((e.clue||0)>=MIRROR.spend)n+=Math.ceil((e.clue||0)*MIRROR.perClue/(k==='multi'?t:1))}
  let dmg=(b.boss===5&&!e.minion&&b.turn%3===0&&!e.vul?7:0)+(b.boss===0&&b.attacks>=3?5:0)+n-(b.foes.length>1?1:0)+Math.round(k==='multi'?a:a*2)+(b.kind==='elite'?2:0)+e.strength+(G.diff<0?0:(boss?2:1))
  dmg=Math.max(1,Math.floor(dmg*(e.weak?.75:1)*(b.vul?1.5:1)))
  return {k,n:dmg,t,total:dmg*(k==='multi'?t:1)}
@@ -502,6 +506,7 @@ function endTurn(){
      let lost=n-h
      if(lost&&has(12)&&!b.shieldUsed){lost=Math.max(0,lost-3);b.shieldUsed=true}
      if(lost)loseHp(lost);else fx(-1,'방어','block')
+     if(lost&&b.boss===9&&!e.minion)e.ordHit=(e.ordHit||0)+lost
      b.cut=!!lost
      note(e.name+' · 피해 '+lost)
      if(lost&&e.habit==='coin'&&e.loot==null){e.loot=Math.min(8,G.money);G.money-=e.loot}
@@ -927,7 +932,18 @@ const gasFrom=()=>(G.b.turn||1)>3?3:4
 function bossExtra(e,k){
  const b=G.b;if(b.kind!=='boss'||e.minion||e.partner||!e.hp||!G.hp)return
  if(b.boss===5&&b.turn%3===0&&alive().length<3){spawn(e,'곡예 단원',Math.round(12+G.act*3));const m=b.foes.at(-1);m.strength=0;m.street=true;m.id=0}
- if(b.boss===9&&b.turn%3===0){loseHp(4);e.hp=Math.min(e.max,e.hp+8);fx(e.idx,'수혈','status');note(e.name+' 수혈 · 체력 −4')}
+ if(b.boss===9){
+  // 통찰: 공격에 썼으면 비우고, 매 턴 1 모은다. 표식: 홀수 턴마다 주인공에게 1. 명령: 3턴 동안 주인공의 체력을 MIRROR.goal 이상 깎으면 통찰 +2·사용인 +1. 사용인: 수마다 방어도 3.
+  if((e.clue||0)>=MIRROR.spend&&(k==='hit'||k==='heavy'||k==='multi'||k==='curse'||k==='armor')){fx(e.idx,'통찰 '+e.clue+' 소모','status');e.clue=0}
+  e.clue=Math.min(9,(e.clue||0)+1)
+  if(b.turn%2===1){b.mark=(b.mark||0)+1;fx(-1,'표식 1','status')}
+  if(b.turn%3===0){
+   if((e.ordHit||0)>=MIRROR.goal){e.clue=Math.min(9,e.clue+2);e.crew=Math.min(5,(e.crew||0)+1);fx(e.idx,'명령 달성 · 통찰 +2 · 사용인 +1','status');note(e.name+' 명령 달성')}
+   else{fx(e.idx,'명령 실패','block');note(e.name+' 명령 실패')}
+   e.ordHit=0
+  }
+  if(e.crew){e.block+=3*e.crew;fx(e.idx,'+'+3*e.crew,'block')}
+ }
  // 1.32 — 캄파니아호의 언더테이커: 2단계에 들어간 바로 다음 차례에 데스 사이즈를 꺼낸다(한 번).
  if(b.boss===1&&e.scythe===1){e.scythe=2;e.hp=e.max;e.strength+=3;fx(e.idx,'데스 사이즈 · 힘 +3','status');fx(e.idx,'체력 전부 회복','heal');note(e.name+' 데스 사이즈 · 체력 전부 회복 · 힘 +3')}
  if(b.boss===7){
