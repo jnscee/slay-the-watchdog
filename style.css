@@ -1608,3 +1608,13 @@ body.reduce .node.active:before{animation:none}
 .hp-face{flex:none}
 .hp-face.f0{background-size:248% auto;background-position:50% 20%}
 .hp-face.f1{background-size:233% auto;background-position:38% 0%}
+
+/* 1.43 — 모바일 세로: 주인공 선택의 시엘을 칸 가운데에 세우고, 이야기 화면은 두 사람을 대화 상자 위에 가운데로 세운다(상자 높이를 고정해 줄 수에 따라 흔들리지 않게 한다) */
+@media(max-width:650px){
+ .portrait.hero0 img{left:50%!important}
+}
+@media(max-width:650px) and (min-height:501px){
+ .story .speech{height:27dvh;min-height:0;margin-bottom:7dvh;overflow:auto}
+ .storyduo{bottom:33dvh;width:100vw;max-width:100vw;height:min(37dvh,70vw);aspect-ratio:auto}
+ .storyduo .sd0.off{translate:-2% 0}.storyduo .sd1.off{translate:2% 0}
+}
