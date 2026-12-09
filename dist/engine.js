@@ -81,6 +81,7 @@ function cielNeed(){
  if(sp<Math.max(2,Math.ceil(gen/2)))need.push(...CIEL_SPEND)
  if(bu&&dl<3)need.push(...CIEL_DELAY)
  if(dl>=2&&!bu)need.push(...CIEL_BURST)
+ for(const [build,pay,per] of CIEL_PAIRS){const b=n(build),p=n(pay);if(b>=2&&p<Math.ceil(b/per))need.push(...pay);if(p>=1&&b<2)need.push(...build)}
  return need.length?need:null
 }
 function rollCard(rar=0,exclude=[],source="core"){
