@@ -21,12 +21,41 @@ const bgmFiles={
  play:[BGM_HOST+'The%20Gathering%20of%20Heroes%20-BATTLE%201-%20-%20Haga%20Keita.mp3','art/bgm.mp3'],
  boss:[BGM_HOST+'Iron%20Dignity%20-FATAL%20BATTLE%201-%20-%20Haga%20Keita.mp3','art/bgm.mp3'],
  // 1.46 — 라우의 골동품점(상점)
- shop:[BGM_HOST+'Suikoden%20Tierkreis%20OST%20-%20D3%20-%2004.%20The%20Married%20Moana%20-%20Skytherius.mp3','art/bgm.mp3']
+ shop:[BGM_HOST+'Suikoden%20Tierkreis%20OST%20-%20D3%20-%2004.%20The%20Married%20Moana%20-%20Skytherius.mp3','art/bgm.mp3'],
+ // 1.65 — 소유자가 정한 곡. map1~map8: 장마다 전투 밖(지도·사건·휴식·이야기)에서 나오는 곡(7장은 아직 주소가 없어 play를 쓴다).
+ // fight2: 2장의 일반 전투, elite: 강적전, bossAgni: 아그니, finale: 숨은 보스 시엘 팬텀하이브, reward: 전투 뒤 보상 화면.
+ map1:[BGM_HOST+"The%20Mist%20City%20London%20-%20Haga%20Keita.mp3",'art/bgm.mp3'],
+ map2:[BGM_HOST+"%5BFGO%5D%20Indra's%20Grand%20Trial%20Event%20-%20Menu_Shop%20BGM%20-%20Yorizura.mp3",'art/bgm.mp3'],
+ map3:[BGM_HOST+"%5BFGO%5D%20Halloween%20Rising%20!%20Event%20-%20Map%20BGM%20-%20Yorizura.mp3",'art/bgm.mp3'],
+ map4:[BGM_HOST+"Eternal%20Madness%20Empire%20Septem%20-%20Haga%20Keita.mp3",'art/bgm.mp3'],
+ map5:[BGM_HOST+"Lion's%20Round%20Table%20-Sword%20of%20the%20Gods%20Shall%20Be%20Eliminated-%20-%20Haga%20Keita.mp3",'art/bgm.mp3'],
+ map6:[BGM_HOST+"Hundred%20Years'%20War%20of%20the%20Evil%20Dragons%20Orleans%20-%20Haga%20Keita.mp3",'art/bgm.mp3'],
+ map8:[BGM_HOST+"The%20Grand%20Temple%20of%20Time%20Solomon.mp3",'art/bgm.mp3'],
+ fight2:[BGM_HOST+"%E3%80%90FGO%E3%80%91%E3%82%A4%E3%83%B3%E3%83%89%E3%83%A9%E3%81%AE%E5%A4%A7%E8%A9%A6%E7%B7%B4%20Indra%20Event%20Battle%20theme%20bgm%20-%20kagayaelle.mp3",'art/bgm.mp3'],
+ elite:[BGM_HOST+"%E3%82%A4%E3%82%B0%E3%83%8B%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%EF%BD%9EBATTLE%202%EF%BD%9E%20-%20R2%E4%B9%97.mp3",'art/bgm.mp3'],
+ bossAgni:[BGM_HOST+"%5BFGO%5D%20Indra's%20Grand%20Trial%20Event%20-%20Grand%20Battle%20BGM%20-%20Yorizura.mp3",'art/bgm.mp3'],
+ finale:[BGM_HOST+"Fate%20-GRAND%20BATTLE-%20-%20Haga%20Keita.mp3",'art/bgm.mp3'],
+ reward:[BGM_HOST+"Victory%20-BATTLE%20FINISH-%20-%20Haga%20Keita.mp3",'art/bgm.mp3']
 },tracks={}
 function bgmKey(){
  if(typeof view==='undefined'||view!=='game'||!G||['victory','defeat'].includes(G.screen))return 'menu'
  if(G.screen==='shop')return 'shop'
- return G.screen==='combat'&&G.b?.kind==='boss'?'boss':'play'
+ if(G.screen==='reward')return 'reward'
+ const has=k=>bgmFiles[k]?k:null,ch=Math.min(G.act||0,7)+1
+ if(G.screen==='combat'&&G.b){
+  const b=G.b
+  if(b.kind==='boss')return b.boss===9?'finale':b.boss===3?'bossAgni':'boss'
+  if(b.kind==='elite')return 'elite'
+  // 일일 도전은 적이 온 장(b.arc)의 전투 곡을 쓴다.
+  return has('fight'+((b.arc??ch-1)+1))||'play'
+ }
+ return G.dailyMap?'play':has('map'+ch)||'play'
+}
+// 지금 판에서 곧 나올 수 있는 곡의 열쇠(미리 풀어 둘 곡). 곡이 많아져서 전부를 한꺼번에 불러오지 않는다.
+function bgmNear(){
+ const k=['menu',bgmKey()]
+ if(typeof view!=='undefined'&&view==='game'&&G){const ch=Math.min(G.act||0,7)+1;k.push('play','boss','elite','shop','reward','map'+ch,'fight'+ch);if(ch===2||G.dailyMap)k.push('bossAgni');if(ch===8)k.push('finale')}
+ return [...new Set(k)].filter(x=>bgmFiles[x])
 }
 function bgmSync(){
  try{
@@ -48,7 +77,7 @@ function bgmUnlock(){
  try{
   if(prefs.mute||!(prefs.music>0))return
   const now=bgmFiles[bgmKey()].find(u=>!tracks[u]?.failed)
-  for(const list of Object.values(bgmFiles)){
+  for(const list of bgmNear().map(k=>bgmFiles[k])){
    const src=list.find(u=>!tracks[u]?.failed);if(!src||src===now)continue
    let t=tracks[src]
    if(!t){t=tracks[src]={el:new Audio(src)};t.el.loop=true;t.el.preload='auto';t.el.addEventListener('error',()=>{t.failed=true;t.el.pause();setTimeout(bgmSync,50)})}
