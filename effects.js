@@ -22,7 +22,7 @@ const bgmFiles={
  boss:[BGM_HOST+'Iron%20Dignity%20-FATAL%20BATTLE%201-%20-%20Haga%20Keita.mp3','art/bgm.mp3'],
  // 1.46 — 라우의 골동품점(상점)
  shop:[BGM_HOST+'Suikoden%20Tierkreis%20OST%20-%20D3%20-%2004.%20The%20Married%20Moana%20-%20Skytherius.mp3','art/bgm.mp3'],
- // 1.65 — 소유자가 정한 곡. map1~map8: 장마다 전투 밖(지도·사건·휴식·이야기)에서 나오는 곡(7장은 아직 주소가 없어 play를 쓴다).
+ // 1.65 — 소유자가 정한 곡. map1~map8: 장마다 전투 밖(지도·사건·휴식·이야기)에서 나오는 곡.
  // fight2: 2장의 일반 전투, elite: 강적전, bossAgni: 아그니, finale: 숨은 보스 시엘 팬텀하이브, reward: 전투 뒤 보상 화면.
  map1:[BGM_HOST+"The%20Mist%20City%20London%20-%20Haga%20Keita.mp3",'art/bgm.mp3'],
  map2:[BGM_HOST+"%5BFGO%5D%20Indra's%20Grand%20Trial%20Event%20-%20Menu_Shop%20BGM%20-%20Yorizura.mp3",'art/bgm.mp3'],
@@ -30,6 +30,7 @@ const bgmFiles={
  map4:[BGM_HOST+"Eternal%20Madness%20Empire%20Septem%20-%20Haga%20Keita.mp3",'art/bgm.mp3'],
  map5:[BGM_HOST+"Lion's%20Round%20Table%20-Sword%20of%20the%20Gods%20Shall%20Be%20Eliminated-%20-%20Haga%20Keita.mp3",'art/bgm.mp3'],
  map6:[BGM_HOST+"Hundred%20Years'%20War%20of%20the%20Evil%20Dragons%20Orleans%20-%20Haga%20Keita.mp3",'art/bgm.mp3'],
+ map7:[BGM_HOST+"The%20Time%20of%20Birth%20Hath%20Come%20-The%20Four%20Devoting%20Pillars-%20-%20Haga%20Keita.mp3",'art/bgm.mp3'],
  map8:[BGM_HOST+"The%20Grand%20Temple%20of%20Time%20Solomon.mp3",'art/bgm.mp3'],
  fight2:[BGM_HOST+"%E3%80%90FGO%E3%80%91%E3%82%A4%E3%83%B3%E3%83%89%E3%83%A9%E3%81%AE%E5%A4%A7%E8%A9%A6%E7%B7%B4%20Indra%20Event%20Battle%20theme%20bgm%20-%20kagayaelle.mp3",'art/bgm.mp3'],
  elite:[BGM_HOST+"%E3%82%A4%E3%82%B0%E3%83%8B%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%EF%BD%9EBATTLE%202%EF%BD%9E%20-%20R2%E4%B9%97.mp3",'art/bgm.mp3'],
