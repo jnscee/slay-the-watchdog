@@ -77,7 +77,7 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.48'
+const VERSION='1.00',BUILD='1.49'
 const ART_VER='1.11'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -360,9 +360,9 @@ function combat(){
  ${brief()}${belt()}<div class="turnline t18">${btn('history',ic('log')+'<b>'+b.turn+'</b>턴','tl')}<i class="tlsep"></i>${btn('battleInfo',gauges(),'tl')}<i class="tlsep"></i>${btn('help',ic('question'),'tl tlq','aria-label="게임 방법"')}</div>
  <div class="stage"><div class="player hero${h}"><img class="sprite cast-sprite" draggable="false" src="${battleArtUrl(PLAYER_BATTLE_ART[h])}"><div class="meter"><b>${heroLabel()}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
  <div class="foes ${b.foes.length>1?'duo':''}">${foes}</div></div>
- <div class="handarea"><div class="leftctrl"><div class="energy" aria-label="에너지 ${b.energy}"><b>${b.energy}</b><span>에너지</span></div>${btn('draw',`${ic('deck')}뽑기 ${b.draw.length}`,'pile')}</div>
+ <div class="handarea"><div class="leftctrl"><div class="energy" aria-label="에너지 ${b.energy}"><b>${b.energy}</b><span>에너지</span></div>${btn('draw',`${ic('deck')}뽑을 더미 ${b.draw.length}`,'pile','title="앞으로 뽑을 카드를 봅니다"')}</div>
  <div class="hand" style="--n:${Math.max(n,1)}">${b.hand.map((c,i)=>card(c,'hand',i,cost(c)>b.energy?'dim':'')).join('')||'<p>손에 남은 카드가 없습니다</p>'}</div>
- <div class="rightctrl">${btn('end',ic('hourglass')+'<span><b>턴 종료</b><small>E</small></span>','primary endturn et20'+(b.hand.every(x=>cost(x)>b.energy)?' ready':''))}${btn('discard',`${ic('deck')}버림 ${b.discard.length}`,'pile')}${b.exile.length?btn('exile','소멸 '+b.exile.length,'pile'):''}</div></div>${info}
+ <div class="rightctrl">${btn('end',ic('hourglass')+'<span><b>턴 종료</b><small>E</small></span>','primary endturn et20'+(b.hand.every(x=>cost(x)>b.energy)?' ready':''))}${btn('discard',`${ic('deck')}버린 더미 ${b.discard.length}`,'pile','title="이미 쓰거나 버린 카드를 봅니다"')}${b.exile.length?btn('exile','소멸 더미 '+b.exile.length,'pile','title="이번 전투에서 사라진 카드를 봅니다"'):''}</div></div>${info}
  </section>`
 }
 
@@ -1188,7 +1188,7 @@ function act(a,i,k,y){
  if(a==='history'){dialog('history','전투 기록',G.b.history.map(t=>`<p class="logentry">${t}</p>`).join(''));return}
  if(['draw','discard','exile'].includes(a)){
   const cards=G.b[a].slice();if(a==='draw')cards.sort((u,v)=>u.id-v.id)
-  browse(a,({draw:'뽑을 카드 · 순서 무관',discard:'버린 카드',exile:'소멸한 카드'})[a],cards);return
+  browse(a,({draw:'뽑을 더미 · 순서 무관',discard:'버린 더미',exile:'소멸 더미'})[a],cards);return
  }
  if(a==='hand'){selectCard(i);return}
  if(a==='foe'){
