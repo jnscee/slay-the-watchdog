@@ -76,7 +76,7 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const VERSION='1.27'
+const VERSION='1.28'
 const ART_VER='1.11'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -195,7 +195,7 @@ function choose(){
  <div class="pf-relic"><em>시작 유물</em><div>${relicIcon(hero)}<div><b>${relics[hero][0]}</b><p>${relics[hero][1]}</p></div></div></div>
  <div class="pf-prep">${btn('starter',ic('deck')+'<span><em>시작 덱</em><b>10장 보기</b></span>','pf-tile')}${btn('legacy',ic('crown')+'<span><em>유산</em><b>인장 '+legacy.seals[hero]+'</b></span>','pf-tile')}${btn('seedSet',ic('key')+'<span><em>시드</em><b>'+(customSeed||'무작위')+'</b></span>','pf-tile')}${btn('custom',ic('gear')+'<span><em>커스텀 모드</em><b>'+(customMods.length?customMods.length+'개 적용':'사용 안 함')+'</b></span>','pf-tile')}</div>${legacy.keep[hero]?.length?'<div class="keepnote">유품 · '+legacy.keep[hero].map(c=>spec(c).name+(c.up?'+':'')).join(', ')+'</div>':''}
  <div class="pf-diff"><em>난이도</em><div class="tabs difficulty">${['이야기','일반','악몽'].map((s,i)=>btn('diff',s,i-1===difficulty?'on':'',`data-i="${i-1}"`)).join('')}</div>
- <div class="difftext">${['체력 +14, 힘 +1, 적 체력 12% 감소','적 체력 20% 증가 · 장 사이 잃은 체력의 80% 회복','적의 힘 +1, 체력 32% 증가, 장 사이 회복량 감소'][difficulty+1]}</div>
+ <div class="difftext">${['체력 +14, 힘 +1, 적 체력 12% 감소','적 체력 20% 증가 · 장 사이 잃은 체력의 45% 회복 · 3장부터 보스와 강적의 체력 15% 증가','적의 힘 +1, 체력 32% 증가, 장 사이 잃은 체력의 30% 회복'][difficulty+1]}</div>
  ${difficulty===0?btn('asc',ic('flame')+'<span><em>승천</em><b>'+asc+' / 20</b></span><i>'+(unlocks[hero]?'단계 선택 〉':'일반 승리 시 해금')+'</i>','pf-tile ascend'):''}</div>
  ${btn('begin','계약 시작','primary wide')}</div></div></section>`
 }
@@ -454,7 +454,7 @@ function render(transition=true){
 }
 function scrollMap(){let el=$('.mapscroll');if(el){el.scrollLeft=Math.max(0,(G.floor+1)/(G.map.length-1)*el.scrollWidth-el.clientWidth*.34);el.scrollTop=Math.max(0,(G.floor+1)/(G.map.length-1)*el.scrollHeight-el.clientHeight*.34)}}
 // 13.0(14.3) — 승천 단계별 규칙(한 줄씩)
-const ascRules=['장마다 일반 전투 하나가 강적으로 바뀝니다.','장 사이 회복률이 70%로 줄어듭니다.','불꽃 강적의 체력이 40% 많아집니다(기본 25%).','강적이 방어도 5를 가지고 시작합니다.','시작 금화가 30 줄어듭니다.','체력 90%로 시작합니다.','일반 전투 금화가 5 줄어듭니다.','적의 힘 +1. 상점 물가가 15% 오릅니다.','보스가 방어도 10을 가지고 시작합니다.','시작 덱에 저주 「미납된 대가」 1장이 들어갑니다.','공명에 필요한 카드가 6장·10장으로 늘어납니다.','파훼에 대응 조건 3회가 필요합니다.','강적이 버린 더미에 얽힌 실 1장을 넣습니다.','특수 행동 주기가 4턴에서 3턴으로 짧아집니다.','시작 소지품이 없습니다.','적의 힘 +1(누적 +2). 보스가 버린 더미에 얽힌 실 1장을 넣습니다.','일반 적이 네 행동 중 세 번째에 방어하며 공격합니다.','강적이 네 행동 중 세 번째에 방어하며 공격합니다.','보스가 네 행동 중 세 번째에 방어하며 공격합니다.','보스 힘 +2. 마지막 장의 시엘 팬텀하이브가 부활할 때 체력이 160입니다.']
+const ascRules=['장마다 일반 전투 하나가 강적으로 바뀝니다.','장 사이 회복률이 35%로 줄어듭니다.','불꽃 강적의 체력이 40% 많아집니다(기본 25%).','강적이 방어도 5를 가지고 시작합니다.','시작 금화가 30 줄어듭니다.','체력 90%로 시작합니다.','일반 전투 금화가 5 줄어듭니다.','적의 힘 +1. 상점 물가가 15% 오릅니다.','보스가 방어도 10을 가지고 시작합니다.','시작 덱에 저주 「미납된 대가」 1장이 들어갑니다.','공명에 필요한 카드가 6장·10장으로 늘어납니다.','파훼에 대응 조건 3회가 필요합니다.','강적이 버린 더미에 얽힌 실 1장을 넣습니다.','특수 행동 주기가 4턴에서 3턴으로 짧아집니다.','시작 소지품이 없습니다.','적의 힘 +1(누적 +2). 보스가 버린 더미에 얽힌 실 1장을 넣습니다.','일반 적이 네 행동 중 세 번째에 방어하며 공격합니다.','강적이 네 행동 중 세 번째에 방어하며 공격합니다.','보스가 네 행동 중 세 번째에 방어하며 공격합니다.','보스 힘 +2. 마지막 장의 시엘 팬텀하이브가 부활할 때 체력이 160입니다.']
 // 14.2 — 용어집. 게임 안의 낱말은 이 표의 이름으로 통일하고, 밑줄 친 낱말을 누르면 뜻이 뜬다.
 const TERMS={
  '피해':'적이나 주인공의 체력을 깎는 수치입니다. 방어도가 먼저 깎입니다.',

@@ -206,6 +206,8 @@ const enemies=[
 ]
 // 그렐 : 마담 레드 체력 비율(보스 기본 체력에 곱한다)
 const DUO_HP=[.6,.25]
+// 1.28 — 난이도 조정(소유자: 주변 사람들이 두 주인공 모두 첫 판에 깬다). 일반·악몽에서 장을 넘길 때 돌아오는 체력을 줄이고(일반, 일반 승천 2 이상, 악몽 순서), 3장부터 보스와 강적의 체력을 올린다. 이야기 난이도는 그대로다.
+const CHAPTER_HEAL=[.45,.35,.30],WALL_FROM=2,WALL_HP=1.15
 // 장마다 오르는 체력·강적 체력·공격의 배율(data.js의 성장 상수와 같은 식). 일일 도전에서 다른 장의 적을 오늘의 단계에 맞출 때 쓴다.
 const GROW_HP=a=>1+.07*a+.04*a*a,GROW_EL=a=>1+.06*a+.035*a*a,GROW_HIT=a=>1+.03*a+.018*a*a
 // 검사 코드가 보스 하나만 있는 전투를 가정할 때 끄는 스위치(게임에서는 항상 켜 둔다).
@@ -226,7 +228,7 @@ function beginFight(kind){
  const B=G.b={kind,pattern,turn:0,hand:[],draw:shuffle(G.deck.map(c=>({...c}))),discard:[],exile:[],block:0,energy:0,played:0,skill:0,clue:0,pow:{},strength:(has(5)?1:0)+(has(21)?2:0)+(G.diff<0?1:0),weak:0,vul:0,counter:0,keep:0,next:0,foes:[],feedback:[],last:'',history:[],arc:src}
  units.forEach((id,i)=>{
   const lead=boss&&!i,side=boss&&i>0,twin=elite?ELITE_PAIR[sentinels[erank][0]]:null
-  const hp=Math.round((lead?ARCS[arc].hp*(duo?DUO_HP[0]:1):side?ARCS[arc].hp*DUO_HP[1]:twin?sentinels[erank][2]*.6*fitEl:elite&&!i?sentinels[erank][2]*fitEl:district[id][1]*fitHp*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20)*(G.dailyMap?DAILY_HARD[0]-DAILY_EASE*arc:1))
+  const hp=Math.round((lead?ARCS[arc].hp*(duo?DUO_HP[0]:1):side?ARCS[arc].hp*DUO_HP[1]:twin?sentinels[erank][2]*.6*fitEl:elite&&!i?sentinels[erank][2]*fitEl:district[id][1]*fitHp*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20)*(G.diff>=0&&arc>=WALL_FROM&&(lead||side||elite&&!i||twin)?WALL_HP:1)*(G.dailyMap?DAILY_HARD[0]-DAILY_EASE*arc:1))
   const mode=boss?0:(a+Math.floor(pattern/3)+i)%3
   B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],hs:src!==arc&&!lead?fitHit:undefined,name:lead?ACTS[src][2]:side?'마담 레드':elite&&!i?altName||sentinels[erank][0]:twin&&i===1?twin:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
  })
@@ -560,7 +562,7 @@ function leaveReward(){
    G.act++;G.line=0;G.screen='story'
    // 16.0 — 저택 살인사건(4장)을 마치면 스네이크가 합류한다.
    if(G.act===4&&!has(SNAKE)){grantRelic(SNAKE);G.snake=true}
-   if(G.act<LAST){heal(G.diff>0?Math.ceil((G.max-G.hp)*.60):G.diff===0?Math.ceil((G.max-G.hp)*(G.asc>=2?.70:.80)):G.max);makeMap()}
+   if(G.act<LAST){heal(G.diff>0?Math.ceil((G.max-G.hp)*CHAPTER_HEAL[2]):G.diff===0?Math.ceil((G.max-G.hp)*(G.asc>=2?CHAPTER_HEAL[1]:CHAPTER_HEAL[0])):G.max);makeMap()}
  }else G.screen='map'
  G.b=null;G.reward=null
 }
