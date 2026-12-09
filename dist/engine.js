@@ -754,7 +754,8 @@ function bless(i){
  if(i===1){G.max-=5;G.hp=G.max;grantRelic(rollRelic())}
  if(i===2)for(let id of [G.hero*34,G.hero*34+1])G.deck.find(c=>c.id===id).up=true
  if(i===3){let c=rollCard(3,[],'neutral');c.up=true;G.deck.push(c,newCard(DEBT))}
- G.screen='story'
+ // 일일 도전은 모든 장의 적이 섞이므로 장 도입 이야기를 건너뛴다.
+ G.screen=G.dailyMap?'map':'story'
 }
 // 20.0 — 일일 도전은 8지점짜리 판이다. 날짜가 오늘의 단계(8개가 차례로 돈다. 준비된 덱의 크기와 적의 세기)와 조건(3개)을 정하고,
 // 1.10부터 적은 장을 가리지 않고 섞여 나온다(싸움마다 무작위 장, 보스도 시드로 뽑은 한 명).

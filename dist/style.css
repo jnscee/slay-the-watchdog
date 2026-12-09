@@ -1603,3 +1603,8 @@ body.reduce .node.active:before{animation:none}
 
 /* 1.15 — 이야기 화면(데스크톱): 시엘과 세바스찬 사이를 벌린다(두 사람이 서는 칸을 가로로 넓힌다). */
 @media(min-width:901px) and (min-height:501px){.storyduo{aspect-ratio:1.72;max-width:94vw}}
+
+/* 1.29 — 둥근 얼굴 칸(.hp-face)을 새 초상(19.0 이후)의 머리 위치에 맞춘다 */
+.hp-face{flex:none}
+.hp-face.f0{background-size:248% auto;background-position:50% 20%}
+.hp-face.f1{background-size:233% auto;background-position:38% 0%}
