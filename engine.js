@@ -298,7 +298,8 @@ function startTurn(){
  b.clue=Math.min(9,b.clue+(G.hero===0&&!has(BR+6)?1:0)+(p.focus||0))
  for(let e of alive())e.mark+=p.opening||0
  if(b.turn===1){b.block+=G.shelter||0;b.energy+=G.ahead||0;G.shelter=0;G.ahead=0}
- if(G.hero===0){if(b.turn===1)b.block+=8;if(has(BR+8)){const low=alive().sort((x,y)=>x.hp-y.hp||x.idx-y.idx)[0];if(low)low.mark+=2}else alive().forEach(e=>e.mark++);if(b.turn%3===0&&!has(BR+6))b.energy++}
+ // 1.27 — 시엘의 반지를 낮췄다(소유자: 시엘이 세바스찬보다 훨씬 쉽다): 첫 턴 방어도 8 → 6, 전체 표식은 매 턴이 아니라 홀수 턴마다, 에너지는 3턴이 아니라 4턴마다.
+ if(G.hero===0){if(b.turn===1)b.block+=6;if(has(BR+8)){const low=alive().sort((x,y)=>x.hp-y.hp||x.idx-y.idx)[0];if(low)low.mark+=2}else if(b.turn%2===1)alive().forEach(e=>e.mark++);if(b.turn%4===0&&!has(BR+6))b.energy++}
  b.lastType=null;b.linkUsed=false;b.alternate=b.riposte=false;b.firstType=null;b.chain={}
  for(let e of alive()){
   if(e.rule===0)e.block+=5
