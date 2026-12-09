@@ -77,7 +77,7 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.58'
+const VERSION='1.00',BUILD='1.59'
 const ART_VER='1.11'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -1063,7 +1063,11 @@ function fightFeedback(fxType,enemyTurn=false){
  setTimeout(()=>foeLines(1),over?80:650)
  if(broke&&typeof breakCut==='function')breakCut(G.hero,$('.foe:not(.fallen) .sprite'))
  else if(phased&&b.boss==null&&typeof flourish==='function')flourish('2단계 · '+(b.phaseName||''),G.hero)
- {const cue=gimmickCue(list);if(cue&&typeof gimmickCut==='function'){b.gimSeen??={};const first=!b.gimSeen[cue[0]];b.gimSeen[cue[0]]=1;setTimeout(()=>gimmickCut(cue[1],cue[2],first),broke?900:120);if(first)sound('omen')}}
+ {let wait=broke?900:120
+  const cue=gimmickCue(list);if(cue&&typeof gimmickCut==='function'){b.gimSeen??={};const first=!b.gimSeen[cue[0]];b.gimSeen[cue[0]]=1;setTimeout(()=>gimmickCut(cue[1],cue[2],first),wait);if(first)sound('omen');wait+=first?3500:1400}
+  // 1.59 — 특수 행동 예고: 적의 차례가 끝나고 새 턴이 시작될 때, 이번 턴에 특수 행동이 예고되어 있으면 이름과 대응 조건을 띠로 알린다.
+  if(enemyTurn&&!over&&typeof gimmickCut==='function'){const e=alive().find(x=>challenge(x)),t=e&&challenge(e);if(t){b.gimSeen??={};const first=!b.gimSeen.trial;b.gimSeen.trial=1;const turn=b.turn;setTimeout(()=>{if(G&&G.b===b&&b.turn===turn&&G.screen==='combat')gimmickCut(t.name,'대응 조건: '+t.goal+'. 이번 턴에 이 조건을 채우면 약한 공격으로 바뀌고, '+breakNeed()+'번 채우면 파훼로 한 턴 기절합니다. 채우지 못하면 강한 특수 행동을 그대로 받습니다.',first?true:'mid',b.boss!=null?'보스의 특수 행동':'강적의 특수 행동')},wait)}}
+ }
  if(enemyTurn&&b.boss!=null&&!over&&b.turn%3===0){sound('omen');burst(...center($('.foe .sprite')),'status')}
  if(enemyTurn){
   $$('.foe:not(.fallen) .sprite').forEach((el,i)=>animate(el,[{translate:'0 0'},{translate:'-36px 0'},{translate:'0 0'}],350,i*90))
