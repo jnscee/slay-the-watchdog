@@ -16,7 +16,7 @@ function test(){
   assert(localReport().includes('0승 / 1회'));assert(localReport().includes('1 / 1'))
   let result;dialog=(key,title,content)=>result=content
   journalPage(0);assert(result.includes('건너뜀'));journalPage(1);assert(result.includes('전투별 기록이 없습니다'))
-  G.loc='boss';G.hp=G.max-40;leaveReward();assert.equal(G.hp,G.max-8)
+  G.loc='boss';G.hp=G.max-40;leaveReward();assert.equal(G.hp,G.max-40+Math.ceil(40*CHAPTER_HEAL[0]))
  }
  console.log('PASS: 365 art slots, 192 relic slots, local records, old saves, normal healing')
 }
