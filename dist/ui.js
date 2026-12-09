@@ -76,7 +76,7 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const VERSION='1.42'
+const VERSION='1.43'
 const ART_VER='1.11'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -422,9 +422,9 @@ function room(){
 }
 function finish(){
  const win=G.screen==='victory'
- return `<section class="room finale">${header(win?'계약 이행':'계약 종료',win?'D A W N':'G A M E　O V E R')}<p>${win?HERO[G.hero].short+(G.hero?'으로':'로')+' 판을 이겼습니다.':(G.act+1)+'장, '+G.steps+'번째 지점에서 체력이 0이 되어 판이 끝났습니다.'}</p>
+ return `<section class="room finale">${header(win?'계약 이행':'계약 종료',win?'D A W N':'G A M E　O V E R')}<p>${G.daily?(win?'오늘의 일일 도전을 마쳤습니다. 점수 '+score()+'점.':'일일 도전 '+G.steps+'번째 지점에서 체력이 0이 되어 도전이 끝났습니다. 점수 '+score()+'점.'):win?HERO[G.hero].short+(G.hero?'으로':'로')+' 판을 이겼습니다.':(G.act+1)+'장, '+G.steps+'번째 지점에서 체력이 0이 되어 판이 끝났습니다.'}</p>
  ${G.assisted?'<p>오토 사용 · 수동 통계 제외</p>':''}<p class="seedline">시드 ${seedCode(G.origin)} ${btn('copySeed','복사','quiet small')}${G.custom?' · 커스텀 '+G.custom.map(k=>MODS.find(m=>m[0]===k)[1]).join(', '):''}${G.seeded?' · 시드 지정':''}</p><div class="legacyend"><p>${ic('bell')} 인장 +${G.sealGain||0} · 보유 ${legacy.seals[G.hero]}　${btn('legacy','유산 강화 〉','linkbtn')}</p><p>${(legacy.keep[G.hero]||[]).length?'유품 · '+legacy.keep[G.hero].map(c=>spec(c).name+(c.up?'+':'')).join(', '):'유품을 남기면 다음 판의 시작 덱에 들어갑니다.'}　${btn('bequestPick','유품 고르기 〉','linkbtn')}</p></div>${G.daily?'<p>일일 도전 '+G.daily+' · '+score()+'점</p>':''}<div class="results">${(()=>{const total=G.totalNodes??15*LAST;return [['도달 지점',G.steps+' / '+total,'map',G.steps/total],['처치한 적',G.stats.kills,'swords',Math.min(1,G.stats.kills/40)],['강적',G.stats.elites||0,'crown',Math.min(1,(G.stats.elites||0)/6)],['사용한 카드',G.stats.plays,'deck',Math.min(1,G.stats.plays/400)],['누적 피해',G.stats.damage,'heart',Math.min(1,G.stats.damage/4000)]].map(([l,v,i,p])=>`<div>${ic(i)}<small>${l}</small><b>${v}</b><i class="meterbar"><em style="width:${Math.round(p*100)}%"></em></i></div>`).join('')})()}</div>
- <div class="endingbuttons">${btn('deck',ic('deck')+' 최종 덱','quiet padded')}${btn('restart','다시 도전','primary padded')}${btn('title','타이틀로','quiet padded')}</div></section>`
+ <div class="endingbuttons">${btn('deck',ic('deck')+' 최종 덱','quiet padded')}${G.daily?btn('title','타이틀로','primary padded'):btn('restart','다시 도전','primary padded')+btn('title','타이틀로','quiet padded')}</div></section>`
 }
 function save(){
  if(!G||view!=='game')return
