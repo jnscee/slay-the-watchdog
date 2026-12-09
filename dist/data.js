@@ -1089,4 +1089,5 @@ for(let [name,f,suit,cost,type] of [['의심','doubt',3,99,'저주'],['족쇄','
  add(name,cost,0,0,f);Object.assign(CARD.at(-1),{hero:-1,suit,type})
 }
 // 방해 카드를 주는 조건(장 번호는 0부터): 약화를 거는 행동 → 의심(3장부터), 취약을 거는 공격으로 체력을 잃음 → 족쇄(5장부터), 보스의 2단계 진입 → 악몽(2장부터), 강적의 2단계 진입 → 악몽(6장부터).
-const HEX_FROM={doubt:2,shackle:4,bossNight:1,eliteNight:5}
+// 1.31 — 방해 카드를 주는 장(0부터). 악몽 난이도는 한 장씩 일찍.
+const HEX_FROM={doubt:0,shackle:1,heavy:2,buff:3,bossNight:0,eliteNight:2}

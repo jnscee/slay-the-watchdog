@@ -208,6 +208,8 @@ const enemies=[
 const DUO_HP=[.6,.25]
 // 1.28 — 난이도 조정(소유자: 주변 사람들이 두 주인공 모두 첫 판에 깬다). 일반·악몽에서 장을 넘길 때 돌아오는 체력을 줄이고(일반, 일반 승천 2 이상, 악몽 순서), 3장부터 보스와 강적의 체력을 올린다. 이야기 난이도는 그대로다.
 const CHAPTER_HEAL=[.45,.35,0],WALL_FROM=2,WALL_HP=1.15
+// 1.31 — 악몽의 압박: 적 성향·가호·방해 카드가 한 장 일찍, 성향 확률 35%, 3장부터 적의 힘 +1 추가
+const NM_EARLY=1,NM_TRAIT=.35,NM_STR_FROM=2
 // 장마다 오르는 체력·강적 체력·공격의 배율(data.js의 성장 상수와 같은 식). 일일 도전에서 다른 장의 적을 오늘의 단계에 맞출 때 쓴다.
 const GROW_HP=a=>1+.07*a+.04*a*a,GROW_EL=a=>1+.06*a+.035*a*a,GROW_HIT=a=>1+.03*a+.018*a*a
 // 검사 코드가 보스 하나만 있는 전투를 가정할 때 끄는 스위치(게임에서는 항상 켜 둔다).
@@ -230,7 +232,7 @@ function beginFight(kind){
   const lead=boss&&!i,side=boss&&i>0,twin=elite?ELITE_PAIR[sentinels[erank][0]]:null
   const hp=Math.round((lead?ARCS[arc].hp*(duo?DUO_HP[0]:1):side?ARCS[arc].hp*DUO_HP[1]:twin?sentinels[erank][2]*.6*fitEl:elite&&!i?sentinels[erank][2]*fitEl:district[id][1]*fitHp*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20)*(G.diff>=0&&arc>=WALL_FROM&&(lead||side||elite&&!i||twin)?WALL_HP:1)*(G.dailyMap?DAILY_HARD[0]-DAILY_EASE*arc:1))
   const mode=boss?0:(a+Math.floor(pattern/3)+i)%3
-  B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],hs:src!==arc&&!lead?fitHit:undefined,name:lead?ACTS[src][2]:side?'마담 레드':elite&&!i?altName||sentinels[erank][0]:twin&&i===1?twin:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
+  B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],hs:src!==arc&&!lead?fitHit:undefined,name:lead?ACTS[src][2]:side?'마담 레드':elite&&!i?altName||sentinels[erank][0]:twin&&i===1?twin:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff>0&&arc>=NM_STR_FROM?1:0)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
  })
  // 짝으로 나온 마담 레드는 힘 보정 없이 시작한다(둘이 함께 때리는 만큼 한 명의 피해를 낮춘다).
  for(const e of B.foes)if(e.partner)e.strength=0
@@ -251,9 +253,9 @@ function beginFight(kind){
  if(G.asc>=13&&elite)B.discard.push(newCard(THREAD))
  if(G.asc>=16&&boss)B.discard.push(newCard(THREAD))
  if(G.sign==='red')for(const e of B.foes){e.strength+=2;e.block+=6}
- if((elite||boss)&&arc>=2)B.foes[0].ward=1
+ if((elite||boss)&&arc>=2-(G.diff>0?NM_EARLY:0))B.foes[0].ward=1
  // 14.4 — 적 행동 유형 확장: 2장부터 일반 적 일부가 소환·분열·오염 성질을 갖는다.
- if(kind==='fight'&&arc>=2)for(const e of B.foes)if(rand()<.22)e.trait=pick(['summon','split','pollute'])
+ if(kind==='fight'&&arc>=2-(G.diff>0?NM_EARLY:0))for(const e of B.foes)if(rand()<(G.diff>0?NM_TRAIT:.22))e.trait=pick(['summon','split','pollute'])
  if(G.blaze&&elite)for(const e of B.foes){e.max=e.hp=Math.ceil(e.hp*(G.asc>=3?1.4:1.25));e.strength+=1}
  if(elite)B.foes[0].rule=a*3+pattern%3
  startTurn()
@@ -480,7 +482,7 @@ function endTurn(){
    let {k,n,t}=intents[e.idx];e.block=0
    if(e.bleed){hurt(e,e.bleed,true,true);e.bleed--;if(!e.hp)continue}
    if(k==='weak'){debuffPlayer('weak',n);if(hexOn('doubt')){b.discard.push(newCard(DOUBT));fx(-1,'의심','status')}}
-   else if(k==='buff'){e.strength+=n;fx(e.idx,'힘 +'+n)}
+   else if(k==='buff'){e.strength+=n;fx(e.idx,'힘 +'+n);if(hexOn('buff')&&!e.minion){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(DOUBT));fx(-1,'의심','status')}}
    else if(k==='guard'){e.block+=n;fx(e.idx,'+'+n,'block')}
    else if(k==='stun'){e.stun--;fx(e.idx,'기절')}
    else{
@@ -497,7 +499,8 @@ function endTurn(){
      if(lost&&e.rule===6)e.hp=Math.min(e.max,e.hp+5)
      if(b.counter&&G.hp&&!(e.rule===7&&b.turn%3===0))hurt(e,b.counter,true)
     }
-    if(k==='curse'&&e.hp){debuffPlayer('vul',t);if(b.cut&&hexOn('shackle')){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(SHACKLE));fx(-1,'족쇄','status')}}
+    if(k==='curse'&&e.hp){debuffPlayer('vul',t);if(hexOn('shackle')){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(SHACKLE));fx(-1,'족쇄','status')}}
+    if(k==='heavy'&&e.hp&&b.cut&&hexOn('heavy')){b.discard.push(newCard(SHACKLE));fx(-1,'족쇄','status')}
     // 20.0 — 캄파니아호의 언더테이커 '시네마틱 레코드'
     if(b.boss===1&&k==='heavy'&&b.cut&&b.draw.length){b.exile.push(b.draw.pop());fx(-1,'기록 절단','status')}
     if(k==='armor'&&e.hp)e.block+=t
@@ -922,7 +925,8 @@ function bossExtra(e,k){
  }
 }
 // 20.7 — 방해 카드를 주는 장인지(HEX_FROM)
-const hexOn=k=>Math.min(G.act,LAST-1)>=HEX_FROM[k]
+// 1.31 — 악몽 난이도에서는 방해 카드가 한 장 일찍 나온다.
+const hexOn=k=>Math.min(G.act,LAST-1)>=HEX_FROM[k]-(G.diff>0?NM_EARLY:0)
 function trialId(e){return G.b.boss??(e.rule==null?-1:e.rule+10)}
 function challenge(e){
  const b=G.b,i=trialId(e)

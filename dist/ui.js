@@ -76,7 +76,7 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const VERSION='1.30'
+const VERSION='1.31'
 const ART_VER='1.11'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -195,7 +195,7 @@ function choose(){
  <div class="pf-relic"><em>시작 유물</em><div>${relicIcon(hero)}<div><b>${relics[hero][0]}</b><p>${relics[hero][1]}</p></div></div></div>
  <div class="pf-prep">${btn('starter',ic('deck')+'<span><em>시작 덱</em><b>10장 보기</b></span>','pf-tile')}${btn('legacy',ic('crown')+'<span><em>유산</em><b>인장 '+legacy.seals[hero]+'</b></span>','pf-tile')}${btn('seedSet',ic('key')+'<span><em>시드</em><b>'+(customSeed||'무작위')+'</b></span>','pf-tile')}${btn('custom',ic('gear')+'<span><em>커스텀 모드</em><b>'+(customMods.length?customMods.length+'개 적용':'사용 안 함')+'</b></span>','pf-tile')}</div>${legacy.keep[hero]?.length?'<div class="keepnote">유품 · '+legacy.keep[hero].map(c=>spec(c).name+(c.up?'+':'')).join(', ')+'</div>':''}
  <div class="pf-diff"><em>난이도</em><div class="tabs difficulty">${['이야기','일반','악몽'].map((s,i)=>btn('diff',s,i-1===difficulty?'on':'',`data-i="${i-1}"`)).join('')}</div>
- <div class="difftext">${['체력 +14, 힘 +1, 적 체력 12% 감소','적 체력 20% 증가 · 장 사이 잃은 체력의 45% 회복 · 3장부터 보스와 강적의 체력 15% 증가','적의 힘 +1, 체력 32% 증가 · 장 사이 회복 없음 · 3장부터 보스와 강적의 체력 15% 증가'][difficulty+1]}</div>
+ <div class="difftext">${['체력 +14, 힘 +1, 적 체력 12% 감소','적 체력 20% 증가 · 장 사이 잃은 체력의 45% 회복 · 3장부터 보스와 강적의 체력 15% 증가','적의 힘 +1(3장부터 +2), 체력 32% 증가 · 장 사이 회복 없음 · 3장부터 보스와 강적의 체력 15% 증가 · 적 성향과 방해 카드가 한 장 일찍 등장'][difficulty+1]}</div>
  ${difficulty===0?btn('asc',ic('flame')+'<span><em>승천</em><b>'+asc+' / 20</b></span><i>'+(unlocks[hero]?'단계 선택 〉':'일반 승리 시 해금')+'</i>','pf-tile ascend'):''}</div>
  ${btn('begin','계약 시작','primary wide')}</div></div></section>`
 }
@@ -311,7 +311,7 @@ function marks(e,player=false){
 }
 function intentText(e){
  const {k,n,t,total}=intent(e)
- let label=({weak:'약화 '+n+(hexOn('doubt')?' · 의심':''),buff:'힘 +'+n,guard:'방어도 '+n,stun:'기절',multi:`${n} × ${t}`,curse:`${n} · 취약 ${t}`+(hexOn('shackle')?' · 족쇄':''),armor:`${n} · 방어도 ${t}`,heavy:`강타 ${n}`,hit:`공격 ${n}`})[k]
+ let label=({weak:'약화 '+n+(hexOn('doubt')?' · 의심':''),buff:'힘 +'+n+(hexOn('buff')&&!e.minion?' · 의심':''),guard:'방어도 '+n,stun:'기절',multi:`${n} × ${t}`,curse:`${n} · 취약 ${t}`+(hexOn('shackle')?' · 족쇄':''),armor:`${n} · 방어도 ${t}`,heavy:`강타 ${n}`+(hexOn('heavy')?' · 족쇄':''),hit:`공격 ${n}`})[k]
  return ic(total?'swords':k==='guard'?'shield':'star')+label
 }
 // 13.2 — 턴 종료 시 받을 피해 예측. 적의 예고(특수 행동 포함)와 방어도, 손에 남은 저주를 합산한다.
@@ -481,9 +481,9 @@ const TERMS={
  '저주':'쓸 수 없거나 손해를 주는 카드입니다. 상점·휴식처·사건에서 지울 수 있습니다.',
  '얽힌 실':'쓸 수 없는 방해 카드입니다. 턴이 끝나면 소멸합니다.',
  '미납된 대가':'손에 남은 채 턴이 끝나면 체력 2를 잃는 저주입니다.',
- '의심':'쓸 수 없는 저주 카드입니다. 손에 남은 채 턴이 끝나면 약화 1을 받습니다. 3장부터 적이 약화를 걸 때 버린 더미에 들어옵니다.',
- '족쇄':'비용 1을 내고 써야 사라지는 방해 카드입니다. 효과는 없습니다. 5장부터 취약을 거는 공격으로 체력을 잃으면 뽑을 더미에 들어옵니다.',
- '악몽':'쓸 수 없는 방해 카드입니다. 뽑으면 에너지 1을 잃고, 턴이 끝나면 소멸합니다. 보스가 2단계에 들어갈 때 뽑을 더미에 들어옵니다.',
+ '의심':'쓸 수 없는 저주 카드입니다. 손에 남은 채 턴이 끝나면 약화 1을 받습니다. 적이 약화를 걸 때 버린 더미에 들어오고, 4장부터는 적이 힘을 올릴 때에도 뽑을 더미에 섞입니다.',
+ '족쇄':'비용 1을 내고 써야 사라지는 방해 카드입니다. 효과는 없습니다. 2장부터 적이 취약을 거는 공격을 하면 막아 내도 뽑을 더미에, 3장부터 강타로 체력을 잃으면 버린 더미에 들어옵니다.',
+ '악몽':'쓸 수 없는 방해 카드입니다. 뽑으면 에너지 1을 잃고, 턴이 끝나면 소멸합니다. 보스가 2단계에 들어갈 때, 3장부터는 강적이 2단계에 들어갈 때에도 뽑을 더미에 들어옵니다.',
  '압수':'기록관 보스가 손의 카드를 빼앗습니다. 먼저 쓰면 피할 수 있습니다.',
  '계통':'카드의 전략 갈래입니다. 카드를 얻어야 도감에 기록됩니다.',
  '연계':'한 턴에 계통 카드 두 장을 이어 내면 턴마다 한 번 추가 효과가 발동합니다.',
