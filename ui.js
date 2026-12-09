@@ -77,7 +77,7 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.55'
+const VERSION='1.00',BUILD='1.56'
 const ART_VER='1.11'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -799,12 +799,13 @@ function foeLineSet(e,i){
   if(e.street)return null
   const A=b.arc??arcNow(),[start,half,low,gim,down]=BOSS_LINES[A];return vs({start,half,low,gim,down},'boss'+A)
  }
+ if(b.kind==='fight')return FOE_LINES[e.name]?{start:FOE_LINES[e.name]}:null
  const l=b.kind==='elite'&&i<2?ELITE_LINES[e.name]:null
  return l?vs({start:l[0],half:l[1],low:ELITE_LOW[e.name],down:l[2]},e.name):null
 }
 // when: 0 = 전투 시작, 1 = 전투 중(행동이 끝날 때마다 조건을 살핀다). 한 번 한 말은 그 전투에서 다시 하지 않는다.
 function foeLines(when){
- const b=G?.b;if(!b||b.kind==='fight')return
+ const b=G?.b;if(!b||b.kind==='fight'&&(when||!b.foes.some(e=>FOE_LINES[e.name])))return
  if(!when){if(G.screen!=='combat')return;$$('.foesay').forEach(x=>x.remove())}
  const fb=(b.feedback||[]).map(it=>String(it.text)),gimFx=b.boss!=null?BOSS_GIM_FX[b.boss]:null
  let k=0

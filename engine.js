@@ -241,17 +241,19 @@ function beginFight(kind){
  const fitHp=GROW_HP(arc)/GROW_HP(src),fitEl=GROW_EL(arc)/GROW_EL(src),fitHit=GROW_HIT(arc)/GROW_HIT(src)
  const pattern=encounter(kind,src)
  const rank=a*3+pattern%3,erank=src*3+pattern%3
- // 1.11 — 번갈아 나오는 강적(ELITE_ALT): 절반의 확률로 그 자리에 다른 인물이 선다.
- const altName=elite&&ELITE_ALT[sentinels[erank][0]]&&rand()<.5?ELITE_ALT[sentinels[erank][0]]:null
+ // 1.56 — 강적 자리에 이름이 여럿이면 같은 확률로 한 명이 선다(ELITE_POOL). 수치와 행동은 그 자리의 것을 쓴다.
+ const eliteName=elite?(ELITE_POOL[erank].length>1?pick(ELITE_POOL[erank]):ELITE_POOL[erank][0]):null,twinName=elite?ELITE_PAIR[eliteName]:null
+ // 남기지 않은 틀은 남긴 적으로 돌려 보내고, 한 전투에 같은 적이 겹치면 그 장의 다음 적으로 바꾼다.
+ const canon=ids=>{const out=[],pool=ARCS[src].foes.map(f=>src*10+f[1]);for(const raw of ids){let id=FOE_CANON[raw]??raw;for(let n=0;out.includes(id)&&n<pool.length;n++)id=pool[(pool.indexOf(id)+1)%pool.length];out.push(id)}return out}
  // 18.5 — 1장 보스전은 그렐과 마담 레드가 함께 나온다(둘을 모두 쓰러뜨려야 끝난다). 마담 레드는 '가면 쓴 귀부인' 자리의 행동을 쓴다.
  const duo=boss&&src===0&&DUO_BOSS
- let units=boss?(duo?[[4,3,5,5][a],6]:[[4,3,5,5][a]]):elite?(rank===1||ELITE_PAIR[sentinels[erank][0]]?[src*10+9,src*10+2]:[sentinels[erank][1]]):lineups[pattern].map(i=>10*src+i)
+ let units=boss?(duo?[[4,3,5,5][a],6]:[[4,3,5,5][a]]):elite?canon(rank===1||twinName?[src*10+9,src*10+2]:[sentinels[erank][1]]):canon(lineups[pattern].map(i=>10*src+i))
  const B=G.b={kind,pattern,turn:0,hand:[],draw:shuffle(G.deck.map(c=>({...c}))),discard:[],exile:[],block:0,energy:0,played:0,skill:0,clue:0,pow:{},strength:(has(5)?1:0)+(has(21)?2:0)+(G.diff<0?1:0),weak:0,vul:0,counter:0,keep:0,next:0,foes:[],feedback:[],last:'',history:[],arc:src}
  units.forEach((id,i)=>{
-  const lead=boss&&!i,side=boss&&i>0,twin=elite?ELITE_PAIR[sentinels[erank][0]]:null
+  const lead=boss&&!i,side=boss&&i>0,twin=twinName
   const hp=Math.round((lead?ARCS[arc].hp*(duo?DUO_HP[0]:1):side?ARCS[arc].hp*DUO_HP[1]:twin?sentinels[erank][2]*.6*fitEl:elite&&!i?sentinels[erank][2]*fitEl:district[id][1]*fitHp*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20)*(G.diff>=0&&arc>=FOE_HP_FROM?FOE_HP:1)*(G.diff>=0&&arc>=WALL_FROM&&(lead||side||elite&&!i||twin)?WALL_HP:1)*(G.dailyMap?DAILY_HARD[0]-DAILY_EASE*arc:1))
   const mode=boss?0:(a+Math.floor(pattern/3)+i)%3
-  B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],hs:src!==arc&&!lead?fitHit:undefined,name:lead?ACTS[src][2]:side?'마담 레드':elite&&!i?altName||sentinels[erank][0]:twin&&i===1?twin:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff>0&&arc>=NM_STR_FROM?1:0)+(G.diff>=0?Number(arc>=FOE_STR[0])+Number(arc>=FOE_STR[1]):0)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
+  B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],hs:src!==arc&&!lead?fitHit:undefined,name:lead?ACTS[src][2]:side?'마담 레드':elite&&!i?eliteName:twin&&i===1?twin:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff>0&&arc>=NM_STR_FROM?1:0)+(G.diff>=0?Number(arc>=FOE_STR[0])+Number(arc>=FOE_STR[1]):0)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
  })
  // 짝으로 나온 마담 레드는 힘 보정 없이 시작한다(둘이 함께 때리는 만큼 한 명의 피해를 낮춘다).
  for(const e of B.foes)if(e.partner)e.strength=0
