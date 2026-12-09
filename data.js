@@ -994,10 +994,24 @@ const ELITE_PAIR={'웬디':'피터'}
 // FINALE = {이름, 보스 규칙 번호, 기본 체력, 싸우기 전에 돌아오는 체력(최대 체력의 비율)}. 이야기는 소유자가 쓴 초안을 다듬은 것이다(1.63).
 const FINALE={name:'시엘 팬텀하이브',kit:9,hp:370,heal:.3}
 const FINALE_WHO='시엘 팬텀하이브 '
-const STORY_FINALE=[[FINALE_WHO,'뭐야? 왜 이렇게 시끄럽나 했더니….'],['시엘','…!'],[FINALE_WHO,'인사가 늦었지. 다녀왔어.'],['시엘','거짓말…. 너는, 그날….'],[FINALE_WHO,'3년 동안 혼자서 힘들었지? 이제 거짓말을 할 필요는 없어.'],[FINALE_WHO,'내가 돌아왔으니까. 진짜 팬텀하이브 백작은 나야.'],['시엘','마, 말도 안 돼. 나는…. 내가….'],['세바스찬','…도련님.'],['세바스찬','도련님. 어떻게 하시겠습니까?'],['시엘','…지금까지 해 왔던 대로 하는 수밖에 없겠지.'],['시엘','세바스찬, 명령이다. 내 앞을 막는 건 누구든 치워.'],['세바스찬','예스, 마이 로드.']]
+// 1.64 — 셋째 값은 그 줄의 연출(ui.js storyCue와 style.css의 .story.fx-*). 주인공 시엘의 이름은 이 이야기부터 '시엘?'로 적는다(G.unmasked).
+const STORY_FINALE=[
+ [FINALE_WHO,'뭐야? 왜 이렇게 시끄럽나 했더니….','dark enter'],
+ ['시엘?','…!','dark jolt'],
+ [FINALE_WHO,'인사가 늦었지. 다녀왔어.','dark blue'],
+ ['시엘?','거짓말…. 너는, 그날….','dark tremble'],
+ [FINALE_WHO,'3년 동안 혼자서 힘들었지? 이제 거짓말을 할 필요는 없어.','dark hush'],
+ [FINALE_WHO,'내가 돌아왔으니까. 진짜 팬텀하이브 백작은 나야.','dark white big'],
+ ['시엘?','마, 말도 안 돼. 나는…. 내가….','dark tremble pale'],
+ ['세바스찬','…도련님.','dark hush'],
+ ['세바스찬','도련님. 어떻게 하시겠습니까?','dark hush'],
+ ['시엘?','…지금까지 해 왔던 대로 하는 수밖에 없겠지.','lift'],
+ ['시엘?','세바스찬, 명령이다. 내 앞을 막는 건 누구든 치워.','violet big'],
+ ['세바스찬','예스, 마이 로드.','bow']
+]
 // 1.56 — 일반 적 가운데 전투가 시작될 때 한마디 하는 적(이름 → 대사, 창작 대사).
 const FOE_LINES={'녹색 마녀':'외지인이로구나! 자, 이 몸과 놀자꾸나!'}
-const CAST_ART={'도르':'elite-06','마담 레드':'cast-madam-red','드루이트 자작':'cast-druitt','소마 아스만 카다르':'cast-soma','스네이크':'cast-snake','웬디':'cast-wendy','피터':'cast-peter','점보':'elite-07','대거':'elite-08','비스트':'cast-beast','윌리엄 T. 스피어스':'cast-william','찰스 핍스':'cast-phipps','로널드 녹스':'cast-ronald','로렌스 블루어':'cast-bluewer','안네 드레반츠':'cast-anne','그레테 힐버트':'cast-grete','녹색 마녀':'cast-sieglinde','늑대 사나이':'elite-19','가면 쓴 후원자 부인':'foe-16','라우':'cast-lau','란마오':'cast-ranmao','뱀?!':'cast-mamba','비자르 돌(여)':'foe-bizarre-f','그린 라이온 학생':'foe-green-lion','사파이어 아울 학생':'foe-sapphire-owl','바이올렛 울프 학생':'foe-violet-wolf','블라바트 스카이':'cast-blavat','스타라이트 포 · 그린힐':'cast-idol-greenhill','스타라이트 포 · 레드먼드':'cast-idol-redmond','스타라이트 포 · 블루어':'cast-idol-bluewer','스타라이트 포 · 바이올렛':'cast-idol-violet'}
+const CAST_ART={'도르':'elite-06','마담 레드':'cast-madam-red','드루이트 자작':'cast-druitt','소마 아스만 카다르':'cast-soma','스네이크':'cast-snake','웬디':'cast-wendy','피터':'cast-peter','점보':'elite-07','대거':'elite-08','비스트':'cast-beast','윌리엄 T. 스피어스':'cast-william','찰스 핍스':'cast-phipps','로널드 녹스':'cast-ronald','로렌스 블루어':'cast-bluewer','안네 드레반츠':'cast-anne','그레테 힐버트':'cast-grete','녹색 마녀':'cast-sieglinde','늑대 사나이':'elite-19','가면 쓴 후원자 부인':'cast-masked-lady','비자르 돌(남)':'foe-bizarre-m','라우':'cast-lau','란마오':'cast-ranmao','뱀?!':'cast-mamba','비자르 돌(여)':'foe-bizarre-f','그린 라이온 학생':'foe-green-lion','사파이어 아울 학생':'foe-sapphire-owl','바이올렛 울프 학생':'foe-violet-wolf','블라바트 스카이':'cast-blavat','스타라이트 포 · 그린힐':'cast-idol-greenhill','스타라이트 포 · 레드먼드':'cast-idol-redmond','스타라이트 포 · 블루어':'cast-idol-bluewer','스타라이트 포 · 바이올렛':'cast-idol-violet'}
 // 1.56 — 장마다 원작에 나올 만한 적만 남겼다(소유자 지시).
 // foes: [이름, 수치 틀 번호(0~9)] — 그 장에 나오는 일반 적. 수치와 행동은 틀(baseD)의 것을 쓰고, 그림은 foe-(장×10+틀 번호) 또는 CAST_ART다.
 // extra: 지도에는 나오지 않지만 수치가 필요한 줄(1장 보스의 짝 마담 레드가 '가면 쓴 귀부인'의 행동을 쓴다).
