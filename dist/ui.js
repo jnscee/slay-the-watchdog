@@ -81,7 +81,7 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.73'
+const VERSION='1.00',BUILD='1.74'
 const ART_VER='1.66'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -109,46 +109,69 @@ function enemyArt(e){
 }
 const ORDER_CHIP=['공격 카드 3장 사용','스킬 카드 3장 사용','한 턴에 카드 3장 사용','방어도 12 이상 확보','에너지를 남기지 않기','공격과 스킬을 번갈아 3장','강화 카드 1장 사용','한 턴을 무피해로 끝내기']
 // 17.5 — 전투 화면 안의 소지품 띠. 칸을 누르면 효과를 확인하고 바로 쓸 수 있다. 빈 칸도 보여서 몇 개까지 들 수 있는지 알 수 있다.
+// 1.74 — 소지품 아이콘: 금테 메달 안의 선 그림(찻잔·보석·병·꽃·잉크병·열매·향수·작은 병) + 소지품마다 다른 색. 소지품을 새로 넣으면 POTION_ART에 [모양, 색]을 넣는다(없으면 병).
+const POTION_GLYPH={cup:'<path d="M9 17h18v5a9 9 0 0 1-18 0z"/><path d="M27 19h2a3 3 0 0 1 0 6h-3"/><path d="M8 33h20"/><path class="w" d="M14 13c0-2 2-2 2-4M20 13c0-2 2-2 2-4"/>',
+ gem:'<path d="M12 12h16l5 7-13 15L7 19z"/><path class="w" d="M7 19h26M15 12l-2 7 7 15 7-15-2-7"/>',
+ bottle:'<path d="M16 6h8v6l5 8v11a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V20l5-8z"/><path class="w" d="M15 6h10M11 23h18"/>',
+ flower:'<circle cx="20" cy="15" r="4"/><path d="M20 7a4 4 0 0 1 4 4M28 15a4 4 0 0 1-4 4M20 23a4 4 0 0 1-4-4M12 15a4 4 0 0 1 4-4"/><path class="w" d="M20 19v15M20 28c4 0 6-2 7-5M20 31c-4 0-6-2-7-4"/>',
+ ink:'<path d="M12 18h16l3 4v9a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3v-9z"/><path d="M15 13h10v5H15z"/><path class="w" d="M29 4L21 15M9 26h22"/>',
+ berry:'<circle cx="15" cy="24" r="6"/><circle cx="26" cy="25" r="5"/><circle cx="21" cy="16" r="5"/><path class="w" d="M21 11c0-3 2-5 5-6M21 11c-3-2-6-2-8 0"/>',
+ perfume:'<path d="M12 18h16v13a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z"/><path d="M17 12h6v6h-6z"/><path class="w" d="M23 14h5l3-3M31 14l3 1M31 9l3-2M12 24h16"/>',
+ vial:'<path d="M16 6h8M17 6v9l-6 14a3 3 0 0 0 3 5h12a3 3 0 0 0 3-5l-6-14V6"/><path class="w" d="M13 25h14"/>',
+ citrus:'<circle cx="20" cy="21" r="11"/><path class="w" d="M20 10v22M9 21h22M12 13l16 16M28 13L12 29"/><path class="w" d="M20 10c1-3 3-4 6-4"/>'}
+const POTION_ART=[['cup','#c9744f'],['gem','#5f8fe0'],['bottle','#d9728e'],['flower','#e9e4d6'],['cup','#b98a5a'],['ink','#b3283a'],['bottle','#d9b25a'],['berry','#c93a5e'],['citrus','#e8d96a'],['cup','#6b4630'],['vial','#c9d3e6'],['cup','#e0a94a'],['bottle','#c98aa8'],['cup','#d98a4a'],['citrus','#9fbf5a'],['cup','#3a2a2e'],['cup','#c99a6a'],['vial','#4a4f9a'],['cup','#d6b981'],['vial','#7fd0b0'],['bottle','#f1ead6'],['flower','#f0e6b0'],['bottle','#d99a3a'],['cup','#b0703a'],['cup','#a8603a'],['flower','#3a1f2e'],['bottle','#b97a3a'],['perfume','#b39ae0'],['citrus','#e8c84a']]
+function potionIcon(id){const [g,c]=POTION_ART[id]||['bottle','#d6b981'];return '<span class="pico" aria-hidden="true" style="--pc:'+c+'"><svg viewBox="0 0 40 40">'+(POTION_GLYPH[g]||POTION_GLYPH.bottle)+'</svg></span>'}
 function belt(){
  const cap=potionCap()
- return '<div class="belt" aria-label="소지품"><small>소지품</small>'+Array.from({length:Math.max(cap,G.potions.length)},(_,i)=>G.potions[i]!=null?btn('item',ic('flask')+'<span>'+potions[G.potions[i]][0]+'</span>','beltslot','data-i="'+i+'" title="'+potions[G.potions[i]][0]+' · '+potions[G.potions[i]][1]+'"'):'<i class="beltslot empty" aria-hidden="true"></i>').join('')+'</div>'
+ return '<div class="belt" aria-label="소지품"><small>소지품</small>'+Array.from({length:Math.max(cap,G.potions.length)},(_,i)=>G.potions[i]!=null?btn('item',potionIcon(G.potions[i])+'<span>'+potions[G.potions[i]][0]+'</span>','beltslot','data-i="'+i+'" title="'+potions[G.potions[i]][0]+' · '+potions[G.potions[i]][1]+'"'):'<i class="beltslot empty" aria-hidden="true"></i>').join('')+'</div>'
 }
 const pips=(n,max)=>'<i class="pips">'+Array.from({length:max},(_,i)=>'<i'+(i<n?' class="on"':'')+'></i>').join('')+'</i>'
 // 1.73 — 적의 기믹 인포그래픽(오늘의 명령 창과 지도의 보스 안내 창이 함께 쓴다): 전투 흐름(턴 띠) → 규칙 → 특수 행동(조건을 채우면/못 채우면) → 파훼 → 체력 절반 아래 → 고유 기믹 → 공략.
 // 턴 띠에 찍을 주기 기믹(보스 규칙 번호 → [이름, 그 턴에 일어나는지]). 주기가 있는 기믹을 새로 넣으면 여기에도 넣는다.
 const FOE_BEATS={4:[['별의 축복',t=>t%3===0]],5:[['공격 강화',t=>t%3===0],['단원 호출',t=>t%4===0]],6:[['짙은 가스',t=>t>=4]],9:[['표식',t=>t%2===1&&t<=9],['수혈',t=>t%3===0]],1:[['얽힌 실',t=>t%2===0]]}
 const TRIAL_KIND={heavy:['강타','큰 한 방을 칩니다'],multi:['연타','여러 번 때립니다'],curse:['저주 공격','공격하면서 방해 카드나 상태 이상을 줍니다'],armor:['방어 태세','공격하면서 방어도를 크게 얻습니다']}
+// 1.74 — 아치 액자 초상: 그림의 빈 여백을 재서(작은 캔버스) 머리가 액자 위쪽에 오고 몸의 위쪽 절반쯤이 차도록 놓는다. 키가 작은 적은 전신이 들어온다.
+function archFit(img){
+ try{
+  const w=60,hh=76,c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d');x.drawImage(img,0,0,w,hh)
+  const d=x.getImageData(0,0,w,hh).data;let top=hh,bot=0,l=w,r=0
+  for(let y=0;y<hh;y++)for(let i=0;i<w;i++)if(d[(y*w+i)*4+3]>40){if(y<top)top=y;if(y>bot)bot=y;if(i<l)l=i;if(i>r)r=i}
+  if(bot<=top)return
+  const box=img.parentNode.clientHeight,fig=(bot-top+1)/hh,show=Math.min(fig,Math.max(.4,fig*.56)),H=(box-14)/show
+  img.style.height=H+'px';img.style.top=(12-top/hh*H)+'px';img.style.left='50%';img.style.translate=(-(l+r+1)/2/w*100)+'% 0'
+ }catch(_){}
+}
 function foeGuide({e=null,rule=null,boss=null,trial=-1,turn=0,hidden=false}){
- const per=G.asc>=14?3:4,need=breakNeed(),isBoss=boss!=null
- const cell=(cls,icon,tag,title,body)=>'<div class="fg-cell '+cls+'"><div class="fg-cap">'+ic(icon)+'<small>'+tag+'</small></div>'+(title?'<strong>'+title+'</strong>':'')+'<p>'+body+'</p></div>'
- let h='<section class="fg">'
- // ① 전투 흐름: 1~12턴에 특수 행동과 주기 기믹이 언제 오는지
+ // 1.74 — 로맨스판타지풍(와인 벨벳): 아치 액자 초상 → '몇 턴 뒤에 특수 행동' 큰 숫자 → 마름모 턴 띠 → 이렇게 막습니다 → 규칙 → 체력 절반 아래 · 고유 기믹 → 공략. 상자 없이 덩굴 구분선으로 나눈다.
+ const per=G.asc>=14?3:4,need=breakNeed(),isBoss=boss!=null,dv='<i class="rf-dv"></i>'
+ const lab=(en,ko)=>'<div class="fg-lab"><span class="fg-en">'+en+'</span><span class="fg-ko">'+ko+'</span></div>'
+ let h='<section class="fg fg3">'
+ const hp=e?Math.max(0,Math.min(100,e.hp/e.max*100)):100
+ h+='<div class="fg-por"><div class="fg-arch'+(e?'':' veil')+'">'+(e?'<img src="'+battleArtUrl(enemyArt(e))+'" alt="" onload="archFit(this)">':'<span>?</span>')+'</div><div class="fg-who"><span class="fg-en">'+(isBoss?'Boss':'Elite')+'</span><h3>'+(e?e.name:'이번 장의 보스')+'</h3>'
+  +(e?'<div class="fg-life"><i style="width:'+hp+'%"></i></div><span class="fg-hpn">체력 '+e.hp+' / '+e.max+'</span>':'<span class="fg-hpn">이름과 모습은 보스 지점에 도착하면 드러납니다.</span>')+'</div></div>'
  if(trial>=0){
-  const beats=isBoss&&FOE_BEATS[boss]||[],from=Math.max(1,Math.min(turn-3,1)),turns=Array.from({length:12},(_,i)=>i+1)
-  h+='<div class="fg-flow"><div class="fg-cap">'+ic('clock')+'<small>전투 흐름</small><span>특수 행동은 2턴부터 '+per+'턴마다 옵니다.</span></div><div class="fg-turns">'
-   +turns.map(t=>{const sp=t>=2&&(t-2)%per===0,bs=beats.filter(x=>x[1](t)).map(x=>x[0]);return '<div class="fg-turn'+(sp?' sp':'')+(t===turn?' now':t<turn?' past':'')+'"><b>'+t+'</b>'+(sp?'<i class="fg-dot sp" title="특수 행동"></i>':'')+bs.map((n,k)=>'<i class="fg-dot b'+(beats.findIndex(x=>x[0]===n))+'" title="'+n+'"></i>').join('')+'</div>'}).join('')
-   +'</div><div class="fg-key"><span><i class="fg-dot sp"></i>특수 행동 · '+trials[trial][0]+'</span>'+beats.map((x,k)=>'<span><i class="fg-dot b'+k+'"></i>'+x[0]+'</span>').join('')+(turn?'<span class="fg-nowkey">지금 '+turn+'턴</span>':'')+'</div></div>'
- }
- // ② 규칙
- if(rule)h+=cell('rule','alert','항상 적용되는 규칙',rule[0]||'',rule[1])
- // ③ 특수 행동: 조건을 채우면 / 못 채우면
- if(trial>=0){
+  const beats=isBoss&&FOE_BEATS[boss]||[],turns=Array.from({length:12},(_,i)=>i+1),isSp=t=>t>=2&&(t-2)%per===0
+  let left=0;if(turn){let t=turn;while(!isSp(t))t++;left=t-turn}
+  h+=dv+'<div class="fg-next">'+(turn?'<span class="fg-en">Special Action</span>'+(left?'<b class="fg-num">'+left+'</b><span class="fg-after">턴 뒤에 특수 행동이 옵니다</span>':'<b class="fg-num ko">이번 턴</b><span class="fg-after">특수 행동이 예고되어 있습니다</span>')
+    :'<span class="fg-en">Special Action</span><b class="fg-num">'+per+'</b><span class="fg-after">턴마다 특수 행동이 옵니다 · 처음은 2턴</span>')+'<h4>'+trials[trial][0]+'</h4></div>'
+   +'<div class="fg-rail">'+turns.map(t=>{const bs=beats.map((x,k)=>x[1](t)?k:-1).filter(k=>k>=0)
+     return '<div class="fg-t'+(isSp(t)?' sp':'')+(t===turn?' now':turn&&t<turn?' past':'')+'"><i class="fg-node"></i><b>'+t+'</b><span class="fg-beats">'+bs.map(k=>'<i class="fg-dot b'+k+'"></i>').join('')+'</span></div>'}).join('')+'</div>'
+   +'<div class="fg-key">'+(turn?'<span><i class="fg-node now"></i>지금</span>':'')+'<span><i class="fg-node sp"></i>특수 행동</span>'+beats.map((x,k)=>'<span><i class="fg-dot b'+k+'"></i>'+x[0]+'</span>').join('')+'</div>'
   const [name,goal,k]=trials[trial],kind=TRIAL_KIND[k]||['특수 행동','']
-  h+='<div class="fg-cell trial"><div class="fg-cap">'+ic('skull')+'<small>특수 행동</small></div><strong>'+name+'</strong>'
-   +'<div class="fg-goal"><small>대응 조건</small><b>'+goal+'</b></div>'
-   +'<div class="fg-fork"><div class="ok"><small>그 턴에 조건을 채우면</small><b>약한 공격 한 번</b><span>피해 '+(isBoss?10:7)+' 안팎으로 바뀝니다.</span></div><div class="no"><small>채우지 못하면</small><b>'+kind[0]+'</b><span>'+kind[1]+'.</span></div></div>'
-   +'<div class="fg-break"><div class="fg-cap">'+ic('st_stun')+'<small>파훼</small></div><div class="fg-steps">'+Array.from({length:need},(_,i)=>'<i class="'+(e&&(e.broke||0)>i?'on':'')+'">'+(i+1)+'</i>').join('<em></em>')+'<em></em><b>기절 1 · 취약 2</b></div><p>조건을 '+need+'번 채우면 그 턴에 행동하지 못합니다.'+(isBoss&&!hidden?' 추가로 '+breakBonusText[boss]+'.':isBoss?' 보스마다 추가 효과가 있습니다.':'')+'</p></div></div>'
+  h+=dv+lab('How to Answer','이렇게 막습니다')+'<div class="fg-cond"><span>그 턴에 '+goal+'</span></div>'
+   +'<div class="fg-out ok"><i></i><b><small>채우면</small><span>약한 공격 한 번</span></b><span class="fg-sub">피해 '+(isBoss?10:7)+' 안팎</span></div>'
+   +'<div class="fg-out no"><i></i><b><small>못 채우면</small><span>'+kind[0]+'</span></b><span class="fg-sub">'+kind[1]+'</span></div>'
+   +'<div class="fg-pl">'+Array.from({length:need},(_,i)=>'<i class="'+(e&&(e.broke||0)>i?'on':'')+'"></i>').join('')+'<span>'+need+'번 채우면 파훼</span><b>기절 1 · 취약 2</b></div>'
+   +(isBoss?'<p class="fg-more">'+(hidden?'보스마다 파훼할 때 추가 효과가 있습니다.':'파훼하면 추가로 '+breakBonusText[boss]+'.')+'</p>':'')
  }
- // ④ 체력 절반 아래
+ if(rule)h+=dv+lab('Standing Rule','항상 적용되는 규칙')+(rule[0]?'<h4>'+rule[0]+'</h4>':'')+'<p>'+rule[1]+'</p>'
  if(trial>=0){
-  const pm=isBoss?phaseMoves[boss]:['격앙','힘 +1, 방어도 8.'],hp=e?Math.max(0,Math.min(100,e.hp/e.max*100)):100
-  h+='<div class="fg-cell half'+(e&&e.half?' done':'')+(isBoss&&BOSS_EXTRA[boss]?'':' wide')+'"><div class="fg-cap">'+ic('flame')+'<small>체력 절반 아래 · 한 번</small></div><strong>'+pm[0]+'</strong><div class="fg-hp"><i style="width:'+hp+'%"></i><u></u></div><p>'+(e&&e.half?'이미 일어났습니다. ':'체력이 절반 아래로 처음 내려가면 ')+pm[1]+(hexOn(isBoss?'bossNight':'eliteNight')?' 뽑을 더미에 악몽 1장이 섞입니다.':'')+'</p></div>'
- }
- // ⑤ 고유 기믹
- if(isBoss&&BOSS_EXTRA[boss])h+=cell('extra','star','고유 기믹',BOSS_EXTRA[boss][0],BOSS_EXTRA[boss][1])
- // ⑥ 공략
+  const pm=isBoss?phaseMoves[boss]:['격앙','힘 +1, 방어도 8.'],ex=isBoss&&BOSS_EXTRA[boss]
+  const half='<div'+(e&&e.half?' class="done"':'')+'>'+lab('Below Half','체력 절반 아래')+'<h4>'+pm[0]+'</h4><p>'+(e&&e.half?'이미 일어났습니다. ':'체력이 절반 아래로 처음 내려가면 ')+pm[1]+(hexOn(isBoss?'bossNight':'eliteNight')?' 뽑을 더미에 악몽 1장이 섞입니다.':'')+'</p></div>'
+  h+=dv+(ex?'<div class="fg-two">'+half+'<hr><div>'+lab('Signature','고유 기믹')+'<h4>'+ex[0]+'</h4><p>'+ex[1]+'</p></div></div>':half)
+ }else if(isBoss&&BOSS_EXTRA[boss])h+=dv+lab('Signature','고유 기믹')+'<h4>'+BOSS_EXTRA[boss][0]+'</h4><p>'+BOSS_EXTRA[boss][1]+'</p>'
  const tip=isBoss?bossTips[boss]:e&&e.rule!=null?eliteTips[e.rule]:''
- if(tip)h+='<div class="fg-tip">'+ic('bulb')+'<span><small>공략</small>'+tip+'</span></div>'
+ if(tip)h+='<div class="fg-tip"><span class="fg-en">Counsel</span><span class="fg-ko">공략</span><p>'+tip+'</p></div>'
  return h+'</section>'
 }
 // 18.4 — 오늘의 명령 창: 명령(누가·무엇을·언제까지·보상), 적의 규칙, 특수 행동, 전투 자원을 칸으로 나눠 보인다.
@@ -158,13 +181,16 @@ function briefDialog(){
  const prize=b.order===7?[['bolt','다음 턴 에너지 +1'],['layers','카드 1장 더 뽑기']]:G.hero?[['layers','카드 1장 뽑기']]:[['eye','통찰 +2'],['st_block','방어도 +7'],['bolt','에너지 +1']]
  const row=(icon,label,body)=>'<div class="bi-row">'+ic(icon)+'<span><em>'+label+'</em>'+body+'</span></div>'
  const tile=(icon,label,n,max)=>'<div class="bi-tile">'+ic(icon)+'<em>'+label+'</em><b>'+n+(max?'<small> / '+max+'</small>':'')+'</b>'+(max?'<i class="bi-bar"><i style="width:'+Math.min(100,n/max*100)+'%"></i></i>':'')+'</div>'
- let h='<section class="bi-card bi-order'+(b.fulfilled?' done':late?' late':'')+'"><div class="bi-head"><i class="ordface"></i><div><small>'+cielName()+'의 명령</small><strong>'+(voice[b.order]||'')+'</strong></div><span class="bi-state">'+(b.fulfilled?'달성':late?'기한 만료':'진행 중')+'</span></div>'
-  +'<p class="bi-goal">'+ic('flag')+'3턴 안에 '+(ORDER_CHIP[b.order]||orders[b.order]||'명령 수행')+'</p>'
-  +'<div class="bi-track"><em>기한</em>'+[1,2,3].map(n=>'<i class="'+(b.turn>n?'past':b.turn===n?'now':'')+'">'+n+'턴</i>').join('')+(turnBased?'':'<em class="gap">진행</em>'+pips(b.count||0,3)+'<b>'+(b.count||0)+' / 3</b>')+'</div>'
-  +'<div class="bi-prize"><em>'+ic('gift')+'보상</em>'+prize.map(([i,v])=>'<span>'+ic(i)+v+'</span>').join('')+'</div></section>'
+ // 1.74 — 명령서: 영문 소제목 · 시엘의 말 · 할 일 · 기한(마름모 3개) · 진행 · 보상. 상자 없이 가운데 정렬.
+ let h='<section class="bi-card bi-order od'+(b.fulfilled?' done':late?' late':'')+'"><div class="od-top"><i class="ordface"></i><div><span class="fg-en">Today&#39;s Order</span><span class="fg-ko">'+cielName()+'의 명령</span></div><span class="od-state">'+(b.fulfilled?'달성':late?'기한 만료':'진행 중')+'</span></div>'
+  +'<blockquote>'+(voice[b.order]||'')+'</blockquote><p class="od-goal"><span>3턴 안에 '+(ORDER_CHIP[b.order]||orders[b.order]||'명령 수행')+'</span></p>'
+  +'<div class="od-rail">'+[1,2,3].map(n=>'<div class="'+(b.turn>n?'past':b.turn===n?'now':'')+'"><i></i><b>'+n+'턴</b></div>').join('')+'</div>'
+  +(turnBased?'':'<div class="od-prog"><span>진행</span>'+[0,1,2].map(i=>'<i'+((b.count||0)>i?' class="on"':'')+'></i>').join('')+'<b>'+(b.count||0)+' / 3</b></div>')
+  +'<div class="od-prize"><span class="fg-ko">달성 보상</span><div>'+prize.map(([i,v])=>'<span>'+ic(i)+v+'</span>').join('')+'</div></div></section>'
  if(G.hero===0&&b.turn===1&&!b.played)h+='<section class="bi-card"><h3>명령 바꾸기</h3><p class="bi-note">첫 카드를 내기 전까지 명령을 바꿀 수 있습니다.</p><div class="bi-orders">'+orders.map((o,j)=>j===6&&!G.deck.some(c=>c.up)?'':btn('order',voice[j]+'<small>'+o+'</small>',j===b.order?'option primary':'option','data-i="'+j+'"')).join('')+'</div></section>'
- h+=foeGuide({e,rule:r,boss:b.boss,trial:t,turn:b.turn})
- h+='<section class="bi-card"><h3>'+ic('layers')+'전투 자원</h3><div class="bi-tiles">'+(G.hero?'':tile('eye','통찰',b.clue||0,9))+tile('users','사용인',b.crew||0,5)+tile('flame','마성',b.shade||0,6)+tile('hourglass','다음 턴 전체 피해',b.delay||0)+tile('st_block','다음 턴 방어도',b.reserve||0)+'</div></section>'
+ h+='<i class="rf-dv"></i>'+foeGuide({e,rule:r,boss:b.boss,trial:t,turn:b.turn})
+ const res=(icon,label,n,max)=>'<div class="rs-i">'+ic(icon)+'<span>'+label+'</span><b>'+n+(max?'<small> / '+max+'</small>':'')+'</b>'+(max?'<div class="rs-p">'+Array.from({length:max},(_,i)=>'<i'+(i<n?' class="on"':'')+'></i>').join('')+'</div>':'')+'</div>'
+ h+='<i class="rf-dv"></i><section class="rs"><div class="fg-lab"><span class="fg-en">Resources</span><span class="fg-ko">전투 자원</span></div><div class="rs-g">'+(G.hero?'':res('eye','통찰',b.clue||0,9))+res('users','사용인',b.crew||0,5)+res('flame','마성',b.shade||0,6)+res('hourglass','다음 턴 전체 피해',b.delay||0)+res('st_block','다음 턴 방어도',b.reserve||0)+'</div></section>'
  return h+btn('links13',ic('book')+'계통 연계표','quiet padded')
 }
 // 18.8 — 적 정보 창: 그림과 등급·체력 막대, 다음 행동, 지금 걸린 상태(뜻 포함), 성향·규칙을 칸으로 나눠 보인다.
@@ -344,9 +370,9 @@ function story(){
  return `<section class="story ${cue.map(c=>'fx-'+c).join(' ')}"><i class="stfx" aria-hidden="true"></i><i class="stflash" aria-hidden="true"></i><div class="chapter">${finished()?'EPILOGUE':`ACT ${ROMAN_EN[G.act]}`}<h2 class="acttitle">${finished()?'에필로그':`<i>${G.act+1}장</i> ${ACT_TITLE[G.act][0]}: <span>${ACT_TITLE[G.act][1]}</span>`}</h2>${finished()?'':`<small class="actsub">${ACT_TITLE[G.act][2]}</small>`}</div><div class="storyduo" aria-hidden="true"><img src="art/h0.webp" class="sd sd0 ${h===0?'on':'off'}" alt=""><img src="art/h1.webp" class="sd sd1 ${h===1?'on':'off'}" alt=""></div><div class="skip">${btn('skip','건너뛰기','linkbtn')}</div>
  ${btn('line',`<strong>${esc(who)}</strong><p>${esc(s[1])}</p><span class="next">◆</span>`,'speech'+(h<0?' other':''))}</section>`
 }
-const tag=(txt,cls='')=>`<span class="tag ${cls}">${txt}</span>`
+const tag=(txt,cls='',label='')=>`<span class="tag ${cls}"${label?' title="'+label+'" aria-label="'+label+'"':''}>${txt}</span>`
 function marks(e,player=false){
- return [['block','방어','blue'],['strength','힘',''],['weak','약화','red'],['vul','취약','red'],['mark','표식','blue'],['bleed','출혈','red'],['counter','반격','blue'],['stun','기절','red'],['dex','품위','blue'],['ward','가호','blue']].filter(([k])=>e[k]>0).map(([k,v,c])=>tag(ic('st_'+k)+v+' <b>'+e[k]+'</b>',c+' st')).join('')+(e.trait?tag(ic('st_trait')+{summon:'소환',split:'분열',pollute:'오염'}[e.trait],'purple st'):'')+(player?Object.keys(e.pow).map(k=>tag(ic('st_power')+(CARD.find(c=>c.fx[0][0]===k)?.name||'파워'),'purple st')).join(''):'')
+ return [['block','방어','blue'],['strength','힘',''],['weak','약화','red'],['vul','취약','red'],['mark','표식','blue'],['bleed','출혈','red'],['counter','반격','blue'],['stun','기절','red'],['dex','품위','blue'],['ward','가호','blue']].filter(([k])=>e[k]>0).map(([k,v,c])=>tag(ic('st_'+k)+'<span class="sn">'+v+'</span><b>'+e[k]+'</b>',c+' st',v)).join('')+(e.trait?tag(ic('st_trait')+'<span class="sn">'+{summon:'소환',split:'분열',pollute:'오염'}[e.trait]+'</span>','purple st'):'')+(player?Object.keys(e.pow).map(k=>tag(ic('st_power')+'<span class="sn">'+(CARD.find(c=>c.fx[0][0]===k)?.name||'파워')+'</span>','purple st')).join(''):'')
 }
 function intentText(e){
  const {k,n,t,total}=intent(e)
@@ -376,7 +402,7 @@ function preview(j){
  const old=G,G2=JSON.parse(JSON.stringify(old));G=G2
  try{
   if(manipulation(selected)?.cards.length||!useCard(selected,j))return null
-  return {loss:old.b.foes.map((e,i)=>!e.phase&&G.b.foes[i].phase&&G.b.boss===9?'부활':e.hp-G.b.foes[i].hp),guard:G.b.block-old.b.block}
+  return {loss:old.b.foes.map((e,i)=>!e.phase&&G.b.foes[i].phase&&G.b.boss===9?'부활':Math.max(0,e.hp-G.b.foes[i].hp+(G.b.foes[i].gain||0)-(e.gain||0))),guard:G.b.block-old.b.block}
  }finally{G=old}
 }
 function combat(){
@@ -417,28 +443,106 @@ function reward(){
  <div class="rw-body">${loot?`<div class="rw-col rw-loot">${step(1,'전리품',r.choices.length>1?'유물은 하나만 고릅니다':'')}
  ${r.choices.length?`<div class="goods16 single">${r.choices.map(i=>row('takeRelic',i,relicIcon(i),relics[i][0],relics[i][1],'선택',true)).join('')}</div>`:''}
  ${G.loc==='elite'&&r.choices.length?keyBtn(2):''}
- ${r.potion!=null?`<div class="goods16 single">${row('takePotion',null,ic('flask'),potions[r.potion][0],potions[r.potion][1],'받기')}</div>`:''}</div>`:''}
+ ${r.potion!=null?`<div class="goods16 single">${row('takePotion',null,potionIcon(r.potion),potions[r.potion][0],potions[r.potion][1],'받기')}</div>`:''}</div>`:''}
  <div class="rw-col rw-cards">${step(loot?2:1,'카드',r.cards.length?'덱에 넣을 한 장을 고르십시오':'')}${r.cards.length?cardGrid(r.cards,'takeCard'):'<p class="rewardnote rw-empty">'+ic('deck')+'남은 카드 보상이 없습니다.</p>'}</div></div>
  <div class="shopexit rw-foot">${deckDecision()&&r.cards.length?btn('skipCard','카드만 건너뛰기','quiet padded'):''}${deckDecision()&&r.cards.length&&!r.choices.length?'':btn('leaveReward',r.cards.length||r.choices.length?'남은 보상 건너뛰기':boss?'다음 이야기':'지도로 돌아가기','primary padded')}</div></section>`
 }
+// 1.74 — 라우가 물건을 설명한다(창작 대사. 라우의 말투는 장난스러운 해체: ~야?, ~네, ~줄게. 소유자 지시). 물건에 마우스를 올리거나 누르면 말풍선이 그 물건의 풀이로 바뀌고, 사면 한마디 한다.
+const LAU_LINES={hello:[['어서 와, 백작. 오늘은 뭘 찾으러 온 거야?','어라, 백작이잖아. 마침 재미있는 게 들어왔는데, 볼래?','백작이 직접 오다니 별일이네. 천천히 구경해.'],['어라, 집사 군이네. 백작 심부름이야?','집사 군이 고르는 거면 틀림없겠지. 뭐가 필요해?','어서 와, 집사 군. 천천히 구경해.']],
+ bought:['좋은 눈이네. 잘 써.','탁월한 선택이야. 더 필요한 건 없어?','매번 고마워. 단골은 언제나 환영이야.'],
+ poor:' …근데 금화가 좀 모자란 것 같은데?',sale:' 오늘만 특별히 싸게 줄게.',sold:'그건 벌써 팔렸어. 아쉽게 됐네?',loyal:' 하나 더 사면 남은 건 15% 깎아 줄게.'}
+let lauSay={at:-1,t:''},lauAt=-1
+const lauPick=a=>a[Math.floor(Math.random()*a.length)] // 게임 난수(rand)를 쓰지 않는다
+function lauSpeak(t){lauSay.t=t;const p=$('#lauline');if(!p||p.textContent===t)return;p.textContent=t;p.classList.remove('in');void p.offsetWidth;p.classList.add('in')}
+// 소지품은 라우가 문장으로 풀어 말한다(소유자: "체력을 16 회복해 줘." 같은 식으로). 소지품을 새로 넣으면 여기에도 한 줄 넣는다.
+const LAU_POTION=['체력을 16 회복해 줘.','에너지를 2 얻어.','모든 적에게 피해를 18 줘.','방어도를 20 얻어.','카드를 3장 뽑아.','이번 전투 동안 힘을 3 얻어.','모든 적에게 약화를 2 걸어.','모든 적에게 출혈을 8 걸어.','약화와 취약을 없애 줘.','다음 턴에 에너지를 3 얻어.','이번 턴에 반격을 14 얻어.','체력을 8 회복하고 방어도를 9 얻어.','모든 적에게 취약을 2 걸어.','손패를 전부 새로 바꿔 줘.','힘을 2, 방어도를 6 얻어.','모든 적에게 피해를 10 주고 카드를 1장 뽑아.','버린 카드를 2장 되찾아 줘.','방어도가 다음 턴까지 남아.','통찰을 5 얻거나 반격을 10 얻어.','에너지를 1 얻고 카드를 2장 뽑아.','최대 체력과 체력이 4 늘어나.','모든 적의 방어도를 없애고 피해를 9 줘.','적의 힘을 2 줄여 줘.','다음 턴에 카드를 3장 더 뽑아.','힘을 1, 방어도를 8 얻어.','모든 적에게 취약 2와 표식 2를 걸어.','카드를 2장 뽑고 에너지를 1 얻어.','가호를 2 얻어.','이번 전투 동안 품위를 2 얻어.']
+// 유물은 라우가 조사를 살린 반말 문장으로 풀어 말한다(소유자 지시). 손으로 쓴 줄(LAU_RELIC)이 먼저고, '조건 · 효과' 형식의 유물은 lauRelic()이 문장으로 짠다.
+const LAU_RELIC={0:'첫 턴에 방어도를 6 얻고, 매 턴 통찰을 1 얻어. 홀수 턴마다 모든 적에게 표식을 1 걸고, 4턴마다 에너지도 1 더 줘.',1:'한 턴에 카드를 3장 쓸 때마다 모든 적에게 피해를 3 줘.',2:'전투에서 이기면 체력을 5 회복해 줘.',3:'첫 턴에 에너지를 1 더 얻어.',4:'전투가 시작되면 방어도를 10 얻어.',5:'전투가 시작되면 힘을 1 얻어.',6:'전투에서 이길 때마다 금화를 15 더 받아.',7:'첫 턴에 카드를 2장 더 뽑아.',8:'카드로 얻는 방어도가 전부 2씩 늘어나.',9:'세 턴마다 에너지를 1 더 얻어.',10:'전투가 시작되면 모든 적에게 약화가 2 걸려 있어.',11:'전투 중에 쓰러져도 딱 한 번, 최대 체력의 40%로 다시 일어나.',12:'매 턴 처음 받는 체력 피해가 3 줄어들어.',13:'한 턴에 카드를 4장 쓸 때마다 카드를 1장 뽑아.',14:'매 턴 에너지를 1 더 얻어. 대신 적의 힘도 1 올라가니까 조심해.',15:'첫 턴에 모든 적에게 취약을 2 걸어.',16:'턴이 끝날 때 방어도가 하나도 없으면 방어도를 6 얻어.',17:'휴식할 때 체력을 12 더 회복해.',18:'매 턴 카드를 1장 더 뽑아.',19:'상점 가격이 25% 싸져. 나한테는 손해인데 말이야.',20:'공격을 받을 때마다 반격으로 피해를 3 돌려줘.',21:'전투가 시작되면 힘을 2, 방어도를 6 얻어.',
+ 52:'4턴마다, 가진 금화 40마다 방어도를 2 얻어. 최대 열 번까지야.',53:'4턴마다, 소멸 더미에 쌓인 카드 한 장마다 모든 적에게 피해를 2 줘.',
+ 182:'매 턴 에너지를 1 더 얻어. 대신 휴식처에서 체력을 회복할 수 없게 돼.',183:'매 턴 에너지를 1 더 얻어. 대신 턴마다 카드를 1장 덜 뽑아.',184:'받자마자 금화 220과 저주 카드 한 장이 따라와.',185:'매 턴 카드를 2장 더 뽑아. 대신 적이 힘 1을 가지고 시작해.',186:'강적을 이기면 유물을 두 개 받아. 대신 일반 전투에서는 카드가 안 나와.',187:'전투가 시작되면 힘을 3 얻어. 대신 최대 체력이 9 줄어들어.',
+ 192:'내 가게에서만 파는 거야. 매 전투 첫 턴에 방어도를 6 얻어.',193:'내 가게에서만 파는 거야. 여기서 산 카드가 강화된 채로 들어와.',194:'내 가게에서만 파는 거야. 휴식처에서 쉬면 소지품을 1개 얻어.',195:'휴식처에서 \'파헤치기\'를 고르면 유물을 1개 얻을 수 있어.',196:'휴식처에서 \'단련\'을 고르면 이번 판 동안 힘을 1 얻을 수 있어.',197:'휴식처에서 \'참회\'를 고르면 카드를 1장 지울 수 있어.'}
+const LAU_WHEN={'첫 턴':'첫 턴에','두 번째 턴':'두 번째 턴에','세 번째 턴':'세 번째 턴에','다섯 번째 턴':'다섯 번째 턴에','4턴마다':'4턴마다','매 턴 두 번째 공격 후':'매 턴 두 번째 공격 카드를 쓰고 나면','매 턴 두 번째 스킬 후':'매 턴 두 번째 스킬 카드를 쓰고 나면','파워 사용 후':'파워 카드를 쓸 때마다','매 턴 첫 소멸 카드 사용 후':'매 턴 처음으로 소멸 카드를 쓰면','매 턴 네 번째 카드 사용 후':'매 턴 네 번째 카드를 쓰면','매 턴 첫 2비용 이상 카드 사용 후':'매 턴 처음으로 비용이 2 이상인 카드를 쓰면','매 턴 첫 0비용 카드 사용 후':'매 턴 처음으로 비용이 0인 카드를 쓰면','체력 절반 이하로 턴 시작 시 최초 1회':'체력이 절반 아래인 채로 턴을 시작하면, 전투마다 한 번','첫 적 처치 후':'전투에서 첫 적을 쓰러뜨리면','강적과 보스전 첫 턴':'강적이나 보스와 싸울 때 첫 턴에','첫 덱 재순환 직후':'덱을 처음 다시 섞을 때'}
+// 효과 한 조각 → [말줄기, 끝맺는 꼴, 잇는 꼴]
+function lauEffect(t){
+ const V={get:['얻어','얻고','얻습니다'],draw:['뽑아','뽑고','뽑습니다'],put:['걸어','걸고','겁니다'],heal:['회복해','회복하고','회복합니다'],hit:['줘','주고','줍니다'],keep:['남아','남고','남습니다'],back:['되찾아','되찾고','되찾습니다']}
+ let m
+ if(m=t.match(/^다음 턴 방어 \+(\d+)$/))return ['다음 턴에 방어도를 '+m[1],V.get]
+ if(m=t.match(/^다음 턴 에너지 \+(\d+)$/))return ['다음 턴에 에너지를 '+m[1]+' 더',V.get]
+ if(m=t.match(/^다음 턴 뽑기 \+(\d+)$/))return ['다음 턴에 카드를 '+m[1]+'장 더',V.draw]
+ if(m=t.match(/^뽑기 \+(\d+)$/))return ['카드를 '+m[1]+'장 더',V.draw]
+ if(m=t.match(/^방어 \+(\d+)$/))return ['방어도를 '+m[1],V.get]
+ if(m=t.match(/^회복 \+(\d+)$/))return ['체력을 '+m[1],V.heal]
+ if(m=t.match(/^(힘|에너지|반격|금화|은수저) \+(\d+)$/))return [m[1]+(m[1]==='힘'||m[1]==='반격'?'을 ':'를 ')+m[2],V.get]
+ if(m=t.match(/^사용인 또는 은수저 \+(\d+)$/))return [(G.hero?'은수저를 ':'사용인을 ')+m[1],V.get]
+ if(m=t.match(/^통찰 또는 마성 \+(\d+)$/))return [(G.hero?'마성을 ':'통찰을 ')+m[1],V.get]
+ if(m=t.match(/^전체 (약화|취약|표식|출혈) \+(\d+)$/))return ['모든 적에게 '+m[1]+(m[1]==='약화'?'를 ':'을 ')+m[2],V.put]
+ if(m=t.match(/^전체 피해 (\d+)$/))return ['모든 적에게 피해를 '+m[1],V.hit]
+ if(/^방어도 유지 1$/.test(t))return ['방어도가 다음 턴까지',V.keep]
+ if(/^최근 버린 카드 회수 1$/.test(t))return ['가장 최근에 버린 카드를 1장',V.back]
+ if(m=t.match(/^손의 최고 비용 카드 전투 중 비용 −(\d+)$/))return ['손에서 가장 비싼 카드의 비용을 이번 전투 동안 '+m[1]+' 줄여',V.hit]
+ if(m=t.match(/^\(저주·상태 장수 \+ 1\) × 힘 \+(\d+)$/))return ['덱의 저주와 상태 카드 수에 1을 더한 만큼, 힘을 '+m[1]+'씩',V.get]
+ return null
+}
+function lauRelic(i,formal=false){
+ if(!formal&&LAU_RELIC[i])return LAU_RELIC[i]
+ const txt=relics[i][1],k=txt.indexOf(' · ')
+ if(k>0&&LAU_WHEN[txt.slice(0,k)]){
+  const fx=txt.slice(k+3).split(', ').map(lauEffect)
+  if(fx.every(Boolean))return LAU_WHEN[txt.slice(0,k)]+' '+fx.map(([st,v],n)=>st+' '+(n<fx.length-1?v[1]:v[formal?2:0])).join(', ')+'.'
+ }
+ if(formal)return i===52?'4턴마다, 가진 금화 40마다 방어도를 2 얻습니다(최대 10번).':i===53?'4턴마다, 소멸 더미의 카드 한 장마다 모든 적에게 피해를 2 줍니다.':txt
+ return lauBanmal(txt)
+}
+// 상점 타일에 적는 풀이(합쇼체 문장, 조사를 빼지 않는다). 라우의 말과는 별개다.
+function shopText(v){
+ if(v.kind==='relic')return lauRelic(v.i,true).replace(/^상점 전용\. /,'')
+ if(v.kind==='potion'&&LAU_POTION[v.i])return LAU_POTION[v.i].replace(/회복해 줘\.$/,'회복합니다.').replace(/없애 줘\.$/,'없앱니다.').replace(/바꿔 줘\.$/,'바꿉니다.').replace(/되찾아 줘\.$/,'되찾습니다.').replace(/줄여 줘\.$/,'줄입니다.').replace(/줘\.$/,'줍니다.').replace(/얻어\.$/,'얻습니다.').replace(/뽑아\.$/,'뽑습니다.').replace(/걸어\.$/,'겁니다.').replace(/남아\.$/,'남습니다.').replace(/늘어나\.$/,'늘어납니다.')
+ return v.kind==='remove'?'덱에서 카드 1장을 골라 지웁니다.':v.kind==='belt'?'이번 판 동안 소지품을 4개까지 들 수 있습니다.':potions[v.i][1]
+}
+// 풀이 문장(합쇼체)을 라우의 반말로 바꾼다: '~습니다' → '~어/아', '~ㅂ니다' → 해체, 명사로 끝나면 '~(이)야'.
+function lauBanmal(t){
+ const jong=c=>(c.charCodeAt(0)-0xAC00)%28,jung=c=>Math.floor((c.charCodeAt(0)-0xAC00)%588/28),isH=c=>c>='가'&&c<='힣'
+ const FIX={합:'해',됩:'돼',줍:'줘',봅:'봐',옵:'와',겁:'걸어',만듭:'만들어',줄입:'줄여',늘립:'늘려',남깁:'남겨',버립:'버려',가집:'가져',옮깁:'옮겨',입:'이야',집:'져',킵:'켜',립:'려',씁:'써',끕:'꺼',둡:'둬',냅:'내',뺍:'빼',앱:'애',웁:'워',칩:'쳐',깁:'겨',듭:'들어',납:'나',갑:'가',섭:'서',뀝:'뀌어',쉽:'쉬어'}
+ t=t.replace(/([가-힣]+)니다/g,(m,w)=>{
+  const last=w.at(-1)
+  if(last==='습'){const st=w.slice(0,-1),v=jung(st.at(-1));return st+([0,8].includes(v)?'아':'어')}
+  for(const k of Object.keys(FIX).sort((x,y)=>y.length-x.length))if(w.endsWith(k))return w.slice(0,-k.length)+FIX[k]
+  return m})
+ if(/[어아해돼줘봐와야져려써꺼둬내빼애워쳐겨나가서]\.?\)?$/.test(t.trim()))return t
+ return t.replace(/\s*·\s*/g,', ').replace(/\.$/,'')+'. 그런 물건이야.'
+}
+function lauExplain(j){
+ const v=G.shop&&G.shop[j];if(!v||G.screen!=='shop')return
+ if(v.sold)return lauSpeak(LAU_LINES.sold)
+ const name=v.kind==='card'?spec(v.c).name:v.kind==='relic'?relics[v.i][0]:v.kind==='remove'?'카드 제거':v.kind==='belt'?'약상자 확장':potions[v.i][0]
+ const text=v.kind==='card'?desc(v.c):v.kind==='relic'?relics[v.i][1]:v.kind==='remove'?'덱에서 필요 없는 카드 1장을 지워 줄게.':v.kind==='belt'?'소지품을 4개까지 들 수 있게 해 줄게.':potions[v.i][1]
+ lauSpeak('「'+name+'」 말이야? '+(v.kind==='remove'||v.kind==='belt'?text:v.kind==='potion'&&LAU_POTION[v.i]?LAU_POTION[v.i]:v.kind==='relic'?lauRelic(v.i):lauBanmal(String(text).replace(/<[^>]+>/g,'')))+(v.price>G.money?LAU_LINES.poor:v.sale?LAU_LINES.sale:G.shopBuys===1?LAU_LINES.loyal:''))
+}
+// 살 수 없는(disabled) 단추는 포인터 이벤트를 내지 않으므로 좌표로 찾는다.
+if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('pointermove',e=>{if(!G||G.screen!=='shop'||view!=='game'||modal)return;const b=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.matches&&x.matches('.sh12 [data-a="buy"]'));const j=b?+b.dataset.i:-1;if(j!==lauAt){lauAt=j;if(j>=0)lauExplain(j)}},{passive:true})
 function shop(){
- // 1.2 — 상점 다시 짜기: 제목 + 소지금 꼬리표, 왼쪽 '카드' 판과 오른쪽 '유물·소지품·서비스' 판. 살 수 없는 물건도 또렷이 보이고 가격표만 붉어진다.
+ // 1.74 — 상점을 '선반'으로 다시 짰다: 큰 판 하나 안에 카드 선반(5장) / 유물 선반 / 소지품과 서비스 선반. 물건은 세로 타일(메달 아이콘 · 이름 · 짧은 풀이 · 가격표)이고 자세한 풀이는 라우가 말해 준다.
  const it=G.shop
  const state=v=>v.sold?' sold':v.price>G.money?' poor':''
  const price=v=>`<span class="price${v.sale&&!v.sold?' sale':''}${state(v)}">${v.sold?'판매 완료':(v.sale?'<i>특가</i>':'')+ic('coin')+v.price}</span>`
- const good=(v,j)=>{
+ const tile=(v,j)=>{
   const relic=v.kind==='relic',name=relic?relics[v.i][0]:v.kind==='remove'?'카드 제거':v.kind==='belt'?'약상자 확장':potions[v.i][0]
-  const text=relic?relics[v.i][1]:v.kind==='remove'?'덱에서 카드 1장을 지웁니다.':v.kind==='belt'?'이번 판 동안 소지품을 4개까지 들 수 있습니다.':potions[v.i][1]
-  const icon=relic?relicIcon(v.i):ic(v.kind==='remove'?'deck':'flask')
-  return btn('buy',`<span class="gicon${relic?' jewelframe':''}">${icon}</span><span class="gtext"><b>${name}</b><small>${text}</small></span>${price(v)}`,'good'+state(v),`data-i="${j+5}" ${v.sold||G.money<v.price?'disabled':''}`)
+  const text=shopText(v)
+  const icon=relic?'<span class="gicon jewelframe">'+relicIcon(v.i)+'</span>':v.kind==='potion'?potionIcon(v.i):'<span class="pico svc" aria-hidden="true">'+ic(v.kind==='remove'?'deck':'flask')+'</span>'
+  return btn('buy',`${v.exclusive?'<em class="sv-only">상점 전용</em>':''}${icon}<b>${name}</b><small>${text}</small>${price(v)}`,'sv-tile'+state(v),`data-i="${j+5}" ${v.sold||G.money<v.price?'disabled':''}`)
  }
- const goods=it.slice(5).map((v,j)=>[v,j])
- const group=(title,list)=>list.length?`<h4 class="sh-sub"><span>${title}</span></h4><div class="goods16">${list.map(([v,j])=>good(v,j)).join('')}</div>`:''
+ const goods=it.slice(5).map((v,j)=>[v,j]),rel=goods.filter(([v])=>v.kind==='relic'),sun=goods.filter(([v])=>v.kind!=='relic')
+ const lab=(en,ko,note,cl,span)=>`<div class="sg-lab ${cl}" style="--span:${span}"><span class="fg-en">${en}</span><h3>${ko}</h3>${note?'<small>'+note+'</small>':''}</div>`
  const left=it.filter(v=>!v.sold).length
- return `<section class="room shop shop16 sh12"><header class="sh-head"><div class="sh-title"><small>THE EMPORIUM</small><h2>라우의 골동품점</h2></div><p class="sh-purse">${ic('coin')}<span><small>소지금</small><b>${G.money}</b></span></p></header>
- <div class="sh-body"><div class="sh-col sh-cards"><h3 class="sh-h"><span>카드</span><small>${G.shopBuys>=2?'단골 할인 15% 적용 중':'두 번째로 살 때부터 남은 물건이 15% 할인됩니다.'}</small></h3><div class="merch16">${it.slice(0,5).map((v,i)=>`<div class="ware${state(v)}">${card(v.c,'buy',i,'',v.sold||v.price>G.money)}${price(v)}</div>`).join('')}</div></div>
- <div class="sh-col sh-goods"><h3 class="sh-h"><span>진열장</span><small>남은 물건 ${left}개</small></h3>${group('유물',goods.filter(([v])=>v.kind==='relic'))}${group('소지품',goods.filter(([v])=>v.kind==='potion'||v.kind==='belt'))}${group('서비스',goods.filter(([v])=>v.kind==='remove'))}</div></div>
- <div class="shopexit sh-foot">${!G.traded&&G.potions.length?btn('bag','소지품 매각 · 18금화','quiet padded'):''}${btn('return','상점 나가기','primary padded')}</div></section>`
+ if(lauSay.at!==G.steps){lauSay={at:G.steps,t:lauPick(LAU_LINES.hello[G.hero])}}
+ // 1.74 — 상점 격자(.sg): 제목 · 말풍선 · 카드 5칸 · 타일 7칸이 모두 같은 왼쪽 끝과 오른쪽 끝에 맞는다. 카드 줄은 5등분, 아래 줄은 (유물 수 + 소지품·서비스 수)등분이다.
+ return `<section class="room shop shop16 sh12 lau sg"><img class="lau-pic" src="art/shop-lau.webp?v=${ART_VER}" alt=""><div class="sg-wrap">
+ <header class="sg-head"><div class="sh-title"><small>THE EMPORIUM</small><h2>라우의 골동품점</h2></div><p class="sh-purse">${ic('coin')}<span><small>소지금</small><b>${G.money}</b></span></p></header>
+ <div class="lau-say"><b>라우</b><p id="lauline">${lauSay.t}</p></div>
+ ${lab('Cards','카드',G.shopBuys>=2?'단골 할인 15% 적용 중':'두 번째로 살 때부터 남은 물건이 15% 할인됩니다.','',5)}
+ <div class="sg-cards">${it.slice(0,5).map((v,i)=>`<div class="ware${state(v)}">${card(v.c,'buy',i,'',v.sold||v.price>G.money)}${price(v)}</div>`).join('')}</div>
+ <div class="sg-goods" style="--nr:${rel.length};--ns:${sun.length}">${lab('Relics','유물','','r',rel.length)}${rel.map(([v,j])=>tile(v,j).replace('class="sv-tile','class="sv-tile gr')).join('')}${lab('Sundries','소지품과 서비스','남은 물건 '+left+'개','s',sun.length)}${sun.map(([v,j])=>tile(v,j).replace('class="sv-tile','class="sv-tile gs')).join('')}</div>
+ <div class="shopexit sh-foot">${!G.traded&&G.potions.length?btn('bag','소지품 매각 · 18금화','quiet padded'):''}${btn('return','상점 나가기','primary padded')}</div></div></section>`
 }
 function room(){
  const k=G.screen
@@ -483,6 +587,7 @@ function save(){
 function render(transition=true){
  let screen=view==='game'?G.screen:view
  document.body.dataset.screen=screen
+ document.body.dataset.hero=view==='game'&&G?G.hero:view==='library'?libraryHero:hero // 1.74 — 주인공에 따라 판 색이 바뀐다(시엘 남색, 세바스찬 와인)
  document.body.dataset.act=[0,1,1,2,1,2,0,2][Math.min(G?.act||0,LAST-1)]
  document.body.classList.toggle('reduce',!prefs.fx)
  const pure=['title','choose','story','victory','defeat'].includes(screen)
@@ -918,7 +1023,7 @@ function filterGuide(q){
 function catalog(){
  const arr=CARD.map((d,i)=>d.hero===libraryHero&&(libraryType==='전체'||libraryType===d.type)?newCard(i,libraryPlus):null).filter(Boolean)
  inspectCards=arr;lastList=catalog
- const entries=catMode==='cards'?cardGrid(arr).replace('class="cardgrid"','class="cardgrid guideentries"'):'<div class="guideentries archiveitems">'+(catMode==='relics'?relics.map((_,i)=>relicRow(i)):potions.map(([name,txt])=>`<div class="relicrow">${ic('flask')}<div><b>${name}</b><p>${txt}</p></div></div>`)).join('')+'</div>'
+ const entries=catMode==='cards'?cardGrid(arr).replace('class="cardgrid"','class="cardgrid guideentries"'):'<div class="guideentries archiveitems">'+(catMode==='relics'?relics.map((_,i)=>relicRow(i)):potions.map(([name,txt],pi)=>`<div class="relicrow">${potionIcon(pi)}<div><b>${name}</b><p>${txt}</p></div></div>`)).join('')+'</div>'
  const modes=[['cards','카드'],['relics','유물'],['potions','소지품']]
  dialog('catalog','도감',`<div class="guidefilter cg19"><div class="cg-modes">${modes.map(([k,n])=>btn('mode',ic({cards:'deck',relics:'gem',potions:'flask'}[k])+'<span><b>'+n+'</b><small>'+({cards:CARD.length,relics:relics.length,potions:potions.length}[k])+'종</small></span>','cg-mode'+(catMode===k?' on':''),`data-k="${k}"`)).join('')}</div><div class="cg-search">${ic('eye')}<input id="searchGuide" type="search" autocomplete="off" aria-label="이름 또는 효과 검색" placeholder="이름 또는 효과 검색"><small id="found"></small></div>
  ${catMode==='cards'?`<div class="filters cg-filters"><div class="tabs">${[...HERO,{short:'공용'}].map((h,i)=>btn('libhero',h.short,i===libraryHero?'on':'',`data-i="${i}"`)).join('')}</div><div class="tabs">${['전체','공격','스킬','파워'].map(t=>btn('libtype',t,t===libraryType?'on':'',`data-k="${t}"`)).join('')}</div>${btn('libplus',libraryPlus?'강화 카드 ✓':'강화 보기','quiet small')}</div>`:''}</div>${entries}`,true)
@@ -931,7 +1036,16 @@ function modify(i,readOnly=false){
  dialog('detail',spec(c).name,`<div class="compare">${card({...c,up:rem?c.up:false})}${rem?'':card({...c,up:true})}</div><p class="comparetext">${RAR[spec(c).rarity]} · ${spec(c).type}　${rem?'이 카드를 덱에서 제거합니다.':'기본 카드와 강화 카드'}</p>`+(readOnly?btn('listback','목록으로','quiet wide'):btn('confirmModify',rem?'제거 확정':'강화 확정','primary wide')))
 }
 function showBag(){
- dialog('bag','소지품과 유물',`<div class="baglist"><h3>소지품 ${G.potions.length} / ${potionCap()}</h3>${G.potions.map((p,i)=>`<div class="bottle">${ic('flask')}<div><b>${potions[p][0]}</b><p>${potions[p][1]}</p></div>${G.screen==='combat'?btn('potion','사용','primary small',`data-i="${i}"`):''}${G.screen==='shop'&&!G.traded?btn('trade','매각 +18','primary small','data-i="'+i+'"'):''}${btn('drop','버리기','quiet small',`data-i="${i}"`)}</div>`).join('')||'<p>소지품이 없습니다.</p>'}${G.screen==='combat'&&G.potions.length>=2?btn('brew','소지품 두 개 조합','primary padded'):''}${btn('sets','유물 조합 · '+suites.filter((_,i)=>suiteOn(i)).length+'세트','quiet padded')}<p>소지품은 자신의 턴에 에너지 소모 없이 사용할 수 있습니다.</p><h3>유물 ${G.relics.length}개</h3>${G.relics.map(relicRow).join('')}</div>`)
+ // 1.74 — 소지품과 유물 창: 위에 칸 현황(마름모), 소지품은 메달 아이콘 · 이름 · 효과 · 단추 한 줄, 빈 칸도 보인다. 덩굴 구분선 아래에 유물.
+ const cap=potionCap(),n=G.potions.length,fight=G.screen==='combat'
+ const row=(p,i)=>`<div class="bg-row">${potionIcon(p)}<div class="bg-tx"><b>${potions[p][0]}</b><span>${potions[p][1]}</span></div><div class="bg-act">${fight?btn('potion','사용','primary small',`data-i="${i}"`):''}${G.screen==='shop'&&!G.traded?btn('trade','매각 +18','primary small','data-i="'+i+'"'):''}${btn('drop','버리기','quiet small',`data-i="${i}"`)}</div></div>`
+ const empty='<div class="bg-row empty"><span class="pico none" aria-hidden="true"></span><div class="bg-tx"><span>빈 칸입니다.</span></div></div>'
+ dialog('bag','소지품과 유물',`<div class="baglist bag20"><div class="bg-head"><span class="fg-en">Belongings</span><h3>소지품</h3><div class="bg-slots">${Array.from({length:Math.max(cap,n)},(_,i)=>'<i'+(i<n?' class="on"':'')+'></i>').join('')}<b>${n} / ${cap}</b></div></div>
+ ${G.potions.map(row).join('')}${Array.from({length:Math.max(0,cap-n)},()=>empty).join('')}
+ <p class="bg-note">소지품은 자신의 턴에 에너지 소모 없이 사용할 수 있고, 쓰면 사라집니다.</p>
+ <div class="bg-btns">${fight&&n>=2?btn('brew','소지품 두 개 조합','primary padded'):''}</div>
+ <i class="rf-dv"></i><div class="bg-head"><span class="fg-en">Relics</span><h3>유물</h3><div class="bg-slots"><b>${G.relics.length}개</b></div></div>
+ ${btn('sets','유물 조합 · '+suites.filter((_,i)=>suiteOn(i)).length+'세트 발동 중','quiet padded')}${G.relics.map(relicRow).join('')}</div>`)
 }
 function startEntry(){
  if(G.journal==null&&G.steps>1)G.partialJournal=true
@@ -1182,7 +1296,12 @@ function act(a,i,k,y){
  if(a==='bequest'){const list=G.bequest??=[],at=list.indexOf(i);if(at>=0)list.splice(at,1);else{if(list.length>=bequestLimit(G.hero))list.shift();list.push(i)}legacy.keep[G.hero]=list.map(j=>({id:G.deck[j].id,up:!!G.deck[j].up}));saveLegacy();act('bequestPick');render(false);return}
  if(a==='planReset'){arrange=[];sound('paper');planDialog();return}
  if(a==='planPick'||a==='planOK'){if(a==='planPick'){arrange.push(i);if(manipulation(selected).k==='stack'){planDialog();return}}closeModal();play(waitingTarget,true);return}
- if(a==='asc'){dialog('asc','승천 단계','<p>일반 난이도에서 현재 최고 단계를 깨면 다음 단계가 열립니다. 주인공별로 기록하며, 단계는 아래 규칙이 모두 겹쳐 적용됩니다. 모든 단계에서 적 체력이 단계당 0.8% 늘어납니다.</p><ol class="asclist">'+ascRules.map((t,j)=>'<li class="'+(j+1<=asc?'on':'')+'"><b>'+(j+1)+'</b><span>'+t+'</span></li>').join('')+'</ol><div class="levels">'+Array.from({length:21},(_,j)=>btn('setAsc',j||'기본',j===asc?'primary':'quiet','data-i="'+j+'" '+(j>unlocks[hero]?'disabled':''))).join('')+'</div>');return}
+ if(a==='asc'){ // 1.74 — 승천 단계 인포그래픽: 고른 단계(큰 숫자) · 적 체력 증가 · 열린 단계 → 단계 고르기(마름모 눈금) → 규칙 사다리(고른 단계까지 금색).
+  const open=unlocks[hero],n=ascRules.length
+  dialog('asc','승천 단계','<div class="as"><div class="as-top"><div><span class="fg-en">Ascension</span><b class="as-num">'+asc+'</b><span class="fg-ko">'+(asc?'단계':'기본 난이도')+'</span></div><div class="as-sum"><div><span>적 체력</span><b>+'+(asc*.8).toFixed(1).replace('.0','')+'%</b></div><div><span>적용되는 규칙</span><b>'+Math.min(asc,n)+'개</b></div><div><span>열린 단계</span><b>'+open+' / 20</b></div></div></div>'
+   +'<div class="as-pick">'+Array.from({length:21},(_,j)=>btn('setAsc','<i></i><span>'+(j||'기본')+'</span>','as-lv'+(j===asc?' now':j<asc?' on':''),'data-i="'+j+'" '+(j>open?'disabled':''))).join('')+'</div>'
+   +'<p class="as-note">일반 난이도에서 지금 열린 가장 높은 단계를 깨면 다음 단계가 열립니다. 주인공마다 따로 기록하며, 아래 규칙은 고른 단계까지 모두 겹쳐 적용됩니다.</p><i class="rf-dv"></i>'
+   +'<ol class="as-ladder">'+ascRules.map((t,j)=>'<li class="'+(j+1<=asc?'on':'')+(j+1===asc?' now':'')+'"><i></i><b>'+(j+1)+'</b><span>'+t+'</span></li>').join('')+'</ol></div>');return}
  if(a==='setAsc'){asc=i;closeModal();render(false);return}
  if(a==='order'&&G.hero===0&&G.b.turn===1&&!G.b.played&&orders[i]){G.b.order=i;G.b.count=0;closeModal();sound('seal');render(false);return}
  if(a==='brief'){dialog('brief','오늘의 명령',briefDialog());return}
@@ -1278,7 +1397,7 @@ function act(a,i,k,y){
  if(a==='cancel'){selected=-1;sound('cancel');render(false);return}
  if(a==='play'){play();return}
  if(a==='end'){endTurn();fightFeedback(G.b.feedback.some(it=>it.who===-1&&it.kind==='damage')?'harm':'turn',true);return}
- if(a==='item'){const id=G.potions[i];if(id==null||G.screen!=='combat')return;dialog('item',potions[id][0],'<p>'+potions[id][1]+'</p><p class="tipline">소지품은 전투 중 언제든 에너지 없이 쓸 수 있고, 쓰면 사라집니다.</p>'+btn('potion','지금 사용','primary padded','data-i="'+i+'"')+btn('close','취소','quiet padded'));return}
+ if(a==='item'){const id=G.potions[i];if(id==null||G.screen!=='combat')return;dialog('item',potions[id][0],'<div class="it-top">'+potionIcon(id)+'<p>'+potions[id][1]+'</p></div><p class="tipline">소지품은 전투 중 언제든 에너지 없이 쓸 수 있고, 쓰면 사라집니다.</p>'+btn('potion','지금 사용','primary padded','data-i="'+i+'"')+btn('close','취소','quiet padded'));return}
  if(a==='potion'){closeModal();usePotion(i);fightFeedback('power');return}
  if(a==='takeCard'){const c=G.reward.cards[i];if(c){currentEntry().choice=c.id;G.deck.push(c);G.reward.cards=[];toast(spec(c).name+' 획득');sound('treasure');render(false)}return}
  if(a==='takeRelic'){if(G.reward.choices.includes(i)){let extra=G.loc==='elite'&&has(BR+4);let got=grantRelic(i);toast(got+(extra?' · '+grantRelic(rollRelic()):'')+' 획득');G.reward.choices=[];sound('treasure');render(false)}return}
@@ -1297,7 +1416,7 @@ function act(a,i,k,y){
  }
  if(a==='treasure'){toast(grantRelic(G.treasure)+' 획득');sound('treasure');changeScene('map');return}
  if(a==='choice'){let result=resolveEvent(i);if(G.screen==='combat'){sound('omen');selected=-1;}if(result!=='remove')toast(result);render();return}
- if(a==='buy'){const top=$('.room')?.scrollTop||0;let result=buy(i);if(result!=='remove')toast(result);if(result==='구매 완료')sound('treasure');render(false);if(G.screen==='shop')$('.room').scrollTop=top;return}
+ if(a==='buy'){const top=$('.room')?.scrollTop||0;let result=buy(i);if(result!=='remove')toast(result);if(result==='구매 완료')sound('treasure');if(result==='구매 완료')lauSay.t=lauPick(LAU_LINES.bought);render(false);if(G.screen==='shop')$('.room').scrollTop=top;return}
 }
 document.addEventListener('input',e=>{
  let k=e.target.dataset.key;if(!k)return;prefs[k]=+e.target.value;const o=e.target.closest('label')?.querySelector('output');if(o)o.value=prefs[k];e.target.style.setProperty('--v',prefs[k]+'%');write('prefs',prefs)

@@ -13,6 +13,8 @@ function rand(){let x=G.seed;x^=x<<13;x^=x>>>17;x^=x<<5;G.seed=x>>>0;return G.se
 const pick=a=>a[Math.floor(rand()*a.length)]
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const has=i=>G.relics.includes(i)
+// 1.74 — 적이 카드 사용 도중에 회복하면(체력 절반 아래의 회복 등) e.gain에 적어, 예상 피해가 회복량만큼 줄어 음수로 보이지 않게 한다.
+function foeHeal(e,n){const hp=e.hp;e.hp=Math.min(e.max,e.hp+n);e.gain=(e.gain||0)+e.hp-hp}
 function heal(n){const hp=G.hp;G.hp=Math.min(G.max,G.hp+n);return G.hp-hp}
 function newRun(h,diff=0,seed=(Math.random()*4294967295>>>0)||2026,asc=0){
  const hp=HERO[h].hp+(diff<0?14:0)
@@ -947,7 +949,7 @@ function phaseTwo(e){
  if(i===3)e.strength+=2
  if(i===4)e.block+=20
  if(i===5)debuffPlayer('vul',2)
- if(i===6){e.hp=Math.min(e.max,e.hp+Math.round(e.max*.3));e.strength+=3}
+ if(i===6){foeHeal(e,Math.round(e.max*.3));e.strength+=3}
  if(i===7){e.strength+=1;if(b.hand.length){const k=Math.floor(rand()*b.hand.length);b.discard.push(...b.hand.splice(k,1))}}
  if(i===8){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(THREAD));e.block+=30;e.strength+=3;for(let n=0;n<2&&alive().length<4;n++){spawn(e,'비자르 돌',Math.round(e.max*.08));const m=b.foes.at(-1);m.strength=Math.max(0,e.strength-4);m.street=true;m.id=0}}
  if(hexOn(b.kind==='boss'?'bossNight':'eliteNight')){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(NIGHTMARE));fx(-1,'악몽','status')}
@@ -989,7 +991,7 @@ function bossExtra(e,k){
  if(b.boss===7){
   const red=b.foes.find(x=>x.partner)
   if(red&&!red.hp&&!e.rage){e.rage=true;e.strength+=3;fx(e.idx,'공모 · 힘 +3','status')}
-  if(red&&red.hp&&e.hp<=e.max/2&&!e.mended){e.mended=true;e.hp=Math.min(e.max,e.hp+15);fx(e.idx,'+15','heal')}
+  if(red&&red.hp&&e.hp<=e.max/2&&!e.mended){e.mended=true;foeHeal(e,15);fx(e.idx,'+15','heal')}
  }
 }
 // 20.7 — 방해 카드를 주는 장인지(HEX_FROM)
