@@ -81,7 +81,7 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.74'
+const VERSION='1.00',BUILD='1.76'
 const ART_VER='1.66'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -1373,7 +1373,14 @@ function act(a,i,k,y){
  if(a==='bag'){showBag();return}
  if(a==='sets'){dialog('sets','유물 조합',setsDialog());return}
  if(a==='trade'){if(tradeIn(i)){closeModal();render(false);toast('매각 · 금화 +18')}return}
- if(a==='brew'){dialog('brew','즉석 조합','<p>'+G.potions.slice(0,2).map(id=>potions[id][0]).join(' + ')+' 두 개를 소모하고 즉시 사용합니다.</p>'+['로열 밀크티 · 방어도 18, 체력 10 회복','더블 에스프레소 · 에너지 2, 2장 뽑기','석류 펀치 · 적 전체 취약 2, 피해 12'].map((n,j)=>btn('blend',n,'option','data-i="'+j+'"')).join('')+btn('bag','취소','quiet padded'));return}
+ if(a==='brew'){ // 1.76 — 즉석 조합 인포그래픽: 넣는 소지품 두 개(메달 + 이름) → 마름모 화살 → 고를 수 있는 결과 세 장(메달 · 이름 · 효과 칩 · 문장).
+  const [p,q]=G.potions,one=id=>'<div class="bw-item">'+potionIcon(id)+'<b>'+potions[id][0]+'</b><span>'+potions[id][1]+'</span></div>'
+  const outs=[['cup','#e9d9b8','로열 밀크티',[['st_block','방어도 18'],['heart','체력 +10']],'방어도를 18 얻고 체력을 10 회복합니다.'],['cup','#5a3a26','더블 에스프레소',[['bolt','에너지 +2'],['layers','카드 2장']],'에너지를 2 얻고 카드를 2장 뽑습니다.'],['bottle','#c2364f','석류 펀치',[['st_vul','전체 취약 2'],['swords','전체 피해 12']],'모든 적에게 취약을 2 걸고 피해를 12 줍니다.']]
+  dialog('brew','즉석 조합','<div class="bw"><div class="fg-lab"><span class="fg-en">Blend</span><span class="fg-ko">소지품 두 개를 섞어 바로 씁니다</span></div>'
+   +'<div class="bw-in">'+one(p)+'<i class="bw-plus"></i>'+one(q)+'</div>'
+   +'<div class="bw-flow"><i></i><span>두 개를 모두 소모하고, 아래에서 하나를 골라 즉시 사용합니다</span></div>'
+   +'<div class="bw-outs">'+outs.map(([g,c,n,chips,t],j)=>btn('blend','<span class="pico" aria-hidden="true" style="--pc:'+c+'"><svg viewBox="0 0 40 40">'+POTION_GLYPH[g]+'</svg></span><b>'+n+'</b><span class="bw-chips">'+chips.map(([i,v])=>'<em>'+ic(i)+v+'</em>').join('')+'</span><small>'+t+'</small>','bw-out','data-i="'+j+'"')).join('')+'</div>'
+   +'<p class="bw-note">에너지를 쓰지 않습니다. 소지품 칸의 앞쪽 두 개가 쓰입니다.</p>'+btn('bag','취소','quiet padded')+'</div>');return}
  if(a==='blend'){if(blend(i)){closeModal();fightFeedback('power')}return}
  if(a==='drop'){dialog('discardPotion','소지품 버리기','<p>'+'‘'+potions[G.potions[i]][0]+'’ 소지품을 버리시겠습니까?</p>'+btn('confirmDrop','버리기','primary wide',`data-i="${i}"`)+btn('bag','취소','quiet wide'));return}
  if(a==='confirmDrop'){G.potions.splice(i,1);save();showBag();render(false);return}

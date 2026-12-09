@@ -155,22 +155,34 @@ size();addEventListener('resize',size);addEventListener('orientationchange',()=>
 function center(el){if(!el)return [W/2,H/2];const b=el.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]}
 const palette={damage:'#ff5b6e',heavy:'#ff3355',block:'#6fd3ff',heal:'#7affc2',status:'#a98bff',combo:'#ff3f63',gold:'#ffce73',click:'#d9c38f',pick:'#8fb8ff',kill:'#ffffff'}
 const scale=n=>Math.round(n*(lite?.7:1))
+// 1.75 — 연출 예산: 이펙트가 겹치면(연타 · 전체 공격 · 여러 적) 입자 수를 줄이고 큰 섬광 · 충격파 · 베기 자국을 더 만들지 않는다.
+// 원인: 타격 하나가 입자 100개쯤 + 화면 절반을 덮는 섬광(매 프레임 큰 그러데이션) + 그림자 번짐(shadowBlur)을 만들어서, 10타쯤 겹치면 입자 2,000개와 큰 섬광 10여 장을 매 프레임 그렸다.
+const PART_CAP=lite?260:420
+let strain=0 // 프레임이 밀리면 올라가는 값(0~1). 1에 가까울수록 연출을 아낀다.
+const fxAlive=type=>{let n=0;for(const p of parts)if(p.type===type)n++;return n}
+function fxBudget(){const load=parts.length/PART_CAP;return Math.max(.18,Math.min(1,1.15-load))*(1-strain*.6)}
 function burst(x,y,kind='click',power=1){
  if(!prefs.fx)return
- const col=palette[kind]||'#e2c98b',big=kind==='heavy'||kind==='combo'||kind==='kill'
- let count=scale(kind==='click'?12:big?64:30)
+ const col=palette[kind]||'#e2c98b',big=kind==='heavy'||kind==='combo'||kind==='kill',q=fxBudget(),busy=q<.6
+ let count=Math.round(scale(kind==='click'?12:big?64:30)*q)
  for(let i=0;i<count;i++){
   let a=Math.random()*Math.PI*2,v=(Math.random()*.8+.2)*(kind==='click'?80:big?300:210)*power
   parts.push({x,y,vx:v*Math.cos(a),vy:v*Math.sin(a),age:0,dur:.3+Math.random()*.5,col,r:1+Math.random()*2.4,type:'spark'})
  }
  parts.push({x,y,age:0,dur:.42,r:kind==='click'?30:big?130:84,type:'ring',col})
  if(kind==='click')return
- parts.push({x,y,age:0,dur:big?.5:.32,r:big?Math.min(W,H)*.55:Math.min(W,H)*.28,type:'flash',col})
- parts.push({x,y,age:.02,dur:.55,r:big?190:120,type:'shock',col})
- for(let i=0;i<scale(big?26:12);i++){let a=-Math.PI/2+(Math.random()-.5)*2.4,v=60+Math.random()*(big?260:160);parts.push({x,y,vx:v*Math.cos(a),vy:v*Math.sin(a),age:0,dur:.7+Math.random()*.7,col,r:1.6+Math.random()*2.6,type:'ember'})}
- if(kind==='damage'||big)for(let i=0;i<(big?4:2);i++)parts.push({x,y,age:-i*.05,dur:.3,r:Math.min(W*.2,big?240:170),a:(Math.random()-.5)*2.4,type:'slash',col})
- if(big)for(let i=0;i<scale(14);i++){let a=Math.random()*7,v=120+Math.random()*240;parts.push({x,y,vx:v*Math.cos(a),vy:v*Math.sin(a),age:0,dur:.6+Math.random()*.5,col,r:5+Math.random()*7,spin:(Math.random()-.5)*14,type:'shard'})}
+ if(fxAlive('flash')<2)parts.push({x,y,age:0,dur:big?.5:.32,r:big?Math.min(W,H)*.55:Math.min(W,H)*.28,type:'flash',col})
+ if(fxAlive('shock')<3)parts.push({x,y,age:.02,dur:.55,r:big?190:120,type:'shock',col})
+ for(let i=0;i<Math.round(scale(big?26:12)*q);i++){let a=-Math.PI/2+(Math.random()-.5)*2.4,v=60+Math.random()*(big?260:160);parts.push({x,y,vx:v*Math.cos(a),vy:v*Math.sin(a),age:0,dur:.7+Math.random()*.7,col,r:1.6+Math.random()*2.6,type:'ember'})}
+ if((kind==='damage'||big)&&fxAlive('slash')<4)for(let i=0;i<(big&&!busy?4:2);i++)parts.push({x,y,age:-i*.05,dur:.3,r:Math.min(W*.2,big?240:170),a:(Math.random()-.5)*2.4,type:'slash',col})
+ if(big&&!busy)for(let i=0;i<scale(14);i++){let a=Math.random()*7,v=120+Math.random()*240;parts.push({x,y,vx:v*Math.cos(a),vy:v*Math.sin(a),age:0,dur:.6+Math.random()*.5,col,r:5+Math.random()*7,spin:(Math.random()-.5)*14,type:'shard'})}
+ if(parts.length>PART_CAP)trimParts()
 }
+// 한도를 넘으면 오래된 불씨와 불꽃부터 버린다(섬광 · 충격파 같은 큰 모양은 남긴다).
+function trimParts(){let over=parts.length-PART_CAP;if(over<=0)return;parts=parts.filter(p=>!(over>0&&(p.type==='spark'||p.type==='ember')&&over--))}
+// 불씨와 섬광은 색마다 한 번만 그려 둔 그림(64px)을 늘려 찍는다(매 프레임 그러데이션을 새로 만들지 않는다).
+const glowCache={}
+function glow(col,core){const k=col+core;if(glowCache[k])return glowCache[k];const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(core,col);g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,64,64);return glowCache[k]=c}
 // 처치: 시엘은 푸른 체스 조각과 왕관, 세바스찬은 검은 깃털과 붉은 꽃잎
 function finale(x,y,h=G?.hero??0){
  if(!prefs.fx)return
@@ -180,8 +192,10 @@ function finale(x,y,h=G?.hero??0){
  parts.push({x,y,age:.05,dur:.9,r:Math.min(W,H)*.7,type:'flash',col:seb?'#ff2d55':'#7fc8ff'})
  shake(12)
 }
+let shakeAt=0
 function shake(power=6){
  if(!prefs.fx)return
+ const now=performance.now();if(now-shakeAt<220)return;shakeAt=now
  const el=$('.battle')||$('#app');if(!el)return
  const p=Math.min(16,power),k=[]
  for(let i=0;i<7;i++){const f=1-i/7;k.push({translate:`${((i%2?1:-1)*p*f).toFixed(1)}px ${((Math.random()-.5)*p*f).toFixed(1)}px`})}
@@ -198,7 +212,10 @@ function paint(t){
  if(!parts.length&&!aim&&!dirty){setTimeout(()=>requestAnimationFrame(paint),50);prevTime=t;return}
  requestAnimationFrame(paint)
  if(t-prevTime<15||document.hidden)return
- let dt=Math.min(.06,(t-prevTime)/1000);prevTime=t
+ const gap=t-prevTime;let dt=Math.min(.06,gap/1000);prevTime=t
+ // 프레임이 밀리면(30ms 넘게) 연출을 아끼고, 다시 빨라지면 천천히 되돌린다.
+ strain=gap>30?Math.min(1,strain+.12):Math.max(0,strain-.02)
+ const glowOK=!lite&&strain<.3&&parts.length<160,sb=n=>glowOK?n:0
  // 그릴 것이 없으면 캔버스를 건드리지 않는다(마지막으로 한 번만 지운다).
  if(!parts.length&&!aim){if(dirty){pen.clearRect(0,0,W,H);dirty=false}return}
  dirty=true
@@ -211,24 +228,23 @@ function paint(t){
   if(o.age<0)continue
   let f=o.age/o.dur;pen.save()
   if(o.type==='flash'){
-   const g=pen.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);g.addColorStop(0,'#ffffff');g.addColorStop(.18,o.col);g.addColorStop(1,'#00000000')
-   pen.globalCompositeOperation='lighter';pen.globalAlpha=(1-f)**2*.55;pen.fillStyle=g;pen.fillRect(o.x-o.r,o.y-o.r,o.r*2,o.r*2);pen.restore();continue
+   pen.globalCompositeOperation='lighter';pen.globalAlpha=(1-f)**2*.55;pen.drawImage(glow(o.col,.18),o.x-o.r,o.y-o.r,o.r*2,o.r*2);pen.restore();continue
   }
   if(o.type==='comet'){
    const e=1-(1-f)**2,mx=(o.x0+o.x1)/2,my=Math.min(o.y0,o.y1)-90,u=1-e
    const nx=u*u*o.x0+2*u*e*mx+e*e*o.x1,ny=u*u*o.y0+2*u*e*my+e*e*o.y1
-   for(let k=0;k<(lite?2:4);k++)born.push({x:nx+(Math.random()-.5)*8,y:ny+(Math.random()-.5)*8,vx:(Math.random()-.5)*40,vy:(Math.random()-.5)*40,age:0,dur:.28+Math.random()*.22,col:o.col,r:2+Math.random()*2.5,type:'ember'})
-   pen.globalCompositeOperation='lighter';pen.fillStyle='#fff';pen.shadowColor=o.col;pen.shadowBlur=lite?8:18;pen.beginPath();pen.arc(nx,ny,o.r*(1-f*.4),0,7);pen.fill();pen.restore();continue
+   for(let k=0;k<(lite||strain>.3||parts.length>PART_CAP*.7?1:4);k++)born.push({x:nx+(Math.random()-.5)*8,y:ny+(Math.random()-.5)*8,vx:(Math.random()-.5)*40,vy:(Math.random()-.5)*40,age:0,dur:.28+Math.random()*.22,col:o.col,r:2+Math.random()*2.5,type:'ember'})
+   pen.globalCompositeOperation='lighter';pen.fillStyle='#fff';pen.shadowColor=o.col;pen.shadowBlur=sb(18);pen.beginPath();pen.arc(nx,ny,o.r*(1-f*.4),0,7);pen.fill();pen.restore();continue
   }
   pen.translate(o.x,o.y);pen.globalAlpha=1-f
   pen.globalCompositeOperation=o.type==='feather'?'source-over':'lighter';pen.strokeStyle=o.col;pen.fillStyle=o.col
   if(o.type==='spark'){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=.97;o.vy+=160*dt;pen.rotate(Math.atan2(o.vy,o.vx));pen.beginPath();pen.ellipse(0,0,o.r*3.2,o.r*.55,0,0,7);pen.fill()}
-  if(o.type==='ember'){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=.96;o.vy+=40*dt;const g=pen.createRadialGradient(0,0,0,0,0,o.r*3);g.addColorStop(0,'#fff');g.addColorStop(.3,o.col);g.addColorStop(1,'#0000');pen.fillStyle=g;pen.beginPath();pen.arc(0,0,o.r*3,0,7);pen.fill()}
+  if(o.type==='ember'){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=.96;o.vy+=40*dt;pen.drawImage(glow(o.col,.3),-o.r*3,-o.r*3,o.r*6,o.r*6)}
   if(o.type==='ring'){pen.lineWidth=2.6*(1-f);pen.beginPath();pen.arc(0,0,o.r*Math.sqrt(f),0,7);pen.stroke();pen.rotate(f);pen.strokeRect(-o.r*f*.6,-o.r*f*.6,o.r*f*1.2,o.r*f*1.2)}
-  if(o.type==='shock'){pen.lineWidth=14*(1-f)+1;pen.globalAlpha=(1-f)*.8;pen.shadowColor=o.col;pen.shadowBlur=lite?0:20;pen.beginPath();pen.arc(0,0,o.r*(1-(1-f)**3),0,7);pen.stroke()}
-  if(o.type==='slash'){pen.rotate(o.a);pen.shadowColor=o.col;pen.shadowBlur=lite?10:22;pen.fillStyle='#fff3f0';pen.beginPath();pen.moveTo(-o.r,2);pen.quadraticCurveTo(0,-26*(1-f),o.r,-2);pen.quadraticCurveTo(0,20*(1-f),-o.r,2);pen.fill()}
+  if(o.type==='shock'){pen.lineWidth=14*(1-f)+1;pen.globalAlpha=(1-f)*.8;pen.shadowColor=o.col;pen.shadowBlur=sb(20);pen.beginPath();pen.arc(0,0,o.r*(1-(1-f)**3),0,7);pen.stroke()}
+  if(o.type==='slash'){pen.rotate(o.a);pen.shadowColor=o.col;pen.shadowBlur=sb(22);pen.fillStyle='#fff3f0';pen.beginPath();pen.moveTo(-o.r,2);pen.quadraticCurveTo(0,-26*(1-f),o.r,-2);pen.quadraticCurveTo(0,20*(1-f),-o.r,2);pen.fill()}
   if(o.type==='shard'){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=.97;o.vy+=220*dt;pen.rotate(o.age*o.spin);pen.globalAlpha=(1-f)*.95;pen.beginPath();pen.moveTo(0,-o.r);pen.lineTo(o.r*.55,o.r*.5);pen.lineTo(-o.r*.6,o.r*.35);pen.closePath();pen.fill();pen.strokeStyle='#ffffffaa';pen.lineWidth=1;pen.stroke()}
-  if(o.type==='hex'){pen.globalAlpha=(1-f)*.9;pen.lineWidth=3*(1-f)+1;pen.shadowColor=o.col;pen.shadowBlur=lite?6:16;pen.rotate(f*.6);pen.beginPath();for(let k=0;k<6;k++){const a=k/6*Math.PI*2,r=o.r*(.7+.3*Math.sin(f*Math.PI));pen.lineTo(Math.cos(a)*r,Math.sin(a)*r)}pen.closePath();pen.stroke();pen.globalAlpha=(1-f)*.18;pen.fill()}
+  if(o.type==='hex'){pen.globalAlpha=(1-f)*.9;pen.lineWidth=3*(1-f)+1;pen.shadowColor=o.col;pen.shadowBlur=sb(16);pen.rotate(f*.6);pen.beginPath();for(let k=0;k<6;k++){const a=k/6*Math.PI*2,r=o.r*(.7+.3*Math.sin(f*Math.PI));pen.lineTo(Math.cos(a)*r,Math.sin(a)*r)}pen.closePath();pen.stroke();pen.globalAlpha=(1-f)*.18;pen.fill()}
   if(o.type==='pillar'){const g=pen.createLinearGradient(0,0,0,-H*.8);g.addColorStop(0,o.col);g.addColorStop(1,'#0000');pen.globalAlpha=Math.sin(f*Math.PI)*.55;pen.fillStyle=g;const w=o.r*(1-f*.4);pen.fillRect(-w/2,-H*.8,w,H*.8)}
   if(o.type==='star'){o.y+=o.vy*dt;pen.rotate(o.age*4);pen.globalAlpha=Math.sin(f*Math.PI);pen.fillStyle='#fff';pen.beginPath();for(let k=0;k<8;k++){const r=k%2?o.r*.35:o.r*1.6,a=k/8*Math.PI*2;pen.lineTo(Math.cos(a)*r,Math.sin(a)*r)}pen.closePath();pen.fill()}
   if(o.type==='ray'){pen.rotate(o.a);const g=pen.createLinearGradient(0,0,o.r,0);g.addColorStop(0,'#fff');g.addColorStop(1,'#0000');pen.strokeStyle=g;pen.globalAlpha=(1-f);pen.lineWidth=3*(1-f)+1;pen.beginPath();pen.moveTo(o.r*.15*f,0);pen.lineTo(o.r*(.4+f*.6),0);pen.stroke()}
@@ -236,7 +252,7 @@ function paint(t){
   pen.restore()
  }
  if(born.length)parts.push(...born)
- if(parts.length>900)parts.splice(0,parts.length-900)
+ if(parts.length>PART_CAP)trimParts()
  if(aim){let [x,y,a,b]=aim;pen.save();pen.lineWidth=2;pen.setLineDash([5,7]);pen.lineDashOffset=-t/33;pen.strokeStyle='#ffe5a3';pen.shadowColor='#ffe5a3';pen.shadowBlur=8;pen.beginPath();pen.moveTo(x,y);pen.quadraticCurveTo(x,y-160,a,b);pen.stroke();pen.setLineDash([]);pen.beginPath();pen.arc(a,b,18,0,7);pen.stroke();pen.restore()}
 }
 requestAnimationFrame(paint)
@@ -278,7 +294,8 @@ function fly(items){
   setTimeout(()=>el.remove(),life)
   burst(x,y,heavy?'heavy':it.kind,heavy?1+Math.min(1,n/40):1)
   if(it.kind==='damage'){
-   animate(target,[{filter:it.who<0?'sepia(1) saturate(8) hue-rotate(-40deg) brightness(1.4)':'brightness(3) saturate(0)',translate:'0 0',scale:1.06},{translate:`${it.who<0?-22:22}px 0`,scale:.96},{translate:'0 0',scale:1}],heavy?420:340)
+   // 같은 대상의 피격 번쩍임은 0.14초에 한 번만 건다(연타마다 필터 애니메이션을 겹치지 않는다).
+   const hitNow=performance.now();if(!(hitNow-(+target.dataset.hitAt||0)<140)){target.dataset.hitAt=hitNow;animate(target,[{filter:it.who<0?'sepia(1) saturate(8) hue-rotate(-40deg) brightness(1.4)':'brightness(3) saturate(0)',translate:'0 0',scale:1.06},{translate:`${it.who<0?-22:22}px 0`,scale:.96},{translate:'0 0',scale:1}],heavy?420:340)}
    if(heavy||it.who<0)shake(heavy?Math.min(16,4+n/3):5)
    if(it.who>=0&&G?.b?.foes?.[it.who]&&!G.b.foes[it.who].hp&&!target.dataset.fin){target.dataset.fin=1;setTimeout(()=>finale(x,y),90)}
   }
