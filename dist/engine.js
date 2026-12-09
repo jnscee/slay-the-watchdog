@@ -214,7 +214,7 @@ const FOE_STR=[3,6],FOE_HP_FROM=3,FOE_HP=1.1
 // 1.35 — 마지막 보스(거울): 통찰이 spend 이상이면 전부 써서 통찰마다 perClue 피해, 명령은 3턴 동안 체력 goal 깎기
 const MIRROR={spend:5,perClue:2,goal:12}
 // 1.41 — 캄파니아호 언더테이커의 데스 사이즈: 최대 체력의 이 비율까지 회복
-const SCYTHE_HEAL=.8
+const SCYTHE_HEAL=.8,JOKER_MARK=3
 const NM_EARLY=1,NM_TRAIT=.35,NM_STR_FROM=2
 // 장마다 오르는 체력·강적 체력·공격의 배율(data.js의 성장 상수와 같은 식). 일일 도전에서 다른 장의 적을 오늘의 단계에 맞출 때 쓴다.
 const GROW_HP=a=>1+.07*a+.04*a*a,GROW_EL=a=>1+.06*a+.035*a*a,GROW_HIT=a=>1+.03*a+.018*a*a
@@ -305,7 +305,7 @@ function intent(e){
  // 1.35 — 마지막 장의 보스는 시엘과 같은 방식으로 싸운다: 주인공에게 쌓인 표식만큼 타격마다 피해가 늘고, 통찰이 5 이상이면 전부 써서 이번 공격이 강해진다.
  if(b.boss===9&&!e.minion){n+=(b.mark||0);if((e.clue||0)>=MIRROR.spend)n+=Math.ceil((e.clue||0)*MIRROR.perClue/(k==='multi'?t:1))}
  // 1.42 — 조커의 '공격 +7'은 공격 전체에 한 번 붙는다(여러 번 때리는 공격은 타격 수로 나눈다).
- let dmg=(b.boss===5&&!e.minion&&b.turn%3===0&&!e.vul?Math.round(7/(k==='multi'?t:1)):0)+(b.boss===0&&b.attacks>=3?5:0)+n-(b.foes.length>1?1:0)+Math.round(k==='multi'?a:a*2)+(b.kind==='elite'?2:0)+e.strength+(G.diff<0?0:(boss?2:1))
+ let dmg=(b.boss===5&&!e.minion&&b.turn%3===0&&!e.vul&&(e.mark||0)<JOKER_MARK?Math.round(7/(k==='multi'?t:1)):0)+(b.boss===0&&b.attacks>=3?5:0)+n-(b.foes.length>1?1:0)+Math.round(k==='multi'?a:a*2)+(b.kind==='elite'?2:0)+e.strength+(G.diff<0?0:(boss?2:1))
  dmg=Math.max(1,Math.floor(dmg*(e.weak?.75:1)*(b.vul?1.5:1)))
  return {k,n:dmg,t,total:dmg*(k==='multi'?t:1)}
 }
