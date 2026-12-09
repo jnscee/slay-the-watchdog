@@ -1021,6 +1021,11 @@ const pools=[0,1].map(h=>{
 })
 // 1.26 — 체크메이트(기본 희귀 카드, ID 27)는 체스 계통의 마무리다: 걸어 둔 예약 피해를 그 자리에서 터뜨린다. 보상 주머니(pools)를 만든 뒤에 계통을 붙여서, 기본 주머니의 자리와 체스 계통의 뽑기 칸이 밀리지 않게 한다.
 {const c=CARD.find(c=>c.name==='체크메이트'&&c.hero===0);c.path='체스';c.suit=paths[0].indexOf('체스')}
+// 1.53 — 시엘의 덱이 완성되지 않던 문제: 통찰을 쓰는 카드와 예약 피해를 거는 카드 대부분이 강적 보상에만 나오는 주머니(side)에 있었다. 기본 보상 주머니(core)로 옮긴다.
+const CIEL_CORE_ADD=['나이트 도약','폰의 진군','퀸의 희생','비숍의 대각선','끝내기','주인의 권리','비상 지시','왼손의 문양','모든 단서']
+for(const n of CIEL_CORE_ADD){const i=CARD.findIndex(c=>c.name===n&&c.hero===0);if(i>=0&&!pools[0].core.includes(i)){pools[0].core.push(i);pools[0].side=pools[0].side.filter(x=>x!==i)}}
+// 시엘의 보상 보정에 쓰는 효과 묶음: 통찰을 쓰는 카드, 예약 피해를 거는 카드, 예약 피해를 터뜨리는 카드.
+const CIEL_SPEND=['fin','verdict','pledge'],CIEL_DELAY=['delay'],CIEL_BURST=['burst']
 const castStart=EVENTS.length
 EVENTS.push(
  ['라우의 뒷거래','“백작, 봉투는 뜯지 않는 편이 비싸게 팔려.” 라우가 손끝으로 저울을 눌렀다.',['봉투를 뜯는다','다음 사건에서 밀수품 추적','smuggle'],['그대로 넘긴다','금화 48 획득','money']],
