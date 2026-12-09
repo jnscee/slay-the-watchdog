@@ -923,7 +923,7 @@ const phaseMoves=[
 function phaseTwo(e){
  const b=G.b;if(!e||e.minion||e.hp<=0||e.half||e.hp>e.max/2||!(b.kind==='boss'||b.kind==='elite'&&e.idx===0))return
  e.half=true
- const i=b.kind==='boss'?b.boss:null,[name]=i!=null?phaseMoves[i]:['2단계']
+ const i=b.kind==='boss'?b.boss:null,[name]=i!=null?phaseMoves[i]:['격앙']
  if(i==null||i===9){e.strength+=i===9?4:1;e.block+=i===9?20:8}
  if(i===0){e.block+=15;e.mark=0}
  if(i===1){b.discard.push(newCard(THREAD),newCard(THREAD));e.strength+=1;e.scythe=1}
@@ -935,7 +935,8 @@ function phaseTwo(e){
  if(i===7){e.strength+=1;if(b.hand.length){const k=Math.floor(rand()*b.hand.length);b.discard.push(...b.hand.splice(k,1))}}
  if(i===8){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(THREAD));e.block+=30;e.strength+=3;for(let n=0;n<2&&alive().length<4;n++){spawn(e,'비자르 돌',Math.round(e.max*.08));const m=b.foes.at(-1);m.strength=Math.max(0,e.strength-4);m.street=true;m.id=0}}
  if(hexOn(b.kind==='boss'?'bossNight':'eliteNight')){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(NIGHTMARE));fx(-1,'악몽','status')}
- fx(e.idx,'2단계 · '+name,'status');note(e.name+' 2단계 · '+name);b.phaseName=name
+ // 1.61 — 화면에는 '2단계'라는 말을 쓰지 않는다. 피드백에는 phase 표시를 붙여 연출이 알아보게 한다.
+ fx(e.idx,name,'status');b.feedback.at(-1).phase=1;note(e.name+' · '+name+'(체력 절반 아래)');b.phaseName=name
  if(i===3)fx(e.idx,'삼사라','status')
 }
 // 14.4 — 상태 효과 확장. 품위: 카드로 얻는 방어도 +N(이번 전투). 가호: 약화·취약·기절을 한 번 막는다.

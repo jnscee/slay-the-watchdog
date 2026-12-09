@@ -4,7 +4,7 @@ files[2]=files[2].split("document.addEventListener('input'")[0]
 const mocks="const read=(k,d)=>d,$=()=>({}),matchMedia=()=>({matches:false}),prefs={};"
 function test(){
  const tiles=CARD.map((_,i)=>illustration(newCard(i)).join('/'))
- assert.equal(new Set(tiles).size,369)
+ assert.equal(new Set(tiles).size,380)
  assert.equal(new Set(relics.map((_,i)=>relicIcon(i))).size,199)
  for(let i=0;i<2;i++){
   newRun(i,0,558);G.steps=1;beginFight('fight');startEntry()

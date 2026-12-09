@@ -18,7 +18,7 @@ const collect=function(){
    elites:[0,1,2].flatMap(k=>ELITE_POOL[c*3+k].flatMap((n,j)=>[[n+(ELITE_POOL[c*3+k].length>1?' (강적 자리 '+(k+1)+')':''),art(n)||rosterArt('elite',c*3+k)]].concat(ELITE_PAIR[n]?[[ELITE_PAIR[n]+'('+n+'와 한 조)',art(ELITE_PAIR[n])]]:[]))),
    foes:ARCS[c].foes.map(([n,i])=>[n,art(n)||rosterArt('foe',c*10+i)])})
  }
- for(let id=0;id<CARD.length;id++){const d=spec({id}),[sheet,tile]=illustration({id});out.cards.push([d.name,d.hero,sheet,tile,id>=68?8:4])}
+ for(let id=0;id<CARD.length;id++){const d=spec({id}),[sheet,tile]=illustration({id});out.cards.push([d.name,d.hero,sheet,tile,sheet==='hex'?4:id>=68?8:4])}
  for(let i=0;i<relics.length;i++){const k=relicArt[i]??i;out.relics.push([relics[i][0],'folio'+(5+Math.floor(k/64)),k%64])}
  const all=EVENTS.concat(typeof CAST_EVENTS!=='undefined'?[]:[])
  for(let i=0;i<EVENTS.length;i++){const cast=i>=castStart;out.events.push([EVENTS[i][0],cast?'cast':'cards',i>=sideStart?sideArt[i-sideStart]:cast?i-castStart:[15,2,11,7,13,4,12,1,5][i%9]])}
@@ -45,7 +45,7 @@ D.chapters.forEach(c=>{
   c.elites.map(([n,f])=>{use(f,c.title+' 강적');return fig(f,'강적 · '+n,size(f))}).join('')+
   c.foes.map(([n,f])=>{use(f,c.title+' 일반 적');return fig(f,n,size(f))}).join(''))
 })
-use('summon-shadow','소환수')
+use('summon-shadow','소환수');use('summon-acrobat','소환수')
 sec('전투 · 소환수','3장부터 "소환" 성향의 적이 부르는 그림자 하수인입니다.',fig('summon-shadow','그림자 하수인','일반 그림 · 몸 높이 '+(D.fit['summon-shadow']??1)))
 // 3) 배경·화면
 const scenes=[['title','타이틀·승리·패배 화면 배경'],['whitechapel','배경 · 1장, 7장'],['expo','배경 · 2장, 3장, 5장'],['hall','배경 · 4장, 6장, 8장, 주인공 선택 화면(기본 배경)'],['h0','시엘 초상 · 주인공 선택, 이야기 화면'],['h1','세바스찬 초상 · 주인공 선택, 이야기 화면'],['e2','브라우저 탭 아이콘(파비콘)'],['ui-damask','UI 무늬(다마스크) · 판 배경'],['ui-divider','UI 구분 장식 · 제목 아래'],['ui-plate','UI 금속판 · 큰 버튼 바탕'],['ui-frame','UI 액자 테두리']]
