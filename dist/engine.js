@@ -73,6 +73,16 @@ function makeMap(){
  if(G.asc>=1){const list=G.map.slice(2,6).flat().filter(n=>n.type==='fight'&&!n.sign);if(list.length)pick(list).type='elite'}
 }
 function accessible(n){return n.y===G.floor+1&&(n.y===0||G.map[G.floor][G.path[G.floor]].next.includes(n.x))}
+const CIEL_LEAN=.3
+function cielNeed(){
+ const n=ks=>G.deck.filter(c=>CARD[c.id].fx.some(f=>ks.includes(f[0]))).length
+ const gen=n(['clue']),sp=n(CIEL_SPEND),dl=n(CIEL_DELAY),bu=n(CIEL_BURST),need=[]
+ // 반지가 매 턴 통찰을 주므로 통찰을 쓰는 카드는 언제나 두 장은 있어야 하고, 통찰을 얻는 카드 두 장마다 한 장이 더 필요하다.
+ if(sp<Math.max(2,Math.ceil(gen/2)))need.push(...CIEL_SPEND)
+ if(bu&&dl<3)need.push(...CIEL_DELAY)
+ if(dl>=2&&!bu)need.push(...CIEL_BURST)
+ return need.length?need:null
+}
 function rollCard(rar=0,exclude=[],source="core"){
  const t=rand()
  rar=rar||(t<.12?3:t<.46?2:1)
@@ -87,6 +97,8 @@ function rollCard(rar=0,exclude=[],source="core"){
   const match=list.filter(i=>tags.includes(CARD[i].path))
   if(match.length)id=pick(match)
  }
+ // 1.53 — 시엘: 덱에 모자란 짝(통찰을 쓰는 카드, 예약 피해, 체크메이트)이 있으면 보상 카드가 그쪽으로 기운다.
+ if(source==='core'&&G.hero===0){const need=cielNeed();if(need&&rand()<CIEL_LEAN){const m=list.filter(i=>CARD[i].fx.some(f=>need.includes(f[0])));if(m.length)id=pick(m)}}
  return newCard(id,rar<3&&rand()<Math.min(.5,G.act*.07))
 }
 function rollRelic(exclude=[]){return pick(relics.map((_,i)=>i).filter(i=>(i>1&&i<BR||restRelics.includes(i))&&!has(i)&&!exclude.includes(i)))}
