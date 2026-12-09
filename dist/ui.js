@@ -76,7 +76,7 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const VERSION='1.31'
+const VERSION='1.32'
 const ART_VER='1.11'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -273,7 +273,7 @@ function mapPage(){
 }
 function illustration(c){
  // 20.7 — 방해 카드 세 장은 전용 그림이 없어 미납된 대가·얽힌 실의 그림을 빌려 쓴다(가안).
- if(c.id>=DOUBT)return illustration({id:[DEBT,THREAD,THREAD][c.id-DOUBT]})
+ if(c.id>=DOUBT)return illustration({id:c.id>=HEX0?(spec(c).type==='저주'?DEBT:THREAD):[DEBT,THREAD,THREAD][c.id-DOUBT]})
  if(c.id>=68)return ['folio'+Math.floor((c.id-68)/64),(c.id-68)%64]
  const i=c.id
  if(i<4)return ['cards',spec(c).art]
@@ -311,7 +311,7 @@ function marks(e,player=false){
 }
 function intentText(e){
  const {k,n,t,total}=intent(e)
- let label=({weak:'약화 '+n+(hexOn('doubt')?' · 의심':''),buff:'힘 +'+n+(hexOn('buff')&&!e.minion?' · 의심':''),guard:'방어도 '+n,stun:'기절',multi:`${n} × ${t}`,curse:`${n} · 취약 ${t}`+(hexOn('shackle')?' · 족쇄':''),armor:`${n} · 방어도 ${t}`,heavy:`강타 ${n}`+(hexOn('heavy')?' · 족쇄':''),hit:`공격 ${n}`})[k]
+ let label=({weak:'약화 '+n+(hexOn('doubt')?' · 의심':''),buff:'힘 +'+n+(hexOn('buff')&&!e.minion?' · '+spec({id:hexCard()}).name:''),guard:'방어도 '+n,stun:'기절',multi:`${n} × ${t}`,curse:`${n} · 취약 ${t}`+(hexOn('shackle')?' · 족쇄':''),armor:`${n} · 방어도 ${t}`,heavy:`강타 ${n}`+(hexOn('heavy')?' · '+spec({id:hexCard()}).name:''),hit:`공격 ${n}`})[k]
  return ic(total?'swords':k==='guard'?'shield':'star')+label
 }
 // 13.2 — 턴 종료 시 받을 피해 예측. 적의 예고(특수 행동 포함)와 방어도, 손에 남은 저주를 합산한다.
@@ -481,9 +481,18 @@ const TERMS={
  '저주':'쓸 수 없거나 손해를 주는 카드입니다. 상점·휴식처·사건에서 지울 수 있습니다.',
  '얽힌 실':'쓸 수 없는 방해 카드입니다. 턴이 끝나면 소멸합니다.',
  '미납된 대가':'손에 남은 채 턴이 끝나면 체력 2를 잃는 저주입니다.',
- '의심':'쓸 수 없는 저주 카드입니다. 손에 남은 채 턴이 끝나면 약화 1을 받습니다. 적이 약화를 걸 때 버린 더미에 들어오고, 4장부터는 적이 힘을 올릴 때에도 뽑을 더미에 섞입니다.',
- '족쇄':'비용 1을 내고 써야 사라지는 방해 카드입니다. 효과는 없습니다. 2장부터 적이 취약을 거는 공격을 하면 막아 내도 뽑을 더미에, 3장부터 강타로 체력을 잃으면 버린 더미에 들어옵니다.',
+ '의심':'쓸 수 없는 저주 카드입니다. 손에 남은 채 턴이 끝나면 약화 1을 받습니다. 적이 약화를 걸 때 버린 더미에 들어옵니다.',
+ '족쇄':'비용 1을 내고 써야 사라지는 방해 카드입니다. 효과는 없습니다. 2장부터 적이 취약을 거는 공격을 하면 막아 내도 뽑을 더미에 들어옵니다.',
  '악몽':'쓸 수 없는 방해 카드입니다. 뽑으면 에너지 1을 잃고, 턴이 끝나면 소멸합니다. 보스가 2단계에 들어갈 때, 3장부터는 강적이 2단계에 들어갈 때에도 뽑을 더미에 들어옵니다.',
+ '핏자국':'1장의 방해 카드입니다. 쓸 수 없고, 손에 남은 채 턴이 끝나면 체력 2를 잃습니다.',
+ '매운 연기':'2장의 방해 카드입니다. 쓸 수 없고, 손에 남은 채 턴이 끝나면 취약 1을 받습니다.',
+ '눈속임':'3장의 방해 카드입니다. 뽑으면 손에 있는 다른 카드 1장을 무작위로 버리고, 턴이 끝나면 소멸합니다.',
+ '누명':'4장의 방해 카드입니다. 쓸 수 없고, 손에 남은 채 턴이 끝나면 다음 턴에 에너지를 1 덜 받습니다.',
+ '물린 자국':'5장의 방해 카드입니다. 뽑으면 체력 2를 잃고, 턴이 끝나면 소멸합니다.',
+ '반성문':'6장의 방해 카드입니다. 비용 2를 내고 써야 사라지고, 효과는 없습니다.',
+ '독안개':'7장의 방해 카드입니다. 뽑으면 약화 1을 받고, 턴이 끝나면 소멸합니다.',
+ '채혈':'8장의 방해 카드입니다. 쓸 수 없고, 손에 남은 채 턴이 끝나면 체력 3을 잃고 모든 적이 체력 3을 회복합니다.',
+ '장별 방해 카드':'장마다 고유한 방해 카드가 하나씩 있습니다. 적이 힘을 올리는 행동을 하면 뽑을 더미에, 강타로 체력을 잃으면 버린 더미에 들어옵니다. 3장부터 강적전과 보스전은 뽑을 더미에 1장이 섞인 채 시작합니다. 전투가 끝나면 사라집니다.',
  '압수':'기록관 보스가 손의 카드를 빼앗습니다. 먼저 쓰면 피할 수 있습니다.',
  '계통':'카드의 전략 갈래입니다. 카드를 얻어야 도감에 기록됩니다.',
  '연계':'한 턴에 계통 카드 두 장을 이어 내면 턴마다 한 번 추가 효과가 발동합니다.',
@@ -621,7 +630,7 @@ function learnScan(){
  if(G.screen==='combat'&&b){
   if(b.block)found.add('방어도');if(b.clue)found.add('통찰');if(b.counter)found.add('반격');if(b.weak)found.add('약화');if(b.vul)found.add('취약');if(b.lead!=null)found.add('연계');if((b.reso||[]).some(Boolean))found.add('공명')
   for(const e of alive()){if(e.mark)found.add('표식');if(e.bleed)found.add('출혈');if(e.weak)found.add('약화');if(e.vul)found.add('취약');if(e.stun)found.add('기절');if(challenge(e))found.add('특수 행동'),found.add('대응 조건');if(e.half)found.add('2단계');if(e.broke)found.add('파훼')}
-  for(const c of b.hand){if(c.id===THREAD)found.add('얽힌 실');if(c.id===DEBT)found.add('미납된 대가');if(c.id===DOUBT)found.add('의심');if(c.id===SHACKLE)found.add('족쇄');if(c.id===NIGHTMARE)found.add('악몽');if(c.held)found.add('보존');if(c.seized)found.add('압수');desc(c).replace(termRe,m=>{found.add(m);return m})}
+  for(const c of b.hand){if(c.id===THREAD)found.add('얽힌 실');if(c.id===DEBT)found.add('미납된 대가');if(c.id===DOUBT)found.add('의심');if(c.id===SHACKLE)found.add('족쇄');if(c.id===NIGHTMARE)found.add('악몽');if(c.id>=HEX0)found.add(spec(c).name);if(c.held)found.add('보존');if(c.seized)found.add('압수');desc(c).replace(termRe,m=>{found.add(m);return m})}
   if(G.hero&&b.played>=3)found.add('추격')
  }
  if(G.screen==='reward')for(const c of G.reward.cards)desc(c).replace(termRe,m=>{found.add(m);return m})

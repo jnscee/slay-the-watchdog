@@ -254,6 +254,7 @@ function beginFight(kind){
  if(G.asc>=16&&boss)B.discard.push(newCard(THREAD))
  if(G.sign==='red')for(const e of B.foes){e.strength+=2;e.block+=6}
  if((elite||boss)&&arc>=2-(G.diff>0?NM_EARLY:0))B.foes[0].ward=1
+ if((elite||boss)&&hexOn('open'))B.draw.splice(Math.floor(rand()*(B.draw.length+1)),0,newCard(HEX0+src))
  // 14.4 — 적 행동 유형 확장: 2장부터 일반 적 일부가 소환·분열·오염 성질을 갖는다.
  if(kind==='fight'&&arc>=2-(G.diff>0?NM_EARLY:0))for(const e of B.foes)if(rand()<(G.diff>0?NM_TRAIT:.22))e.trait=pick(['summon','split','pollute'])
  if(G.blaze&&elite)for(const e of B.foes){e.max=e.hp=Math.ceil(e.hp*(G.asc>=3?1.4:1.25));e.strength+=1}
@@ -269,6 +270,11 @@ function draw(n){
   if(!b.draw.length){if(!b.discard.length)break;b.draw=shuffle(b.discard);b.discard=[];b.reshuffles=(b.reshuffles||0)+1;if(b.reshuffles===1)proc(15);if(!b.draw.length||b.hand.length>=10)break}
   b.hand.push(b.draw.pop())
   if(b.hand.at(-1).id===NIGHTMARE&&b.energy>0){b.energy--;fx(-1,'악몽 · 에너지 −1','status')}
+  // 1.32 — 장별 방해 카드 가운데 뽑을 때 일어나는 것
+  {const hid=b.hand.at(-1).id-HEX0
+   if(hid===2){const pool=b.hand.slice(0,-1).filter(c=>c.id<DOUBT);if(pool.length){const c=pick(pool);b.hand.splice(b.hand.indexOf(c),1);b.discard.push(c);fx(-1,'눈속임 · '+spec(c).name+' 버림','status')}}
+   if(hid===4){loseHp(2);fx(-1,'물린 자국','status')}
+   if(hid===6)debuffPlayer('weak',1)}
  }
 }
 function intent(e){
@@ -359,7 +365,7 @@ function useCard(i,j,picks=[]){
  if(G.screen!=='combat'||!c||cost(c)>b.energy||spec(c).target&&(!e||!e.hp))return false
  const data=spec(c)
  const plan=manipulation(i)
- if(c.id===THREAD||c.id===DEBT||c.id===DOUBT||c.id===NIGHTMARE||data.fx.some(([k,a])=>(k==='lose'&&G.hp<=a)||(k==='spend'&&G.money<a)))return false
+ if(c.id===THREAD||c.id===DEBT||c.id===DOUBT||c.id===NIGHTMARE||c.id>=HEX0&&c.id!==HEX0+5||data.fx.some(([k,a])=>(k==='lose'&&G.hp<=a)||(k==='spend'&&G.money<a)))return false
  delete c.held;delete c.seized;b.feedback=[];b.hand.splice(i,1);b.energy-=cost(c);b.played++;G.stats.plays++;b.last=data.name
  note(`${data.name}${c.up?'+':''}${data.target?' · '+e.name:''}`)
  if(plan)applyPlan(plan,picks)
@@ -437,7 +443,7 @@ function useCard(i,j,picks=[]){
    case 'chain':if(b.played>=3)hurt(e,n);break
    case 'grace':if(b.played>=3)guard(n);break
    case 'heal':fx(-1,'+'+heal(n),'heal');break
-   case 'shackle':break
+   case 'shackle':case 'hx5':break
    case 'exhaust':break
    default:p[k]=(p[k]||0)+n;fx(-1,data.name,'status')
   }
@@ -470,7 +476,7 @@ function endTurn(){
  const intents=b.foes.map(intent)
  let held=[]
  if(has(BR+9)){const left=b.hand.filter(c=>!(c.held&&!c.seized)&&c.id!==THREAD&&c.id!==DEBT&&c.id<DOUBT).length;if(left){loseHp(left);note('악마의 계약서 · 체력 −'+left)}}
- for(let c of b.hand){if(c.held&&!c.seized){delete c.held;held.push(c);continue}if(c.seized||c.id===THREAD||c.id===NIGHTMARE)b.exile.push(c);else b.discard.push(c);if(c.id===DEBT)loseHp(2);if(c.id===DOUBT)debuffPlayer('weak',1)}
+ for(let c of b.hand){if(c.held&&!c.seized){delete c.held;held.push(c);continue}if(c.seized||c.id===THREAD||c.id===NIGHTMARE||c.id===HEX0+2||c.id===HEX0+4||c.id===HEX0+6)b.exile.push(c);else b.discard.push(c);if(c.id===DEBT)loseHp(2);if(c.id===DOUBT)debuffPlayer('weak',1);if(c.id===HEX0)loseHp(2);if(c.id===HEX0+1)debuffPlayer('vul',1);if(c.id===HEX0+3){b.next--;fx(-1,'누명 · 다음 턴 에너지 −1','status')}if(c.id===HEX0+7){loseHp(3);for(const e of alive())e.hp=Math.min(e.max,e.hp+3);fx(-1,'채혈','status')}}
  b.hand=held
  if(!G.hp){checkEnd();return}
  if(b.boss===1&&b.turn%2===0)b.discard.push(newCard(THREAD))
@@ -482,7 +488,7 @@ function endTurn(){
    let {k,n,t}=intents[e.idx];e.block=0
    if(e.bleed){hurt(e,e.bleed,true,true);e.bleed--;if(!e.hp)continue}
    if(k==='weak'){debuffPlayer('weak',n);if(hexOn('doubt')){b.discard.push(newCard(DOUBT));fx(-1,'의심','status')}}
-   else if(k==='buff'){e.strength+=n;fx(e.idx,'힘 +'+n);if(hexOn('buff')&&!e.minion){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(DOUBT));fx(-1,'의심','status')}}
+   else if(k==='buff'){e.strength+=n;fx(e.idx,'힘 +'+n);if(hexOn('buff')&&!e.minion){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(hexCard()));fx(-1,spec({id:hexCard()}).name,'status')}}
    else if(k==='guard'){e.block+=n;fx(e.idx,'+'+n,'block')}
    else if(k==='stun'){e.stun--;fx(e.idx,'기절')}
    else{
@@ -500,7 +506,7 @@ function endTurn(){
      if(b.counter&&G.hp&&!(e.rule===7&&b.turn%3===0))hurt(e,b.counter,true)
     }
     if(k==='curse'&&e.hp){debuffPlayer('vul',t);if(hexOn('shackle')){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(SHACKLE));fx(-1,'족쇄','status')}}
-    if(k==='heavy'&&e.hp&&b.cut&&hexOn('heavy')){b.discard.push(newCard(SHACKLE));fx(-1,'족쇄','status')}
+    if(k==='heavy'&&e.hp&&b.cut&&hexOn('heavy')){b.discard.push(newCard(hexCard()));fx(-1,spec({id:hexCard()}).name,'status')}
     // 20.0 — 캄파니아호의 언더테이커 '시네마틱 레코드'
     if(b.boss===1&&k==='heavy'&&b.cut&&b.draw.length){b.exile.push(b.draw.pop());fx(-1,'기록 절단','status')}
     if(k==='armor'&&e.hp)e.block+=t
@@ -878,29 +884,29 @@ function breakBonus(e){
 // 8.0(14.2) — 보스마다 다른 2단계 행동. 강적 본체는 공통 2단계(힘 +1, 방어도 8).
 const phaseMoves=[
  ['가면 교체','방어도 15를 얻고 몸에 남은 표식을 모두 지웁니다.'],
- ['끊어진 실','버린 더미에 얽힌 실 2장을 넣고 힘 +1.'],
+ ['데스 사이즈','버린 더미에 얽힌 실 2장을 넣고 힘 +1. 바로 다음 차례에 데스 사이즈를 꺼내 체력을 전부 회복하고 힘 +3.'],
  ['검은 날개','주인공에게 약화 2.'],
  ['과열','힘 +2.'],
  ['거울 분열','방어도 20.'],
  ['그물 없는 곡예','주인공에게 취약 2.'],
- ['성가 합창','체력 20 회복.'],
+ ['성가 합창','체력 20 회복, 힘 +2.'],
  ['만종','힘 +1, 주인공 손패 1장을 무작위로 버립니다.'],
- ['금서','뽑을 더미에 얽힌 실 1장을 섞고 방어도 10.'],
- ['계약의 여백','힘 +1, 방어도 8.']]
+ ['금서','뽑을 더미에 얽힌 실 1장을 섞고 방어도 10, 힘 +2.'],
+ ['계약의 여백','힘 +3, 방어도 8.']]
 function phaseTwo(e){
  const b=G.b;if(!e||e.minion||e.hp<=0||e.half||e.hp>e.max/2||!(b.kind==='boss'||b.kind==='elite'&&e.idx===0))return
  e.half=true
  const i=b.kind==='boss'?b.boss:null,[name]=i!=null?phaseMoves[i]:['2단계']
- if(i==null||i===9){e.strength+=1;e.block+=8}
+ if(i==null||i===9){e.strength+=i===9?3:1;e.block+=8}
  if(i===0){e.block+=15;e.mark=0}
- if(i===1){b.discard.push(newCard(THREAD),newCard(THREAD));e.strength+=1}
+ if(i===1){b.discard.push(newCard(THREAD),newCard(THREAD));e.strength+=1;e.scythe=1}
  if(i===2)debuffPlayer('weak',2)
  if(i===3)e.strength+=2
  if(i===4)e.block+=20
  if(i===5)debuffPlayer('vul',2)
- if(i===6)e.hp=Math.min(e.max,e.hp+20)
+ if(i===6){e.hp=Math.min(e.max,e.hp+20);e.strength+=2}
  if(i===7){e.strength+=1;if(b.hand.length){const k=Math.floor(rand()*b.hand.length);b.discard.push(...b.hand.splice(k,1))}}
- if(i===8){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(THREAD));e.block+=10}
+ if(i===8){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(THREAD));e.block+=10;e.strength+=2}
  if(hexOn(b.kind==='boss'?'bossNight':'eliteNight')){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(NIGHTMARE));fx(-1,'악몽','status')}
  fx(e.idx,'2단계 · '+name,'status');note(e.name+' 2단계 · '+name);b.phaseName=name
 }
@@ -918,6 +924,8 @@ function bossExtra(e,k){
  const b=G.b;if(b.kind!=='boss'||e.minion||e.partner||!e.hp||!G.hp)return
  if(b.boss===5&&b.turn%3===0&&alive().length<3){spawn(e,'곡예 단원',Math.round(12+G.act*3));const m=b.foes.at(-1);m.strength=0;m.street=true;m.id=0}
  if(b.boss===9&&b.turn%3===0){loseHp(4);e.hp=Math.min(e.max,e.hp+8);fx(e.idx,'수혈','status');note(e.name+' 수혈 · 체력 −4')}
+ // 1.32 — 캄파니아호의 언더테이커: 2단계에 들어간 바로 다음 차례에 데스 사이즈를 꺼낸다(한 번).
+ if(b.boss===1&&e.scythe===1){e.scythe=2;e.hp=e.max;e.strength+=3;fx(e.idx,'데스 사이즈 · 힘 +3','status');fx(e.idx,'체력 전부 회복','heal');note(e.name+' 데스 사이즈 · 체력 전부 회복 · 힘 +3')}
  if(b.boss===7){
   const red=b.foes.find(x=>x.partner)
   if(red&&!red.hp&&!e.rage){e.rage=true;e.strength+=3;fx(e.idx,'공모 · 힘 +3','status')}
@@ -926,6 +934,8 @@ function bossExtra(e,k){
 }
 // 20.7 — 방해 카드를 주는 장인지(HEX_FROM)
 // 1.31 — 악몽 난이도에서는 방해 카드가 한 장 일찍 나온다.
+// 1.32 — 지금 싸우는 적이 온 장의 방해 카드
+const hexCard=()=>HEX0+(G.b?.arc??Math.min(G.act,LAST-1))
 const hexOn=k=>Math.min(G.act,LAST-1)>=HEX_FROM[k]-(G.diff>0?NM_EARLY:0)
 function trialId(e){return G.b.boss??(e.rule==null?-1:e.rule+10)}
 function challenge(e){

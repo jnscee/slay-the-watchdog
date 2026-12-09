@@ -20,7 +20,7 @@ function test(){
  assert(!eliteRules.some(r=>r[0]==='추격'))
  // 보스별 2단계
  assert.equal(phaseMoves.length,10)
- const check=[(e,b)=>e.block>=15&&e.mark===0,(e,b)=>b.discard.filter(c=>c.id===THREAD).length>=2,(e,b)=>b.weak>=2,(e,b,s)=>e.strength===s+2,(e,b)=>e.block>=20,(e,b)=>b.vul>=2,(e,b,s,hp)=>e.hp>hp,(e,b,s)=>e.strength===s+1,(e,b)=>b.draw.some(c=>c.id===THREAD),(e,b,s)=>e.strength===s+1]
+ const check=[(e,b)=>e.block>=15&&e.mark===0,(e,b)=>b.discard.filter(c=>c.id===THREAD).length>=2,(e,b)=>b.weak>=2,(e,b,s)=>e.strength===s+2,(e,b)=>e.block>=20,(e,b)=>b.vul>=2,(e,b,s,hp)=>e.hp>hp,(e,b,s)=>e.strength===s+1,(e,b)=>b.draw.some(c=>c.id===THREAD),(e,b,s)=>e.strength===s+3]
  for(let i=0;i<10;i++){newRun(0,0,1000+i);G.boss=i;G.loc='boss';beginFight('boss');const b=G.b,e=b.foes[0];e.mark=3;e.block=0;b.weak=0;b.vul=0;const s=e.strength;e.hp=Math.floor(e.max/2)-5;const hp=e.hp;phaseTwo(e);assert(e.half);assert(check[i](e,b,s,hp),'phase '+i);assert.equal(b.phaseName,phaseMoves[i][0])}
  console.log('PASS: unified terms, '+Object.keys(TERMS).length+' glossary terms, keyword markup, 10 boss phase moves')
 }
