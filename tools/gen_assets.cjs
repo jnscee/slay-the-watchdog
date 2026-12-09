@@ -36,7 +36,7 @@ const tile=(sheet,grid,t,label)=>`<figure class="a t" data-q="${esc((sheet+' '+l
 let h=''
 const sec=(title,desc,body)=>{h+=`<section><h2>${esc(title)}</h2>${desc?`<p>${desc}</p>`:''}<div class="grid">${body}</div></section>`}
 // 1) 전투: 주인공
-sec('전투 · 주인공','전투 화면 왼쪽에 서는 그림입니다. 600×760 공용 판(바닥과 축척이 같은 판)입니다.',['player-ciel','player-sebastian'].map((f,i)=>{use(f,'전투 주인공');return fig(f,D.heroes[i])}).join(''))
+sec('전투 · 주인공','전투 화면 왼쪽에 서는 그림입니다. 600×760 공용 판(바닥과 축척이 같은 판)입니다.',[['player-ciel',D.heroes[0]+' · 기본 옷'],['player-ciel-campania',D.heroes[0]+' · 5장'],['player-ciel-school',D.heroes[0]+' · 6장 교복'],['player-sebastian',D.heroes[1]+' · 기본 옷'],['player-sebastian-school',D.heroes[1]+' · 6장']].map(([f,l])=>{use(f,'전투 주인공');return fig(f,l)}).join(''))
 // 2) 장별
 D.chapters.forEach(c=>{
  const size=f=>D.castSet.includes(f)?'인물 판 600×760':'일반 그림 · 몸 높이 '+(D.fit[f]??1)
