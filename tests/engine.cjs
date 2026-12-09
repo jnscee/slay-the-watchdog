@@ -42,7 +42,7 @@ const tests = function(){
     for(let i=0;i<potions.length;i++){beginFight('boss');G.potions=[i];usePotion(0);assert.equal(G.potions.length,0)}
     G.b.foes[0].hp=0;checkEnd();assert.equal(G.screen,'reward');assert.equal(new Set(G.reward.cards.map(x=>x.id)).size,3)
     leaveReward();assert.equal(G.screen,'map')
-    G.loc='boss';G.act=LAST-1;beginFight('boss');G.b.foes[0].hp=0;checkEnd();assert.equal(G.act,LAST);assert.equal(G.screen,'story')
+    G.loc='boss';G.act=LAST-1;beginFight('boss');assert.equal(G.b.foes[0].name,'블라바트 스카이');G.b.foes[0].hp=0;checkEnd();assert.equal(G.act,LAST-1);assert(G.interlude);assert.equal(G.screen,'story');assert.equal(storyLines(),STORY_FINALE);startFinale();assert(G.b.finale&&G.b.boss===9);assert.equal(G.b.foes[0].name,'시엘 팬텀하이브');G.b.foes[0].phase=true;G.b.foes[0].hp=0;checkEnd();assert.equal(G.act,LAST);assert.equal(G.screen,'story')
     newRun(h,0,187);G.screen='map';G.map[0][0].type='shop';enterNode(0,0);let cash=G.money;buy(0);assert.equal(G.deck.length,11);assert.equal(G.money,cash-G.shop[0].price);buy(0);assert.equal(G.deck.length,11)
     G.money=200;buy(G.shop.length-1);trimDeck(0);assert.equal(G.deck.length,10);assert.equal(G.money,140)
     G.screen='map';G.map[1][G.map[0][0].next[0]].type='event';enterNode(1,G.map[0][0].next[0]);assert.equal(G.screen,'event')

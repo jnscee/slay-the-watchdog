@@ -28,7 +28,7 @@ function tests(){
   hurt(G.b.foes[0],999,true,true);checkEnd();assert.equal(G.screen,'combat');hurt(G.b.foes[1],999,true,true);checkEnd();assert.notEqual(G.screen,'combat')
   newRun(h,0,484);G.act=1;G.loc='boss';beginFight('boss');assert.equal(G.b.foes.length,1);DUO_BOSS=false
   newRun(h,0,482);G.act=3;G.loc='boss';beginFight('boss');hurt(G.b.foes[0],999,true,true);checkEnd();leaveReward();assert.equal(G.act,4);assert(has(SNAKE)&&G.snake);assert.equal(G.screen,'story');assert.equal(storyLines(),STORY[4])
-  newRun(h,0,483);G.act=LAST-1;G.loc='boss';beginFight('boss');hurt(G.b.foes[0],G.b.foes[0].hp,true,true);assert(!finished());hurt(G.b.foes[0],G.b.foes[0].hp,true,true);checkEnd();assert(finished());assert.equal(storyLines(),STORY[LAST])
+  newRun(h,0,483);G.act=LAST-1;G.loc='boss';G.finale=true;beginFight('boss');hurt(G.b.foes[0],G.b.foes[0].hp,true,true);assert(!finished());hurt(G.b.foes[0],G.b.foes[0].hp,true,true);checkEnd();assert(finished());assert.equal(storyLines(),STORY[LAST])
   newRun(h,0,79);grantRelic(BR+2);assert.equal(G.money,319);beginFight('fight');G.b.hand=[newCard(DEBT),newCard(THREAD)];assert(!useCard(0,0));assert(!useCard(1,0));G.b.block=100;let hp=G.hp;endTurn();assert.equal(G.hp,hp-2);assert(G.b.exile.some(c=>c.id===THREAD))
  }
  console.log('PASS: orders, card paths, ascension 0–20, 10 bosses, 8 acts, snake joins, true-Ciel ending, curse, status')

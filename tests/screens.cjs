@@ -16,7 +16,7 @@ function check(){
  console.log('PASS: hero selection, maps, story, 10 combat renders, rewards, 365 cards')
 }
 function checkBattleArt(){
- const bossArt=['boss-grell','boss-agni','boss-joker','boss-grey','boss-undertaker','boss-undertaker-school','boss-hilde','boss-real-ciel']
+ const bossArt=['boss-grell','boss-agni','boss-joker','boss-grey','boss-undertaker','boss-undertaker-school','boss-hilde','cast-blavat']
  const assets=new Set()
  for(const [hero,file] of ['player-ciel','player-sebastian'].entries()){
   newRun(hero,0,1220);beginFight('fight')
@@ -44,7 +44,8 @@ function checkBattleArt(){
    }
   }
  }
- const finalBoss=G.b.foes[0]
+ G.b.foes[0].hp=0;checkEnd();assert(G.interlude);assert.equal(storyLines(),STORY_FINALE);startFinale()
+ const finalBoss=G.b.foes[0];assert.equal(finalBoss.name,'시엘 팬텀하이브')
  hurt(finalBoss,finalBoss.hp+10,true,true)
  assert.equal(finalBoss.hp,120);expectArt(finalBoss,'boss-real-ciel')
  for(const [eventId,expected] of [[64,'boss-grell'],[86,'boss-agni']]){

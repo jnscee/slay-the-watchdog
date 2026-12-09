@@ -33,7 +33,7 @@ function suite(){
  for(let h of [0,1])for(let i=castStart;i<castStart+10;i++){
   newRun(h,0,100);G.relics.push(2,3,4,5);bless(2);G.event=i;assert.equal(eventView().length,6);assert(resolveEvent(2))
  }
- newRun(0,0,311,20);G.act=LAST-1;G.loc='boss';makeMap();beginFight('boss');hurt(G.b.foes[0],G.b.foes[0].hp,true,true);assert.equal(G.b.foes[0].hp,160);assert(!finished());hurt(G.b.foes[0],999,true,true);checkEnd();assert(finished())
+ newRun(0,0,311,20);G.act=LAST-1;G.loc='boss';makeMap();G.finale=true;beginFight('boss');hurt(G.b.foes[0],G.b.foes[0].hp,true,true);assert.equal(G.b.foes[0].hp,160);assert(!finished());hurt(G.b.foes[0],999,true,true);checkEnd();assert(finished())
  console.log('PASS: 80 enemy templates over 8 acts, 9 elite rules, neutral cards, deck operations, daily replay, branching events, ascension 20')
 }
 Function('assert',data+';DUO_BOSS=false;('+suite.toString()+')()')(assert)
