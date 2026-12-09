@@ -254,7 +254,9 @@ function beginFight(kind){
  if(G.asc>=16&&boss)B.discard.push(newCard(THREAD))
  if(G.sign==='red')for(const e of B.foes){e.strength+=2;e.block+=6}
  if((elite||boss)&&arc>=2-(G.diff>0?NM_EARLY:0))B.foes[0].ward=1
- if((elite||boss)&&hexOn('open'))B.draw.splice(Math.floor(rand()*(B.draw.length+1)),0,newCard(HEX0+src))
+ // 1.33 — 장별 방해 카드는 슬레이 더 스파이어처럼 정해진 적의 정해진 행동에 붙는다: 보스와 강적의 첫째 적, 일반 적 가운데 장마다 세 종(HEX_FOES).
+ // 그 적의 행동 주기에서 정해진 차례(보스는 네 번에 한 번, 나머지는 세 번에 한 번, 처음은 둘째 행동)에 버린 더미로 1장이 들어온다. 막아도 들어온다.
+ B.foes.forEach((e,i)=>{if(!e.partner&&(boss||elite?i===0:HEX_FOES.includes(e.id%10)))e.hexer=boss?4:3})
  // 14.4 — 적 행동 유형 확장: 2장부터 일반 적 일부가 소환·분열·오염 성질을 갖는다.
  if(kind==='fight'&&arc>=2-(G.diff>0?NM_EARLY:0))for(const e of B.foes)if(rand()<(G.diff>0?NM_TRAIT:.22))e.trait=pick(['summon','split','pollute'])
  if(G.blaze&&elite)for(const e of B.foes){e.max=e.hp=Math.ceil(e.hp*(G.asc>=3?1.4:1.25));e.strength+=1}
@@ -488,7 +490,7 @@ function endTurn(){
    let {k,n,t}=intents[e.idx];e.block=0
    if(e.bleed){hurt(e,e.bleed,true,true);e.bleed--;if(!e.hp)continue}
    if(k==='weak'){debuffPlayer('weak',n);if(hexOn('doubt')){b.discard.push(newCard(DOUBT));fx(-1,'의심','status')}}
-   else if(k==='buff'){e.strength+=n;fx(e.idx,'힘 +'+n);if(hexOn('buff')&&!e.minion){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(hexCard()));fx(-1,spec({id:hexCard()}).name,'status')}}
+   else if(k==='buff'){e.strength+=n;fx(e.idx,'힘 +'+n)}
    else if(k==='guard'){e.block+=n;fx(e.idx,'+'+n,'block')}
    else if(k==='stun'){e.stun--;fx(e.idx,'기절')}
    else{
@@ -506,13 +508,13 @@ function endTurn(){
      if(b.counter&&G.hp&&!(e.rule===7&&b.turn%3===0))hurt(e,b.counter,true)
     }
     if(k==='curse'&&e.hp){debuffPlayer('vul',t);if(hexOn('shackle')){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(SHACKLE));fx(-1,'족쇄','status')}}
-    if(k==='heavy'&&e.hp&&b.cut&&hexOn('heavy')){b.discard.push(newCard(hexCard()));fx(-1,spec({id:hexCard()}).name,'status')}
     // 20.0 — 캄파니아호의 언더테이커 '시네마틱 레코드'
     if(b.boss===1&&k==='heavy'&&b.cut&&b.draw.length){b.exile.push(b.draw.pop());fx(-1,'기록 절단','status')}
     if(k==='armor'&&e.hp)e.block+=t
    }
    if(k==='heavy'&&e.habit==='charge')e.strength+=2
    if(e.habit==='chime'&&b.turn%3===0||e.habit==='sew'&&b.turn===2)b.discard.push(newCard(THREAD))
+   if(k!=='stun'&&hexDue(e)&&e.hp){b.discard.push(newCard(hexCard()));fx(-1,spec({id:hexCard()}).name,'status');note(e.name+' · '+spec({id:hexCard()}).name+' 1장')}
    if(k!=='stun')e.index++
    bossExtra(e,k)
    if(e.hp&&e.trait==='pollute'&&k!=='stun'&&(k==='hit'||k==='multi'||k==='heavy'||k==='curse'||k==='armor')){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(THREAD));fx(e.idx,'오염','status')}
@@ -936,6 +938,7 @@ function bossExtra(e,k){
 // 1.31 — 악몽 난이도에서는 방해 카드가 한 장 일찍 나온다.
 // 1.32 — 지금 싸우는 적이 온 장의 방해 카드
 const hexCard=()=>HEX0+(G.b?.arc??Math.min(G.act,LAST-1))
+const hexDue=e=>!!e.hexer&&!e.minion&&!e.stun&&e.index%e.hexer===1
 const hexOn=k=>Math.min(G.act,LAST-1)>=HEX_FROM[k]-(G.diff>0?NM_EARLY:0)
 function trialId(e){return G.b.boss??(e.rule==null?-1:e.rule+10)}
 function challenge(e){

@@ -76,7 +76,7 @@ const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-const VERSION='1.32'
+const VERSION='1.33'
 const ART_VER='1.11'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -311,7 +311,8 @@ function marks(e,player=false){
 }
 function intentText(e){
  const {k,n,t,total}=intent(e)
- let label=({weak:'약화 '+n+(hexOn('doubt')?' · 의심':''),buff:'힘 +'+n+(hexOn('buff')&&!e.minion?' · '+spec({id:hexCard()}).name:''),guard:'방어도 '+n,stun:'기절',multi:`${n} × ${t}`,curse:`${n} · 취약 ${t}`+(hexOn('shackle')?' · 족쇄':''),armor:`${n} · 방어도 ${t}`,heavy:`강타 ${n}`+(hexOn('heavy')?' · '+spec({id:hexCard()}).name:''),hit:`공격 ${n}`})[k]
+ let label=({weak:'약화 '+n+(hexOn('doubt')?' · 의심':''),buff:'힘 +'+n,guard:'방어도 '+n,stun:'기절',multi:`${n} × ${t}`,curse:`${n} · 취약 ${t}`+(hexOn('shackle')?' · 족쇄':''),armor:`${n} · 방어도 ${t}`,heavy:`강타 ${n}`,hit:`공격 ${n}`})[k]
+ if(hexDue(e))label+=' · '+spec({id:hexCard()}).name
  return ic(total?'swords':k==='guard'?'shield':'star')+label
 }
 // 13.2 — 턴 종료 시 받을 피해 예측. 적의 예고(특수 행동 포함)와 방어도, 손에 남은 저주를 합산한다.
@@ -492,7 +493,7 @@ const TERMS={
  '반성문':'6장의 방해 카드입니다. 비용 2를 내고 써야 사라지고, 효과는 없습니다.',
  '독안개':'7장의 방해 카드입니다. 뽑으면 약화 1을 받고, 턴이 끝나면 소멸합니다.',
  '채혈':'8장의 방해 카드입니다. 쓸 수 없고, 손에 남은 채 턴이 끝나면 체력 3을 잃고 모든 적이 체력 3을 회복합니다.',
- '장별 방해 카드':'장마다 고유한 방해 카드가 하나씩 있습니다. 적이 힘을 올리는 행동을 하면 뽑을 더미에, 강타로 체력을 잃으면 버린 더미에 들어옵니다. 3장부터 강적전과 보스전은 뽑을 더미에 1장이 섞인 채 시작합니다. 전투가 끝나면 사라집니다.',
+ '장별 방해 카드':'장마다 고유한 방해 카드가 하나씩 있습니다. 보스와 강적, 그리고 일부 일반 적이 정해진 차례의 행동에 붙여서 버린 더미에 1장을 넣습니다. 그 행동의 예고에 카드 이름이 함께 보이고, 방어도로 막아도 들어옵니다. 전투가 끝나면 사라집니다.',
  '압수':'기록관 보스가 손의 카드를 빼앗습니다. 먼저 쓰면 피할 수 있습니다.',
  '계통':'카드의 전략 갈래입니다. 카드를 얻어야 도감에 기록됩니다.',
  '연계':'한 턴에 계통 카드 두 장을 이어 내면 턴마다 한 번 추가 효과가 발동합니다.',
