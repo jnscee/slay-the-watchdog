@@ -33,13 +33,31 @@ function bgmSync(){
   let ok=false
   for(const [s,t] of Object.entries(tracks)){
    t.el.volume=Math.min(1,prefs.music/100*.75)
-   if(on&&s===src&&!t.failed){ok=true;if(t.el.paused)t.el.play().catch(()=>{})}
-   else if(!t.el.paused)t.el.pause()
+   if(on&&s===src&&!t.failed){ok=true;if(!t.unlocking)t.el.muted=false;if(t.el.paused)t.el.play().catch(()=>{})}
+   else if(!t.el.paused&&!t.unlocking)t.el.pause()
   }
   return ok
  }catch{return false}
 }
+// 1.45 — 아이폰(사파리)은 손가락으로 누른 순간에 재생을 시작한 소리만 나중에 스스로 틀 수 있다. 보스 음악은 전투 화면으로 넘어간 뒤(타이머)에
+// 처음 틀어지므로 막혔다. 누를 때마다 아직 풀리지 않은 곡을 소리 없이 한 번 틀었다가 멈춰서 미리 풀어 둔다.
+function bgmUnlock(){
+ try{
+  if(prefs.mute||!(prefs.music>0))return
+  const now=bgmFiles[bgmKey()].find(u=>!tracks[u]?.failed)
+  for(const list of Object.values(bgmFiles)){
+   const src=list.find(u=>!tracks[u]?.failed);if(!src||src===now)continue
+   let t=tracks[src]
+   if(!t){t=tracks[src]={el:new Audio(src)};t.el.loop=true;t.el.preload='auto';t.el.addEventListener('error',()=>{t.failed=true;t.el.pause();setTimeout(bgmSync,50)})}
+   if(t.unlocked||t.unlocking||!t.el.paused)continue
+   t.unlocking=true;t.el.muted=true
+   const done=ok=>{t.unlocking=false;t.unlocked=ok;const cur=bgmFiles[bgmKey()].find(u=>!tracks[u]?.failed);if(cur!==src){t.el.pause();try{t.el.currentTime=0}catch{}}t.el.muted=false}
+   const pr=t.el.play();if(pr&&pr.then)pr.then(()=>done(true),()=>done(false));else done(true)
+  }
+ }catch{}
+}
 function audio(){
+ bgmUnlock()
  try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();noisebuf=ctx.createBuffer(1,ctx.sampleRate*.45,ctx.sampleRate);let v=noisebuf.getChannelData(0);for(let i=0;i<v.length;i++)v[i]=Math.random()*2-1;musicClock=setInterval(musicTick,265)}if(ctx.state==='suspended')ctx.resume()}catch{}
  bgmSync()
 }
