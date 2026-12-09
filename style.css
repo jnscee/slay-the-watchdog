@@ -2141,3 +2141,45 @@ html body .bw-out:hover:not(:disabled){background:var(--rf-hi);border-color:var(
 /* 1.78 — 주인공 선택: 주인공을 바꿔도 칸의 위치가 움직이지 않게, 글 길이가 다른 칸(소개 글 · 시작 유물)에 고정 높이를 준다. 색만 바뀐다. */
 html body .profile.p19 .pf-relic{min-height:106px;box-sizing:border-box}
 html body .profile.p19 .pf-relic p,html body .profile.p19 .pf-relic small{min-height:3.1em}
+
+/* 1.79 — 이야기 화면의 대화창: 살짝 비치는 판 + 가는 금색 선, 위 테두리에 걸친 이름표, 고른 안쪽 여백, 오른쪽 아래에서 깜빡이는 다음 표시. 데스크톱에서는 창을 낮고 넓게 두고 두 사람을 키워 창이 허리쯤에 걸치게 한다. 세바스찬은 시엘보다 머리가 작아 보여서 8% 키운다(소유자 지시). */
+html body .story .speech{background:color-mix(in srgb,var(--rf-bg) 86%,transparent)!important;border:1px solid var(--rf-line2)!important;border-radius:2px!important;box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px var(--rf-line),0 14px 40px var(--rf-shadow)!important;text-shadow:none!important;overflow:visible}
+html body .story .speech strong{position:absolute;left:34px;top:-17px;padding:5px 20px 6px;background:var(--rf-bg3);border:1px solid var(--rf-gold);font:700 16px/1.3 var(--serif);letter-spacing:.16em;color:var(--rf-gold2)}
+html body .story .speech.other strong{color:var(--rf-acc)}
+html body .story .speech p{margin:0;color:var(--rf-ink)}
+html body .story .speech .next{position:absolute;right:26px;bottom:18px;color:var(--rf-gold);font-size:13px;animation:st-next 1.4s ease-in-out infinite}
+@keyframes st-next{50%{opacity:.25;translate:0 3px}}
+body.reduce .story .speech .next{animation:none}
+html body .storyduo .sd1{height:108%}
+@media(min-width:901px) and (min-height:501px){
+ html body .story .speech{width:min(980px,78vw);min-height:0;height:auto;margin-bottom:4.5dvh;padding:38px 56px 34px}
+ html body .story .speech p{font-size:clamp(18px,2.1vmin,22px);line-height:1.8;min-height:3.6em}
+ html body .storyduo{height:min(80%,700px);bottom:3dvh}
+}
+@media(max-width:900px){html body .story .speech{padding-top:26px!important}html body .story .speech strong{left:18px;top:-14px;font-size:14.5px;padding:4px 14px 5px}html body .story .speech{overflow:visible}html body .story .speech p{overflow:auto;max-height:100%}}
+@media(max-width:900px){html body .story .speech{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}}
+
+/* 1.80 — 스킬 컷인(.cutin.cf): 주인공 색 단색 띠 + 금색 가는 선, 왼쪽에 그 주인공의 얼굴(초상에서 눈매가 띠 가운데에 오게 자른다), 오른쪽에 카드 이름. 시엘은 남색, 세바스찬은 와인이다. 초상 h0·h1을 바꾸면 --eye(눈높이 비율)와 --fx(가로 위치)를 다시 맞춘다. */
+html body .cutin.cf{background:#141a3a!important;border-block:1px solid #d3bd8c!important;box-shadow:inset 0 3px 0 #141a3a,inset 0 4px 0 #d3bd8c55,inset 0 -3px 0 #141a3a,inset 0 -4px 0 #d3bd8c55,0 10px 30px #0008!important;overflow:hidden;height:clamp(84px,15dvh,170px);--eye:.36;--fx:-3%}
+html body .cutin.cf.cut1{background:#2b1322!important;--eye:.185;--fx:-6%}
+html body .cutin.cf b{position:relative;z-index:1;margin-right:13%;font:700 clamp(22px,3.6vmin,40px) var(--serif);letter-spacing:.1em;color:#f6ebd6;text-shadow:0 2px 10px #000a}
+html body .cutin.cf b:before{content:'';display:block;width:46px;height:1px;background:#d3bd8c;margin:0 0 8px auto}
+@media(orientation:portrait) and (max-width:1000px){html body .cutin.cf{height:92px}html body .cutin.cf b{margin-right:12%;font-size:21px}}
+
+/* 1.81 — 스킬 컷인의 얼굴은 초상이 아니라 타이틀 그림(title.webp, 1672×941)에서 잘라 쓴다. --ex·--ey는 그림 안에서 그 주인공의 눈이 있는 자리(가로·세로 비율), --k는 띠의 폭에 대한 그림의 폭, --at은 띠 안에서 얼굴이 놓일 가로 자리다. 타이틀 그림을 바꾸면 --ex·--ey를 다시 맞춘다. */
+html body .cutin.cf{container-type:size;--ex:.604;--ey:.442;--k:118cqw;--at:27cqw;--m0:36%;--m1:60%}
+html body .cutin.cf.cut1{--ex:.826;--ey:.150;--k:116cqw;--at:23cqw;--m0:26%;--m1:42%;--ey:.158}
+.cutin.cf .cutwin{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 var(--m0),transparent var(--m1));mask-image:linear-gradient(90deg,#000 var(--m0),transparent var(--m1))}
+html body .cutin.cf .cutface{position:absolute;max-width:none;width:var(--k);height:auto;left:calc(var(--at) - var(--k) * var(--ex));top:calc(50cqh - var(--k) * .5628 * var(--ey));-webkit-mask-image:none;mask-image:none;filter:saturate(1.05)}
+@media(orientation:portrait) and (max-width:1000px){html body .cutin.cf{--k:165cqw;--at:21cqw;--m0:34%;--m1:58%}html body .cutin.cf.cut1{--k:168cqw;--at:22cqw;--m0:30%;--m1:50%}html body .cutin.cf .cutface{left:calc(var(--at) - var(--k) * var(--ex));top:calc(50cqh - var(--k) * .5628 * var(--ey));height:auto}}
+
+/* 1.82 — 스킬 컷인의 띠는 오른쪽 끝으로 갈수록 옅어져 사라진다(비스듬한 끝 대신 페이드). 세바스찬은 타이틀 그림을 덜 확대해 얼굴이 턱까지 보인다. */
+html body .cutin.cf{clip-path:none!important;-webkit-mask-image:linear-gradient(90deg,#000 74%,transparent 100%);mask-image:linear-gradient(90deg,#000 74%,transparent 100%)}
+html body .cutin.cf b{margin-right:25%}
+@media(orientation:portrait) and (max-width:1000px){html body .cutin.cf b{margin-right:24%}}
+
+/* 1.83 — 인물 판 그림의 키 맞춤: ui.js CAST_FIT의 배율(--cs)만큼 판 전체를 줄이거나 키운다(발끝은 판 아래에 그대로 닿는다). */
+.battle .stage .foes .foe .cast-sprite{height:calc(min(calc(100% - var(--meterH) - var(--cast-headroom)),var(--cast-width-cap,100vw),var(--cast-height-cap,100dvh)) * var(--cs,1))}
+/* 1.84 — 타이틀의 금색 '이어하기' 단추: 아래 작은 글씨(주인공 · 장)와 아이콘이 금색 바탕에 묻히던 것을 어두운 색으로 */
+html body .t15 .mainbtn.primary small{color:#3b2a10!important;opacity:.9;font-weight:600}
+html body .t15 .mainbtn.primary .ico,html body .t15 .mainbtn.primary svg{color:#2a1c0a!important;stroke:currentColor}

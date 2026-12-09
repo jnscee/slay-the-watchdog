@@ -76,12 +76,14 @@ const CAST_BATTLE_ART=new Set([
 ])
 // 18.5 — 일반 그림(여백 없이 잘린 foe-NN·elite-NN)은 인물 그림(600×760 공용 판)과 같은 축척으로 맞춘다.
 // 값은 어른 남성의 키를 1로 본 몸 높이다. 여기에 없는 그림은 1로 본다. SPRITE_LIFT는 날아다니는 적을 바닥에서 띄우는 높이(자기 키의 %)다.
-const SPRITE_FIT={"foe-00":0.75,"foe-01":0.78,"foe-02":1,"foe-03":0.8,"foe-04":0.55,"foe-05":1,"foe-06":0.97,"foe-07":0.38,"foe-08":1,"foe-09":0.97,"foe-10":0.6,"foe-11":0.78,"foe-12":0.6,"foe-13":0.8,"foe-14":0.5,"foe-15":0.97,"foe-16":0.97,"foe-17":0.8,"foe-18":1,"foe-19":0.97,"foe-20":0.7,"foe-22":0.7,"foe-25":0.78,"foe-26":1.05,"foe-28":1,"foe-29":0.85,"foe-30":0.5,"foe-31":0.85,"foe-32":0.5,"foe-33":1,"foe-34":0.95,"foe-35":0.9,"foe-36":1.15,"foe-37":1,"foe-38":1,"foe-39":0.85,"foe-40":0.6,"foe-41":0.97,"foe-42":0.5,"foe-43":1,"foe-44":0.92,"foe-45":1,"foe-46":1.15,"foe-47":0.85,"foe-48":1.05,"foe-49":0.8,"foe-50":0.7,"foe-51":0.85,"foe-52":0.65,"foe-54":1,"foe-55":1.05,"foe-56":0.92,"foe-57":1,"foe-58":0.97,"foe-59":0.92,"foe-60":0.55,"foe-62":0.7,"foe-63":1,"foe-64":0.95,"foe-65":1.05,"foe-66":0.8,"foe-67":0.95,"foe-68":0.9,"foe-70":0.7,"foe-71":0.95,"foe-72":0.75,"foe-75":1.05,"foe-76":0.8,"foe-78":0.95,"elite-00":1.02,"elite-03":1.02,"elite-05":1,"elite-10":1,"elite-11":1,"elite-14":1,"elite-19":1.05,"elite-20":0.92,"elite-22":1,"elite-23":1,"summon-shadow":0.85}
+const SPRITE_FIT={"foe-00":0.6,"foe-01":0.78,"foe-02":0.82,"foe-03":0.8,"foe-04":0.42,"foe-05":0.85,"foe-06":0.97,"foe-07":0.38,"foe-08":0.87,"foe-09":0.97,"foe-10":0.55,"foe-11":0.78,"foe-12":0.42,"foe-13":0.8,"foe-14":0.4,"foe-15":0.9,"foe-16":0.97,"foe-17":0.6,"foe-18":0.83,"foe-19":0.97,"foe-20":0.55,"foe-22":0.5,"foe-25":0.85,"foe-26":0.9,"foe-28":0.92,"foe-29":0.85,"foe-30":0.38,"foe-31":0.85,"foe-32":0.4,"foe-33":0.85,"foe-34":0.95,"foe-35":0.75,"foe-36":1.15,"foe-37":0.82,"foe-38":0.9,"foe-39":0.85,"foe-40":0.42,"foe-41":0.9,"foe-42":0.4,"foe-43":0.85,"foe-44":0.92,"foe-45":1,"foe-46":1.15,"foe-47":0.85,"foe-48":1.05,"foe-49":0.8,"foe-50":0.55,"foe-51":0.81,"foe-52":0.45,"foe-54":0.85,"foe-55":1.05,"foe-56":0.92,"foe-57":0.85,"foe-58":0.82,"foe-59":0.85,"foe-60":0.55,"foe-62":0.5,"foe-63":0.8,"foe-64":0.95,"foe-65":1.05,"foe-66":0.8,"foe-67":0.95,"foe-68":0.81,"foe-70":0.58,"foe-71":0.78,"foe-72":0.55,"foe-75":1.05,"foe-76":0.8,"foe-78":0.9,"elite-00":0.75,"elite-03":0.85,"elite-05":0.9,"elite-10":1,"elite-11":1,"elite-14":0.92,"elite-19":1.0,"elite-20":0.92,"elite-22":1,"elite-23":1,"summon-shadow":0.81,"foe-27":1.0}
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
-const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
+// 1.84 — 머리 크기 맞춤: 인물 판(600×760) 가운데 얼굴(눈에서 턱까지)이 주인공(약 31px)보다 큰 그림만 줄인다. 없는 그림은 1이다.
+const CAST_FIT={"boss-hilde":0.88,"cast-lau":0.94,"cast-masked-lady":0.95,"summon-acrobat":0.93}
+const spriteVars=art=>CAST_BATTLE_ART.has(art)?(CAST_FIT[art]?'--cs:'+CAST_FIT[art]+';':''):'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.78'
+const VERSION='1.00',BUILD='1.84'
 const ART_VER='1.66'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
