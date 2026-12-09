@@ -18,7 +18,7 @@ function test(){
  // 서재의 램프: 에너지 +1, 턴 시작 통찰 없음
  newRun(0,0,77);G.relics.push(LAMP);beginFight('fight');assert.equal(G.b.clue,0);const e0=G.b.energy
  newRun(0,0,77);beginFight('fight');assert.equal(G.b.clue,1);assert.equal(e0,G.b.energy+1)
- for(const own of [true,false]){newRun(0,0,76);if(own)G.relics.push(LAMP);beginFight('fight');G.hp=G.max=999;for(let k=0;k<2&&G.screen==='combat';k++){G.b.hand=[];G.b.block=999;endTurn()}if(G.screen==='combat')assert.equal(G.b.energy,own?4:4,'third turn energy')}
+ for(const own of [true,false]){newRun(0,0,76);if(own)G.relics.push(LAMP);beginFight('fight');G.hp=G.max=999;for(let k=0;k<2&&G.screen==='combat';k++){G.b.hand=[];G.b.block=999;endTurn()}if(G.screen==='combat')assert.equal(G.b.energy,own?4:3,'third turn energy')}
  // 추적의 종소리: 자동 표식이 가장 약한 적 하나에 2
  newRun(0,0,78);G.relics.push(BELL);G.floor=4;beginFight('fight');{const fs=alive().slice().sort((x,y)=>x.hp-y.hp||x.idx-y.idx);assert.equal(fs[0].mark,2);fs.slice(1).forEach(e=>assert.equal(e.mark,0));const blk=G.b.block
  newRun(0,0,78);G.floor=4;beginFight('fight');assert(alive().every(e=>e.mark===1));assert.equal(G.b.block,blk)}

@@ -32,7 +32,7 @@ function test(){
  assert.equal(shopRelics.length,3);for(let k=0;k<200;k++)assert(!shopRelics.includes(rollRelic()))
  newRun(0,0,952);G.money=999;{const n=G.map[0][0];G.map[0]=[{...n,type:'shop',x:0,next:n.next}];G.screen='map';G.floor=-1;enterNode(0,0)}
  const ex=G.shop.findIndex(v=>v.exclusive);assert(ex>0);G.shop[ex].i=BR+11;buy(ex);assert(has(BR+11));G.shop[0].c.up=false;buy(0);assert(G.deck.at(-1).up)
- newRun(0,0,953);G.relics.push(BR+10);beginFight('fight');assert.equal(G.b.block,8+6)
+ newRun(0,0,953);G.relics.push(BR+10);beginFight('fight');assert.equal(G.b.block,6+6)
  for(const [id,check] of [[24,()=>G.b.strength===1&&G.b.block>=8],[25,()=>alive().every(e=>e.vul>=2&&e.mark>=2)],[26,()=>G.b.hand.length===7]]){newRun(0,0,960+id);beginFight('fight');G.b.block=0;G.b.strength=0;alive().forEach(e=>{e.vul=0;e.mark=0});G.potions=[id];usePotion(0);if(G.screen==='combat')assert(check(),'potion '+id)}
  // 11.0 연속 사건 2편
  for(const [start,actions] of [[sideStart+12,['pharma','keepsake']],[sideStart+15,['spar','gift']]]){
