@@ -304,7 +304,8 @@ function intent(e){
  if(k==='buff'||k==='guard'||k==='weak')return {k,n:k==='guard'?Math.round(n+a*3):n,t,total:0}
  // 1.35 — 마지막 장의 보스는 시엘과 같은 방식으로 싸운다: 주인공에게 쌓인 표식만큼 타격마다 피해가 늘고, 통찰이 5 이상이면 전부 써서 이번 공격이 강해진다.
  if(b.boss===9&&!e.minion){n+=(b.mark||0);if((e.clue||0)>=MIRROR.spend)n+=Math.ceil((e.clue||0)*MIRROR.perClue/(k==='multi'?t:1))}
- let dmg=(b.boss===5&&!e.minion&&b.turn%3===0&&!e.vul?7:0)+(b.boss===0&&b.attacks>=3?5:0)+n-(b.foes.length>1?1:0)+Math.round(k==='multi'?a:a*2)+(b.kind==='elite'?2:0)+e.strength+(G.diff<0?0:(boss?2:1))
+ // 1.42 — 조커의 '공격 +7'은 공격 전체에 한 번 붙는다(여러 번 때리는 공격은 타격 수로 나눈다).
+ let dmg=(b.boss===5&&!e.minion&&b.turn%3===0&&!e.vul?Math.round(7/(k==='multi'?t:1)):0)+(b.boss===0&&b.attacks>=3?5:0)+n-(b.foes.length>1?1:0)+Math.round(k==='multi'?a:a*2)+(b.kind==='elite'?2:0)+e.strength+(G.diff<0?0:(boss?2:1))
  dmg=Math.max(1,Math.floor(dmg*(e.weak?.75:1)*(b.vul?1.5:1)))
  return {k,n:dmg,t,total:dmg*(k==='multi'?t:1)}
 }
