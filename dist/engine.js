@@ -209,6 +209,8 @@ const DUO_HP=[.6,.25]
 // 1.28 — 난이도 조정(소유자: 주변 사람들이 두 주인공 모두 첫 판에 깬다). 일반·악몽에서 장을 넘길 때 돌아오는 체력을 줄이고(일반, 일반 승천 2 이상, 악몽 순서), 3장부터 보스와 강적의 체력을 올린다. 이야기 난이도는 그대로다.
 const CHAPTER_HEAL=[.45,.35,0],WALL_FROM=2,WALL_HP=1.15
 // 1.31 — 악몽의 압박: 적 성향·가호·방해 카드가 한 장 일찍, 성향 확률 35%, 3장부터 적의 힘 +1 추가
+// 1.34 — 일반·악몽에서 적 전체의 압박: 3장부터 힘 +1, 6장부터 힘 +2, 3장부터 모든 적의 체력 ×1.1
+const FOE_STR=[2,5],FOE_HP_FROM=2,FOE_HP=1.1
 const NM_EARLY=1,NM_TRAIT=.35,NM_STR_FROM=2
 // 장마다 오르는 체력·강적 체력·공격의 배율(data.js의 성장 상수와 같은 식). 일일 도전에서 다른 장의 적을 오늘의 단계에 맞출 때 쓴다.
 const GROW_HP=a=>1+.07*a+.04*a*a,GROW_EL=a=>1+.06*a+.035*a*a,GROW_HIT=a=>1+.03*a+.018*a*a
@@ -230,9 +232,9 @@ function beginFight(kind){
  const B=G.b={kind,pattern,turn:0,hand:[],draw:shuffle(G.deck.map(c=>({...c}))),discard:[],exile:[],block:0,energy:0,played:0,skill:0,clue:0,pow:{},strength:(has(5)?1:0)+(has(21)?2:0)+(G.diff<0?1:0),weak:0,vul:0,counter:0,keep:0,next:0,foes:[],feedback:[],last:'',history:[],arc:src}
  units.forEach((id,i)=>{
   const lead=boss&&!i,side=boss&&i>0,twin=elite?ELITE_PAIR[sentinels[erank][0]]:null
-  const hp=Math.round((lead?ARCS[arc].hp*(duo?DUO_HP[0]:1):side?ARCS[arc].hp*DUO_HP[1]:twin?sentinels[erank][2]*.6*fitEl:elite&&!i?sentinels[erank][2]*fitEl:district[id][1]*fitHp*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20)*(G.diff>=0&&arc>=WALL_FROM&&(lead||side||elite&&!i||twin)?WALL_HP:1)*(G.dailyMap?DAILY_HARD[0]-DAILY_EASE*arc:1))
+  const hp=Math.round((lead?ARCS[arc].hp*(duo?DUO_HP[0]:1):side?ARCS[arc].hp*DUO_HP[1]:twin?sentinels[erank][2]*.6*fitEl:elite&&!i?sentinels[erank][2]*fitEl:district[id][1]*fitHp*(units.length>1?.74:1))*(G.diff<0?.88:G.diff>0?1.32:1.20)*(G.diff>=0&&arc>=FOE_HP_FROM?FOE_HP:1)*(G.diff>=0&&arc>=WALL_FROM&&(lead||side||elite&&!i||twin)?WALL_HP:1)*(G.dailyMap?DAILY_HARD[0]-DAILY_EASE*arc:1))
   const mode=boss?0:(a+Math.floor(pattern/3)+i)%3
-  B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],hs:src!==arc&&!lead?fitHit:undefined,name:lead?ACTS[src][2]:side?'마담 레드':elite&&!i?altName||sentinels[erank][0]:twin&&i===1?twin:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff>0&&arc>=NM_STR_FROM?1:0)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
+  B.foes.push({id,mode,street:!lead,partner:side||undefined,habit:lead||elite&&!i?null:district[id][3],art:lead?null:district[id][4],hs:src!==arc&&!lead?fitHit:undefined,name:lead?ACTS[src][2]:side?'마담 레드':elite&&!i?altName||sentinels[erank][0]:twin&&i===1?twin:district[id][0],hp,max:hp,block:0,strength:((has(14)?1:0)+(elite&&a!==1?1:0)+Math.max(0,G.diff)+(G.diff>0&&arc>=NM_STR_FROM?1:0)+(G.diff>=0?Number(arc>=FOE_STR[0])+Number(arc>=FOE_STR[1]):0)+(G.diff<0?0:Math.round(L)+(L>=1?1:0))),mark:0,weak:has(10)?2:0,vul:has(15)?2:0,bleed:0,stun:0,phase:false,index:boss||elite?0:pick([0,0,1]),idx:i})
  })
  // 짝으로 나온 마담 레드는 힘 보정 없이 시작한다(둘이 함께 때리는 만큼 한 명의 피해를 낮춘다).
  for(const e of B.foes)if(e.partner)e.strength=0
@@ -891,24 +893,24 @@ const phaseMoves=[
  ['과열','힘 +2.'],
  ['거울 분열','방어도 20.'],
  ['그물 없는 곡예','주인공에게 취약 2.'],
- ['성가 합창','체력 20 회복, 힘 +2.'],
+ ['성가 합창','최대 체력의 30%를 회복하고 힘 +3.'],
  ['만종','힘 +1, 주인공 손패 1장을 무작위로 버립니다.'],
- ['금서','뽑을 더미에 얽힌 실 1장을 섞고 방어도 10, 힘 +2.'],
- ['계약의 여백','힘 +3, 방어도 8.']]
+ ['금서','뽑을 더미에 얽힌 실 1장을 섞고 방어도 30, 힘 +3. 비자르 돌 둘을 불러냅니다.'],
+ ['계약의 여백','힘 +4, 방어도 20.']]
 function phaseTwo(e){
  const b=G.b;if(!e||e.minion||e.hp<=0||e.half||e.hp>e.max/2||!(b.kind==='boss'||b.kind==='elite'&&e.idx===0))return
  e.half=true
  const i=b.kind==='boss'?b.boss:null,[name]=i!=null?phaseMoves[i]:['2단계']
- if(i==null||i===9){e.strength+=i===9?3:1;e.block+=8}
+ if(i==null||i===9){e.strength+=i===9?4:1;e.block+=i===9?20:8}
  if(i===0){e.block+=15;e.mark=0}
  if(i===1){b.discard.push(newCard(THREAD),newCard(THREAD));e.strength+=1;e.scythe=1}
  if(i===2)debuffPlayer('weak',2)
  if(i===3)e.strength+=2
  if(i===4)e.block+=20
  if(i===5)debuffPlayer('vul',2)
- if(i===6){e.hp=Math.min(e.max,e.hp+20);e.strength+=2}
+ if(i===6){e.hp=Math.min(e.max,e.hp+Math.round(e.max*.3));e.strength+=3}
  if(i===7){e.strength+=1;if(b.hand.length){const k=Math.floor(rand()*b.hand.length);b.discard.push(...b.hand.splice(k,1))}}
- if(i===8){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(THREAD));e.block+=10;e.strength+=2}
+ if(i===8){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(THREAD));e.block+=30;e.strength+=3;for(let n=0;n<2&&alive().length<4;n++){spawn(e,'비자르 돌',Math.round(e.max*.08));const m=b.foes.at(-1);m.strength=Math.max(0,e.strength-4);m.street=true;m.id=0}}
  if(hexOn(b.kind==='boss'?'bossNight':'eliteNight')){b.draw.splice(Math.floor(rand()*(b.draw.length+1)),0,newCard(NIGHTMARE));fx(-1,'악몽','status')}
  fx(e.idx,'2단계 · '+name,'status');note(e.name+' 2단계 · '+name);b.phaseName=name
 }
