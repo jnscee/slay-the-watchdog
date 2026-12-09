@@ -81,7 +81,7 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?'':'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.72'
+const VERSION='1.00',BUILD='1.73'
 const ART_VER='1.66'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -114,6 +114,43 @@ function belt(){
  return '<div class="belt" aria-label="소지품"><small>소지품</small>'+Array.from({length:Math.max(cap,G.potions.length)},(_,i)=>G.potions[i]!=null?btn('item',ic('flask')+'<span>'+potions[G.potions[i]][0]+'</span>','beltslot','data-i="'+i+'" title="'+potions[G.potions[i]][0]+' · '+potions[G.potions[i]][1]+'"'):'<i class="beltslot empty" aria-hidden="true"></i>').join('')+'</div>'
 }
 const pips=(n,max)=>'<i class="pips">'+Array.from({length:max},(_,i)=>'<i'+(i<n?' class="on"':'')+'></i>').join('')+'</i>'
+// 1.73 — 적의 기믹 인포그래픽(오늘의 명령 창과 지도의 보스 안내 창이 함께 쓴다): 전투 흐름(턴 띠) → 규칙 → 특수 행동(조건을 채우면/못 채우면) → 파훼 → 체력 절반 아래 → 고유 기믹 → 공략.
+// 턴 띠에 찍을 주기 기믹(보스 규칙 번호 → [이름, 그 턴에 일어나는지]). 주기가 있는 기믹을 새로 넣으면 여기에도 넣는다.
+const FOE_BEATS={4:[['별의 축복',t=>t%3===0]],5:[['공격 강화',t=>t%3===0],['단원 호출',t=>t%4===0]],6:[['짙은 가스',t=>t>=4]],9:[['표식',t=>t%2===1&&t<=9],['수혈',t=>t%3===0]],1:[['얽힌 실',t=>t%2===0]]}
+const TRIAL_KIND={heavy:['강타','큰 한 방을 칩니다'],multi:['연타','여러 번 때립니다'],curse:['저주 공격','공격하면서 방해 카드나 상태 이상을 줍니다'],armor:['방어 태세','공격하면서 방어도를 크게 얻습니다']}
+function foeGuide({e=null,rule=null,boss=null,trial=-1,turn=0,hidden=false}){
+ const per=G.asc>=14?3:4,need=breakNeed(),isBoss=boss!=null
+ const cell=(cls,icon,tag,title,body)=>'<div class="fg-cell '+cls+'"><div class="fg-cap">'+ic(icon)+'<small>'+tag+'</small></div>'+(title?'<strong>'+title+'</strong>':'')+'<p>'+body+'</p></div>'
+ let h='<section class="fg">'
+ // ① 전투 흐름: 1~12턴에 특수 행동과 주기 기믹이 언제 오는지
+ if(trial>=0){
+  const beats=isBoss&&FOE_BEATS[boss]||[],from=Math.max(1,Math.min(turn-3,1)),turns=Array.from({length:12},(_,i)=>i+1)
+  h+='<div class="fg-flow"><div class="fg-cap">'+ic('clock')+'<small>전투 흐름</small><span>특수 행동은 2턴부터 '+per+'턴마다 옵니다.</span></div><div class="fg-turns">'
+   +turns.map(t=>{const sp=t>=2&&(t-2)%per===0,bs=beats.filter(x=>x[1](t)).map(x=>x[0]);return '<div class="fg-turn'+(sp?' sp':'')+(t===turn?' now':t<turn?' past':'')+'"><b>'+t+'</b>'+(sp?'<i class="fg-dot sp" title="특수 행동"></i>':'')+bs.map((n,k)=>'<i class="fg-dot b'+(beats.findIndex(x=>x[0]===n))+'" title="'+n+'"></i>').join('')+'</div>'}).join('')
+   +'</div><div class="fg-key"><span><i class="fg-dot sp"></i>특수 행동 · '+trials[trial][0]+'</span>'+beats.map((x,k)=>'<span><i class="fg-dot b'+k+'"></i>'+x[0]+'</span>').join('')+(turn?'<span class="fg-nowkey">지금 '+turn+'턴</span>':'')+'</div></div>'
+ }
+ // ② 규칙
+ if(rule)h+=cell('rule','alert','항상 적용되는 규칙',rule[0]||'',rule[1])
+ // ③ 특수 행동: 조건을 채우면 / 못 채우면
+ if(trial>=0){
+  const [name,goal,k]=trials[trial],kind=TRIAL_KIND[k]||['특수 행동','']
+  h+='<div class="fg-cell trial"><div class="fg-cap">'+ic('skull')+'<small>특수 행동</small></div><strong>'+name+'</strong>'
+   +'<div class="fg-goal"><small>대응 조건</small><b>'+goal+'</b></div>'
+   +'<div class="fg-fork"><div class="ok"><small>그 턴에 조건을 채우면</small><b>약한 공격 한 번</b><span>피해 '+(isBoss?10:7)+' 안팎으로 바뀝니다.</span></div><div class="no"><small>채우지 못하면</small><b>'+kind[0]+'</b><span>'+kind[1]+'.</span></div></div>'
+   +'<div class="fg-break"><div class="fg-cap">'+ic('st_stun')+'<small>파훼</small></div><div class="fg-steps">'+Array.from({length:need},(_,i)=>'<i class="'+(e&&(e.broke||0)>i?'on':'')+'">'+(i+1)+'</i>').join('<em></em>')+'<em></em><b>기절 1 · 취약 2</b></div><p>조건을 '+need+'번 채우면 그 턴에 행동하지 못합니다.'+(isBoss&&!hidden?' 추가로 '+breakBonusText[boss]+'.':isBoss?' 보스마다 추가 효과가 있습니다.':'')+'</p></div></div>'
+ }
+ // ④ 체력 절반 아래
+ if(trial>=0){
+  const pm=isBoss?phaseMoves[boss]:['격앙','힘 +1, 방어도 8.'],hp=e?Math.max(0,Math.min(100,e.hp/e.max*100)):100
+  h+='<div class="fg-cell half'+(e&&e.half?' done':'')+(isBoss&&BOSS_EXTRA[boss]?'':' wide')+'"><div class="fg-cap">'+ic('flame')+'<small>체력 절반 아래 · 한 번</small></div><strong>'+pm[0]+'</strong><div class="fg-hp"><i style="width:'+hp+'%"></i><u></u></div><p>'+(e&&e.half?'이미 일어났습니다. ':'체력이 절반 아래로 처음 내려가면 ')+pm[1]+(hexOn(isBoss?'bossNight':'eliteNight')?' 뽑을 더미에 악몽 1장이 섞입니다.':'')+'</p></div>'
+ }
+ // ⑤ 고유 기믹
+ if(isBoss&&BOSS_EXTRA[boss])h+=cell('extra','star','고유 기믹',BOSS_EXTRA[boss][0],BOSS_EXTRA[boss][1])
+ // ⑥ 공략
+ const tip=isBoss?bossTips[boss]:e&&e.rule!=null?eliteTips[e.rule]:''
+ if(tip)h+='<div class="fg-tip">'+ic('bulb')+'<span><small>공략</small>'+tip+'</span></div>'
+ return h+'</section>'
+}
 // 18.4 — 오늘의 명령 창: 명령(누가·무엇을·언제까지·보상), 적의 규칙, 특수 행동, 전투 자원을 칸으로 나눠 보인다.
 function briefDialog(){
  const b=G.b,e=b.foes[0],r=ruleOf(e),t=trialId(e)
@@ -126,14 +163,7 @@ function briefDialog(){
   +'<div class="bi-track"><em>기한</em>'+[1,2,3].map(n=>'<i class="'+(b.turn>n?'past':b.turn===n?'now':'')+'">'+n+'턴</i>').join('')+(turnBased?'':'<em class="gap">진행</em>'+pips(b.count||0,3)+'<b>'+(b.count||0)+' / 3</b>')+'</div>'
   +'<div class="bi-prize"><em>'+ic('gift')+'보상</em>'+prize.map(([i,v])=>'<span>'+ic(i)+v+'</span>').join('')+'</div></section>'
  if(G.hero===0&&b.turn===1&&!b.played)h+='<section class="bi-card"><h3>명령 바꾸기</h3><p class="bi-note">첫 카드를 내기 전까지 명령을 바꿀 수 있습니다.</p><div class="bi-orders">'+orders.map((o,j)=>j===6&&!G.deck.some(c=>c.up)?'':btn('order',voice[j]+'<small>'+o+'</small>',j===b.order?'option primary':'option','data-i="'+j+'"')).join('')+'</div></section>'
- if(r)h+='<section class="bi-card"><h3>'+ic('alert')+'적의 규칙 · '+r[0]+'</h3><p>'+r[1]+'</p></section>'
- if(b.boss!=null&&BOSS_EXTRA[b.boss])h+='<section class="bi-card"><h3>'+ic('flame')+'고유 기믹 · '+BOSS_EXTRA[b.boss][0]+'</h3><p>'+BOSS_EXTRA[b.boss][1]+'</p></section>'
- if(t>=0)h+='<section class="bi-card"><h3>'+ic('skull')+'특수 행동 · '+trials[t][0]+'</h3>'
-  +row('clock','주기','2턴부터 '+(G.asc>=14?3:4)+'턴마다 사용합니다. 턴 종료 직전에 예고를 확인하십시오.')
-  +row('st_block','막는 법',trials[t][1]+' 조건을 맞추면 단일 약공격으로 바뀝니다.')
-  +row('st_stun','파훼','<span class="bi-inline">'+pips(e.broke||0,breakNeed())+'<b>'+(e.broke||0)+' / '+breakNeed()+'</b></span><br>'+breakText+(b.boss!=null?' '+breakBonusText[b.boss]:''))
-  +row('flame','체력 절반 아래',(b.boss!=null?phaseMoves[b.boss].join(' — '):'힘 +1, 방어도 8')+(hexOn(b.boss!=null?'bossNight':'eliteNight')?' 뽑을 더미에 악몽 1장이 섞입니다.':''))
-  +((b.boss!=null?bossTips[b.boss]:e.rule!=null?eliteTips[e.rule]:'')?row('bulb','공략',b.boss!=null?bossTips[b.boss]:eliteTips[e.rule]):'')+'</section>'
+ h+=foeGuide({e,rule:r,boss:b.boss,trial:t,turn:b.turn})
  h+='<section class="bi-card"><h3>'+ic('layers')+'전투 자원</h3><div class="bi-tiles">'+(G.hero?'':tile('eye','통찰',b.clue||0,9))+tile('users','사용인',b.crew||0,5)+tile('flame','마성',b.shade||0,6)+tile('hourglass','다음 턴 전체 피해',b.delay||0)+tile('st_block','다음 턴 방어도',b.reserve||0)+'</div></section>'
  return h+btn('links13',ic('book')+'계통 연계표','quiet padded')
 }
@@ -1156,7 +1186,7 @@ function act(a,i,k,y){
  if(a==='setAsc'){asc=i;closeModal();render(false);return}
  if(a==='order'&&G.hero===0&&G.b.turn===1&&!G.b.played&&orders[i]){G.b.order=i;G.b.count=0;closeModal();sound('seal');render(false);return}
  if(a==='brief'){dialog('brief','오늘의 명령',briefDialog());return}
- if(a==='bossGuide'){let [t,n,d]=bosses[bossId()];/* 16.3 — 보스 이름·규칙 이름·그림은 만나기 전까지 감춘다. */dialog('guide','이번 장의 보스','<div class="enemyinfo"><p class="statnote">누가 기다리는지는 보스 지점에 도착해야 알 수 있습니다.</p><h3>특수 규칙</h3><p>'+d+'</p><h3>'+trials[bossId()][0]+'</h3><p>2턴부터 '+(G.asc>=14?3:4)+'턴마다 특수 행동 · '+trials[bossId()][1]+' 시 약공격으로 변경</p>'+(BOSS_EXTRA[bossId()]?'<h3>고유 기믹</h3><p>'+BOSS_EXTRA[bossId()][1]+'</p>':'')+'<h3>공략</h3><p>'+bossTips[bossId()]+'</p><h3>체력 절반 아래 · '+phaseMoves[bossId()][0]+'</h3><p>체력이 절반 아래로 처음 내려가면 '+phaseMoves[bossId()][1]+'</p><p class="tipline">'+breakText+'</p></div>');return}
+ if(a==='bossGuide'){/* 16.3 — 보스 이름·규칙 이름·그림은 만나기 전까지 감춘다. */dialog('guide','이번 장의 보스','<p class="statnote">누가 기다리는지는 보스 지점에 도착해야 알 수 있습니다.</p>'+foeGuide({rule:[null,bosses[bossId()][2]],boss:bossId(),trial:bossId(),hidden:true}));return}
  if(a==='road'){dialog('road','갈림길','<h3>◆ 현상금</h3><p>적의 힘 +2, 시작 방어도 +6. 승리하면 금화 45를 추가로 받고 첫 보상 카드가 강화됩니다. 강적은 두 번째 카드도 강화됩니다.</p><h3>✦ 안식</h3><p>입장할 때 체력 4(승천 3 이상은 2)를 회복한 뒤 표시된 장소를 이용합니다.</p><h3>장별 규칙</h3><p>2·5·8장 안식: 다음 전투 첫 턴 모든 적 표식 2. 3·6장 현상금: 승리 시 유물 1개 추가.</p><p>모든 장의 5번째와 11번째 지점에 등장합니다. 연결선을 따라 다음 방문 장소를 확인하십시오.</p>');return}
  if(a==='seals'){dialog('seals','열세 번째 방','<p>3장 보스 전에 세 곳의 보상을 한 번씩 포기하면 숨은 4장이 열립니다.</p>'+keyNames.map((n,j)=>'<p>'+(G.keys?.includes(j)?'◆ 해제　':'◇ 미해제　')+n+' · '+['휴식 또는 강화','보석함 유물','강적 유물'][j]+'</p>').join(''));return}
  if(a==='key'){if(takeKey(i)){sound('seal');render();toast('봉인 해제 · '+G.keys.length+'/3')}return}

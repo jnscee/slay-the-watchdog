@@ -1677,3 +1677,30 @@ body.reduce .node.active:before{animation:none}
 body.reduce .story .stflash,body.reduce .story .sd,body.reduce .story .speech p{animation:none!important}
 body.reduce .story.fx-enter .stfx,body.reduce .story.fx-bow .stfx{animation:none;opacity:1}
 body.reduce .story.fx-lift .stfx{animation:none;opacity:0}
+
+/* 1.73 — 적의 기믹 인포그래픽(.fg): 전투 흐름 턴 띠, 규칙, 특수 행동의 갈림(채우면/못 채우면), 파훼 단계, 체력 절반 아래, 고유 기믹, 공략. 흐림 없이 단색 칸을 쓴다. */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px;text-align:left}
+.fg small{display:block;font-size:11px;letter-spacing:.06em;color:#b9c0e6;font-weight:600}
+.fg p{margin:6px 0 0;font-size:13px;line-height:1.55;color:#e3e1ee}
+.fg strong{display:block;margin-top:4px;font-family:var(--serif,serif);font-size:19px;color:#f3dfae;line-height:1.25}
+.fg-cap{display:flex;align-items:center;gap:6px}.fg-cap svg{width:16px;height:16px;flex:none;color:#e6cf9a}.fg-cap span{margin-left:auto;font-size:11px;color:#9aa3d0}
+.fg-cell,.fg-flow,.fg-tip{background:#0d1338e8;border:1px solid #39427c;border-radius:6px;padding:11px 13px;min-width:0}
+.fg-flow,.fg-cell.trial,.fg-cell.rule,.fg-cell.wide,.fg-tip{grid-column:1/-1}
+.fg-cell.rule{border-left:3px solid #e6cf9a}.fg-cell.extra{border-left:3px solid #c7a4ff}.fg-cell.half{border-left:3px solid #ff8a6b}.fg-cell.trial{border-color:#c9a86a}
+.fg-turns{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:8px}
+.fg-turn{position:relative;min-height:46px;padding:4px 0 5px;border-radius:4px;background:#161d4c;display:flex;flex-direction:column;align-items:center;gap:3px}
+.fg-turn b{font-size:12px;color:#aab2df;font-weight:600}.fg-turn.sp{background:#3a2f1c;box-shadow:inset 0 0 0 1px #c9a86a}.fg-turn.sp b{color:#f3dfae}
+.fg-turn.past{opacity:.45}.fg-turn.now{outline:2px solid #fff;outline-offset:1px}.fg-turn.now b{color:#fff}
+.fg-dot{display:block;width:9px;height:9px;border-radius:50%;flex:none}.fg-dot.sp{background:#f0c75e;border-radius:2px;rotate:45deg}.fg-dot.b0{background:#8fc1ff}.fg-dot.b1{background:#ff9db0}.fg-dot.b2{background:#9be3b0}
+.fg-key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:#d6d9f2}.fg-key span{display:inline-flex;align-items:center;gap:6px}.fg-nowkey{margin-left:auto;color:#fff;font-weight:700}
+.fg-goal{margin-top:9px;padding:8px 12px;border-radius:5px;background:#f3e6c4;color:#2a2110;text-align:center}.fg-goal small{color:#6d5a2a}.fg-goal b{display:block;font-size:17px;font-family:var(--serif,serif)}
+.fg-fork{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;position:relative}
+.fg-fork>div{padding:9px 11px;border-radius:5px;border:1px solid}.fg-fork b{display:block;font-size:15px;margin-top:2px}.fg-fork span{display:block;font-size:12px;color:#d6d9f2;margin-top:2px}
+.fg-fork .ok{background:#0f2a25;border-color:#4f9d6f}.fg-fork .ok b{color:#9be3b0}.fg-fork .no{background:#33131d;border-color:#b3475a}.fg-fork .no b{color:#ff9db0}
+.fg-break{margin-top:10px;padding-top:10px;border-top:1px dashed #39427c}
+.fg-steps{display:flex;align-items:center;gap:0;margin-top:7px}.fg-steps i{width:26px;height:26px;border-radius:50%;border:2px solid #5b6499;display:grid;place-items:center;font-style:normal;font-size:12px;color:#aab2df;flex:none}
+.fg-steps i.on{background:#f0c75e;border-color:#f0c75e;color:#2a2110;font-weight:700}.fg-steps em{flex:0 0 22px;height:2px;background:#5b6499}.fg-steps b{padding:4px 10px;border-radius:4px;background:#2a2f66;color:#f3dfae;font-size:13px;white-space:nowrap}
+.fg-hp{position:relative;height:10px;margin-top:9px;border-radius:5px;background:#2a1420;overflow:hidden}.fg-hp i{display:block;height:100%;background:linear-gradient(90deg,#c63a52,#ff8a6b)}.fg-hp u{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#fff}
+.fg-cell.half.done{opacity:.6}
+.fg-tip{display:flex;gap:9px;align-items:flex-start;background:#151b47e8;border-style:dashed}.fg-tip svg{width:18px;height:18px;flex:none;color:#f0c75e;margin-top:2px}.fg-tip span{font-size:13px;line-height:1.55;color:#e3e1ee}
+@media(max-width:650px){.fg{grid-template-columns:1fr}.fg-turns{grid-template-columns:repeat(6,1fr)}.fg-fork{grid-template-columns:1fr}.fg strong{font-size:17px}}
