@@ -86,6 +86,13 @@ function cielNeed(){
  for(const [build,pay,per] of CIEL_PAIRS){const b=n(build),p=n(pay);if(b>=2&&p<Math.ceil(b/per))need.push(...pay);if(p>=1&&b<2)need.push(...build)}
  return need.length?need:null
 }
+// 1.88 — 세바스찬의 짝 보정: 마성을 쌓는 카드가 2장 이상인데 마성만큼 효과를 내는 카드가 모자라면 그쪽이, 효과를 내는 카드만 있고 쌓는 카드가 2장 미만이면 쌓는 쪽이 기본 보상에 SEB_LEAN 확률로 기운다.
+const SEB_LEAN=.15
+function sebNeed(){
+ const n=ks=>G.deck.filter(c=>CARD[c.id].fx.some(f=>ks.includes(f[0]))).length,need=[]
+ for(const [build,pay,per] of SEB_PAIRS){const b=n(build),p=n(pay);if(b>=2&&p<Math.ceil(b/per))need.push(...pay);if(p>=1&&b<2)need.push(...build)}
+ return need.length?need:null
+}
 function rollCard(rar=0,exclude=[],source="core"){
  const t=rand()
  rar=rar||(t<.12?3:t<.46?2:1)
@@ -105,6 +112,7 @@ function rollCard(rar=0,exclude=[],source="core"){
  if(source==='core'&&G.hero===0){const need=cielNeed(),mate=need&&need.includes('burst')?pool.core.filter(i=>!exclude.includes(i)&&CARD[i].fx.some(f=>f[0]==='burst')):[]
   if(mate.length&&rand()<CIEL_MATE){id=pick(mate);rar=CARD[id].rarity}
   else if(need&&rand()<CIEL_LEAN){const m=list.filter(i=>CARD[i].fx.some(f=>need.includes(f[0])));if(m.length)id=pick(m)}}
+ if(source==='core'&&G.hero===1){const need=sebNeed();if(need&&rand()<SEB_LEAN){const m=list.filter(i=>CARD[i].fx.some(f=>need.includes(f[0])));if(m.length)id=pick(m)}}
  return newCard(id,rar<3&&rand()<Math.min(.5,G.act*.07))
 }
 function rollRelic(exclude=[]){return pick(relics.map((_,i)=>i).filter(i=>(i>1&&i<BR||restRelics.includes(i))&&!has(i)&&!exclude.includes(i)))}
@@ -127,6 +135,7 @@ function enterNode(y,x){
   G.follow=null;G.trace=false;G.events.push(G.event)
  }
  if(n.type==='shop'){
+   if(has(ABACUS))G.money+=30
    const items=[],chosen=[]
    for(let r of [1,1,2,2,3]){const c=rollCard(r,chosen,chosen.length===1?'neutral':'side');chosen.push(c.id);items.push({kind:'card',c,price:price([0,42,69,107][r])})}
    let a=rollRelic(),b=rollRelic([a])
@@ -627,6 +636,7 @@ function extraPotion(id){
  case 24:b.strength+=1;guard(8);break
  case 27:b.ward=(b.ward||0)+2;fx(-1,'가호 2','block');break
  case 28:b.dex=(b.dex||0)+2;fx(-1,'품위 2','block');break
+ case 29:b.energy+=1;guard(10);break
  case 25:all(t=>{t.vul+=2;t.mark+=2});break
  case 26:draw(2);b.energy+=1;break
  case 6:all(t=>t.weak+=2);break
