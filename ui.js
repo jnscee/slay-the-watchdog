@@ -80,10 +80,11 @@ const SPRITE_FIT={"foe-00":0.6,"foe-01":0.78,"foe-02":0.82,"foe-03":0.8,"foe-04"
 const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 인물 판에서 어른의 키는 판 높이의 0.86, 일반 그림은 그림이 판의 0.955를 채운다.
 // 1.84 — 머리 크기 맞춤: 인물 판(600×760) 가운데 얼굴(눈에서 턱까지)이 주인공(약 31px)보다 큰 그림만 줄인다. 없는 그림은 1이다.
-const CAST_FIT={"boss-hilde":0.88,"cast-lau":0.94,"cast-masked-lady":0.95,"summon-acrobat":0.93}
+// 1.89 — 기준은 시엘의 머리(정수리~턱 84px, 둥근 얼굴)다. 세바스찬의 전투 그림은 머리가 78px에 얼굴이 좁아 작아 보여서 1.12배로 그리고, 머리가 82px 이하로 읽힌 어른 인물은 1.05배로 그린다.
+const CAST_FIT={"boss-hilde":0.88,"cast-lau":0.94,"cast-masked-lady":0.95,"summon-acrobat":0.93,"player-sebastian":1.12,"player-sebastian-school":1.12,"boss-agni":1.05,"boss-undertaker":1.05,"boss-undertaker-school":1.05,"cast-anne":1.05,"cast-madam-red":1.05,"cast-snake":1.05,"cast-soma":1.05}
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?(CAST_FIT[art]?'--cs:'+CAST_FIT[art]+';':''):'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.88'
+const VERSION='1.00',BUILD='1.89'
 const ART_VER='1.66'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -422,7 +423,7 @@ function combat(){
  const info=c?`<div class="selection sel20${prefs.noCardHelp?' slim':''}"><div class="sel-head">${cost(c)<90?`<i class="sel-cost">${spec(c).fx[0][0]==='allIn'?'X':cost(c)}</i>`:''}<b>${spec(c).name}${c.up?'+':''}</b><span class="sel-type t${['공격','스킬','파워'].indexOf(spec(c).type)}">${spec(c).type}</span>${p?.guard>0?`<span class="sel-chip">${ic('st_block')}방어도 +${p.guard}</span>`:''}</div>${prefs.noCardHelp?'':`<ul class="sel-lines">${desc(c).split(/(?<=\.)\s+/).filter(Boolean).map(l=>'<li>'+kw(l)+'</li>').join('')}</ul>${linkHint(spec(c))?`<p class="sel-link">${ic('layers')}<span>${linkHint(spec(c))}</span></p>`:''}`}<div class="sel-act">${[DEBT,THREAD,DOUBT,NIGHTMARE].includes(c.id)?'<span class="red">사용할 수 없는 카드입니다</span>':!active?'<span class="red">에너지가 부족합니다</span>':target?'<span class="sel-how">'+ic('swords')+'적을 누르면 사용합니다</span>':btn('play','사용','primary small')}${btn('cancel','취소','small quiet')}</div></div>`:''
  return `<section class="battle ${b.kind} ${c?'aiming':''}">
  ${brief()}${belt()}<div class="turnline t18">${btn('history',ic('log')+'<b>'+b.turn+'</b>턴','tl')}<i class="tlsep"></i>${btn('battleInfo',gauges(),'tl')}<i class="tlsep"></i>${btn('help',ic('question'),'tl tlq','aria-label="게임 방법"')}</div>
- <div class="stage"><div class="player hero${h}"><img class="sprite cast-sprite" draggable="false" src="${battleArtUrl(playerArt(h))}"><div class="meter"><b>${heroLabel()}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
+ <div class="stage"><div class="player hero${h}"><img class="sprite cast-sprite" draggable="false" style="${spriteVars(playerArt(h))}" src="${battleArtUrl(playerArt(h))}"><div class="meter"><b>${heroLabel()}</b><div class="hpbar"><i style="width:${G.hp/G.max*100}%"></i>${(()=>{const l=Math.min(G.hp,forecast().loss);return l?`<em class="ghost" style="left:${(G.hp-l)/G.max*100}%;width:${l/G.max*100}%"></em>`:''})()}<span>${G.hp} / ${G.max}</span></div><div class="marks">${forecastTag()}${marks(b,true)}</div></div></div>
  <div class="foes ${b.foes.length>1?'duo':''}">${foes}</div></div>
  <div class="handarea"><div class="leftctrl"><div class="energy" aria-label="에너지 ${b.energy}"><b>${b.energy}</b><span>에너지</span></div>${btn('draw',`${ic('deck')}뽑을 더미 ${b.draw.length}`,'pile','title="앞으로 뽑을 카드를 봅니다"')}</div>
  <div class="hand" style="--n:${Math.max(n,1)}">${b.hand.map((c,i)=>card(c,'hand',i,cost(c)>b.energy?'dim':'')).join('')||'<p>손에 남은 카드가 없습니다</p>'}</div>
