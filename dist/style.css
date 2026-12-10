@@ -2195,3 +2195,7 @@ html body .t15 .mainbtn.primary .ico,html body .t15 .mainbtn.primary svg{color:#
  html body .room.sg.sh12.lau .sg-wrap{margin:0!important}
 }
 @media(min-width:1100px) and (min-height:1150px){html body .room.sg.sh12.lau{--lauH:min(66dvh,960px);padding-top:max(14px,calc((100dvh - 70px - 880px) / 2))!important}}
+
+/* 1.89 — 주인공 그림에도 인물 배율(--cs)을 쓴다(세바스찬 1.12). 배율이 1보다 크면 칸의 폭에 눌려 찌그러지지 않게 max-width를 푼다. */
+.battle .stage .player[class] .cast-sprite.sprite{height:calc(min(calc(100% - var(--meterH) - var(--cast-headroom)),var(--cast-width-cap,100vw),var(--cast-height-cap,100dvh)) * var(--cs,1))}
+html body .battle .stage :is(.player,.foes .foe) .cast-sprite[style*="--cs:1."]{max-width:none}
