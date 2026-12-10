@@ -1087,6 +1087,11 @@ for(const n of CIEL_CORE_ADD){const i=CARD.findIndex(c=>c.name===n&&c.hero===0);
 // 시엘의 보상 보정에 쓰는 효과 묶음: 통찰을 쓰는 카드, 예약 피해를 거는 카드, 예약 피해를 터뜨리는 카드.
 const CIEL_SPEND=['fin','verdict','pledge'],CIEL_DELAY=['delay'],CIEL_BURST=['burst']
 // 1.54 — 짝 보정을 넓혔다: [쌓는 효과, 쓰는 효과, 쌓는 카드 몇 장마다 쓰는 카드 한 장]. 한쪽을 집으면 반대쪽이 보상에 더 나온다.
+// 1.88 — 세바스찬의 마성: 마성을 쌓는 카드는 기본 보상에 일곱 장인데, 마성만큼 효과를 내는 카드는 넷(공격 쪽은 희귀 둘뿐)이었다. 강적 보상에만 나오던 세 장을 기본 보상으로 옮기고, '악의 그림자'는 일반 등급으로 낮춘다. SEB_PAIRS는 시엘의 CIEL_PAIRS와 같은 짝 보정(쌓는 쪽, 쓰는 쪽, 쌓는 카드 몇 장마다 쓰는 카드 한 장)이다.
+const SEB_CORE_ADD=['악의 그림자','검은 깃털','검은 날갯짓']
+for(const n of SEB_CORE_ADD){const i=CARD.findIndex(c=>c.name===n&&c.hero===1);if(i>=0&&!pools[1].core.includes(i)){pools[1].core.push(i);pools[1].side=pools[1].side.filter(x=>x!==i)}}
+{const i=CARD.findIndex(c=>c.name==='악의 그림자'&&c.hero===1);if(i>=0)CARD[i].rarity=1}
+const SEB_PAIRS=[[['shade'],['abyss','veil'],2]]
 const CIEL_PAIRS=[[['mark','markAll','opening'],['expose','hunt'],3],[['crew'],['escort','rally'],2],[['gold'],['profit','dividend'],3]]
 const castStart=EVENTS.length
 EVENTS.push(
@@ -1153,6 +1158,10 @@ potions.push(['라벤더 향수','가호 2'],['레몬 진저','이번 전투 품
 // 16.0 — 4장(저택 살인사건) 보스를 이기면 스네이크가 합류한다(ID BR+16).
 relics.push(['스네이크의 뱀들','스네이크 합류. 전투 시작 시 무작위 적 하나에게 약화 2와 표식 1을 겁니다.','moon'])
 const SNAKE=BR+16;relicArt[SNAKE]=140
+// 1.87 — 유물 200종·소지품 30종을 채우는 한 개씩(ID는 맨 끝). 라우의 주판(BR+17)은 상점 전용, 팬텀 사 캔디는 소지품 29번이다. 아이콘은 가안(백작의 장부 그림)이다.
+relics.push(['라우의 주판','상점 전용. 상점에 들어올 때마다 금화를 30 얻습니다.','coin'])
+const ABACUS=BR+17;shopRelics.push(ABACUS);relicArt[ABACUS]=112
+potions.push(['팬텀 사 캔디','에너지 1, 방어도 10'])
 // 16.3 — 원작 등장 시점에 맞춘 사건 등장 장. [처음 나올 수 있는 장 번호(0부터), 마지막 장 번호]
 // 윌리엄·사신 그렐·소마·아그니는 2장부터, 스네이크는 5장부터(4장을 마치고 합류), 마담 레드는 1장에서만.
 const EVENT_ACTS={33:[1,7],49:[1,7],62:[1,7],68:[1,7],84:[1,7],85:[1,7],86:[1,7],64:[1,7],65:[1,7],78:[1,7],79:[1,7],80:[1,7],63:[4,7],75:[4,7],76:[4,7],77:[4,7],81:[0,0],82:[0,0],83:[0,0]}

@@ -7,7 +7,7 @@ function suite(){
   b.order=6;b.hand=[newCard(id(name)),newCard(0),newCard(1)];b.energy=5;b.draw=[newCard(0),newCard(1),newCard(2)];return b
  }
  for(let h of [0,1]){
-  assert.equal(pools[h].core.length,h?98:107);assert.equal(new Set([...pools[h].core,...pools[h].side]).size,174)
+  assert.equal(pools[h].core.length,h?101:107);assert.equal(new Set([...pools[h].core,...pools[h].side]).size,174)
   for(let r=1;r<=3;r++)for(let src of ['core','side','neutral']){
    newRun(h,0,221);const card=rollCard(r,[],src);assert.equal(spec(card).rarity,r);assert(src==='neutral'?card.id>=neutral:pools[h][src].includes(card.id))
   }

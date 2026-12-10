@@ -4,7 +4,7 @@ const files=['data','engine','strategy','ui'].map(f=>fs.readFileSync(__dirname+'
 const mocks=`const store={},read=(k,d)=>store[k]??d,write=(k,d)=>{store[k]=d;return true},$=()=>({}),$$=()=>[],matchMedia=()=>({matches:false}),prefs={},document={hidden:false},setTimeout=()=>0,clearTimeout=()=>{},sound=()=>{},sendCard=()=>{},flourish=()=>{},talk=()=>{},toast=()=>{},animate=()=>{};`
 function test(){
  const [LAMP,KERCHIEF,BELL,CONTRACT]=[BR+6,BR+7,BR+8,BR+9]
- assert.equal(relics.length,199);assert.deepEqual(heroBossRelics,[[LAMP,BELL],[KERCHIEF,CONTRACT]])
+ assert.equal(relics.length,200);assert.deepEqual(heroBossRelics,[[LAMP,BELL],[KERCHIEF,CONTRACT]])
  for(const i of [LAMP,KERCHIEF,BELL,CONTRACT])assert(relics[i][1].startsWith(i===LAMP||i===BELL?'시엘 전용':'세바스찬 전용'))
  // 일반·강적·보물·상점 풀에는 보스 유물이 나오지 않는다.
  newRun(0,0,11);for(let k=0;k<400;k++){const r=rollRelic();assert(r<BR||restRelics.includes(r))}

@@ -5,7 +5,7 @@ const mocks="const read=(k,d)=>d,$=()=>({}),matchMedia=()=>({matches:false}),pre
 function test(){
  const tiles=CARD.map((_,i)=>illustration(newCard(i)).join('/'))
  assert.equal(new Set(tiles).size,380)
- assert.equal(new Set(relics.map((_,i)=>relicIcon(i))).size,199)
+ assert.equal(new Set(relics.map((_,i)=>relicIcon(i))).size,200)
  for(let i=0;i<2;i++){
   newRun(i,0,558);G.steps=1;beginFight('fight');startEntry()
   let e=currentEntry();e.cards[0]=2

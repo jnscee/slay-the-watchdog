@@ -29,7 +29,7 @@ function test(){
  assert.equal(suites.length,7)
  newRun(0,0,950);G.relics=suiteItems[5].slice(0,2);beginFight('fight');assert(alive().every(e=>e.mark>=2))
  newRun(1,0,951);G.relics=suiteItems[6].slice(0,2);beginFight('fight');G.hp=10;alive()[0].block=0;hurt(alive()[0],999,true,true);assert.equal(G.hp,12)
- assert.equal(shopRelics.length,3);for(let k=0;k<200;k++)assert(!shopRelics.includes(rollRelic()))
+ assert.equal(shopRelics.length,4);for(let k=0;k<200;k++)assert(!shopRelics.includes(rollRelic()))
  newRun(0,0,952);G.money=999;{const n=G.map[0][0];G.map[0]=[{...n,type:'shop',x:0,next:n.next}];G.screen='map';G.floor=-1;enterNode(0,0)}
  const ex=G.shop.findIndex(v=>v.exclusive);assert(ex>0);G.shop[ex].i=BR+11;buy(ex);assert(has(BR+11));G.shop[0].c.up=false;buy(0);assert(G.deck.at(-1).up)
  newRun(0,0,953);G.relics.push(BR+10);beginFight('fight');assert.equal(G.b.block,6+6)

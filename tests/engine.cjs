@@ -49,8 +49,8 @@ const tests = function(){
     G.hp=1;G.relics.push(11);beginFight('elite');loseHp(5);assert(G.hp>0&&!has(11));loseHp(500);checkEnd();assert.equal(G.screen,'defeat')
   }
   assert.equal(new Set(CARD.map(c=>JSON.stringify(c.fx))).size,380)
-  assert.equal(new Set(relics.map(r=>r[0])).size,199)
-  assert.equal(potions.length,29);assert.equal(EVENTS.length,87)
+  assert.equal(new Set(relics.map(r=>r[0])).size,200)
+  assert.equal(potions.length,30);assert.equal(EVENTS.length,87)
   for(let j=0;j<EVENTS.length;j++)for(let k=0;k<2;k++){
     newRun(0,0,500+j);G.money=130;G.event=j;G.screen='event'
     assert(resolveEvent(k),'event '+j+' option '+k)
