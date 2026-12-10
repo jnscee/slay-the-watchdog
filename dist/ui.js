@@ -84,7 +84,7 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 const CAST_FIT={"boss-hilde":0.88,"cast-lau":0.94,"cast-masked-lady":0.95,"summon-acrobat":0.93,"player-sebastian":1.12,"player-sebastian-school":1.12,"boss-agni":1.05,"boss-undertaker":1.05,"boss-undertaker-school":1.05,"cast-anne":1.05,"cast-madam-red":1.05,"cast-snake":1.05,"cast-soma":1.05}
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?(CAST_FIT[art]?'--cs:'+CAST_FIT[art]+';':''):'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.89'
+const VERSION='1.00',BUILD='1.90'
 const ART_VER='1.66'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -812,7 +812,16 @@ function showLearn(){
  document.body.append(box);clearTimeout(learnTimer)
 }
 // 14.4 — 시드 입력, 커스텀 모드, 업적. 시드·커스텀 판은 승천 해금·유산·통계(ledger13)에서 뺀다.
-let customSeed='',customMods=[],exportText=''
+let customSeed='',customMods=[],exportText='',importData=null
+// 1.90 — 저장 옮기기. 저장은 localStorage의 nocturne. 키 전부다(run·records·prefs·legacy13·achv14·coach14·ledger13·asc3 등).
+const SAVE_TAG='PGO1:'
+function saveKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('nocturne.'))ks.push(k)}}catch{}return ks}
+function b64enc(t){const b=new TextEncoder().encode(t);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
+function b64dec(t){const s=atob(t),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return new TextDecoder().decode(b)}
+function packSave(){const data={};for(const k of saveKeys()){try{data[k.slice(9)]=localStorage.getItem(k)}catch{}}return SAVE_TAG+b64enc(JSON.stringify({app:'phantomhive-go',v:1,build:BUILD,date:today(),data}))}
+function unpackSave(text){try{let t=String(text||'').replace(/\s+/g,'');const at=t.indexOf(SAVE_TAG);if(at<0)return null;t=t.slice(at+SAVE_TAG.length).replace(/[^A-Za-z0-9+/=]/g,'');const d=JSON.parse(b64dec(t));if(!d||d.app!=='phantomhive-go'||!d.data||typeof d.data!=='object')return null;for(const k in d.data)if(typeof d.data[k]!=='string'||!/^[A-Za-z0-9_.-]+$/.test(k))return null;return d}catch{return null}}
+function saveInfo(d){if(!d)return '저장 없음';const get=(k,def)=>{try{return JSON.parse(d.data[k])??def}catch{return def}};const rec=get('records',[]),leg=get('legacy13',null),run=get('run',null);const parts=['기록 '+(Array.isArray(rec)?rec.length:0)+'판'];if(leg&&leg.seals!=null)parts.push('인장 '+leg.seals);parts.push(run&&run.hero!=null?'진행 중인 판 있음('+HERO[run.hero].short+' · '+(Math.min(run.act||0,LAST-1)+1)+'장)':'진행 중인 판 없음');return parts.join(' · ')}
+function applySave(d){try{for(const k of saveKeys())localStorage.removeItem(k);for(const k in d.data)localStorage.setItem('nocturne.'+k,d.data[k]);return true}catch{return false}}
 const seedCode=n=>(n>>>0).toString(36).toUpperCase()
 function seedValue(text){
  const t=String(text).trim();if(!t)return null
@@ -1013,6 +1022,7 @@ function settings(){
  ${sec('audio','소리','효과음과 배경음악의 크기',`<div class="set-sliders">${slider('sfx','bell','효과음')}${slider('music','audio','배경음악')}</div><div class="set-grid one">${tile('pref','mute','음소거','모든 소리를 끕니다',!!prefs.mute,'data-k="mute"')}</div>`)}
  ${sec('star','화면과 진행','전투 화면의 움직임과 안내',`<div class="set-grid">${tile('pref','flame','화면 연출','타격 효과와 화면 흔들림',!!prefs.fx,'data-k="fx"')}${tile('pref','clock','빠른 진행','카드와 적의 동작을 짧게',!!prefs.fast,'data-k="fast"')}${tile('cardHelp','deck','카드 해설','카드를 누르면 효과 풀이 창을 띄웁니다',!prefs.noCardHelp)}${document.documentElement.requestFullscreen?tile('full','expand',document.fullscreenElement?'전체 화면 해제':'전체 화면','브라우저 창을 가득 채웁니다',null):''}</div>`)}
  ${sec('book','안내','처음 하는 분을 위한 도움말',`<div class="set-grid">${tile('coachToggle','info','튜토리얼 안내','처음 보는 화면에서 말풍선으로 알려 줍니다',!!coach.on)}${tile('tutorial','play','튜토리얼 처음부터','안내를 처음 상태로 되돌립니다',null)}${tile('help','question','게임 방법','전투와 화면 읽는 법',null)}${tile('glossary','book','용어집','게임에서 쓰는 말 풀이',null)}</div>`)}
+ ${sec('mail','저장 옮기기','다른 기기나 브라우저에서 이어서 하기',`<div class="set-grid">${tile('saveExport','mail','저장 내보내기','기록·유산·진행 중인 판을 글자로 꺼냅니다',null)}${tile('saveImport','deck','저장 불러오기','내보낸 글자를 붙여 넣어 이어서 합니다',null)}</div>`)}
  ${view==='game'?btn('title','저장하고 타이틀로','primary wide'):''}
  <details class="set-credit"><summary>${ic('info')}제작 정보 · VER. ${VERSION}</summary><div><span>빌드 ${BUILD}</span><b>팬텀하이브: 그랜드 오더</b><span>《흑집사》 비공식 팬게임 · 원작 枢やな / SQUARE ENIX</span><span>본편과 별개로 창작한 사건과 대사를 담았습니다.</span><span>배경음악 The Gathering of Heroes -BATTLE 1- · 芳賀敬太 · Fate/Grand Order Original Soundtrack I · ℗ 2017 Aniplex Inc.</span><span>Grand Order (Chaldea Orchestra Version, Live) · Fate/Grand Order Orchestra · ℗ 2019 Aniplex Inc.</span></div></details></div>`)
 }
@@ -1140,7 +1150,7 @@ function showRecords(){
  const row=(r,i)=>btn('journal','<i class="rc-res">'+(r.win?'승리':'패배')+'</i><span class="rc-main"><b>'+HERO[r.hero].short+'</b><span class="rc-chips">'+[['이야기','일반','악몽'][r.diff+1],r.asc?'승천 '+r.asc:'',r.daily?'일일 · '+r.score+'점':'',r.assisted?'오토':''].filter(Boolean).map(t=>'<i>'+t+'</i>').join('')+'</span><span class="rc-prog"><i style="width:'+Math.min(100,r.steps/(r.daily?ROWS:total)*100)+'%"></i></span><small>'+r.steps+'번째 지점 · 처치 '+r.stats.kills+'</small></span><small class="rc-date">'+new Date(r.time).toLocaleDateString('ko-KR')+'</small>','record rc-row '+(r.win?'win':'lose'),'data-i="'+i+'"')
  dialog('records','플레이 기록','<div class="rc">'
   +'<div class="rc-tiles">'+tile('log','최근 도전',records.length+'회')+tile('crown','승리',wins+'회')+tile('star','승률',records.length?Math.round(100*wins/records.length)+'%':'—')+tile('bell','업적',ACHV.filter(a=>achv[a[0]]).length+' / '+ACHV.length)+'</div>'
-  +'<div class="rc-links">'+btn('report',ic('map')+'플레이 통계','quiet padded')+btn('achv',ic('bell')+'업적','quiet padded')+(records.length?btn('exportLog',ic('mail')+'기록 내보내기','quiet padded'):'')+'</div>'
+  +'<div class="rc-links">'+btn('report',ic('map')+'플레이 통계','quiet padded')+btn('achv',ic('bell')+'업적','quiet padded')+'</div>'
   +(records.length?'<div class="rc-list">'+records.map(row).join('')+'</div>':'<p class="empty">아직 마친 도전이 없습니다.<br>사건을 끝내면 최종 덱과 전적이 남습니다.</p>')+'</div>')
 }
 
@@ -1365,10 +1375,15 @@ function act(a,i,k,y){
  if(a==='journal'){journalPage(i);return}
  if(a==='report'){reportPage();return}
  if(a==='compareRun'){comparePage(i);return}
- if(a==='exportLog'){exportText=JSON.stringify({version:'15.0',date:today(),totals:ledger(),records,achievements:achv,cards:CARD.map(c=>c.name)});dialog('export','기록 내보내기','<p>아래 글자를 모두 복사해서 보내 주십시오. 화면에 따라 파일 저장이 막혀 있을 수 있어서, 복사가 가장 확실합니다.</p><textarea id="exportBox" class="exportbox" readonly>'+exportText.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea><div class="exportbtns">'+btn('exportCopy','전체 복사','primary padded')+(navigator.share?btn('exportShare','공유하기','quiet padded'):'')+btn('exportFile','파일로 저장','quiet padded')+'</div><p class="statnote">'+records.length+'판 기록 · '+Math.ceil(exportText.length/1024)+'KB</p>');return}
- if(a==='exportCopy'){const box=document.querySelector('#exportBox');const done=()=>toast('복사했습니다. 메시지 창에 붙여 넣어 주십시오.');const fallback=()=>{if(box){box.focus();box.select();box.setSelectionRange(0,box.value.length)}let ok=false;try{ok=document.execCommand('copy')}catch{}ok?done():toast('자동 복사가 막혀 있습니다. 글자 칸을 길게 눌러 전체 선택 후 복사해 주십시오.')};try{navigator.clipboard.writeText(exportText).then(done,fallback)}catch{fallback()};return}
- if(a==='exportShare'){try{navigator.share({title:'검은 서약 기록',text:exportText}).catch(()=>{})}catch{toast('공유를 열 수 없습니다. 전체 복사를 써 주십시오.')};return}
- if(a==='exportFile'){try{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([exportText],{type:'application/json'}));link.download='nocturne-'+today()+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000);toast('저장이 시작되지 않으면 전체 복사를 써 주십시오.')}catch{toast('이 화면에서는 파일 저장이 막혀 있습니다. 전체 복사를 써 주십시오.')};return}
+ // 1.90 — 저장 옮기기: nocturne. 으로 시작하는 저장 전부를 한 덩어리의 글자(PGO1: + base64)로 꺼내고, 다른 기기에서 붙여 넣어 되돌린다.
+ if(a==='saveExport'){if(view==='game'&&G&&!['victory','defeat'].includes(G.screen))save();exportText=packSave();const info=saveInfo(unpackSave(exportText));dialog('export','저장 내보내기','<p>아래 글자를 모두 복사해서 다른 기기의 「저장 불러오기」에 붙여 넣으십시오. 메모장이나 자신에게 보내는 메시지로 옮기면 됩니다.</p><textarea id="exportBox" class="exportbox" readonly>'+exportText+'</textarea><div class="exportbtns">'+btn('exportCopy','전체 복사','primary padded')+(navigator.share?btn('exportShare','공유하기','quiet padded'):'')+btn('exportFile','파일로 저장','quiet padded')+'</div><p class="statnote">'+info+' · '+Math.ceil(exportText.length/1024)+'KB</p><p class="statnote">이 글자에는 이 기기의 기록, 유산, 승천 해금, 업적, 설정과 진행 중인 판이 들어 있습니다. 내보내도 이 기기의 저장은 그대로 남습니다.</p>');return}
+ if(a==='saveImport'){importData=null;dialog('import','저장 불러오기','<p>다른 기기에서 내보낸 글자를 아래 칸에 붙여 넣고 「확인」을 누르십시오.</p><textarea id="importBox" class="exportbox" placeholder="PGO1: 로 시작하는 글자를 여기에 붙여 넣으십시오." spellcheck="false" autocomplete="off"></textarea><div class="exportbtns">'+btn('importCheck','확인','primary padded')+btn('importPaste','붙여 넣기','quiet padded')+'<label class="quiet padded filebtn">파일에서 읽기<input type="file" id="importFile" accept=".txt,.json,text/plain,application/json"></label></div><p class="statnote">불러오면 이 기기에 있던 저장이 불러온 저장으로 바뀝니다. 다음 화면에서 내용을 확인한 뒤에 바뀝니다.</p>');return}
+ if(a==='importPaste'){const box=document.querySelector('#importBox');try{navigator.clipboard.readText().then(t=>{if(box&&t)box.value=t},()=>toast('자동으로 붙여 넣을 수 없습니다. 글자 칸을 길게 눌러 붙여 넣어 주십시오.'))}catch{toast('자동으로 붙여 넣을 수 없습니다. 글자 칸을 길게 눌러 붙여 넣어 주십시오.')};return}
+ if(a==='importCheck'){const box=document.querySelector('#importBox'),d=unpackSave(box?box.value:'');if(!d){toast('저장 글자를 읽을 수 없습니다. 처음부터 끝까지 모두 복사했는지 확인해 주십시오.');return}importData=d;const mine=saveInfo(unpackSave(packSave()));dialog('importConfirm','저장 불러오기','<div class="imp"><div class="imp-row"><small>불러올 저장</small><b>'+saveInfo(d)+'</b><span>'+String(d.date||'').replace(/^(\d{4})(\d{2})(\d{2})$/,'$1년 $2월 $3일에 내보냄')+' · 빌드 '+(d.build||'?')+'</span></div><div class="imp-row old"><small>이 기기의 저장(사라집니다)</small><b>'+mine+'</b></div></div><p>불러오면 이 기기의 저장이 위의 「불러올 저장」으로 바뀌고, 되돌릴 수 없습니다. 이 기기의 저장을 남기고 싶으면 먼저 「저장 내보내기」로 꺼내 두십시오.</p><div class="exportbtns">'+btn('importApply','이 저장으로 바꾸기','primary padded')+btn('saveImport','취소','quiet padded')+'</div>');return}
+ if(a==='importApply'){if(!importData)return;if(applySave(importData)){toast('저장을 불러왔습니다. 화면을 다시 엽니다.');setTimeout(()=>location.reload(),600)}else toast('저장을 쓰지 못했습니다. 브라우저의 저장 공간을 확인해 주십시오.');return}
+ if(a==='exportCopy'){const box=document.querySelector('#exportBox');const done=()=>toast('복사했습니다. 다른 기기의 「저장 불러오기」에 붙여 넣으십시오.');const fallback=()=>{if(box){box.focus();box.select();box.setSelectionRange(0,box.value.length)}let ok=false;try{ok=document.execCommand('copy')}catch{}ok?done():toast('자동 복사가 막혀 있습니다. 글자 칸을 길게 눌러 전체 선택 후 복사해 주십시오.')};try{navigator.clipboard.writeText(exportText).then(done,fallback)}catch{fallback()};return}
+ if(a==='exportShare'){try{navigator.share({title:'팬텀하이브: 그랜드 오더 저장',text:exportText}).catch(()=>{})}catch{toast('공유를 열 수 없습니다. 전체 복사를 써 주십시오.')};return}
+ if(a==='exportFile'){try{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([exportText],{type:'text/plain'}));link.download='phantomhive-save-'+today()+'.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000);toast('저장이 시작되지 않으면 전체 복사를 써 주십시오.')}catch{toast('이 화면에서는 파일 저장이 막혀 있습니다. 전체 복사를 써 주십시오.')};return}
  if(a==='records'){showRecords();return}
  if(a==='recordDeck'){browse('olddeck','최종 덱',records[i].deck);return}
  if(a==='inspect'){modify(i,true);return}
@@ -1438,7 +1453,7 @@ function act(a,i,k,y){
 document.addEventListener('input',e=>{
  let k=e.target.dataset.key;if(!k)return;prefs[k]=+e.target.value;const o=e.target.closest('label')?.querySelector('output');if(o)o.value=prefs[k];e.target.style.setProperty('--v',prefs[k]+'%');write('prefs',prefs)
 })
-document.addEventListener('change',e=>{if(e.target.dataset.key==='sfx')sound('pick')})
+document.addEventListener('change',e=>{if(e.target.dataset.key==='sfx')sound('pick');if(e.target.id==='importFile'){const f=e.target.files&&e.target.files[0];if(f){const r=new FileReader();r.onload=()=>{const box=document.querySelector('#importBox');if(box)box.value=String(r.result||'')};r.readAsText(f)}}})
 document.addEventListener('click',e=>{
  const term=e.target.closest('.kw');if(term&&!term.closest('button,[data-a]')){e.preventDefault();termPop(term);return}
  if(autoMode&&e.target.closest('.autobtn')){stopAuto();return}

@@ -2199,3 +2199,16 @@ html body .t15 .mainbtn.primary .ico,html body .t15 .mainbtn.primary svg{color:#
 /* 1.89 — 주인공 그림에도 인물 배율(--cs)을 쓴다(세바스찬 1.12). 배율이 1보다 크면 칸의 폭에 눌려 찌그러지지 않게 max-width를 푼다. */
 .battle .stage .player[class] .cast-sprite.sprite{height:calc(min(calc(100% - var(--meterH) - var(--cast-headroom)),var(--cast-width-cap,100vw),var(--cast-height-cap,100dvh)) * var(--cs,1))}
 html body .battle .stage :is(.player,.foes .foe) .cast-sprite[style*="--cs:1."]{max-width:none}
+
+/* 1.90 — 저장 옮기기(설정 → 저장 내보내기 · 저장 불러오기) */
+.exportbox{-webkit-user-select:text;user-select:text;word-break:break-all}
+.exportbox::placeholder{color:#9aa3c7}
+.exportbtns{align-items:center;margin:8px 0}
+.filebtn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid var(--rf-line2,#d6b98166);border-radius:3px;color:var(--rf-ink,#f3ead8);font:700 14px var(--serif);cursor:pointer;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.imp{display:grid;gap:8px;margin:4px 0 12px}
+.imp-row{display:grid;gap:2px;padding:10px 12px;border-left:3px solid var(--rf-gold,#d6b981);background:color-mix(in srgb,var(--rf-bg2,#1e2650) 70%,transparent)}
+.imp-row.old{border-left-color:#b4475a}
+.imp-row small{font:600 11.5px 'Pretendard Variable',sans-serif;letter-spacing:.08em;color:var(--rf-soft,#b9b3c9)}
+.imp-row b{font:700 15px/1.5 var(--serif);color:var(--rf-ink,#f3ead8)}
+.imp-row span{font:500 12px 'Pretendard Variable',sans-serif;color:var(--rf-soft,#b9b3c9)}
