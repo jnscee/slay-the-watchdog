@@ -2183,3 +2183,15 @@ html body .cutin.cf b{margin-right:25%}
 /* 1.84 — 타이틀의 금색 '이어하기' 단추: 아래 작은 글씨(주인공 · 장)와 아이콘이 금색 바탕에 묻히던 것을 어두운 색으로 */
 html body .t15 .mainbtn.primary small{color:#3b2a10!important;opacity:.9;font-weight:600}
 html body .t15 .mainbtn.primary .ico,html body .t15 .mainbtn.primary svg{color:#2a1c0a!important;stroke:currentColor}
+
+/* 1.85 — 세로로 세운 태블릿·접는 휴대폰(폭 651~1000px, 세로)에서 타이틀의 로고와 메뉴가 왼쪽 화면 밖으로 밀리던 것을 고쳤다. 1.75의 왼쪽 고정(left)은 가로 화면용인데, 세로 화면의 가운데 정렬(left 50% + translate −50%)과 겹쳤다. 세로에서는 가운데에 놓는다. */
+@media(orientation:portrait) and (max-width:1000px) and (min-width:651px){html body .t15 .brand{left:50%!important;translate:-50% 0!important;width:max-content!important;min-width:0;max-width:92vw}html body .t15 .titlemark.wd16 h1{font-size:clamp(56px,11vw,104px)!important}}
+
+/* 1.86 — 라우의 골동품점: 넓은 모니터(전체 화면 1920px 이상)에서 진열 기둥은 왼쪽에 묶여 있고 라우만 가운데 쪽으로 옮겨 가 카드와 유물을 가리던 것을 고쳤다. 라우(폭 --lauW)와 진열 기둥(920px)을 한 묶음으로 보고 묶음 전체를 화면 가운데에 놓는다(--gx = 묶음의 왼쪽 끝). 화면이 높으면 묶음을 세로로도 가운데에 둔다. */
+@media(min-width:1100px){
+ html body .room.sg.sh12.lau{--lauH:min(68dvh,740px);--lauW:calc(var(--lauH) * .545);--gx:max(0px,calc((100vw - var(--lauW) - 900px) / 2));padding-left:max(330px,calc(var(--gx) + var(--lauW) - 20px))!important;padding-right:14px!important}
+ html body .room.sg.sh12.lau .lau-pic{left:var(--gx)!important;height:var(--lauH)!important}
+ html body .room.sg.sh12.lau .lau-say{left:max(16px,min(calc(var(--gx) + (var(--lauW) - 300px) / 2),calc(var(--gx) + var(--lauW) - 326px)))!important;bottom:calc(var(--lauH) + 4px)!important}
+ html body .room.sg.sh12.lau .sg-wrap{margin:0!important}
+}
+@media(min-width:1100px) and (min-height:1150px){html body .room.sg.sh12.lau{--lauH:min(66dvh,960px);padding-top:max(14px,calc((100dvh - 70px - 880px) / 2))!important}}
