@@ -84,7 +84,7 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 const CAST_FIT={"boss-hilde":0.88,"cast-lau":0.94,"cast-masked-lady":0.95,"summon-acrobat":0.93,"player-sebastian":1.12,"player-sebastian-school":1.12,"boss-agni":1.05,"boss-undertaker":1.05,"boss-undertaker-school":1.05,"cast-anne":1.05,"cast-madam-red":1.05,"cast-snake":1.05,"cast-soma":1.05}
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?(CAST_FIT[art]?'--cs:'+CAST_FIT[art]+';':''):'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.90'
+const VERSION='1.00',BUILD='1.92'
 const ART_VER='1.66'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -241,7 +241,8 @@ function brief(){
 let view='title',hero=0,difficulty=0,selected=-1,libraryHero=0,libraryType='전체',libraryPlus=false,modal='',locked=false,drag=null,ignoreClick=0,details=null
 let records=read('records',[]),saved=read('run',null)
 const app=$('#app'),ov=$('#overlay')
-const toolsBar=()=>`<div class="tools">${round('sound',prefs.mute?'mute':'audio',prefs.mute?'소리 켜기':'소리 끄기')}${round('help','question','게임 방법')}${round('settings','gear','설정')}</div>`
+const langBar=()=>typeof I18N==='undefined'?'':`<div class="langsw" data-noi18n>${Object.entries(I18N.LANGS).map(([k,n])=>`<button type="button" data-a="lang" data-k="${k}" class="${I18N.lang===k?'on':''}">${n}</button>`).join('')}</div>`
+const toolsBar=()=>`<div class="tools">${view==='title'?langBar():''}${round('sound',prefs.mute?'mute':'audio',prefs.mute?'소리 켜기':'소리 끄기')}${round('help','question','게임 방법')}${round('settings','gear','설정')}</div>`
 function title(){
  // 15.0 — 타이틀 정리: 장식을 줄이고, 시작 버튼 하나만 크게, 나머지는 작은 유리 타일로 묶는다.
  const tile=(a,icon,label)=>btn(a,ic(icon)+'<span>'+label+'</span>','titletile')
@@ -505,6 +506,7 @@ function lauRelic(i,formal=false){
 }
 // 상점 타일에 적는 풀이(합쇼체 문장, 조사를 빼지 않는다). 라우의 말과는 별개다.
 function shopText(v){
+ if(typeof I18N!=='undefined'&&I18N.lang!=='ko')return v.kind==='relic'?relics[v.i][1].replace(/^상점 전용\. /,''):v.kind==='remove'?'덱에서 카드 1장을 골라 지웁니다.':v.kind==='belt'?'이번 판 동안 소지품을 4개까지 들 수 있습니다.':potions[v.i][1]
  if(v.kind==='relic')return lauRelic(v.i,true).replace(/^상점 전용\. /,'')
  if(v.kind==='potion'&&LAU_POTION[v.i])return LAU_POTION[v.i].replace(/회복해 줘\.$/,'회복합니다.').replace(/없애 줘\.$/,'없앱니다.').replace(/바꿔 줘\.$/,'바꿉니다.').replace(/되찾아 줘\.$/,'되찾습니다.').replace(/줄여 줘\.$/,'줄입니다.').replace(/줘\.$/,'줍니다.').replace(/얻어\.$/,'얻습니다.').replace(/뽑아\.$/,'뽑습니다.').replace(/걸어\.$/,'겁니다.').replace(/남아\.$/,'남습니다.').replace(/늘어나\.$/,'늘어납니다.')
  return v.kind==='remove'?'덱에서 카드 1장을 골라 지웁니다.':v.kind==='belt'?'이번 판 동안 소지품을 4개까지 들 수 있습니다.':potions[v.i][1]
@@ -521,11 +523,66 @@ function lauBanmal(t,memo=false){
  if(!memo||/[어아해돼줘봐와야져려써꺼둬내빼애워쳐겨나가서러라]\.?\)?$/.test(t.trim()))return t // 짧은 메모 형식(유물)일 때만 아래 맺음말을 붙인다
  return t.replace(/\s*·\s*/g,', ').replace(/\.$/,'')+'. 그런 물건이야.'
 }
+// 1.92 — 번역판의 라우 풀이. 한국어판처럼 라우의 말투로 물건을 풀어 말한다(일본어는 ～よ, 영어는 구어체).
+const LAU_L={ja:{when:{'첫 턴':'最初のターンに','두 번째 턴':'2ターン目に','세 번째 턴':'3ターン目に','다섯 번째 턴':'5ターン目に','4턴마다':'4ターンごとに','매 턴 두 번째 공격 후':'毎ターン2枚目のアタックカードを使った後','매 턴 두 번째 스킬 후':'毎ターン2枚目のスキルカードを使った後','파워 사용 후':'パワーカードを使うたびに','매 턴 첫 소멸 카드 사용 후':'毎ターン初めて廃棄カードを使うと','매 턴 네 번째 카드 사용 후':'毎ターン4枚目のカードを使うと','매 턴 첫 2비용 이상 카드 사용 후':'毎ターン初めてコスト2以上のカードを使うと','매 턴 첫 0비용 카드 사용 후':'毎ターン初めてコスト0のカードを使うと','체력 절반 이하로 턴 시작 시 최초 1회':'HPが半分以下でターンを始めると、戦闘ごとに一度だけ','첫 적 처치 후':'戦闘で最初の敵を倒すと','강적과 보스전 첫 턴':'エリートやボスと戦うとき、最初のターンに','첫 덱 재순환 직후':'デッキを初めて混ぜ直すとき'},
+  n:{힘:'筋力',에너지:'エナジー',반격:'反撃',금화:'金貨',은수저:'銀の匙',사용인:'使用人',마성:'魔性',통찰:'洞察',약화:'脱力',취약:'弱体',표식:'刻印',출혈:'出血'},
+  get:(x,n)=>[x+'を'+n+'もらって',x+'を'+n+'もらえる'],fx:{nb:n=>['次のターンにブロックを'+n+'もらって','次のターンにブロックを'+n+'もらえる'],ne:n=>['次のターンにエナジーを'+n+'多くもらって','次のターンにエナジーを'+n+'多くもらえる'],nd:n=>['次のターンにカードを'+n+'枚多く引いて','次のターンにカードを'+n+'枚多く引ける'],d:n=>['カードを'+n+'枚多く引いて','カードを'+n+'枚多く引ける'],b:n=>['ブロックを'+n+'もらって','ブロックを'+n+'もらえる'],h:n=>['HPを'+n+'回復して','HPを'+n+'回復できる'],put:(x,n)=>['全ての敵に'+x+'を'+n+'かけて','全ての敵に'+x+'を'+n+'かける'],hit:n=>['全ての敵にダメージを'+n+'与えて','全ての敵にダメージを'+n+'与える'],keep:()=>['ブロックが次のターンまで残って','ブロックが次のターンまで残る'],back:()=>['一番最近捨てたカードを1枚取り戻して','一番最近捨てたカードを1枚取り戻せる'],cost:n=>['手札で一番高いカードのコストをこの戦闘の間'+n+'減らして','手札で一番高いカードのコストをこの戦闘の間'+n+'減らせる'],hex:n=>['デッキの呪いと状態カードの枚数に1を足した回数だけ筋力を'+n+'ずつもらって','デッキの呪いと状態カードの枚数に1を足した回数だけ、筋力を'+n+'ずつもらえる']},
+  join:(w,l)=>w+'、'+l.map((p,i)=>i<l.length-1?p[0]:p[1]+'よ').join('、')+'。',ask:n=>'「'+n+'」かい？ '},
+ en:{when:{'첫 턴':'On turn 1,','두 번째 턴':'On turn 2,','세 번째 턴':'On turn 3,','다섯 번째 턴':'On turn 5,','4턴마다':'Every 4 turns,','매 턴 두 번째 공격 후':'After your second Attack each turn,','매 턴 두 번째 스킬 후':'After your second Skill each turn,','파워 사용 후':'Whenever you play a Power,','매 턴 첫 소멸 카드 사용 후':'The first time you play an Exhaust card each turn,','매 턴 네 번째 카드 사용 후':'On your fourth card each turn,','매 턴 첫 2비용 이상 카드 사용 후':'The first time each turn you play a card costing 2 or more,','매 턴 첫 0비용 카드 사용 후':'The first time each turn you play a 0-cost card,','체력 절반 이하로 턴 시작 시 최초 1회':'Once per fight, when you start a turn at half HP or less,','첫 적 처치 후':'When you take down the first enemy in a fight,','강적과 보스전 첫 턴':'On turn 1 against Elites and bosses,','첫 덱 재순환 직후':'The first time you reshuffle your deck,'},
+  n:{힘:'Strength',에너지:'Energy',반격:'Counter',금화:'Gold',은수저:'Silver Spoon',사용인:'Servant',마성:'Malice',통찰:'Insight',약화:'Weak',취약:'Vulnerable',표식:'Mark',출혈:'Bleed'},
+  get:(x,n)=>['you get '+n+' '+x],fx:{nb:n=>['you get '+n+' Block next turn'],ne:n=>['you get '+n+' extra Energy next turn'],nd:n=>['you draw '+n+' more next turn'],d:n=>['you draw '+n+' more'],b:n=>['you get '+n+' Block'],h:n=>['you heal '+n+' HP'],put:(x,n)=>['every enemy gets '+n+' '+x],hit:n=>['every enemy takes '+n+' damage'],keep:()=>['your Block lasts into next turn'],back:()=>['you get back your most recently discarded card'],cost:n=>['your priciest card in hand costs '+n+' less for this fight'],hex:n=>['you get '+n+' Strength for each Curse and Status in your deck, plus one more']},
+  join:(w,l)=>w+' '+(l.length>1?l.slice(0,-1).map(p=>p[0]).join(', ')+' and '+l.at(-1)[0]:l[0][0])+'.',ask:n=>'“'+n+'”? '}}
+function lauEffectL(t,L){
+ let m;const f=L.fx,N=L.n
+ if(m=t.match(/^다음 턴 방어 \+(\d+)$/))return f.nb(m[1])
+ if(m=t.match(/^다음 턴 에너지 \+(\d+)$/))return f.ne(m[1])
+ if(m=t.match(/^다음 턴 뽑기 \+(\d+)$/))return f.nd(m[1])
+ if(m=t.match(/^뽑기 \+(\d+)$/))return f.d(m[1])
+ if(m=t.match(/^방어 \+(\d+)$/))return f.b(m[1])
+ if(m=t.match(/^회복 \+(\d+)$/))return f.h(m[1])
+ if(m=t.match(/^(힘|에너지|반격|금화|은수저) \+(\d+)$/))return L.get(N[m[1]],m[2])
+ if(m=t.match(/^사용인 또는 은수저 \+(\d+)$/))return L.get(N[G.hero?'은수저':'사용인'],m[1])
+ if(m=t.match(/^통찰 또는 마성 \+(\d+)$/))return L.get(N[G.hero?'마성':'통찰'],m[1])
+ if(m=t.match(/^전체 (약화|취약|표식|출혈) \+(\d+)$/))return f.put(N[m[1]],m[2])
+ if(m=t.match(/^전체 피해 (\d+)$/))return f.hit(m[1])
+ if(/^방어도 유지 1$/.test(t))return f.keep()
+ if(/^최근 버린 카드 회수 1$/.test(t))return f.back()
+ if(m=t.match(/^손의 최고 비용 카드 전투 중 비용 −(\d+)$/))return f.cost(m[1])
+ if(m=t.match(/^\(저주·상태 장수 \+ 1\) × 힘 \+(\d+)$/))return f.hex(m[1])
+ return null
+}
+// 일본어의 ～ます를 라우의 ～よ로 바꾼다(카드 설명처럼 문장이 여럿인 글).
+function lauCasualJa(t){
+ return t.replace(/(できま|[一-龥ぁ-んァ-ヶー]+ま)(す|せん)(?=。|$|\()/g,(m,st,end)=>{
+  const s=st.slice(0,-1)
+  if(end==='せん')return s.replace(/(でき|られ|え|け|せ|て|ね|べ|め|れ|げ)$/,'$1ないよ').replace(/し$/,'さないよ').replace(/り$/,'らないよ').replace(/き$/,'かないよ').replace(/い$/,'わないよ')
+  if(/でき$/.test(s))return s+'るよ'
+  if(/[一-龥]{2}(され|し)$/.test(s))return s.replace(/し$/,'するよ').replace(/され$/,'されるよ')
+  const map={し:'す',き:'く',い:'う',り:'る',び:'ぶ',ち:'つ',み:'む',ぎ:'ぐ',に:'ぬ'},c=s.at(-1)
+  return map[c]?s.slice(0,-1)+map[c]+'よ':s+'るよ'
+ })
+}
+function lauExplainL(v,name,text){
+ const lang=I18N.lang,L=LAU_L[lang],T=I18N.tr,HAN=/[가-힣]/,cas=x=>lang==='ja'?lauCasualJa(x):x
+ let body=''
+ if(v.kind==='remove')body=T('덱에서 필요 없는 카드 1장을 지워 줄게.')
+ else if(v.kind==='belt')body=T('소지품을 4개까지 들 수 있게 해 줄게.')
+ else if(v.kind==='potion')body=LAU_POTION[v.i]?T(LAU_POTION[v.i]):cas(T(potions[v.i][1]))
+ else if(v.kind==='relic'){
+  const txt=relics[v.i][1],k=txt.indexOf(' · ')
+  if(LAU_RELIC[v.i])body=T(LAU_RELIC[v.i])
+  else if(k>0&&L.when[txt.slice(0,k)]){const fx=txt.slice(k+3).split(', ').map(x=>lauEffectL(x,L));if(fx.every(Boolean))body=L.join(L.when[txt.slice(0,k)],fx)}
+  if(!body||HAN.test(body))body=cas(T(txt))
+ }else body=(lang==='en'?'Let me see… ':'')+cas(T(String(text).replace(/<[^>]+>/g,'')))
+ const tail=v.price>G.money?LAU_LINES.poor:v.sale?LAU_LINES.sale:G.shopBuys===1?LAU_LINES.loyal:''
+ return L.ask(T(name))+body+(tail?' '+T(String(tail).trim()):'')
+}
 function lauExplain(j){
  const v=G.shop&&G.shop[j];if(!v||G.screen!=='shop')return
  if(v.sold)return lauSpeak(LAU_LINES.sold)
  const name=v.kind==='card'?spec(v.c).name:v.kind==='relic'?relics[v.i][0]:v.kind==='remove'?'카드 제거':v.kind==='belt'?'약상자 확장':potions[v.i][0]
  const text=v.kind==='card'?desc(v.c):v.kind==='relic'?relics[v.i][1]:v.kind==='remove'?'덱에서 필요 없는 카드 1장을 지워 줄게.':v.kind==='belt'?'소지품을 4개까지 들 수 있게 해 줄게.':potions[v.i][1]
+ if(typeof I18N!=='undefined'&&I18N.lang!=='ko')return lauSpeak(lauExplainL(v,name,text))
  lauSpeak('「'+name+'」 말이야? '+(v.kind==='remove'||v.kind==='belt'?text:v.kind==='potion'&&LAU_POTION[v.i]?LAU_POTION[v.i]:v.kind==='relic'?lauRelic(v.i):lauBanmal(String(text).replace(/<[^>]+>/g,'')))+(v.price>G.money?LAU_LINES.poor:v.sale?LAU_LINES.sale:G.shopBuys===1?LAU_LINES.loyal:''))
 }
 // 살 수 없는(disabled) 단추는 포인터 이벤트를 내지 않으므로 좌표로 찾는다.
@@ -688,7 +745,7 @@ const TERMS={
 }
 const termKeys=Object.keys(TERMS).sort((a,b)=>b.length-a.length)
 const termRe=new RegExp('('+termKeys.join('|')+')','g')
-function kw(html){
+function kw(html){if(typeof I18N!=='undefined'&&I18N.lang!=='ko')return html;
  // 태그 밖의 글자만 바꾼다. 한 문장에서 같은 낱말은 처음 한 번만 밑줄을 긋는다.
  // 버튼과 제목 안은 건드리지 않는다(누르면 설명 대신 원래 동작이 일어나야 한다).
  const seen=new Set;let skip=0
@@ -699,7 +756,7 @@ function kw(html){
 }
 function termPop(el){
  document.querySelector('.termpop')?.remove()
- const t=el.dataset.kw,box=document.createElement('div');box.className='termpop';box.innerHTML=`<b>${t}</b><p>${TERMS[t]}</p>`
+ const t=el.dataset.kw,box=document.createElement('div');box.className='termpop';box.setAttribute('data-noi18n','');box.innerHTML=`<b>${t}</b><p>${termText(t)}</p>`
  document.body.append(box)
  const r=el.getBoundingClientRect(),w=Math.min(300,innerWidth-24)
  Object.assign(box.style,{width:w+'px',left:Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px',top:(r.bottom+8+120>innerHeight?r.top-8-box.offsetHeight:r.bottom+8)+'px'})
@@ -708,10 +765,22 @@ function termPop(el){
 // 17.5 — 화면에 그려진 글자에서 게임 용어를 찾아 밑줄을 긋는다(버튼·카드 안도 포함). 마우스를 올리면 뜻이 뜬다.
 // 누구나 아는 말(피해·체력·에너지 등)은 밑줄을 긋지 않고 용어집에만 둔다.
 const TERM_PLAIN=new Set(['피해','체력','에너지','시드','업적','가안'])
-const markRe=new RegExp('('+termKeys.filter(k=>!TERM_PLAIN.has(k)&&k!=='힘').join('|')+'|(?<![가-힣])힘(?![가-힣])|(?<![가-힣])힘(?=[을이은도과의][^가-힣]))','g')
-const MARK_SKIP='.kw,.ei-st>b,.foesay,.dy-flow,.rc-chips,.cg-mode,.set-row b,.hp-st b,.dy-hero,.lg-stat em,.pf-tile,.pf-style,.actsub,.ordbubble .ow,.ordbubble .oq,.titletile,.tabs,h1,h2,h3,dt,.glossary,.termpop,.titlemark,.hud .location,script,style,textarea,input,.learn b,.coach b,.heading'
+// 1.92 — 번역판: 번역된 용어 이름으로 밑줄을 긋고, 풀이도 번역해서 보인다(사전이 준비된 뒤에 한 번 만든다).
+let termsL=null,markReL=null
+function termsLocal(){
+ if(termsL||typeof I18N==='undefined'||I18N.lang==='ko'||!I18N.ready)return termsL
+ termsL={};const HAN=/[가-힣]/
+ for(const k of termKeys){if(TERM_PLAIN.has(k))continue;const n=I18N.tr(k),d=I18N.tr(TERMS[k]);if(n&&!HAN.test(n)&&d&&!HAN.test(d)&&n.length>1&&!termsL[n])termsL[n]=d}
+ const names=Object.keys(termsL).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))
+ markReL=names.length?new RegExp(I18N.lang==='en'?'(?<![A-Za-z])('+names.join('|')+')(?![A-Za-z])':'('+names.join('|')+')','g'):null
+ return termsL
+}
+const termText=t=>typeof I18N!=='undefined'&&I18N.lang!=='ko'?(termsLocal()||{})[t]:TERMS[t]
+const markRe0=new RegExp('('+termKeys.filter(k=>!TERM_PLAIN.has(k)&&k!=='힘').join('|')+'|(?<![가-힣])힘(?![가-힣])|(?<![가-힣])힘(?=[을이은도과의][^가-힣]))','g')
+const MARK_SKIP='.kw,.langsw,.lau-say b,[data-noi18n],.ei-st>b,.foesay,.dy-flow,.rc-chips,.cg-mode,.set-row b,.hp-st b,.dy-hero,.lg-stat em,.pf-tile,.pf-style,.actsub,.ordbubble .ow,.ordbubble .oq,.titletile,.tabs,h1,h2,h3,dt,.glossary,.termpop,.titlemark,.hud .location,script,style,textarea,input,.learn b,.coach b,.heading'
 function markTerms(root){
  if(!root||typeof document.createTreeWalker!=='function')return
+ const markRe=typeof I18N!=='undefined'&&I18N.lang!=='ko'?(termsLocal(),markReL):markRe0;if(!markRe)return
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[]
  for(let n;n=w.nextNode();){if(n.nodeValue.length>1&&n.parentElement&&!n.parentElement.closest(MARK_SKIP)){markRe.lastIndex=0;if(markRe.test(n.nodeValue))list.push(n)}}
  for(const n of list){
@@ -729,19 +798,19 @@ function markTerms(root){
 }
 let markQueued=false
 function queueMark(){
- if(markQueued)return
+ if(markQueued||(typeof I18N!=='undefined'&&I18N.lang!=='ko'&&!I18N.ready))return
  markQueued=true
  requestAnimationFrame(()=>{markQueued=false;try{markTerms(app);markTerms(ov)}catch(err){console.error(err)}})
 }
 if(typeof MutationObserver==='function'&&typeof requestAnimationFrame==='function'){
- try{const mo=new MutationObserver(queueMark);mo.observe(app,{childList:true,subtree:true});mo.observe(ov,{childList:true,subtree:true})}catch{}
+ try{const mo=new MutationObserver(queueMark);const mopt={childList:true,subtree:true,characterData:typeof I18N!=='undefined'&&I18N.lang!=='ko'};mo.observe(app,mopt);mo.observe(ov,mopt)}catch{}
  let hoverKw=null
  document.addEventListener('pointerover',e=>{
   if(e.pointerType!=='mouse')return
   const el=e.target.closest?.('.kw')
   if(el===hoverKw)return
   hoverKw=el
-  if(el&&TERMS[el.dataset.kw])termPop(el);else document.querySelector('.termpop')?.remove()
+  if(el&&termText(el.dataset.kw))termPop(el);else document.querySelector('.termpop')?.remove()
  })
 }
 // 14.3 — 튜토리얼(화면별 안내 말풍선)과 '처음 보는 말' 풀이. 진행은 nocturne.coach14에 저장한다.
@@ -1022,6 +1091,7 @@ function settings(){
  ${sec('audio','소리','효과음과 배경음악의 크기',`<div class="set-sliders">${slider('sfx','bell','효과음')}${slider('music','audio','배경음악')}</div><div class="set-grid one">${tile('pref','mute','음소거','모든 소리를 끕니다',!!prefs.mute,'data-k="mute"')}</div>`)}
  ${sec('star','화면과 진행','전투 화면의 움직임과 안내',`<div class="set-grid">${tile('pref','flame','화면 연출','타격 효과와 화면 흔들림',!!prefs.fx,'data-k="fx"')}${tile('pref','clock','빠른 진행','카드와 적의 동작을 짧게',!!prefs.fast,'data-k="fast"')}${tile('cardHelp','deck','카드 해설','카드를 누르면 효과 풀이 창을 띄웁니다',!prefs.noCardHelp)}${document.documentElement.requestFullscreen?tile('full','expand',document.fullscreenElement?'전체 화면 해제':'전체 화면','브라우저 창을 가득 채웁니다',null):''}</div>`)}
  ${sec('book','안내','처음 하는 분을 위한 도움말',`<div class="set-grid">${tile('coachToggle','info','튜토리얼 안내','처음 보는 화면에서 말풍선으로 알려 줍니다',!!coach.on)}${tile('tutorial','play','튜토리얼 처음부터','안내를 처음 상태로 되돌립니다',null)}${tile('help','question','게임 방법','전투와 화면 읽는 법',null)}${tile('glossary','book','용어집','게임에서 쓰는 말 풀이',null)}</div>`)}
+ ${typeof I18N==='undefined'?'':sec('book','언어 · Language · 言語','화면에 보이는 글의 언어',langBar())}
  ${sec('mail','저장 옮기기','다른 기기나 브라우저에서 이어서 하기',`<div class="set-grid">${tile('saveExport','mail','저장 내보내기','기록·유산·진행 중인 판을 글자로 꺼냅니다',null)}${tile('saveImport','deck','저장 불러오기','내보낸 글자를 붙여 넣어 이어서 합니다',null)}</div>`)}
  ${view==='game'?btn('title','저장하고 타이틀로','primary wide'):''}
  <details class="set-credit"><summary>${ic('info')}제작 정보 · VER. ${VERSION}</summary><div><span>빌드 ${BUILD}</span><b>팬텀하이브: 그랜드 오더</b><span>《흑집사》 비공식 팬게임 · 원작 枢やな / SQUARE ENIX</span><span>본편과 별개로 창작한 사건과 대사를 담았습니다.</span><span>배경음악 The Gathering of Heroes -BATTLE 1- · 芳賀敬太 · Fate/Grand Order Original Soundtrack I · ℗ 2017 Aniplex Inc.</span><span>Grand Order (Chaldea Orchestra Version, Live) · Fate/Grand Order Orchestra · ℗ 2019 Aniplex Inc.</span></div></details></div>`)
@@ -1357,6 +1427,7 @@ function act(a,i,k,y){
  if(a==='sound'){prefs.mute=!prefs.mute;write('prefs',prefs);render(false);if(!prefs.mute)sound('pick');return}
  if(a==='cardHelp'){prefs.noCardHelp=!prefs.noCardHelp;write('prefs',prefs);settings();return}
  if(a==='relicToggle'){prefs.relicShut=!prefs.relicShut;write('prefs',prefs);render(false);return}
+ if(a==='lang'){if(typeof I18N!=='undefined'&&I18N.lang!==k){if(view==='game'&&G&&!['victory','defeat'].includes(G.screen))save();I18N.set(k)}return}
  if(a==='pref'){prefs[k]=!prefs[k];write('prefs',prefs);document.body.classList.toggle('reduce',!prefs.fx);settings();if(view==='title')render(false);return}
  if(a==='full'){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).then(settings).catch(()=>toast('전체 화면을 지원하지 않습니다.'));return}
  if(a==='hero'){hero=i;asc=0;sound('pick');render(false);return}

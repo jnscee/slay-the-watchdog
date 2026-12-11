@@ -2212,3 +2212,25 @@ html body .battle .stage :is(.player,.foes .foe) .cast-sprite[style*="--cs:1."]{
 .imp-row small{font:600 11.5px 'Pretendard Variable',sans-serif;letter-spacing:.08em;color:var(--rf-soft,#b9b3c9)}
 .imp-row b{font:700 15px/1.5 var(--serif);color:var(--rf-ink,#f3ead8)}
 .imp-row span{font:500 12px 'Pretendard Variable',sans-serif;color:var(--rf-soft,#b9b3c9)}
+
+/* 2.0 — 번역판: 언어 단추, 언어별 글꼴과 글자 크기 */
+.langsw{display:inline-flex;align-items:center;gap:2px;margin-right:8px;padding:2px;border:1px solid var(--rf-line2,#d6b98155);border-radius:3px;background:color-mix(in srgb,var(--rf-bg3,#0c1028) 72%,transparent)}
+.langsw button{min-height:30px;padding:0 10px;border:0;background:none;color:var(--rf-soft,#b9b3c9);font:600 12.5px 'Pretendard Variable','Hiragino Sans','Yu Gothic',sans-serif;letter-spacing:.02em;cursor:pointer;border-radius:2px}
+.langsw button.on{background:var(--rf-gold,#d6b981);color:#1c1408}
+.settings .langsw{margin:6px 0 2px}
+.settings .langsw button{min-height:38px;padding:0 18px;font-size:14px}
+html[lang="ja"]{--serif:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho','YuMincho','Noto Serif CJK JP',serif}
+html[lang="ja"] body,html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea{font-family:'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif}
+html[lang="en"] body,html[lang="en"] button,html[lang="en"] input,html[lang="en"] textarea{font-family:'Pretendard Variable',-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+html:not([lang="ko"]) .wd-ko{letter-spacing:.06em}
+html[lang="en"] .card.draft .art:after,html[lang="ja"] .card.draft .art:after{content:'WIP'}
+html[lang="en"] .sh12 .ware.sold:after{content:'SOLD'}
+html[lang="ja"] .sh12 .ware.sold:after{content:'売約済'}
+html[lang="en"] .lau-say b:after{content:' · Shopkeeper'}
+html[lang="ja"] .lau-say b:after{content:' · 店主'}
+html[lang="ja"] body{word-break:normal;overflow-wrap:anywhere;line-break:strict}
+html[lang="en"] body{word-break:normal;overflow-wrap:break-word;hyphens:auto}
+html[lang="ja"] *,html[lang="en"] *{word-break:inherit}
+html[lang="ja"] .card .desc{font-size:.9em;line-height:1.32;letter-spacing:-.02em}
+html[lang="en"] .card .desc{font-size:.92em;line-height:1.25}
+html[lang="en"] .card h3,html[lang="en"] .card .name{letter-spacing:0}
