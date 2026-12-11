@@ -2234,3 +2234,11 @@ html[lang="ja"] *,html[lang="en"] *{word-break:inherit}
 html[lang="ja"] .card .desc{font-size:.9em;line-height:1.32;letter-spacing:-.02em}
 html[lang="en"] .card .desc{font-size:.92em;line-height:1.25}
 html[lang="en"] .card h3,html[lang="en"] .card .name{letter-spacing:0}
+
+/* 1.93 — 장별 전용 배경(3장 서커스, 5장 캄파니아호, 6장 웨스턴 교, 7장 늑대의 계곡, 8장 스피어 뮤직홀)과 라우의 골동품점 배경 */
+html body[data-arc="2"]:is([data-screen=map],[data-screen=combat],[data-screen=story],[data-screen=rest],[data-screen=event],[data-screen=reward],[data-screen=treasure],[data-screen=upgrade],[data-screen=remove],[data-screen=blessing]) #scene{background-image:url(art/bg-circus.webp?v=1.94)!important}
+html body[data-arc="4"]:is([data-screen=map],[data-screen=combat],[data-screen=story],[data-screen=rest],[data-screen=event],[data-screen=reward],[data-screen=treasure],[data-screen=upgrade],[data-screen=remove],[data-screen=blessing]) #scene{background-image:url(art/bg-campania.webp?v=1.94)!important}
+html body[data-arc="5"]:is([data-screen=map],[data-screen=combat],[data-screen=story],[data-screen=rest],[data-screen=event],[data-screen=reward],[data-screen=treasure],[data-screen=upgrade],[data-screen=remove],[data-screen=blessing]) #scene{background-image:url(art/bg-weston.webp?v=1.94)!important}
+html body[data-arc="6"]:is([data-screen=map],[data-screen=combat],[data-screen=story],[data-screen=rest],[data-screen=event],[data-screen=reward],[data-screen=treasure],[data-screen=upgrade],[data-screen=remove],[data-screen=blessing]) #scene{background-image:url(art/bg-forest.webp?v=1.94)!important}
+html body[data-arc="7"]:is([data-screen=map],[data-screen=combat],[data-screen=story],[data-screen=rest],[data-screen=event],[data-screen=reward],[data-screen=treasure],[data-screen=upgrade],[data-screen=remove],[data-screen=blessing]) #scene{background-image:url(art/bg-sphere.webp?v=1.94)!important}
+html body[data-screen=shop] #scene{background-image:url(art/bg-shop.webp?v=1.94)!important;background-position:center}
