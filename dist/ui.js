@@ -84,8 +84,8 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 const CAST_FIT={"boss-hilde":0.88,"cast-lau":0.94,"cast-masked-lady":0.95,"summon-acrobat":0.93,"player-sebastian":1.12,"player-sebastian-school":1.12,"boss-agni":1.05,"boss-undertaker":1.05,"boss-undertaker-school":1.05,"cast-anne":1.05,"cast-madam-red":1.05,"cast-snake":1.05,"cast-soma":1.05}
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?(CAST_FIT[art]?'--cs:'+CAST_FIT[art]+';':''):'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.92'
-const ART_VER='1.66'
+const VERSION='1.00',BUILD='1.94'
+const ART_VER='1.94'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
  // 20.6 — 그림을 바꿨을 때 예전 캐시가 보이지 않도록 일반 그림에도 판 번호를 붙인다(그림을 바꾸면 ART_VER를 올린다).
@@ -364,7 +364,9 @@ function resoBadge(c,a){
  return `<span class="resobadge ${next>=lo&&n<lo||next>=hi&&n<hi?'up':''}">공명 ${next}/${next>=lo?hi:lo}${next>=hi?' Ⅱ':next>=lo?' Ⅰ':''}</span>`
 }
 function cardGrid(cards,a='inspect',test=()=>false){return `<div class="cardgrid">${cards.map((c,i)=>card(c,a,i,'',test(c))).join('')}</div>`}
-function relicIcon(i){const k=relicArt[i]??i;return `<span aria-hidden="true" class="jewel ${k!==i?'draft':''}" style="background-image:url(art/folio${5+Math.floor(k/64)}.webp);background-position:${k%8*100/7}% ${Math.floor(k%64/8)*100/7}%"></span>`}
+// 1.93 — 시트에 칸이 없는 유물은 낱장 그림을 쓴다(RELIC_FILE: 유물 번호 → 파일).
+const RELIC_FILE={[SNAKE]:'relic-snake',[ABACUS]:'relic-abacus'}
+function relicIcon(i){if(RELIC_FILE[i])return `<span aria-hidden="true" class="jewel" style="background-image:url(art/${RELIC_FILE[i]}.webp?v=${ART_VER});background-size:cover;background-position:center"></span>`;const k=relicArt[i]??i;return `<span aria-hidden="true" class="jewel ${k!==i?'draft':''}" style="background-image:url(art/folio${5+Math.floor(k/64)}.webp);background-position:${k%8*100/7}% ${Math.floor(k%64/8)*100/7}%"></span>`}
 function relicRow(i){return `<div class="relicrow">${relicIcon(i)}<div><b>${relics[i][0]}</b><p>${relics[i][1]}</p></div></div>`}
 function story(){
  const s=storyLines()[G.line],cue=(s[2]||'').split(' ').filter(Boolean),who=s[0]==='시엘'?cielName():s[0],h=s[0]==='시엘'||s[0]==='시엘?'||s[0]==='시엘 팬텀하이브'?0:s[0]==='세바스찬'||s[0]==='세바스찬 미카엘리스'?1:-1
@@ -655,7 +657,10 @@ function render(transition=true){
  let screen=view==='game'?G.screen:view
  document.body.dataset.screen=screen
  document.body.dataset.hero=view==='game'&&G?G.hero:view==='library'?libraryHero:hero // 1.74 — 주인공에 따라 판 색이 바뀐다(시엘 남색, 세바스찬 와인)
- document.body.dataset.act=[0,1,1,2,1,2,0,2][Math.min(G?.act||0,LAST-1)]
+ // 1.93 — 3·5·6·7·8장은 전용 배경을 쓴다(data-arc). 일일 도전은 장이 섞이므로 예전 배경 그대로다.
+ const arcNow=Math.min(G?.act||0,LAST-1),ownBg=view==='game'&&G&&!G.dailyMap&&[2,4,5,6,7].includes(arcNow)
+ document.body.dataset.arc=ownBg?arcNow:''
+ document.body.dataset.act=ownBg?0:[0,1,1,2,1,2,0,2][arcNow]
  document.body.classList.toggle('reduce',!prefs.fx)
  const pure=['title','choose','story','victory','defeat'].includes(screen)
  app.innerHTML=(pure?'':hud())+(screen==='title'?title():screen==='choose'?choose():screen==='story'?story():screen==='map'?mapPage():screen==='combat'?combat():['defeat','victory'].includes(screen)?finish():room())
