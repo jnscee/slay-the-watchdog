@@ -84,7 +84,7 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 const CAST_FIT={"boss-hilde":0.88,"cast-lau":0.94,"cast-masked-lady":0.95,"summon-acrobat":0.93,"player-sebastian":1.12,"player-sebastian-school":1.12,"boss-agni":1.05,"boss-undertaker":1.05,"boss-undertaker-school":1.05,"cast-anne":1.05,"cast-madam-red":1.05,"cast-snake":1.05,"cast-soma":1.05}
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?(CAST_FIT[art]?'--cs:'+CAST_FIT[art]+';':''):'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const VERSION='1.00',BUILD='1.94'
+const BUILD='1.95',VERSION=BUILD // 1.95 — 화면에 보이는 판 번호는 빌드 번호 그대로다
 const ART_VER='1.94'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -1099,7 +1099,7 @@ function settings(){
  ${typeof I18N==='undefined'?'':sec('book','언어 · Language · 言語','화면에 보이는 글의 언어',langBar())}
  ${sec('mail','저장 옮기기','다른 기기나 브라우저에서 이어서 하기',`<div class="set-grid">${tile('saveExport','mail','저장 내보내기','기록·유산·진행 중인 판을 글자로 꺼냅니다',null)}${tile('saveImport','deck','저장 불러오기','내보낸 글자를 붙여 넣어 이어서 합니다',null)}</div>`)}
  ${view==='game'?btn('title','저장하고 타이틀로','primary wide'):''}
- <details class="set-credit"><summary>${ic('info')}제작 정보 · VER. ${VERSION}</summary><div><span>빌드 ${BUILD}</span><b>팬텀하이브: 그랜드 오더</b><span>《흑집사》 비공식 팬게임 · 원작 枢やな / SQUARE ENIX</span><span>본편과 별개로 창작한 사건과 대사를 담았습니다.</span><span>배경음악 The Gathering of Heroes -BATTLE 1- · 芳賀敬太 · Fate/Grand Order Original Soundtrack I · ℗ 2017 Aniplex Inc.</span><span>Grand Order (Chaldea Orchestra Version, Live) · Fate/Grand Order Orchestra · ℗ 2019 Aniplex Inc.</span></div></details></div>`)
+ <details class="set-credit"><summary>${ic('info')}제작 정보 · VER. ${VERSION}</summary><div><b>팬텀하이브: 그랜드 오더</b><span>《흑집사》 비공식 팬게임 · 원작 枢やな / SQUARE ENIX</span><span>본편과 별개로 창작한 사건과 대사를 담았습니다.</span><span>배경음악 The Gathering of Heroes -BATTLE 1- · 芳賀敬太 · Fate/Grand Order Original Soundtrack I · ℗ 2017 Aniplex Inc.</span><span>Grand Order (Chaldea Orchestra Version, Live) · Fate/Grand Order Orchestra · ℗ 2019 Aniplex Inc.</span></div></details></div>`)
 }
 let inspectCards=[],lastList=null
 function browse(key,ttl,cards){
