@@ -1,0 +1,209 @@
+1610	アイテム#個	# Item
+1611	診療所の夜明け	Dawn at the Clinic
+1612	最後の患者が眠りにつくと、マダム・レッドは手袋を外してシエルの手に握らせた。「ありがとう。あなたのお母様でも同じことをしたわ」	When the last patient falls asleep, Madam Red takes off her gloves and presses them into Ciel's hand. "Thank you. Your mother would have done the same."
+1613	赤い手袋を受け取る	Accept the red gloves
+1614	窓を開けておく	Leave the window open
+1615	王子の家出	The Runaway Prince
+1616	「アグニがいなくなった！朝のチャイが出てこなかったんだ！」ソーマが屋敷の玄関にへたり込んだ。セバスチャンは静かにティーカップをもう一つ取り出した。	"Agni's gone! There was no morning chai!" Soma collapses at the manor's front door. Sebastian quietly takes out one more teacup.
+1617	アグニの行方を追う	Search for Agni
+1618	次のイベントで香辛料市場を訪ねる	Visit the spice market in the next event
+1619	王子を宥める	Soothe the prince
+1620	次のイベントでアグニを待つ	Wait for Agni in the next event
+1621	香辛料市場	The Spice Market
+1622	市場の端の天幕から馴染みの香りがした。アグニが大きな鍋の前で頭を下げた。「王子に差し上げる新しいカリーを試しておりました。お伝えできず申し訳ございません」	A familiar aroma drifts from a tent at the market's edge. Agni bows his head before a great pot. "I was testing a new curry for my prince. Forgive me for not telling you."
+1623	試食を手伝う	Help with the tasting
+1624	香辛料を選ぶ	Choose spices
+1625	右手の神	God of the Right Hand
+1626	「伯爵様にご恩をお返しする方法は、これしかございません」アグニが包帯を解いて右手を掲げた。ソーマが手を叩いた。「いいぞ！セバスチャンと勝負してみろ！」	"This is the only way I can repay your kindness, my lord." Agni unwinds his bandages and raises his right hand. Soma claps. "Yes! Have a match with Sebastian!"
+1627	アグニと手合わせする	Spar with Agni
+1628	ソーマの贈り物を受け取る	Accept Soma's gift
+1629	強化された共用カード#枚	# upgraded Shared card
+1630	夜明け	Dawn
+1631	正午	Noon
+1632	夕暮れ	Evening
+1633	晦日	Dark Moon
+1634	狩人	Hunter
+1635	従者	Attendant
+1636	王冠	Crown
+1637	灰色	Ashen
+1638	水晶	Crystal
+1639	伯爵	Earl
+1640	密偵	Spy
+1641	亡霊	Phantom
+1642	炎	Flame
+1643	黄昏	Twilight
+1644	審判	Judgment
+1645	回帰	Return
+1655	全体ダメージ	Damage to all
+1659	ブロック維持	Keep Block
+1663	最近捨てたカードを回収	Retrieve recently discarded
+1670	フェンシング	Fencing
+1671	1ターンに同じタイプを続けて使うとブロック#を得ます。	Gains # Block when you play the same card type twice in a row in a turn.
+1672	ビザール・ドール	Bizarre Doll
+1673	偶数ターンの終了時、捨て札に「絡まった糸」を入れます。	At the end of even turns, adds a Tangled Thread to your discard pile.
+1674	訃報を運ぶ鴉	Obituary Raven
+1675	訃報	Obituary
+1676	1ターンにスキルを2回目に使うとき筋力を#得ます。	Gains # Strength when you play your 2nd Skill in a turn.
+1677	累計#枚ごとに残りのエナジーを消し、筋力を#得ます。	Every # cards (cumulative), wipes your remaining Energy and gains # Strength.
+1678	星の加護	Starlight Ward
+1679	毎ターン最初のアタックの直後にブロック#を得ます。	Gains # Block right after your first Attack each turn.
+1680	そのターンの最初のカードがスキルだったか、ボスが脱力状態なら得られません。	Not gained if your first card that turn was a Skill or the boss is Weak.
+1681	空中曲芸	Aerial Acrobatics
+1682	3ターンごとに攻撃が#強くなります。	Every 3rd turn, its attack is # stronger.
+1683	そのターンにジョーカーが弱体状態か、刻印が#以上なら強くなりません。	Not if Joker is Vulnerable or has # or more Mark that turn.
+1684	毒ガス	Poison Gas
+1685	毎ターン カード#枚目から、1枚ごとにHP#を失います。	Each turn, from your #th card on, you lose # HP per card.
+1686	真紅のデスサイズ	Crimson Death Scythe
+1687	ターン終了時にブロックがなければ筋力を#得ます。	Gains # Strength if you end your turn with no Block.
+1688	校則	School Rules
+1689	毎ターン 手札の左端のカード1枚を廃棄させます。	Each turn, Exhausts the leftmost card in your hand.
+1690	先に使えば避けられます。	Play it first to avoid this.
+1691	本物の伯爵	The True Earl
+1692	初めて倒れるとHP#で戻ってきます。	The first time he falls, he returns with # HP.
+1693	復活後は毎ターン4枚目のカードで筋力を#得ます。	After reviving, gains # Strength on your 4th card each turn.
+1694	隙突き	Exploit the Opening
+1695	1ターンにアタックカードを#枚以上出すと、そのターンの攻撃が#強くなります。	If you play # or more Attacks in a turn, his attack that turn is # stronger.
+1696	走馬灯劇場(シネマティックレコード)	Cinematic Record
+1697	強打でHPを失うと、山札の一番上のカード#枚がこの戦闘から廃棄されます。	If a heavy blow costs you HP, the top # card of your draw pile is Exhausted for this combat.
+1698	サンサーラ	Samsara
+1699	HPが半分を下回ると、単体攻撃が全て2回攻撃に変わります。	Below half HP, every single attack becomes a double hit.
+1700	星の祝福	Blessing of the Stars
+1701	#ターンごとにブロックを#得て、主人公に脱力#を与えます。	Every # turns, gains # Block and applies # Weak to you.
+1702	団員召集	Call the Troupe
+1703	#ターンごとに曲芸団員を一人呼びます。	Every # turns, calls one Acrobat.
+1704	敵が三体いるときは呼びません。	Does not call when there are three enemies.
+1705	濃くなるガス	Thickening Gas
+1706	#ターン目からは毒ガスが1枚早く広がり、カード#枚目からHPを失います。	From turn #, the gas spreads one card sooner: you lose HP from your #th card on.
+1707	共謀	Collusion
+1708	マダム・レッドが先に倒れると筋力を#得ます。	Gains # Strength if Madam Red falls first.
+1709	HPが初めて半分を下回ると、マダム・レッドがHP#を回復させます。	The first time Grell drops below half HP, Madam Red heals # HP.
+1710	罰点	Demerits
+1711	1ターンにカードを#枚以上出すと、捨て札に「絡まった糸」#枚を入れます。	If you play # or more cards in a turn, adds # Tangled Thread to your discard pile.
+1712	輸血	Transfusion
+1713	シエルと同じやり方で戦います。	Fights the same way Ciel does.
+1714	毎ターン洞察を#集め、#以上になると次の攻撃で全て使い、洞察ごとにダメージを#加えます。	Gathers {1} Insight each turn; at {2} or more, spends it all on the next attack for +{3} damage per Insight.
+1715	奇数ターンごとに主人公に刻印#を残し(最大#)、刻印の数だけ攻撃ごとのダメージが増えます。	On odd turns, applies # Mark to you (max #); each hit deals extra damage equal to your Mark.
+1716	#ターンの間に主人公のHPを#以上削ると命令を達成し、洞察+#と使用人+#を得て、使用人1人ごとに毎ターン ブロック#を得ます。	If he takes {2}+ HP from you within {1} turns, his Order is fulfilled: Insight +{3} and Servants +{4}. Each Servant grants him {5} Block every turn.
+1717	輸血：#ターンごとに主人公のHP#を奪い、#回復します。	Transfusion: every {1} turns, drains {2} HP from you and heals {3}.
+1718	ブロックでは防げません。	Cannot be blocked.
+1719	鉄壁	Iron Wall
+1720	毎ターン開始時にブロック#を得ます。	Gains # Block at the start of each turn.
+1721	怨恨	Grudge
+1722	仲間が先に倒れると筋力を#得ます。	Gains # Strength if an ally falls first.
+1723	沈黙	Hush
+1724	最初のパワーカード使用時に筋力を#得ます。	Gains # Strength when you play your first Power.
+1725	縫製	Needlework
+1726	2ターン目の終了時、「絡まった糸」#枚を捨て札に入れます。	At the end of turn 2, adds # Tangled Thread to your discard pile.
+1727	毎ターン4枚目のカードでブロック#を得ます。	Gains # Block on your 4th card each turn.
+1728	憤怒	Fury
+1729	HPが半分以下になると筋力を#得ます。	Gains # Strength at half HP or below.
+1730	渇き	Thirst
+1731	HPにダメージを与えると#回復します。	Heals # when it deals HP damage.
+1732	残響	Reverberation
+1733	3ターンごとに反撃を無視します。	Ignores Counter every 3 turns.
+1734	不寝番	Vigil
+1735	気絶の代わりに脱力#を受けます。	Takes # Weak instead of Stun.
+1736	#ターン以内にアタックを#枚使用	Play {2} Attacks within {1} turns
+1737	#ターン以内にスキルを#枚使用	Play {2} Skills within {1} turns
+1738	#ターン以内に1ターンで#枚使用	Play {2} cards in one turn within {1} turns
+1739	#ターン以内にブロック#以上を確保	Reach {2}+ Block within {1} turns
+1740	#ターン以内にエナジーを残さない	End a turn with no Energy left within # turns
+1741	#ターン以内にアタックとスキルを交互に#枚使用	Alternate Attacks and Skills for {2} cards within {1} turns
+1742	#ターン以内に強化カードを1枚使用	Play an upgraded card within # turns
+1743	#ターン以内に1ターンを無傷で終える	End a turn unhurt within # turns
+1744	霧の猟犬	Fog Hound
+1745	訃報の配達人	Obituary Courier
+1746	号外売りの少年	Extra-Edition Boy
+1747	屋根裏の蝙蝠	Attic Bat
+1748	ガス灯の点灯夫	Lamplighter
+1749	仮面の貴婦人	Masked Lady
+1750	夜警の巡査	Night Constable
+1751	波止場の番犬	Dockside Guard Dog
+1752	電報を運ぶ鴉	Telegram Raven
+1753	新聞売りの少年	Newsboy
+1754	香辛料倉庫の蝙蝠	Spice Warehouse Bat
+1755	埠頭の灯台守	Wharf Lampkeeper
+1756	香辛料を盗んだ鼠	Spice-Thief Rat
+1757	イーストエンドの巡査	East End Constable
+1758	芸をするテリア	Performing Terrier
+1759	銅の伝令鳥	Copper Messenger Bird
+1760	陶器人形	Porcelain Doll
+1761	回転木馬の白馬	Carousel White Horse
+1762	綱渡り芸人	Tightrope Walker
+1763	鏡の奇術師	Mirror Conjurer
+1764	狩場のテリア	Hunting Terrier
+1765	手紙を運ぶ鳥	Letter Bird
+1766	屋敷の衛兵	Manor Guard
+1767	廊下の白磁の天使	Porcelain Angel of the Hall
+1768	手摺りを伝う侵入者	Railing-Climbing Intruder
+1769	ひびの入った姿見	Cracked Cheval Glass
+1770	船室の愛玩犬	Cabin Lapdog
+1771	宴会場の踊り子	Ballroom Dancer
+1772	甲板の海鳥	Deck Seabird
+1773	船の警備員	Ship's Guard
+1774	ビザール・ドール(女)	Bizarre Doll (F)
+1775	ビザール・ドール(男)	Bizarre Doll (M)
+1776	校庭の猟犬	Schoolyard Hound
+1777	聖歌隊員	Chorister
+1778	時計塔の鴉	Clocktower Raven
+1779	紫黒の狼(ヴァイオレット・ウルフ)寮生	Violet Wolf Student
+1780	合唱指揮の教師	Choirmaster
+1781	紺碧の梟(サファイア・オウル)寮生	Sapphire Owl Student
+1782	翡翠の獅子(グリーン・ライオン)寮生	Green Lion Student
+1783	寮監	Housemaster
+1784	老教授	Old Professor
+1785	深紅の狐(スカーレット・フォックス)寮生	Scarlet Fox Student
+1786	森の狼	Forest Wolf
+1787	呪われた森の鴉	Raven of the Cursed Forest
+1788	森の衛兵	Forest Guard
+1789	緑の魔女	Emerald Witch
+1790	人狼	Werewolf
+1791	老婆	Old Woman
+1792	教団の猟犬	Cult Hound
+1793	スフィア・ミュージックホール聖歌隊	Sphere Music Hall Choir
+1794	蒼い鴉	Blue Raven
+1795	星座の占い師	Constellation Diviner
+1796	追跡	Tracking
+1797	HPが半分以下なら攻撃ダメージ+#。	Attack damage +# at half HP or below.
+1798	2ターン目に「絡まった糸」1枚を捨て札に入れます。	On turn 2, adds a Tangled Thread to your discard pile.
+1799	飛行	Flight
+1800	号外	Extra Edition
+1801	戦闘中最初のスキルでブロック#。	# Block on your first Skill of the combat.
+1802	吸血	Bloodsucking
+1803	点火	Ignition
+1804	2ターン目から偶数ターンごとに筋力+#。	Strength +# on even turns from turn 2.
+1805	舞踏会	Ball
+1806	同じタイプを続けて使うとブロック#。	# Block when you play the same type twice in a row.
+1807	強請り	Extortion
+1808	最初の有効打で金貨#を盗みます。	Steals # Gold on its first damaging hit.
+1809	#ターン以内に倒せば取り戻せます。	Defeat it within # turns to get it back.
+1810	鉄甲	Ironclad
+1811	毎ターン開始時にブロック#。	# Block at the start of each turn.
+1812	哀悼	Mourning
+1813	仲間が倒れると筋力+#。	Strength +# when an ally falls.
+1814	歯車	Cogwheel
+1815	3枚目のカードごとにブロック#。	# Block on every 3rd card.
+1816	回転	Rotation
+1817	奇数ターンにブロック#。	# Block on odd turns.
+1818	意地悪な悪戯	Mischief
+1819	パワーを使うと「絡まった糸」1枚を捨て札に入れます。	Adds a Tangled Thread to your discard pile when you play a Power.
+1820	亀裂	Fracture
+1821	HPが半分以下なら毎ターン弱体#。	Vulnerable # each turn at half HP or below.
+1822	加速	Acceleration
+1823	強打の後に筋力+#。	Strength +# after a heavy blow.
+1824	均衡	Balance
+1825	毎ターン2回目のアタックでブロック#。	# Block on your 2nd Attack each turn.
+1826	反射	Reflection
+1827	毎ターン最初のスキルでブロック#。	# Block on your first Skill each turn.
+1828	合奏	Ensemble
+1829	仲間が生きている間、1回の攻撃ごとにダメージ+#。	Damage +# per hit while an ally lives.
+1830	聖歌	Hymn
+1831	偶数ターン開始時に仲間のHPを#回復。	Heals an ally # HP at the start of even turns.
+1832	時針	Hour Hand
+1833	#ターンごとに筋力+#。	Strength +{2} every {1} turns.
+1834	不動	Immovable
+1835	気絶を脱力#に変えます。	Converts Stun into # Weak.
+1836	鐘の音	Bell Toll
+1837	3ターンごとに「絡まった糸」1枚を捨て札に入れます。	Every 3rd turn, adds a Tangled Thread to your discard pile.
+1838	祈り	Prayer
+1839	偶数ターン開始時に出血を半分に減らします。	Halves its Bleed at the start of even turns.

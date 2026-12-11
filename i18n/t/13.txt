@@ -1,0 +1,209 @@
+2990	これから引くカードを見ます	View the cards you will draw
+2991	山札 #	Draw Pile #
+2992	使ったり捨てたりしたカードを見ます	View cards already played or discarded
+2993	捨て札 #	Discard Pile #
+2994	ダメージなし	No damage
+2995	ブロック十分	Fully blocked
+2996	即席調合	Quick Blend
+2997	閉じる	Close
+2998	アイテム二つを混ぜてすぐに使います	Mix two Items and use the result at once
+2999	二つとも消費し、下から一つ選んで即座に使います	Both are consumed; pick one result below to use immediately
+3000	ロイヤルミルクティー	Royal Milk Tea
+3001	HP+#	HP +#
+3002	ブロックを#得て、HPを#回復します。	Gain # Block and heal # HP.
+3003	ダブルエスプレッソ	Double Espresso
+3004	カード#枚	# cards
+3005	エナジーを#得て、カードを#枚引きます。	Gain # Energy and draw # cards.
+3006	柘榴パンチ	Pomegranate Punch
+3007	全ての敵に弱体を#与え、ダメージを#与えます。	Apply # Vulnerable to all enemies and deal # damage.
+3008	エナジーを使いません。	Costs no Energy.
+3009	アイテム枠の前の二つが使われます。	The first two Items in your belt are used.
+3010	キャンセル	Cancel
+3011	ブロック+#	Block +#
+3012	使用	Use
+3013	次の行動	Next Action
+3014	#ダメージで攻撃します。	Attacks for # damage.
+3015	合計ダメージ#	Total damage #
+3016	今かかっている状態	Current Statuses
+3017	特性	Trait
+3018	ルール	Rule
+3020	第Ⅷ章	Chapter VIII
+3021	#ターン以内に1ターンを無傷で終える	End a turn unhurt within # turns
+3022	報酬 次のターン エナジー+#、カードを#枚多く引く	Reward: next turn Energy +#, draw # more
+3023	打破 #/#	Break #/#
+3024	今日の命令	Today's Order
+3025	進行中	Ongoing
+3026	#ターン	Turn #
+3027	達成報酬	Reward
+3028	カードを#枚多く引く	Draw # more
+3029	HP #	HP #
+3030	ターン後に特殊行動が来ます	turn(s) until the special move
+3032	今	Now
+3035	こうして防ぎます	How to Stop It
+3036	そのターンにカードを#枚以上使用	Play # or more cards that turn
+3037	満たせば	If met
+3038	弱い攻撃が一度	One weak attack
+3039	ダメージ#前後	About # damage
+3040	満たせなければ	If not
+3041	#回満たせば打破	Meet it # times to Break
+3042	打破すると、追加で星の加護が途切れて脱力#を受けます。	On a Break, the Ward is also broken and it gains # Weak.
+3043	常に適用されるルール	Always-On Rule
+3044	HP半分以下	Below Half HP
+3045	HPが初めて半分を下回るとブロック#。	# Block when first dropping below half HP.
+3046	山札に「悪夢」#枚が混ざります。	# Nightmare is shuffled into your draw pile.
+3047	固有ギミック	Signature Mechanic
+3048	攻略	Tips
+3049	戦闘リソース	Combat Resources
+3050	次のターン 全体ダメージ	Damage to all next turn
+3051	次のターン ブロック	Block next turn
+3052	系統連携表	Path Link Table
+3054	第Ⅲ章	Chapter III
+3055	#ターン以内に1ターンでカード#枚使用	Play {2} cards in one turn within {1} turns
+3056	進行 #	Progress #
+3057	進行	Progress
+3058	命令を変える	Change Order
+3059	最初のカードを出すまでは命令を変えられます。	You may change the Order until you play your first card.
+3067	そのターンにカードをちょうど#枚使用	Play exactly # cards that turn
+3068	激昂	Enraged
+3069	HPが初めて半分を下回ると筋力+#、ブロック#。	Strength +#, # Block when first dropping below half HP.
+3071	流浪幻影曲芸：	The Wandering Phantom Circus:
+3072	この章のボス	This Chapter's Boss
+3073	誰が待っているのかは、ボス地点に着くまで分かりません。	Who awaits you is revealed only when you reach the boss node.
+3074	名前と姿はボス地点に着くと明らかになります。	Its name and appearance are revealed at the boss node.
+3075	ターンごとに特殊行動が来ます	turns between special moves
+3076	最初は#ターン目	First on turn #
+3077	ボスごとに、打破したときの追加効果があります。	Each boss has an additional effect when Broken.
+3078	エリート撃破	Elite Defeated
+3079	金貨	Gold
+3080	戦利品	Spoils
+3081	選択	Select
+3082	カード	Cards
+3083	デッキに入れる1枚をお選びください	Choose one to add to your deck
+3084	共鳴 #/#	Resonance #/#
+3085	残りの報酬をスキップ	Skip remaining rewards
+3086	所持金	Purse
+3087	二つ目を買うときから、残りの品が#%割引になります。	From your second purchase, everything left is #% off.
+3088	特価	Sale
+3089	最初のターンに全ての敵に出血を#与えます。	Apply # Bleed to all enemies on turn 1.
+3090	毎ターン初めてコスト#以上のカードを使うと洞察を#得ます。	The first time each turn you play a card costing # or more, gain # Insight.
+3091	ショップ専用	Shop only
+3092	アイテムとサービス	Items & Services
+3093	残りの品 #個	# left in stock
+3094	筋力を#、ブロックを#得ます。	Gain # Strength and # Block.
+3095	薬箱の拡張	Medicine Chest Expansion
+3096	このランの間、アイテムを#個まで持てます。	Carry up to # Items for this run.
+3097	カード削除	Card Removal
+3098	デッキからカード#枚を選んで消します。	Choose # card to remove from your deck.
+3099	アイテム売却	Sell Item
+3100	金貨#	# Gold
+3101	ショップを出る	Leave Shop
+3103	アイテムとレリック	Items & Relics
+3104	売却 +#	Sell +#
+3105	捨てる	Discard
+3106	空き枠です。	Empty slot.
+3107	アイテムは自分のターンにエナジー消費なしで使え、使うと消えます。	Items can be used on your turn at no Energy cost and vanish when used.
+3108	#個	×#
+3109	#セット発動中	# set(s) active
+3112	通り過ぎる	Pass by
+3113	用語集	Glossary
+3114	束の間の休息	A Moment's Rest
+3115	HPを回復するか、カード#枚を強化できます。	You may heal HP or upgrade # card.
+3116	一つだけ選べます。	Choose only one.
+3117	カード1枚の効果を強化します	Upgrade one card's effect
+3118	そのまま出発	Set Off As Is
+3120	サウンド	Sound
+3121	効果音とBGMの音量	Volume of effects and music
+3122	効果音	Sound Effects
+3123	BGM	Music
+3124	ミュート	Mute
+3125	全ての音を消します	Silence all sound
+3126	オフ	Off
+3128	画面と進行	Display & Pace
+3129	戦闘画面の動きと案内	Motion and guidance in combat
+3130	画面演出	Visual Effects
+3131	打撃エフェクトと画面の揺れ	Hit effects and screen shake
+3132	オン	On
+3133	高速進行	Fast Pace
+3134	カードと敵の動作を短く	Shorter card and enemy animations
+3135	カード解説	Card Help
+3136	カードを押すと効果の解説窓を出します	Show an explanation panel when you tap a card
+3137	フルスクリーン	Fullscreen
+3138	ブラウザの画面いっぱいに表示します	Fill the browser window
+3140	案内	Guidance
+3141	初めての方のためのヘルプ	Help for first-time players
+3142	チュートリアル案内	Tutorial Tips
+3143	初めて見る画面で吹き出しがお知らせします	Speech bubbles explain each new screen
+3144	チュートリアルを最初から	Restart Tutorial
+3145	案内を最初の状態に戻します	Reset guidance to its initial state
+3146	戦闘と画面の読み方	Combat and how to read the screen
+3147	ゲームで使う言葉の解説	Explanations of game terms
+3149	言語	Language
+3150	画面に表示される文章の言語	Language of on-screen text
+3152	セーブの移行	Save Transfer
+3153	別の端末やブラウザで続きから遊ぶ	Continue on another device or browser
+3154	セーブを書き出す	Export Save
+3155	記録・遺産・進行中のランを文字列として取り出します	Export records, Legacy and your current run as text
+3156	セーブを読み込む	Import Save
+3157	書き出した文字列を貼り付けて続きから遊びます	Paste exported text to pick up where you left off
+3158	セーブしてタイトルへ	Save and Return to Title
+3159	制作情報	Credits
+3160	ビルド #	Build #
+3161	『黒執事』非公式ファンゲーム	An unofficial Black Butler fan game
+3162	原作 枢やな	Original work by Yana Toboso
+3163	本編とは別に創作した事件と台詞を収録しています。	Contains original incidents and dialogue created separately from the source work.
+3164	BGM The Gathering of Heroes -BATTLE #-	Music: The Gathering of Heroes -BATTLE #-
+3165	1ターンの流れ	Flow of a Turn
+3166	ターン開始	Turn Start
+3167	エナジー#とカード#枚で始まります。	You begin with # Energy and # cards.
+3168	カードを出す	Play Cards
+3169	カードを選んで敵を押します。	Select a card, then tap an enemy.
+3170	対象のないカードは、もう一度押すかドラッグして出します。	Cards without a target are played by tapping again or dragging.
+3171	予想ダメージの確認	Check Incoming Damage
+3172	HPバーの斜線が、このターンを終えたときに受けるダメージです。	The hatched part of your HP bar is the damage you will take when you end the turn.
+3173	手札を全て捨て、敵が行動します。	Your hand is discarded and the enemies act.
+3174	ブロックは次のターンに消えます。	Block disappears on your next turn.
+3175	画面の読み方	Reading the Screen
+3176	カード左上の数字	Number at a card's top left
+3177	カードのコストです。	The card's cost.
+3178	Xは残りのエナジーを全て使います。	X spends all remaining Energy.
+3179	手札や順番を選ぶカードは、選択窓を閉じればコストがかかりません。	Cards that make you choose from hand or order cost nothing if you close the selection window.
+3180	敵の頭上の表示	Sign above an enemy
+3181	敵が次に取る行動です。	The enemy's next action.
+3182	HPバーの斜線と赤い表示	Hatching and red marks on the HP bar
+3183	今ターンを終えたときに予想されるダメージです。	Damage expected if you end the turn now.
+3184	ブロックと手札に残った呪いまで計算します。	Accounts for Block and Curses left in hand.
+3185	ダメージを先に吸収し、次のターンに消えます。	Absorbs damage first and disappears next turn.
+3186	引くカードがないとき	When there are no cards to draw
+3187	捨てたカードを混ぜて再び引きます。	Your discards are shuffled and drawn again.
+3188	手札の上限は#枚です。	The hand limit is # cards.
+3189	二つの戦い方	Two Ways to Fight
+3190	最初のターンにブロック#を得ます。	Gains # Block on turn 1.
+3191	毎ターン洞察を#得て、奇数ターンごとに全ての敵に刻印を#残します。	Gains # Insight each turn, and applies # Mark to all enemies on odd turns.
+3192	#ターンごとにエナジーが#増えます。	Every # turns, Energy +#.
+3193	洞察は#まで溜まり、命令カードが使います。	Insight stacks up to # and is spent by Order cards.
+3194	刻印#ごとに、その敵に与える各攻撃のダメージが#増えます。	Each {1} Mark adds {2} damage to every hit on that enemy.
+3195	最初のカードを出す前に、自分で命令を決められます。	You can pick your Order yourself before playing your first card.
+3196	1ターンにカードを#枚使うたびに、全ての敵に#の追撃ダメージを与えます。	Each time you play # cards in a turn, deal # Pursuit damage to all enemies.
+3197	反撃は、ブロックで防いだ攻撃にも1回の攻撃ごとに発動します。	Counter triggers on every hit, even those you block.
+3198	シエルが下した命令を遂行します。	Carries out the Order Ciel has given.
+3199	効果と状態	Effects & Statuses
+3200	攻撃1回ごとのダメージを高めます。	Raises damage per hit.
+3201	受ける攻撃ダメージが#%増えます。	Attack damage taken is increased by #%.
+3202	与える攻撃ダメージが#%減ります。	Attack damage dealt is reduced by #%.
+3203	敵が行動する前に、ブロックを無視してダメージを与えます。	Deals damage, ignoring Block, before the enemy acts.
+3204	刻印の数だけ攻撃ごとのダメージが増えます。	Each hit deals extra damage equal to the Mark.
+3205	知っておくべきルール	Rules Worth Knowing
+3206	パワーカード	Power cards
+3207	この戦闘の間ずっと効果が続きます。	Their effect lasts for the whole combat.
+3208	廃棄されたカードは戦闘が終わると戻ります。	Exhausted cards return when combat ends.
+3209	命令と敵の特性	Orders and enemy traits
+3210	戦闘画面の左上で確認します。	Check them at the top left of the combat screen.
+3211	マップ下のボスボタンを押すと、この章の特殊ルールが見られます。	Press the Boss button under the map to see this chapter's special rules.
+3212	レリックとアイテム	Relics and Items
+3213	上部バーのアイテムボタンで確認します。	Check them with the Items button on the top bar.
+3214	戦闘中は画面右の欄でアイテムをすぐに使えます。	In combat, use Items straight from the strip on the right.
+3215	使用人と魔性	Servants and Malice
+3216	その戦闘の間、維持されます。	They last for that combat.
+3217	銀の匙はコスト#、ダメージ#の廃棄カードです。	A Silver Spoon is a #-cost, #-damage Exhaust card.
+3218	マップとセーブ	Map & Saving
+3219	道を選ぶ	Choosing a Path

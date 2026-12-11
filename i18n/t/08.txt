@@ -1,0 +1,230 @@
+1840	予知	Foresight
+1841	攻撃しないターンにブロック#。	# Block on turns it does not attack.
+1842	供物	Offering
+1843	HPが半分以下になると一度だけ筋力+#。	Strength +# once at half HP or below.
+1844	ホワイトチャペル巡回隊長	Whitechapel Patrol Captain
+1845	仮面の後援者夫人	The Masked Patroness
+1846	ドルイット子爵	Viscount Druitt
+1847	ハロルド・ウエストの護衛	Harold West's Bodyguard
+1848	ソーマ・アスマン・カダール	Soma Asman Kadar
+1849	カリー大会の審査員	Curry Contest Judge
+1850	ビースト	Beast
+1851	ウェンディ	Wendy
+1852	ウィリアム・T・	William T.
+1853	スピアーズ	Spears
+1854	チャールズ・フィップス	Charles Phipps
+1855	劉(ラウ)	Lau
+1856	蛇！？	A Snake?!
+1857	リアン・ストーカー	Rian Stoker
+1858	ロナルド・ノックス	Ronald Knox
+1859	暁学会の信徒	Aurora Society Devotee
+1860	エドガー・レドモンド	Edgar Redmond
+1861	ハーマン・グリーンヒル	Herman Greenhill
+1862	グレゴリー・バイオレット	Gregory Violet
+1863	ヴォルフラム・ゲルツァー	Wolfram Gelzer
+1864	アンネ・ドレヴァンツ	Anne Drewanz
+1865	グレーテ・ヒルバート	Grete Hilbert
+1866	スターライト・フォー	Starlight Four
+1867	ブルーアー	Bluewer
+1868	グリーンヒル	Greenhill
+1869	バイオレット	Violet
+1870	あらン、セバスちゃん！	Oh my, Sebas-chan!
+1871	今夜は真っ赤に染めてあげるワ、DEATH★	Tonight I'll paint you bright red—DEATH★
+1872	死神の鎌を甘く見ないでちょうだい！	Don't you underestimate a reaper's scythe!
+1873	ちょっと、顔はダメよ！	Hey, not the face!
+1874	レディの顔なのよ！	That's a lady's face!
+1875	あら、もうおしまい？	Oh, finished already?
+1876	つまらない女。	What a dull woman.
+1877	ああン…	Aah…
+1878	こんな終わり方も悪くないわね、セバスちゃん…	Ending like this isn't so bad, Sebas-chan…
+1879	王子の御心とあらば、この右手は神の右手となります。	If it is my prince's will, this right hand becomes the right hand of God.
+1880	まだです。	Not yet.
+1881	この身には、お返しせねばならぬご恩が残っております！	I still have a debt of gratitude to repay!
+1882	王子…	My prince…
+1883	どうかお許しを。	Please forgive me.
+1884	神よ、この右手に力を！	O gods, grant strength to this right hand!
+1885	…お見事な腕前でした。	…That was splendid skill.
+1886	おこしやす。	Welcome, welcome.
+1887	今夜の公演は、お客はんが主役どすえ。	Tonight's show stars you, dear guest.
+1888	堪忍な。	Forgive me.
+1889	ウチらにも、守らなあかん家があるんや。	We've got a home to protect too, you see.
+1890	まだ…	Not yet…
+1891	幕は下りてへんで。	The curtain hasn't fallen.
+1892	みんな、お客はんをもてなす時間やで！	Everyone, time to welcome our guest!
+1893	堪忍な…	Forgive me…
+1894	みんな…	Everyone…
+1895	お腹すいたし、さっさと終わらせよっか。	I'm hungry, so let's finish this quickly.
+1896	女王陛下の剣がどんなものか、見せてあげる。	I'll show you what Her Majesty's sword is like.
+1897	あはは、やっと面白くなってきた！	Ahaha, now it's finally getting fun!
+1898	あれ、本当に痛いんだけど？	Huh, that actually hurts?
+1899	隙だらけじゃん！	You're wide open!
+1900	ちぇっ、今日はここまでにしてあげる。	Tch. I'll let you off here for today.
+1901	ヒッヒッ…	Hee hee…
+1902	小生に極上の笑いを聞かせておくれ。	Won't you give me a first-rate laugh?
+1903	そろそろ小生も死神の鎌(デスサイズ)を出そうかねぇ。	Perhaps it's time I brought out my Death Scythe.
+1904	ヒッヒッ、久しぶりに息が上がるねぇ。	Hee hee, I haven't been this out of breath in ages.
+1905	君の記録、少し切り取らせてもらうよ。	I'll be snipping a bit of your record.
+1906	…なかなか楽しかったよ、伯爵。	…That was rather fun, Earl.
+1907	真夜中のお茶会へようこそ。	Welcome to the midnight tea party.
+1908	ヒッヒッ、お客さんは久しぶりでねぇ。	Hee hee, it's been so long since I had a guest.
+1909	この子たちは小生の大事な作品なんだ。	These children are my precious creations.
+1910	乱暴に扱わないでおくれ。	Do handle them gently.
+1911	おやおや、お茶菓子がすっかり冷めてしまうよ。	Oh dear, the refreshments will go quite cold.
+1912	校則違反だよ。	That's against school rules.
+1913	罰点一点。	One demerit.
+1914	今日の授業はここまでにしようか。	Shall we end today's lesson here?
+1915	村の秘密を見た以上、森の外へは出せない。	Having seen the village's secret, you cannot leave this forest.
+1916	全部隊に告ぐ。	All units, hear this.
+1917	一人も生かして帰すな。	Let none leave alive.
+1918	退くな！	Hold your ground!
+1919	ここが最後の防衛線だ！	This is the last line of defense!
+1920	ガスの濃度を上げろ。	Raise the gas concentration.
+1921	緑の魔女を、捕らえなければ…。	The Emerald Witch… must be captured…
+1922	星が囁いたんだ。	The stars whispered to me.
+1923	君たちは今夜ここで沈む運命だってね。	That you are fated to set here tonight.
+1924	星の位置がずれたかな。	Have the stars shifted?
+1925	全部計画通りに進んでるって、分かってる？	You do realize everything is going according to plan?
+1926	さあ、星の祝福を受けるといい。	Come now, receive the blessing of the stars.
+1927	これも…	This, too…
+1928	シリウス様の思し召し…。	…is Lord Sirius's will…
+1929	久しぶりだね。	It's been a while.
+1930	僕の名前で過ごした時間は楽しかった？	Did you enjoy your time living under my name?
+1931	言っただろう。	I told you.
+1932	僕は帰ってくるって。	That I would come back.
+1933	すごい！	Amazing!
+1934	本当に大きくなったね。	You really have grown.
+1935	少しだけ分けておくれ。	Share just a little with me.
+1936	兄弟じゃないか。	We're brothers, after all.
+1937	…次は、僕が勝つ。	…Next time, I win.
+1938	このターンにアタックカードを#枚以上出したため、ボスの攻撃が#強くなりました。	You played # or more Attacks this turn, so the boss's attack is # stronger.
+1939	アタックカードは1ターンに#枚までにすれば避けられます。	Play no more than # Attacks per turn to avoid it.
+1940	強打でHPを失ったため、山札の一番上のカード#枚が廃棄されました。	A heavy blow cost you HP, so the top # card of your draw pile was Exhausted.
+1941	強打が予告されたターンは、ブロックで全て防いでください。	On turns when a heavy blow is telegraphed, block all of it.
+1942	HPが半分を下回ったため、これから単体攻撃が2回攻撃になります。	It has dropped below half HP: single attacks now hit twice.
+1943	ブロックを多めに積んでください。	Stack plenty of Block.
+1944	星の祝福でボスがブロックを#得て、主人公に脱力#を与えました。	Blessing of the Stars: the boss gained # Block and applied # Weak to you.
+1945	#ターンごとに繰り返すので、その前のターンにダメージを集中させてください。	It repeats every # turns, so pour on damage the turn before.
+1946	曲芸団員が舞台に上がりました。	An Acrobat has taken the stage.
+1947	#ターンごとに一人ずつ増えるので、全体攻撃で片付けるか、ボスを早く倒してください。	One more arrives every # turns: clear them with area attacks or defeat the boss quickly.
+1948	毒ガスが濃くなりました。	The poison gas has thickened.
+1949	これからは1ターンにカードを#枚目に出すときからHPを失います。	From now on you lose HP starting with your #th card each turn.
+1950	マダム・レッドが先に倒れたため、ボスが筋力を#得ました。	Madam Red fell first, so the boss gained # Strength.
+1951	1ターンにカードを#枚以上出したため、捨て札に「絡まった糸」#枚が入りました。	You played # or more cards in a turn, so # Tangled Thread entered your discard pile.
+1952	1ターンに#枚までにすれば避けられます。	Play no more than # cards per turn to avoid it.
+1953	HP#を奪われ、ボスがHPを#回復しました。	# HP was drained from you and the boss healed #.
+1954	#ターンごとに繰り返されます。	It repeats every # turns.
+1955	隙	Opening
+1956	記録切断	Record Severed
+1957	過負荷	Overload
+1958	登場	Entrance
+1959	マダム・レッド	Madam Red
+1960	シエル、あなたはこの件に関わるべきじゃなかったのよ。	Ciel, you should never have gotten involved in this.
+1961	シエル…	Ciel…
+1962	あなたは姉さんにそっくりね…	You look so much like my sister…
+1963	仮面の下を覗こうとするお客様は、ご招待しておりませんわ。	I do not recall inviting guests who would peek beneath the mask.
+1964	まあ、無礼ですこと。	My, how rude.
+1965	…仮面が、剥がれますわ。	…My mask… is slipping.
+1966	ジャンボ	Jumbo
+1967	サーカスの家族は…	The circus family…
+1968	俺が守る。	…I will protect.
+1969	うう…！	Urgh…!
+1970	すまない…	I'm sorry…
+1971	ダガー	Dagger
+1972	姐さんの前で、いいとこ見せないとっスね！	Gotta look good in front of Big Sis!
+1973	食らえ！	Take this!
+1974	ちっ、外したか！	Tch, missed!
+1975	姐さん…	Big Sis…
+1976	俺、格好よかったっスか…？	Was I… cool…?
+1977	ドール	Doll
+1978	…嘘だって言ってよ。	…Tell me it's a lie.
+1979	綱の上じゃオイラは負けないよ！	I won't lose on the rope!
+1980	…友達だと、思ってたのに。	…I thought we were friends.
+1981	たまには見物だけじゃなく、自分で遊んでみたくてね。	Now and then I'd like to play myself, not just watch.
+1982	おや、なかなかやるね？	Oh? Not bad at all.
+1983	やっぱり私は、見物する側が性に合ってるね。	As I thought, watching suits me better.
+1984	藍猫(ランマオ)	Ran-Mao
+1985	…まだ。	…Not yet.
+1986	…劉。	…Lau.
+1987	シュウゥゥッ…！	Hsssss…!
+1988	シャアァァッ！	Shaaaah!
+1989	シュウ…	Hsss…
+1990	ロレンス・ブルーアー	Lawrence Bluewer
+1991	規則は規則だ。	Rules are rules.
+1992	例外は認めない。	I make no exceptions.
+1993	…眼鏡がずれたな。	…My glasses have slipped.
+1994	計算が…	My calculations…
+1995	違ったか。	…were off.
+1996	この村に足を踏み入れたことを、後悔させて差し上げます。	I shall make you regret ever setting foot in this village.
+1997	ふん、この程度で！	Hmph, as if this were enough!
+1998	任務…	Mission…
+1999	失敗…	…failed…
+2000	命令だ。	Those are my orders.
+2001	よそ者は森から出さない。	No outsider leaves this forest.
+2002	隊列を崩すな！	Hold formation!
+2003	報告…	I must…
+2004	しなければ、ならないのに…	…make my report…
+2005	計算通りなら、この舞台の勝者は我々だ。	By my calculations, the victors of this stage are us.
+2006	拍子がずれたな。	The tempo has slipped.
+2007	アンコールは…	An encore…
+2008	ないのか。	…there is none, then.
+2009	全力で歌い、全力で立ち向かう！	Sing with all my might, fight with all my might!
+2010	まだ喉は嗄れていない！	My voice isn't spent yet!
+2011	見事な…	A splendid…
+2012	舞台だった。	…stage it was.
+2013	レドモンド	Redmond
+2014	観客が待っているんだ。	The audience is waiting.
+2015	長引かせはしないよ。	I won't drag this out.
+2016	髪が乱れたじゃないか。	You've mussed my hair.
+2017	幕が…	The curtain…
+2018	下りるな。	…is falling.
+2019	…歌うのは嫌いじゃない。	…I don't dislike singing.
+2020	邪魔されるのは嫌いだ。	I dislike being disturbed.
+2021	…もう寝ていい？	…Can I sleep now?
+2022	こんな夜更けに子供と執事か。	A child and a butler, at this hour of night.
+2023	怪しいのはお前たちだ。	You are the suspicious ones.
+2024	増援を呼べ！	Call for reinforcements!
+2025	報告書に…	In the report…
+2026	何と書けば…	…what do I even write…
+2027	おお、私の小さな駒鳥よ！	Oh, my little robin!
+2028	今宵は何と美しいことか！	How beautiful this night is!
+2029	ああ、苦痛さえも美しい！	Ah, even pain is beautiful!
+2030	何と悲劇的な退場だろう…！	What a tragic exit…!
+2031	ウエスト様の商売に首を突っ込むな。	Keep your nose out of Mr. West's business.
+2032	この程度で引き下がると思うか。	You think this is enough to make me back down?
+2033	ウエスト様に…	Mr. West…
+2034	面目がない。	…I've failed you.
+2035	俺はベンガルの王子ソーマだ！	I am Soma, prince of Bengal!
+2036	道を開けろ！	Make way!
+2037	まだだ！	Not yet!
+2038	王子は負けない！	A prince does not lose!
+2039	アグニ…！	Agni…!
+2040	一匙で十分です。	One spoonful is enough.
+2041	失格です。	Disqualified.
+2042	…味が濃いですね。	…Rather heavily seasoned.
+2043	この味は…	This flavor…
+2044	合格です。	…You pass.
+2045	サーカスのことに首を突っ込んだ報いは受けてもらうよ。	You'll pay for meddling in circus business.
+2046	行け、ベティ！	Go, Betty!
+2047	ベティ、噛みつけ！	Betty, bite!
+2048	ジョーカー…	Joker…
+2049	ごめん…	I'm sorry…
+2050	ピーター、あいつを網の外へ落とすわよ！	Peter, let's knock that one off the net!
+2051	ピーター、気をつけて！	Peter, watch out!
+2052	ピーター…！	Peter…!
+2053	ピーター	Peter
+2054	空中ブランコの上じゃ、僕らのほうが一枚上手だ。	Up on the trapeze, we're a cut above you.
+2055	ウェンディに手を出すな！	Don't you touch Wendy!
+2056	ウェンディ…！	Wendy…!
+2057	スネーク	Snake
+2058	…サーカスの家族に手を出すな、ってワイルドが言ってる。	…Don't lay a hand on the circus family… says Wilde.
+2059	…まだ終わってない、ってエミリーが言ってる。	…It's not over yet… says Emily.
+2060	…みんな、どこへ行ったんだ…	…Where did everyone go…
+2061	ってゲーテが言ってる。	…says Goethe.
+2062	規定違反です。	That is a violation of regulations.
+2063	残業はご遠慮したいのですが。	I would prefer to avoid overtime.
+2064	…眼鏡が曲がりましたね。	…My glasses are crooked.
+2065	始末書を書かねばなりませんね。	I shall have to write a report of apology.
+2066	グレイが迷惑をかけたな。	Grey has troubled you.
+2067	だが任務は任務だ。	But duty is duty.
+2068	…やるな。	…Not bad.
+2069	グレイ、後は任せる。	Grey, the rest is yours.

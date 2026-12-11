@@ -1,0 +1,184 @@
+3220	光っている地点の一つを選びます。	Choose one of the glowing nodes.
+3221	各章の終わりでボスを倒すとHPを回復します。	Defeating the boss at the end of each chapter restores HP.
+3222	倒れたら	If you fall
+3223	次の挑戦は最初の地点から始まります。	Your next attempt starts from the first node.
+3224	セーブ	Saving
+3225	進行状況は、この端末の今のブラウザに自動で保存されます。	Progress is saved automatically in this browser on this device.
+3226	ショートカットとマウス	Shortcuts & Mouse
+3227	カードを選ぶ	Select a card
+3228	選んだカードを出す	Play the selected card
+3229	右クリック	Right-click
+3230	戻る	Back
+3231	用語集を見る	Open the glossary
+3232	系統連携	Path Link
+3233	系統カード2枚で、1ターンに一度発動します。	Triggered by two Path cards, once per turn.
+3234	最初の系統は、次の系統カードを出すまで維持されます。	The first Path is held until you play your next Path card.
+3235	同じ系統を繋いだ場合、次のターンに#枚多く引きます。	Linking the same Path draws # more next turn.
+3236	異なる場合は2枚目のカードの効果が発動します。	If they differ, the second card's effect triggers.
+3237	まだ発見していない系統です。	A Path you have not yet discovered.
+3238	入り混じった事件	Mingled Cases
+3239	難易度 #段階	Difficulty Tier #
+3240	全ての章の敵が混ざって登場します	Enemies from every chapter appear together
+3241	用意されたデッキ	Prepared Deck
+3242	#地点	# nodes
+3243	スコア	Score
+3244	今日の条件	Today's Condition
+3245	今日支給される準備	Today's Loadout
+3246	追加カード	Extra cards
+3247	敵	Enemies
+3248	HP+#%	HP +#%
+3249	残りHP×#	Remaining HP ×#
+3250	今日の最高スコア	Today's Best Score
+3251	記録なし	No record
+3252	ソウルの午前0時ごとに難易度段階と条件が変わります。	The tier and condition change every midnight, Seoul time.
+3253	八つの段階が順番に巡ってきます。	Eight tiers rotate in order.
+3254	同じ日には誰もが同じ主人公、同じデッキ、同じマップで始めます。	On any given day, everyone starts with the same hero, deck and map.
+3255	戦闘ごとに八つの章の敵の中からランダムに登場し、最後のボスもその日に決まった一人です。	Each fight draws randomly from all eight chapters' enemies, and the final boss is one fixed for the day.
+3256	ボスを倒すとランが終わり、スコアが残ります。	Defeat the boss to end the run and record your score.
+3257	遺産の強化と形見は適用されません。	Legacy upgrades and Keepsakes do not apply.
+3258	挑戦開始	Begin Challenge
+3259	ファントムハイヴ帳簿	The Phantomhive Ledger
+3260	所持印章	Seals Held
+3261	これまで	So far
+3262	ラン	runs
+3263	印章の得方	How to Earn Seals
+3264	到達した地点	Nodes reached
+3265	倒したエリート	Elites defeated
+3266	倒したボス	Bosses defeated
+3267	アセンション段階が高いほど多く	More at higher Ascension
+3268	ランが終わるたびに印章を得ます。	You earn Seals whenever a run ends.
+3269	印章で買った強化は、この主人公の次のランからずっと適用されます。	Upgrades bought with Seals apply to this hero from the next run onward.
+3270	アセンション#以上では、HP・金貨・レリックの強化が無効になり、アイテム・デッキ整理・形見だけが適用されます。	At Ascension # and above, the HP, Gold and Relic upgrades are disabled; only Items, deck trimming and Keepsakes apply.
+3271	印章#で購入	Buy for # Seals
+3272	次のランの形見	Keepsake for Next Run
+3273	形見がありません。	No Keepsake.
+3274	ランが終わると、最終デッキからカードを選んで次のランに持ち越せます。	When a run ends, you may choose cards from your final deck to carry into the next.
+3275	アセンション段階	Ascension Level
+3276	段階	Level
+3277	敵のHP	Enemy HP
+3278	適用されるルール	Rules in Effect
+3279	解放済みの段階	Unlocked level
+3280	ノーマル難易度で、今解放されている最も高い段階をクリアすると次の段階が開きます。	Clear the highest unlocked level on Normal to open the next.
+3281	主人公ごとに別々に記録され、下のルールは選んだ段階まで全て重ねて適用されます。	Tracked per hero; every rule below up to the chosen level applies together.
+3282	最近の挑戦	Recent Runs
+3283	#回	# runs
+3284	勝利	Victory
+3285	勝率	Win Rate
+3286	プレイ統計	Play Statistics
+3288	まだ終えた挑戦がありません。	No finished runs yet.
+3289	事件を終えると最終デッキと戦績が残ります。	Finish a case to record your final deck and results.
+3290	図鑑	Compendium
+3291	#種	# entries
+3292	名前または効果を検索	Search by name or effect
+3293	全て	All
+3294	強化版を見る	Show Upgraded
+3295	ゲーム画面で下線のある言葉にマウスを乗せると意味を見られます。	In-game, hover over underlined words to see their meaning.
+3296	達成 #	Earned #
+3297	一部の実績はカスタムモードのルールを解放します。	Some achievements unlock Custom Mode rules.
+3298	◇ 初めての契約履行	◇ First Contract Fulfilled
+3299	解放：ガラスの大砲	Unlocks: Glass Cannon
+3300	◇ 坊ちゃんの勝利	◇ The Young Master's Victory
+3301	解放：手入れされたデッキ	Unlocks: Polished Deck
+3302	◇ 執事の勝利	◇ The Butler's Victory
+3303	解放：呪われたラン	Unlocks: Cursed Run
+3304	◇ 上る階段	◇ Climbing the Stairs
+3305	解放：ランダムデッキ	Unlocks: Random Deck
+3306	◇ 高い塔	◇ The High Tower
+3307	◇ 十三回目の鐘	◇ The Thirteenth Bell
+3308	◇ スネークの合流	◇ Snake Joins
+3309	◇ 炎の狩人	◇ Blaze Hunter
+3310	解放：宝探し	Unlocks: Treasure Hunt
+3311	◇ 読み	◇ Reading the Board
+3312	◇ 完全なる共鳴	◇ Perfect Resonance
+3313	解放：共鳴実験	Unlocks: Resonance Experiment
+3314	◇ 軽い鞄	◇ Travelling Light
+3315	◇ 借りのある勝利	◇ Victory on Credit
+3316	◇ 屋敷の金庫	◇ The Manor Vault
+3317	◇ 今日の挑戦	◇ Today's Challenge
+3318	◇ 最初の授業	◇ First Lesson
+3319	◇ 受け継がれた契約	◇ The Contract Continues
+3320	ルールを選んでランを始めます。	Choose rules and start a run.
+3321	カスタムのランとシードを指定したランは、アセンション解放、印章、統計に反映されません。	Custom runs and seeded runs do not count toward Ascension unlocks, Seals or statistics.
+3322	☐ 裕福な出発	☐ Wealthy Start
+3323	☐ ガラスの大砲	☐ Glass Cannon
+3324	ロック中	Locked
+3325	実績「初めての契約履行」が必要	Requires achievement: First Contract Fulfilled
+3326	☐ 手入れされたデッキ	☐ Polished Deck
+3327	実績「坊ちゃんの勝利」が必要	Requires achievement: The Young Master's Victory
+3328	☐ 呪われたラン	☐ Cursed Run
+3329	実績「執事の勝利」が必要	Requires achievement: The Butler's Victory
+3330	☐ 共鳴実験	☐ Resonance Experiment
+3331	実績「完全なる共鳴」が必要	Requires achievement: Perfect Resonance
+3332	☐ 宝探し	☐ Treasure Hunt
+3333	実績「炎の狩人」が必要	Requires achievement: Blaze Hunter
+3334	☐ ランダムデッキ	☐ Random Deck
+3335	実績「上る階段」が必要	Requires achievement: Climbing the Stairs
+3336	全てオフ	Turn All Off
+3337	最近の手動挑戦	Recent manual runs
+3338	記録は最大#件	Up to # records
+3339	平均到達地点	Average node reached
+3340	#地点中	of # nodes
+3341	最高アセンション勝利	Highest Ascension won
+3342	下の主人公別統計は、#以降にこのブラウザで終えた手動のノーマル挑戦だけを集計します。	The per-hero stats below count only manual Normal runs finished in this browser since #.
+3343	オート・デイリー・アセンション・カスタム・シード指定・遺産使用のランは除外されます。	Auto, Daily, Ascension, Custom, seeded and Legacy runs are excluded.
+3344	自分の勝率	My win rate
+3345	オート検証 #	Auto check #
+3346	ノーマル挑戦を終えると自分の記録が表示されます。	Your record appears once you finish a Normal run.
+3347	オート検証は、#のオート戦略で主人公ごとに#ラン(シード#組)を回したアセンション#の結果です。	The auto check is the Ascension {4} result of {2} runs per hero ({3} seed sets) using the {1} auto strategy.
+3348	実際の人の勝率とは異なる場合があります。	It may differ from real players' win rates.
+3349	記録一覧	Record List
+3350	下の文字列を全てコピーして、別の端末の「セーブを読み込む」に貼り付けてください。メモ帳や自分宛てのメッセージで移せます。	Copy all the text below and paste it into "Import Save" on another device. A notes app or a message to yourself works well.
+3351	全てコピー	Copy All
+3352	ファイルに保存	Save as File
+3353	記録 #ラン	# runs recorded
+3354	印章 #,#	Seals #,#
+3357	この文字列には、この端末の記録、遺産、アセンション解放、実績、設定と進行中のランが入っています。	This text contains this device's records, Legacy, Ascension unlocks, achievements, settings and current run.
+3358	書き出しても、この端末のセーブはそのまま残ります。	Exporting leaves this device's save untouched.
+3359	別の端末で書き出した文字列を下の欄に貼り付けて「確認」を押してください。	Paste the text exported on another device into the box below and press "Confirm."
+3360	確認	Confirm
+3361	貼り付け	Paste
+3362	ファイルから読み込む	Read from File
+3363	読み込むと、この端末にあったセーブが読み込んだセーブに置き換わります。	Importing replaces the save on this device with the imported one.
+3364	次の画面で内容を確認してから置き換わります。	You will review the contents on the next screen before anything is replaced.
+3365	発動中	Active
+3366	あと#個集めると発動	# more to activate
+3367	まだなし	None yet
+3368	同じセットの異なるレリックを#個持つと、そのセットの効果が発動します。	Hold # different Relics from the same set to switch on its effect.
+3369	あと#個必要	# more needed
+3370	セット効果	Set Effect
+3371	所持レリック	Relics Held
+3372	このセットのレリック#個を見る	View this set's # Relics
+3373	レリックなし	No Relics
+3374	アイテムとレリックへ	To Items & Relics
+3375	契約猶予	Contract Deferred
+3376	第#章、#番目の地点でHPが#になりました。	Your HP reached {3} at node {2} of Chapter {1}.
+3377	第#章に入ったときのデッキとレリック、HPで、この章の最初の地点からやり直せます。	You may restart this chapter from its first node with the deck, Relics and HP you had on entering Chapter #.
+3378	コンティニューは1回のランに一度しか使えません。	You can continue only once per run.
+3379	今のデッキ	Current Deck
+3380	コンティニュー	Continue
+3381	第#章の最初から	From the start of Chapter #
+3382	ここで終える	End It Here
+3383	契約終了	Contract Ended
+3384	第#章、#番目の地点でHPが#になり、ランが終わりました。	Your HP reached {3} at node {2} of Chapter {1}, and the run ended.
+3386	コピー	Copy
+3387	印章+#	Seals +#
+3388	所持 #	Held #
+3389	遺産の強化 〉	Legacy Upgrades 〉
+3390	形見を残すと、次のランの開始デッキに入ります。	A Keepsake you leave goes into your next starting deck.
+3391	形見を選ぶ 〉	Choose Keepsake 〉
+3392	到達地点	Node Reached
+3393	倒した敵	Enemies Defeated
+3394	使ったカード	Cards Played
+3395	累計ダメージ	Total Damage
+3396	最終デッキ	Final Deck
+3397	シエルでランに勝利しました。	You won the run as Ciel.
+3398	実績達成	Achievement Earned
+3399	報酬カードを#枚引く	Draw # reward cards
+3400	敵を押すと使用します	Tap an enemy to play
+3401	#ターン以内にアタックとスキルを交互に#枚	Alternate Attacks and Skills, {2} cards, within {1} turns
+3402	毎ターン2枚目のスキルカードを使った後、次のターンにカードを#枚多く引きます。	After your 2nd Skill each turn, draw # more card(s) next turn.
+3403	エナジーを#得て、ブロックを#得ます。	Gain # Energy and # Block.
+3404	洞察を#得るか、反撃を#得ます。	Gain # Insight or # Counter.
+3409	執事の裁量	The Butler's Discretion
+3410	共用カード「印刷原版+」をデッキに入れます。手札#枚を複製するカードです。	Adds the Shared card Printing Plate+ to your deck. It copies # card in your hand.
+3413	セバスチャンでランに勝利しました。	You won the run as Sebastian.

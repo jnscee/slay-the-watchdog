@@ -1,0 +1,230 @@
+2070	死はもはや病にすぎません。	Death is now merely a disease.
+2071	私が治して差し上げましょう！	Allow me to cure you!
+2072	大丈夫です、これも治療の過程です！	It's quite all right—this, too, is part of the treatment!
+2073	私の…	My…
+2074	完璧な研究が…	…perfect research…
+2075	定時退社が懸かってるんスよ。	Leaving on time is at stake here.
+2076	さっさと終わらせましょ！	Let's wrap this up quick!
+2077	あー、残業確定っスね。	Aw, that's overtime for sure.
+2078	先輩に怒られるっス…	The boss is going to kill me…
+2079	医学の夜明けのために！	For the dawn of medicine!
+2080	夜明けは必ず来る！	The dawn will surely come!
+2081	夜明けを…	The dawn…
+2082	見たかったのに…	…I wanted to see it…
+2083	伝統は絶対だ。	Tradition is absolute.
+2084	下級生の出る幕じゃない。	This is no place for an underclassman.
+2085	下級生の分際で…！	A mere underclassman…!
+2086	伝統が…	Tradition…
+2087	こんな…	…like this…
+2088	寮の名誉に懸けて、正々堂々と相手をしてやる！	On my house's honor, I'll face you fair and square!
+2089	根性を見せろ！	Show me your grit!
+2090	…立派な試合だった。	…That was a fine match.
+2091	絵でも描かせておいて。	Just leave me to my drawing.
+2092	…絵の具がついた。	…You got paint on it.
+2093	…眠い。	…Sleepy.
+2094	お嬢様に近づくな。	Stay away from my lady.
+2095	警告は一度きりだ。	I warn only once.
+2096	お嬢様の命令だ。	It is my lady's order.
+2097	倒れるわけにはいかない。	I cannot fall.
+2098	お嬢様…	My lady…
+2099	お許しを…	…forgive me…
+2100	扇が…	My fan…
+2101	破れたじゃありませんか。	…you've torn it.
+2102	持ちこたえられる。	I can hold.
+2103	ナイフが…	My knives…
+2104	もう残り少ないな。	…I'm nearly out.
+2105	足が…	My foot…
+2106	滑って…	…slipping…
+2107	おや、袖が汚れたね。	Oh dear, my sleeve is dirty.
+2108	…痛い。	…Ow.
+2109	シュッ…	Hss…
+2110	こんな変数は…	A variable like this…
+2111	予想していなかった。	…I did not anticipate.
+2112	まだ立っていられる…！	I can still stand…!
+2113	まだ一小節残っている。	One bar still remains.
+2114	根性だ！	Grit!
+2115	根性で耐える！	I'll hold on with grit!
+2116	主役は倒れない。	The lead does not fall.
+2117	…眠いんだけど。	…I'm sleepy, though.
+2118	こ、これは公務執行妨害だ！	Th-this is obstruction of an officer!
+2119	私の美しい顔だけは…！	Anything but my beautiful face…!
+2120	くそ、報酬の割に仕事が荒っぽいな。	Damn, rough work for the pay.
+2121	痛い…！	That hurts…!
+2122	それでも王子は泣かない！	But a prince does not cry!
+2123	口の中が…	My mouth…
+2124	燃えるようです。	…is on fire.
+2125	ベティ…！	Betty…!
+2126	まだ立てるわよね？	You can still get up, can't you?
+2127	ピーター、私はまだ飛べるわ！	Peter, I can still fly!
+2128	くそ、綱が揺れる！	Damn, the rope's swaying!
+2129	…残業手当を請求いたします。	…I shall be claiming overtime pay.
+2130	…痛い、ってオスカーが言ってる。	…It hurts… says Oscar.
+2131	…服が破れたな。	…My coat has torn.
+2132	後で繕わないと。	I'll have to mend it later.
+2133	大丈夫です、私も完全救済を受ければいいのです！	It's fine—I need only receive absolute salvation myself!
+2134	いててて、これも労災になるんスかね？	Ow ow ow, does this count as a workplace injury?
+2135	夜明けは…	The dawn…
+2136	遠くない！	…is not far off!
+2137	この私が…	That I…
+2138	下級生に…！	…to an underclassman…!
+2139	見事だ！	Splendid!
+2140	それでも退かない！	Even so, I will not yield!
+2141	嫌だ。	No.
+2142	この程度の傷は…	A wound like this…
+2143	傷のうちにも入らん。	…is no wound at all.
+2144	幼い伯爵様、この夜会は子供の来る場所ではありませんのよ。	Little Earl, this soirée is no place for a child.
+2145	執事さん、主人もなしにダンスを申し込みにいらしたの？	Mr. Butler, have you come to ask for a dance without your master?
+2146	スマイル…	Smile…
+2147	お前も家族だと思っていたのに。	I thought you were family too.
+2148	ブラック…	Black…
+2149	力では負けない。	I won't lose in strength.
+2150	スマイル、新入りが先輩に楯突くのか？	Smile, a rookie talking back to his senior?
+2151	ブラック！	Black!
+2152	姐さんにちょっかい出しやがって、いいところで会ったな！	You've been making eyes at Big Sis—perfect timing!
+2153	本当にお前なの？	Is it really you?
+2154	嘘だって言ってよ。	Tell me it's a lie.
+2155	ブラック、スマイルをどこへ連れて行ったんだ！	Black, where did you take Smile?!
+2156	伯爵、たまには私も駒になってみたかったんだよ。	Earl, just once I wanted to try being a piece myself.
+2157	執事君、お手柔らかに頼むよ。	Go easy on me, Mr. Butler.
+2158	私はただの商人だからね。	I am only a merchant, after all.
+2159	ファントムハイヴ、君の素行は減点対象だ。	Phantomhive, your conduct merits a deduction.
+2160	ミカエリス先生、教師であろうと校則の前では平等です。	Professor Michaelis, even a teacher is equal before the school rules.
+2161	坊や、森の外へお帰り。	Go back out of the forest, little boy.
+2162	執事、あなたは最初から怪しかったです。	Butler, you were suspicious from the very start.
+2163	子供でも容赦はしない。	Child or not, I show no mercy.
+2164	この男…	This man…
+2165	本当に人間なのか？	…is he truly human?
+2166	ファントムハイヴ、客席へ戻れ。	Phantomhive, return to your seat.
+2167	ミカエリス先生…	Professor Michaelis…
+2168	いえ、もう先生ではいらっしゃいませんね。	No—you are a professor no longer.
+2169	ファントムハイヴ！	Phantomhive!
+2170	俺たちの舞台を邪魔するな！	Do not interfere with our stage!
+2171	先生！	Professor!
+2172	今回も一手お願いします！	Another bout, if you please!
+2173	ファントムハイヴ、また君か。	Phantomhive—you again.
+2174	ミカエリス先生、舞台の上では僕が主役です。	Professor Michaelis, on stage I am the lead.
+2175	…ファントムハイヴ。	…Phantomhive.
+2176	また面倒をかける。	Being a nuisance again.
+2177	…先生。	…Professor.
+2178	黒い服は舞台に似合わない。	Black doesn't suit the stage.
+2179	セバスちゃんもなしに一人で来たの、ガキんちょ？	Came all alone without Sebas-chan, brat?
+2180	いいわ、真っ赤に染めてあげる、DEATH★	Fine, I'll paint you bright red—DEATH★
+2181	ガキのくせに…！	You little brat…!
+2182	レディの顔に傷をつけるなんて！	Scarring a lady's face!
+2183	ちっ…	Tch…
+2184	ガキに負けるなんて、死神の面目丸つぶれだわ…	Losing to a brat… a reaper's pride in tatters…
+2185	シエル様、王子のご友人であることは存じております。	Lord Ciel, I know you are my prince's friend.
+2186	ですが、今は退くことができません。	But I cannot step back now.
+2187	同じ執事として尊敬しております、セバスチャン殿。	As a fellow butler, I respect you, Mr. Sebastian.
+2188	だからこそ、全力で参ります。	And so I shall come at you with everything.
+2189	さすがセバスチャン殿…	As expected of you, Mr. Sebastian…
+2190	ですが、まだ膝をつくわけにはまいりません。	But I cannot kneel yet.
+2191	…お見事です、シエル様。	…Splendid, Lord Ciel.
+2192	王子をお願いいたします。	Please look after my prince.
+2193	…負けました。	…I have lost.
+2194	執事としても、武人としても。	As a butler, and as a warrior.
+2195	あんたが女王の番犬やったんか。	So you were the Queen's Watchdog.
+2196	笑えへん冗談やなぁ。	That's no joke I can laugh at.
+2197	ブラック、あんたは芸が達者すぎたんや。	Black, you were just too good at everything.
+2198	最初から怪しい思てたんや。	I thought you were fishy from the start.
+2199	あんたの目には、ウチらが哀れにも映らへんのか。	Don't we look even a little pitiful to you?
+2200	あんた、ほんまに人間か？	You… are you really human?
+2201	あんたは最後まで笑わへんのやな…	You never did smile, right to the end…
+2202	伯爵、客のもてなしがこれ？	Earl, is this how you treat a guest?
+2203	執事君、この前の勝負の続きをしよう。	Mr. Butler, let's finish our last bout.
+2204	今度は手加減しないよ。	No holding back this time.
+2205	あれ、ちび伯爵のくせにやるじゃん？	Huh, not bad for a pint-sized Earl.
+2206	君、何者？	What are you?
+2207	陛下には伯爵が自分で言い訳してよね。	You can explain yourself to Her Majesty, Earl.
+2208	ちぇっ、次は絶対斬ってやるからね、執事君。	Tch. Next time I'm cutting you for sure, Mr. Butler.
+2209	伯爵、小生に極上の笑いを聞かせておくれ。	Earl, won't you give me a first-rate laugh?
+2210	執事君、君の記録はどんな味がするのか気になるねぇ。	Mr. Butler, I do wonder what your record tastes like.
+2211	ヒッヒッ、伯爵もなかなか手厳しいねぇ。	Hee hee, you're quite fierce too, Earl.
+2212	やっぱり君は面白いねぇ。	You really are amusing.
+2213	その魂を大切にしておくれ。	Do cherish that soul.
+2214	…なかなか楽しかったよ、執事君。	…That was rather fun, Mr. Butler.
+2215	伯爵をよろしく頼むよ。	Take good care of the Earl.
+2216	真夜中のお茶会へようこそ、伯爵。	Welcome to the midnight tea party, Earl.
+2217	ヒッヒッ、お座り。	Hee hee, have a seat.
+2218	執事君も来たのかい？	You've come too, Mr. Butler?
+2219	ヒッヒッ、お茶は君が淹れてくれるかい？	Hee hee, would you pour the tea?
+2220	おやおや、執事君は客のもてなしが荒っぽいねぇ。	My, my, you treat your guests roughly, Mr. Butler.
+2221	またね、伯爵。	See you again, Earl.
+2222	ヒッヒッ、またね、執事君。	Hee hee, see you again, Mr. Butler.
+2223	幼子であろうと容赦はしない。	Even a child gets no mercy.
+2224	村の秘密を見た以上、森の外へは出られん。	Having seen the village's secret, you will not leave this forest.
+2225	あの執事は人間ではない。	That butler is not human.
+2226	総員、射撃用意。	All hands, ready to fire.
+2227	化け物め…！	Monster…!
+2228	英国の者に負けるとは…。	To lose to an Englishman…
+2229	特別なお方、あなたにはお話ししたいことがたくさんあるのですよ。	O special one, there is so much I wish to tell you.
+2230	君は星じゃなくて闇なんだね。	You are no star—you are darkness.
+2231	犬の役がよく似合っていたよ。	Playing the dog suited you well.
+2232	あの日はよくもあんな真似を…。	How dare you do what you did that day…
+2233	…なぜお前のようなものが、あの子の傍に…。	…Why is something like you at that child's side…
+2234	セバスチャン、あの子を連れて帰って。	Sebastian, take that child and go home.
+2235	お願いよ。	Please.
+2236	セバスチャン…	Sebastian…
+2237	あの子を…	That child…
+2238	頼むわ…	…take care of him…
+2239	こんな夜更けに子供一人か。	A child alone, at this hour.
+2240	貴族の坊ちゃんの来る所じゃない。	This is no place for a young nobleman.
+2241	こんな夜更けに執事か。	A butler, at this hour.
+2242	主人をどこに置いてうろついている。	Where have you left your master, wandering about?
+2243	再び私の胸に舞い戻ってきたのだね！	You have flown back to my arms once more!
+2244	おお、漆黒の執事よ！	Oh, butler of jet black!
+2245	君もまた一幅の絵のようだ！	You, too, are a very picture!
+2246	ちび伯爵だからといって容赦はしない。	No mercy just because you're a little Earl.
+2247	執事風情の出る幕じゃない。	This is no place for a mere butler.
+2248	シエル！	Ciel!
+2249	いくら友達でも、今回は退けないぞ！	Friend or not, I can't step aside this time!
+2250	セバスチャン！	Sebastian!
+2251	今日はカリーじゃなくて拳で勝負だ！	Today we settle it with fists, not curry!
+2252	伯爵ご自身でお作りになったのですか？	Did the Earl prepare this himself?
+2253	執事の料理ですか。	A butler's cooking, is it.
+2254	スマイル、あんたは私たちを騙したのね！	Smile, you deceived us!
+2255	ブラック…！	Black…!
+2256	全部嘘だったの？	Was it all a lie?
+2257	スマイル、新入りのくせに裏切り？	Smile—a rookie, and a traitor?
+2258	ピーター、行くわよ！	Peter, let's go!
+2259	ブラック、網の外へ落としてやる！	Black, I'll knock you off the net!
+2260	スマイル、ガキだからって容赦しないぞ！	Smile, I won't go easy just 'cause you're a kid!
+2261	ブラック、背が高いからって調子に乗るな！	Black, don't get cocky just 'cause you're tall!
+2262	…スマイル、嘘つきの匂いがする、ってワイルドが言ってる。	…Smile, you smell like a liar… says Wilde.
+2263	…ブラック、お前からは人間の匂いがしない、ってエミリーが言ってる。	…Black, you don't smell human… says Emily.
+2264	人間の子供が死神の業務に関わるとは。	A human child, meddling in reaper business.
+2265	害獣のごとき悪魔め。	Vermin of a demon.
+2266	私の管轄内では大人しくしていていただきたい。	Kindly behave yourself within my jurisdiction.
+2267	伯爵、陛下のご意志だ。	Earl, it is Her Majesty's will.
+2268	恨むな。	Bear me no grudge.
+2269	執事、グレイの分まで相手をしてやろう。	Butler, I'll take you on for Grey's share as well.
+2270	伯爵様も完全救済をお受けください！	You too, my lord, must receive absolute salvation!
+2271	執事さん、あなたにも救済が必要なようです！	Mr. Butler, you appear to need salvation as well!
+2272	ちび伯爵さん、怪我する前にどいてくださいっス！	Little Earl, step aside before you get hurt!
+2273	悪魔さん、定時で帰らせてほしいっス！	Mr. Demon, let me clock out on time, will you?
+2274	伯爵も夜明けを迎えられよ！	Earl, you too shall greet the dawn!
+2275	そなたも夜明けの光を浴びられよ！	You too shall bathe in the light of dawn!
+2276	ファントムハイヴ、下級生の分際で生意気だな。	Phantomhive, you're impertinent for an underclassman.
+2277	ミカエリス先生、教師であろうと伝統の前に例外はありません。	Professor Michaelis, even a teacher is no exception before tradition.
+2278	正々堂々と向かってこい！	Come at me fair and square!
+2279	ミカエリス先生！	Professor Michaelis!
+2280	一手ご指導願います！	I ask for your instruction!
+2281	面倒をかけないで。	Don't bother me.
+2282	モデルになってくれないなら帰って。	If you won't model for me, leave.
+2283	小僧、お嬢様に何をした。	Boy, what have you done to my lady?
+2284	執事、貴様のその目つきが気に入らん。	Butler, I don't like the look in your eyes.
+2285	何だ？	What?
+2286	やけに騒がしいと思ったら…。	I wondered what all the noise was…
+2287	シエル？	Ciel?
+2288	挨拶が遅れたね。	I'm late with my greeting.
+2289	ただいま。	I'm home.
+2290	嘘だ…。	That's a lie…
+2291	お前は、あの日…。	You—that day, you…
+2292	#年間、一人で大変だっただろう？	These # years alone must have been hard.
+2293	もう嘘をつく必要はないよ。	You don't need to lie anymore.
+2294	僕が帰ってきたからね。	Because I have come back.
+2295	本物のファントムハイヴ伯爵は僕だ。	I am the real Earl Phantomhive.
+2296	そ、そんな馬鹿な。	Th-that can't be.
+2297	僕は…。	I…
+2298	僕が…。	I'm…
+2299	…坊ちゃん。	…Young master.

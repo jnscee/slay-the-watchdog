@@ -1,0 +1,230 @@
+1150	呪いなんてものはない。	There's no such thing as a curse.
+1151	誰かが何かを隠しているだけだ。	Someone is merely hiding something.
+1152	…だが、僕はドイツ語ができないぞ。	…But I can't speak German.
+1153	通訳は私がお引き受けいたします。	I shall serve as interpreter.
+1154	チェス盤も旅行鞄に入れておきました。	I have also packed the chessboard in the luggage.
+1155	用意のいいことだ。	How well prepared of you.
+1156	それじゃ森に入る前に、いつも通りにやってみるか。	Then before we enter the forest, let's do what we always do.
+1157	どうか今回はご無理をなさいませんよう。	Please do not overexert yourself this time.
+1158	近頃ロンドンでは「スフィア・ミュージックホール」という場所が話題でございます。	Lately, all London is talking about a place called the "Sphere Music Hall."
+1159	土曜日ごとに、身分を問わず誰でも出入りできる集会が開かれているそうです。	Every Saturday it holds a gathering open to anyone, whatever their station.
+1160	歌と踊り、ただの食事に星占いまで。	Song and dance, free meals, even horoscopes.
+1161	慈善事業にしては気前がよすぎる。	Far too generous for charity.
+1162	裏があるに決まっている。	There's obviously something behind it.
+1163	そして、そこへ行かれたエリザベス様が、まだお屋敷にお戻りになっておりません。	And Lady Elizabeth, who went there, has not yet returned home.
+1164	…何？	…What?
+1165	リジーが？	Lizzie?
+1166	舞台に立つ四人にも見覚えがおありでしょう。	You will recognize the four on stage as well.
+1167	ウェストン校の元監督生たちが「スターライト・フォー」という名で歌っております。	The former Weston prefects are singing under the name "Starlight Four."
+1168	あいつらがなぜそんな所に…。	What are they doing in a place like that…
+1169	集会に行った者は、皆そろって同じ腕輪をつけて帰ってくるそうです。	Everyone who attends comes back wearing the same bracelet.
+1170	中で何が行われているのかは、まだ突き止められておりません。	What goes on inside, I have yet to discover.
+1171	リジーを連れ戻さないと。	I have to bring Lizzie back.
+1172	…そのためには、まず相手を知らないとな。	…And for that, I need to know my opponent first.
+1173	はい、すでにご用意しております。	Yes, it is already prepared.
+1174	さすがだな。一人も漏らすな。	As expected. Don't leave out a single one.
+1175	知った顔だろうとなかろうと、全員疑うしかない。	Familiar face or not, I have no choice but to suspect them all.
+1176	終わりました、坊ちゃん。	It is over, young master.
+1177	最後まで残った駒はいかがいたしましょう？	What shall we do with the last piece standing?
+1178	それは僕が持っておく。	I'll keep that one.
+1179	…もうファントムハイヴの名を名乗る人間は、本当に、僕一人だけだ。	…Now the only one who bears the name Phantomhive is, truly, me alone.
+1180	後悔しておいでですか？	Do you regret it?
+1181	いや。	No.
+1182	全部僕が選んだ手だ。	Every move was mine to choose.
+1183	待ったをかける気はない。	I won't take any of them back.
+1184	でしたら契約通り、最期の瞬間までお傍におります。	Then, as per our contract, I shall remain at your side until the very end.
+1185	当然だ。	Of course.
+1186	まだ終わっていないゲームが残っているからな。	There is still a game left unfinished.
+1187	セバスチャン、紅茶を淹れろ。	Sebastian, bring tea.
+1188	次の手紙が来る前に一息つきたい。	I want a moment's rest before the next letter arrives.
+1189	葬儀場の笑い	Laughter at the Funeral Parlor
+1190	葬儀屋は棺の蓋を叩きながら、支払いは笑い一つで足りると言う。	Rapping on a coffin lid, the Undertaker says a single laugh will do for payment.
+1191	笑い話を聞かせる	Tell him a joke
+1192	ランダムなカードを強化	Upgrade a random card
+1193	棺の中の封筒を買う	Buy the envelope in the coffin
+1194	レリック#個	# Relic
+1195	夜汽車の車掌	Conductor of the Night Train
+1196	「お一人様しかお乗りになれません」車掌の目には、最初から一人しか映っていないらしい。	"Only one may board." The conductor seems to have seen only one person from the start.
+1197	空席を調べる	Inspect the empty seat
+1198	レアカード#枚	# Rare card
+1199	次の駅まで歩く	Walk to the next station
+1200	最大HP+#	Max HP +#
+1201	劉の骨董品店	Lau's Curio Shop
+1202	劉は目を細めて、卓に小さな茶杯を二つ置いた。	Lau narrows his eyes and sets two small teacups on the table.
+1203	一つは空だ。	One is empty.
+1204	満たされた杯を取る	Take the full cup
+1205	空の杯を裏返す	Turn over the empty cup
+1206	金貨#獲得	Gain # Gold
+1207	舞踏会の招待客	Guest at the Ball
+1208	壁の肖像画が話しかけてくる。「あなたの記憶一枚と、私の名前を取り替えませんか？」	A portrait on the wall speaks. "Would you trade one of your memories for my name?"
+1209	記憶を消す	Erase a memory
+1210	カード#枚削除	Remove # card
+1211	名前を尋ねる	Ask its name
+1212	ランダムなカード#枚を強化	Upgrade # random card
+1213	真夜中の馬車	Midnight Carriage
+1214	御者のいない馬車が止まった。	A driverless carriage draws to a halt.
+1215	扉を開けると銀貨がこぼれ落ち、奥から小さな鳴き声が聞こえる。	Open the door and silver coins spill out; from within comes a small cry.
+1216	猫を出してやる	Let the cat out
+1217	馬車賃をいただく	Pocket the fare
+1218	ファントム社のお菓子箱	Funtom Sweet Box
+1219	試作品は確かに全て回収した。	Every prototype was recalled, without question.
+1220	それなのに、最後の一箱がウェストミンスターの近くで見つかった。	And yet one last box has turned up near Westminster.
+1221	飴を味見する	Taste a sweet
+1222	箱の底の刻印を調べる	Examine the stamp under the box
+1223	赤い靴	Red Shoes
+1224	足音は一つなのに、階段に残った靴跡は二人分ある。	One set of footsteps, yet the prints left on the stairs belong to two.
+1225	一歩後ろの影が笑う。	The shadow one step behind is smiling.
+1226	影を踏む	Step on the shadow
+1227	鏡を覆う	Cover the mirror
+1228	秘密の競売	Secret Auction
+1229	十三番目の出品は、黒い布に包まれた小さな宝石箱だ。	Lot thirteen is a small jewel box wrapped in black cloth.
+1230	競売人がこちらを見ている。	The auctioneer is looking this way.
+1231	札を上げる	Raise your paddle
+1232	出品目録を盗み見る	Peek at the lot list
+1233	女王の温室	The Queen's Conservatory
+1234	枯れた花の間に青い薔薇が一輪咲いた。	Among the withered flowers, a single blue rose has bloomed.
+1235	温室の時計だけが逆に回る。	Only the conservatory clock runs backward.
+1236	薔薇を手折る	Pick the rose
+1237	しばし休んでいく	Rest a while
+1238	逆さに押された消印	The Inverted Postmark
+1239	手紙を鏡にかざすと、明日の日付とともに自分の署名が浮かび上がった。	Held to a mirror, the letter shows tomorrow's date—and your own signature.
+1240	返事を先に書く	Write the reply in advance
+1241	次の戦闘の最初のターン エナジー+#	Energy +# on turn 1 of the next combat
+1242	受取人の名を消す	Erase the recipient's name
+1243	最後のガス灯	The Last Gas Lamp
+1244	灯を消した点灯夫の影が、ひとりで次の路地へ行く。	The lamplighter snuffs the flame, and his shadow walks on alone to the next alley.
+1245	レリック	Relic
+1246	灯りをもう一度点ける	Relight the lamp
+1247	次の戦闘の最初のターン ブロック#	# Block on turn 1 of the next combat
+1248	霧の中の子供たち	Children in the Fog
+1249	街の子供たちが握っているのは、どれも同じガラス玉だ。	Every street child is clutching the very same glass marble.
+1250	一束買い取る	Buy the lot
+1251	玉の傷を調べる	Study the marble's flaw
+1252	カード#枚をランダムに強化	Upgrade # card at random
+1253	コヴェント・ガーデンの菫	Violets of Covent Garden
+1254	花売りの少女は、目を閉じたまま客の名前を呼ぶ。	The flower girl calls each customer by name with her eyes closed.
+1255	名前を偽って言う	Give a false name
+1256	カード#枚をランダムに変換	Transform # card at random
+1257	花を一輪渡す	Hand her a flower
+1258	空の牛乳瓶	Empty Milk Bottles
+1259	牛乳瓶ごとに銀貨が一枚入っている。	Each milk bottle holds a single silver coin.
+1260	瓶を元に戻せという書き付けが貼ってある。	A note says to put the bottles back.
+1261	銀貨を集める	Collect the coins
+1262	配達の道筋を辿る	Follow the delivery route
+1263	夜明けの印刷所	The Print Shop at Dawn
+1264	まだ起きていない殺人事件が、夕刊の組版に掛かっている。	A murder that has not yet happened is already set in type for the evening edition.
+1265	版を丸ごと取り替える	Swap out the whole plate
+1266	号外の発行権を買う	Buy the rights to an extra edition
+1267	強化カード#枚	# upgraded card
+1268	怪しい診察室	The Suspicious Surgery
+1269	医者は影に聴診器を当てたまま首を傾げる。	The doctor holds his stethoscope to your shadow and tilts his head.
+1270	診察を受ける	Be examined
+1271	HPを全回復	Heal to full HP
+1272	処方箋だけ受け取る	Just take the prescription
+1273	アイテム#個獲得	Gain # Item
+1274	ソーホーの仕立屋	The Soho Tailor
+1275	仕立屋がシエルの左袖から、見知らぬ家の紋章を見つけ出した。	The tailor finds an unfamiliar family crest inside Ciel's left sleeve.
+1276	紋章を剥がす	Tear off the crest
+1277	同じ柄を刺繍する	Embroider the same pattern
+1278	最後のカードを複製	Duplicate your last card
+1279	煙突掃除夫	The Chimney Sweep
+1280	屋根の上で少年が真っ黒な宝石を差し出す。	On the rooftop, a boy holds out a pitch-black gem.
+1281	煤を拭うと光を放つ。	Wipe away the soot and it gleams.
+1282	宝石を買う	Buy the gem
+1283	屋根を渡っていく	Cross the rooftops
+1284	レアカード	Rare card
+1285	開かない金庫	The Safe That Won't Open
+1286	金庫の中から壁を叩く音が三度聞こえる。	From inside the safe come three knocks against the wall.
+1287	錠に耳を当てる	Put your ear to the lock
+1288	不吉な誓約に署名する	Sign the ominous pledge
+1289	最大HPを#消費	Lose # Max HP
+1290	テムズ川の渡し賃	Fare Across the Thames
+1291	船頭が乾いたハンカチを水に浸すと、川の上に道ができた。	The ferryman dips a dry handkerchief in the water, and a path opens across the river.
+1292	近道へ向かう	Take the shortcut
+1293	川の水を一瓶汲む	Fill a bottle with river water
+1294	聖堂の鳩	Doves of the Cathedral
+1295	鳩の足の書き付けには、聖歌隊員の出席簿が記されている。	The note on the dove's leg is the choir's attendance roll.
+1296	欠席した名前を見つけ出す	Find the absent name
+1297	聖歌隊席で休む	Rest in the choir stalls
+1298	フィニアンの植木鉢	Finnian's Flowerpot
+1299	ひびの入った鉢から屋敷の庭の蔓が伸びて、扉を塞ぐ。	Vines from the manor garden grow out of the cracked pot and block the door.
+1300	蔓で道を塞ぐ	Bar the way with vines
+1301	根ごと植え替える	Replant it, roots and all
+1302	メイリンの眼鏡入れ	Mey-Rin's Spectacle Case
+1303	眼鏡入れにレンズが三枚も入っている。	The case holds no fewer than three lenses.
+1304	一枚は過ぎたことしか映さない。	One shows only what has already passed.
+1305	一番新しい場面を残す	Keep the most recent scene
+1306	過去の失敗を消す	Erase a past mistake
+1307	バルドの夕食	Bard's Dinner
+1308	厨房から黒い煙が上がった。	Black smoke billows from the kitchen.
+1309	幸い、オーブンの外に残った皿がある。	Fortunately, one dish was left outside the oven.
+1310	シチューを先に食べる	Eat the stew first
+1311	弁当を包む	Pack a lunch
+1312	消えた客席	The Vanished Seats
+1313	公演の途中で#列目が消えた。	Mid-performance, row # disappeared.
+1314	案内係がその席の切符を売っている。	The usher is selling tickets for those seats.
+1315	座席を予約する	Book a seat
+1316	舞台裏へ飛び込む	Dash backstage
+1317	剥製の蝶	Mounted Butterflies
+1318	硝子箱の中の蝶が、一匹ずつ羽ばたき始めた。	One by one, the butterflies in the glass case begin to beat their wings.
+1319	箱を開ける	Open the case
+1320	標本を寄贈する	Donate the specimens
+1321	記憶を売る写真師	The Photographer Who Sells Memories
+1322	写真の裏にはどれも、知らない誰かの思い出が貼りついている。	On the back of every photograph clings a stranger's memory.
+1323	記憶を一つ売る	Sell a memory
+1324	最後の写真を焼き付ける	Print the last photograph
+1325	自動チェス機械	The Chess Automaton
+1326	機械は先にポーンを二つ譲った。	The machine gave up two pawns first.
+1327	その瞬間、ぜんまいの音が止んだ。	In that instant, the clockwork fell silent.
+1328	棋譜を研究する	Study the game record
+1329	機械に手を入れる	Reach into the machine
+1330	硝子の温室の雪	Snow in the Glasshouse
+1331	温室の中にだけ雪が降る。	Snow falls only inside the glasshouse.
+1332	雪片の一つ一つに小さな文字が刻まれている。	Each snowflake is engraved with tiny letters.
+1333	溶けた水を集める	Collect the meltwater
+1334	文字を書き写す	Copy down the letters
+1335	水晶宮の競売	Auction at the Crystal Palace
+1336	全員が同じ番号札を掲げている。	Everyone is holding the same number.
+1337	競売人はただ一人だけを見つめている。	The auctioneer looks at one person alone.
+1338	最後の品を買う	Buy the final lot
+1339	入札権を売り戻す	Sell back your bidding right
+1340	硬貨式の占い師	The Coin-Operated Fortune Teller
+1341	機械の目が開いて尋ねる。	The machine's eyes open, and it asks:
+1342	昨日と明日、どちらをお捨てになりますか？	"Which will you discard—yesterday, or tomorrow?"
+1343	昨日を捨てる	Discard yesterday
+1344	明日を担保に入れる	Pawn tomorrow
+1345	輪転機の下	Beneath the Rotary Press
+1346	印刷機が毎分百枚の白紙の招待状を吐き出している。	The press spits out a hundred blank invitations a minute.
+1347	原本をもう一枚刷る	Print one more original
+1348	活字を組み直す	Reset the type
+1349	木馬のたてがみ	The Wooden Horse's Mane
+1350	回転木馬の一頭だけが逆向きに走る。	Just one horse on the carousel gallops backward.
+1351	鞍に跨る	Climb into the saddle
+1352	内側に身を隠す	Hide on the inside
+1353	アグニの香辛料	Agni's Spices
+1354	小さな袋を開けると、屋敷の食卓が目に浮かぶ。	Open the little pouch and the manor's dinner table comes to mind.
+1355	温かい食事を頼む	Ask for a warm meal
+1356	香辛料を少しもらう	Accept a little spice
+1357	博覧会の落とし物	Lost Property at the Exhibition
+1358	事務所の品にはどれも、まだ生まれていない子供の名札が付いている。	Every item in the office bears the name tag of a child not yet born.
+1359	名札を直してやる	Correct the name tag
+1360	品を引き取る	Claim the item
+1361	折り畳まれたロンドン	Folded London
+1362	ミニチュアの街で路地を一つ畳むと、本物の路地が消えた。	Fold away one alley of the miniature city, and the real alley vanishes.
+1363	行き止まりを畳む	Fold away a dead end
+1364	一番短い道を広げる	Unfold the shortest road
+1365	真鍮のオルガン	The Brass Organ
+1366	オルガンの低音が胸に響く。	The organ's bass notes shake your chest.
+1367	奏者の椅子は空いている。	The player's bench is empty.
+1368	低い鍵盤を押す	Press a low key
+1369	楽譜を購入する	Buy the score
+1370	動く肖像	The Moving Portrait
+1371	絵の中の人物が、額縁の端に金貨を積んでいる。	The figure in the painting is stacking gold coins at the edge of the frame.
+1372	額を傾ける	Tilt the frame
+1373	絵の中へ手を伸ばす	Reach into the painting
+1374	綿菓子の雲	Candyfloss Cloud
+1375	博覧会の天井に桃色の雲が貼りついている。	A pink cloud clings to the exhibition ceiling.
+1376	砂糖の匂いがする。	It smells of sugar.
+1377	一切れちぎって食べる	Tear off a piece and eat it
+1378	空き瓶に詰め込む	Pack it into an empty bottle
+1379	議事堂の速記者	The Stenographer of Parliament

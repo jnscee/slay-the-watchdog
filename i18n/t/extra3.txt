@@ -1,0 +1,46 @@
+체력 +#, 힘 +#, 적 체력 #% 감소	HP+#、筋力+#、敵のHP#%減少	HP +#, Strength +#, enemy HP −#%
+제 #턴	第#ターン	Turn #
+받기	受け取る	Take
+카드만 건너뛰기	カードだけスキップ	Skip Cards Only
+남은 카드 보상이 없습니다.	残りのカード報酬はありません。	No card rewards remain.
+지도로 돌아가기	マップへ戻る	Return to Map
+봉인된 보석함	封印された宝石箱	Sealed Jewel Box
+획득하기	受け取る	Claim
+강화할 카드 선택	強化するカードを選択	Choose a Card to Upgrade
+돌아가기	戻る	Go Back
+기본 카드와 강화 카드	基本カードと強化カード	Base card and upgraded card
+판매 완료	売約済	Sold
+단골 할인 #%	常連割引#%	Regular's discount #%
+단골 할인 #% 적용 중	常連割引#%適用中	Regular's discount #% applied
+다음 이야기	次の物語	Next
+태엽 #/#	ぜんまい #/#	Clockwork #/#
+이번 전투에서 사라진 카드를 봅니다	この戦闘で消えたカードを見ます	View cards removed for this combat
+소멸 더미 #	廃棄札 #	Exhaust Pile #
+이번 턴에 이 조건을 채우면 약한 공격으로 바뀌고, #번 채우면 파훼로 한 턴 기절합니다.	このターンにこの条件を満たすと弱い攻撃に変わり、#回満たすと打破で1ターン気絶します。	Meet this condition this turn to weaken the attack; meet it # times to Break and Stun it for a turn.
+손에 남은 카드가 없습니다	手札に残ったカードがありません	No cards left in hand
+강타 #	強打 #	Heavy Blow #
+공명 보너스 +#	共鳴ボーナス+#	Resonance Bonus +#
+빈틈 +#	隙+#	Opening +#
+제거할 카드 선택	削除するカードを選択	Choose a Card to Remove
+이 카드를 덱에서 제거합니다.	このカードをデッキから削除します。	Remove this card from your deck.
+다음 사건	次の事件	Next Case
+벌점 #/#	罰点 #/#	Demerits #/#
+압수 예정	押収予定	Marked for seizure
+치명	致命	Lethal
+다과회 +#	お茶会+#	Tea Party +#
+불꽃 강적 보상	炎のエリート報酬	Blazing Elite Reward
+왕관으로 봉인	王冠で封印	Sealed by the crown
+가스 #장째부터	ガス #枚目から	Gas from card #
+명령 #/#	命令 #/#	Order #/#
+통찰 #	洞察 #	Insight #
+사용인 #	使用人 #	Servants #
+이번 턴 수혈	このターン輸血	Transfusion this turn
+오토 사용	オート使用	Auto used
+수동 통계 제외	手動統計から除外	Excluded from manual stats
+시드 지정	シード指定	Seeded
+#장 강화	#枚強化	# upgraded
+참회	懺悔	Confess
+파헤치기	掘り返す	Dig
+카드 #장을 제거합니다	カード#枚を削除します	Remove # card
+이번 판 동안 힘 +# (지금 +#)	このランの間 筋力+#(現在+#)	Strength +# this run (now +#)
+유물 #개를 얻습니다	レリック#個を得ます	Gain # Relic

@@ -1,0 +1,245 @@
+밀랍 봉인 획득	「封蝋」を獲得	Gained Wax Seal
+저주 정화	呪いを浄化	Curses cleansed
+비밀과 저주 획득	秘密と呪いを獲得	Gained a secret and a Curse
+조준 준비	照準準備	Taking aim
+야식 준비	夜食の支度	Midnight snack ready
+미납된 대가 획득	「未払いの代償」を獲得	Gained Unpaid Price
+획득	獲得	gained
+그렐의 도전	グレルの挑戦	Grell's Challenge
+장미의 축복	薔薇の祝福	Blessing of the Rose
+체력 완전 회복	HP全回復	HP fully restored
+카레 #접시	カリー#皿	# plates of curry
+다음 사건에서 열쇠의 주인을 찾습니다	次のイベントで鍵の持ち主を探します	You will seek the key's owner in the next event
+복제	複製	Copied
+모두 강화되어 금화 # 획득	全て強化済みのため金貨#獲得	All upgraded: gained # Gold
+아그니와 대련	アグニと手合わせ	Sparring with Agni
+기본 카드	基本カード	Basic card
+소지품 #칸	アイテム#枠	# Item slots
+소지품이 가득 찼습니다	アイテムがいっぱいです	Your Items are full
+소지품이 가득 찼습니다.	アイテムがいっぱいです。	Your Items are full.
+구매 완료	購入完了	Purchased
+에너지 −#	エナジー−#	Energy −#
+버림	捨て	Discard
+계약 갱신	契約更新	Contract Renewed
+두 번째 서약	二度目の誓約	Second Vow
+격파	撃破	Defeated
+강적 격앙	エリート激昂	Elite Enraged
+부활	復活	Revived
+추격!	追撃！	Pursuit!
+빈틈 찌르기 +#	隙突き+#	Exploit +#
+파훼!	打破！	Break!
+기절, 취약 #	気絶、弱体#	Stun, Vulnerable #
+다음 턴 에너지 −#	次のターン エナジー−#	Energy −# next turn
+그림자 하수인	影の手下	Shadow Minion
+품위 #	気品#	Grace #
+백작의 거래	伯爵の取引	The Earl's Bargain
+금화를 # 받고, 다음 전투의 첫 턴에 에너지를 # 더 얻습니다.	金貨を#受け取り、次の戦闘の最初のターンにエナジーを#多く得ます。	Receive # Gold, and gain # extra Energy on turn 1 of the next combat.
+가문의 증표 제시	家紋の証を示す	Present the Family Crest
+공용 카드 「기억의 서랍+」를 덱에 넣습니다. 버린 카드 #장을 손으로 가져오고 방어도를 # 얻는 카드입니다. 유물이 #개 이상이고 강화한 카드가 있을 때에만 나오는 선택지입니다.	共用カード「記憶の引き出し+」をデッキに入れます。捨てたカード#枚を手札に戻し、ブロックを#得るカードです。レリックが#個以上あり、強化したカードがあるときだけ現れる選択肢です。	Adds the Shared card Drawer of Memories+ to your deck. It returns {1} discarded card to your hand and grants {2} Block. This choice appears only when you hold {3}+ Relics and an upgraded card.
+명령 이행	命令履行	Order Fulfilled
+다음 턴부터 새 연계	次のターンから新しい連携	New Link from next turn
+같은 계통	同じ系統	Same Path
+다음 턴 #장 추가 뽑기	次のターン #枚追加で引く	Draw # more next turn
+정밀한 반복	精密な反復	Precise Repetition
+방어도 소멸	ブロック消滅	Block lost
+(체력 절반 아래)	(HP半分以下)	(below half HP)
+곡예 단원	曲芸団員	Acrobat
+소모	消費	spent
+명령 달성	命令達成	Order Fulfilled
+사용인 +#	使用人+#	Servants +#
+명령 실패	命令失敗	Order Failed
+체력 −#	HP−#	HP −#
+체력 회복	HP回復	HP restored
+포기	放棄	Forgo
+봉인 해제	封印解除	Seal lifted
+공격 강화	攻撃強化	Attack up
+짙은 가스	濃いガス	Thick gas
+이번 턴	このターン	This turn
+특수 행동이 예고되어 있습니다	特殊行動が予告されています	a special move is telegraphed
+이미 일어났습니다.	すでに起きました。	Already happened.
+달성	達成	Fulfilled
+기한 만료	期限切れ	Expired
+명령 수행	命令遂行	Carrying out the Order
+하수인	手下	Minion
+기절해서 행동하지 못합니다.	気絶して行動できません。	Stunned and unable to act.
+걸린 상태가 없습니다.	かかっている状態はありません。	No statuses.
+특수 행동과 공략 보기	特殊行動と攻略を見る	View special move and tips
+태엽	ぜんまい	Clockwork
+가스	ガス	Gas
+보상을 받았습니다	報酬を受け取りました	Reward received
+Ⅱ 전투 오토	Ⅱ 戦闘オート	Ⅱ Battle Auto
+Ⅱ 정지	Ⅱ 停止	Ⅱ Stop
+오토 정지	オート停止	Stop Auto
+오토는 전투만 대신 진행합니다.	オートは戦闘だけを代わりに進めます。	Auto plays combat only.
+지도 이동, 카드 보상, 상점, 사건, 휴식은 직접 고릅니다.	マップ移動、カード報酬、ショップ、イベント、休息は自分で選びます。	You still choose map moves, card rewards, shops, events and rests yourself.
+전투 방침	戦闘方針	Combat Policy
+공격과 방어를 고르게 섞어 카드를 냅니다.	攻撃と防御をバランスよく混ぜてカードを出します。	Plays a balanced mix of attack and defense.
+방어보다 적을 빨리 쓰러뜨리는 쪽을 먼저 고릅니다.	防御より、敵を早く倒すほうを優先します。	Prioritizes defeating enemies quickly over defending.
+받을 피해를 막는 방어도를 먼저 쌓습니다.	受けるダメージを防ぐブロックを先に積みます。	Builds Block against incoming damage first.
+진행 속도	進行速度	Speed
+보통	普通	Normal
+빠르게	速く	Fast
+초고속	超高速	Very Fast
+전투 오토	戦闘オート	Battle Auto
+끌 때까지 전투마다 자동으로 진행합니다.	切るまで、戦闘のたびに自動で進めます。	Plays every combat automatically until turned off.
+이번 전투만	この戦闘だけ	This Combat Only
+지금 전투가 끝나면 꺼집니다.	今の戦闘が終わると切れます。	Turns off when the current combat ends.
+오토가 켜져 있어도 카드를 직접 누르면 오토가 꺼집니다.	オート中でも、カードを自分で押すとオートが切れます。	Tapping a card yourself turns Auto off.
+오토를 쓴 판은 수동 통계에서 빠집니다.	オートを使ったランは手動統計から除外されます。	Runs that used Auto are excluded from manual statistics.
+오토가 멈췄습니다.	オートが止まりました。	Auto has stopped.
+직접 조작할 수 있습니다.	自分で操作できます。	You have control.
+치명 ·	致命 ·	Lethal ·
+보스 격파	ボス撃破	Boss Defeated
+전투 승리	戦闘勝利	Victory
+유물은 하나만 고릅니다	レリックは一つだけ選びます	Choose only one Relic
+#턴마다, 가진 금화 #마다 방어도를 # 얻습니다(최대 #번).	#ターンごとに、所持金貨#ごとにブロックを#得ます(最大#回)。	Every {1} turns, gain {3} Block per {2} Gold you hold (max {4} times).
+#턴마다, 소멸 더미의 카드 한 장마다 모든 적에게 피해를 # 줍니다.	#ターンごとに、廃棄札のカード1枚ごとに全ての敵にダメージを#与えます。	Every {1} turns, deal {2} damage to all enemies per card in your Exhaust pile.
+기록을 저장할 공간이 부족합니다.	記録を保存する容量が足りません。	Not enough storage space to save records.
+이 브라우저에서 자동 저장을 사용할 수 없습니다.	このブラウザでは自動セーブを使用できません。	Autosave is unavailable in this browser.
+전투 오토 켜짐	戦闘オート オン	Battle Auto on
+선택은 직접 하고, 다음 전투부터 자동으로 진행합니다.	選択は自分で行い、次の戦闘から自動で進めます。	You make the choices; combat plays automatically from the next fight.
+세바스찬은 한 턴에 카드를 #장 낼 때마다 모든 적에게 피해 #을 주는 추격이 있습니다.	セバスチャンには、1ターンにカードを#枚出すたびに全ての敵にダメージ#を与える「追撃」があります。	Sebastian has Pursuit: each time he plays # cards in a turn, all enemies take # damage.
+반격은 적에게 맞을 때 그 수치만큼 되돌려 줍니다.	反撃は、敵に殴られたときにその数値だけ返します。	Counter deals its value back whenever an enemy hits you.
+왼쪽 위의 이 칸 맨 윗줄에 시엘의 명령이 뜹니다.	左上のこの欄の一番上の行に、シエルの命令が表示されます。	Ciel's Order appears on the top line of this panel at the upper left.
+달성하면 카드 #장을 뽑습니다.	達成するとカードを#枚引きます。	Fulfill it to draw # card(s).
+칸을 누르면 적의 특수 행동도 볼 수 있습니다.	欄を押すと、敵の特殊行動も見られます。	Tap the panel to see the enemy's special move too.
+시엘은 매 턴 통찰 #을 모으고, 홀수 턴마다 모든 적에게 표식 #을 남깁니다.	シエルは毎ターン洞察#を集め、奇数ターンごとに全ての敵に刻印#を残します。	Ciel gathers # Insight each turn and applies # Mark to all enemies on odd turns.
+왼쪽 위의 이 칸 맨 윗줄에 이번 전투의 명령이 뜹니다.	左上のこの欄の一番上の行に、この戦闘の命令が表示されます。	This combat's Order appears on the top line of this panel at the upper left.
+처음 보는 말	初めて見る言葉	New Term
+저장 없음	セーブなし	No save
+기록	記録	Records
+진행 중인 판 없음	進行中のランなし	No run in progress
+반격 유지	反撃維持	Counter kept
+연계 대기	連携待機	Link ready
+예약 방어	予約ブロック	Delayed Block
+전체 화면 해제	フルスクリーン解除	Exit Fullscreen
+카드가 없습니다.	カードがありません。	No cards.
+강화 카드 ✓	強化カード ✓	Upgraded ✓
+목록으로	一覧へ	Back to List
+제거 확정	削除を確定	Confirm Removal
+강화 확정	強化を確定	Confirm Upgrade
+〈 기록 목록	〈 記録一覧	〈 Record List
+최종 덱 보기	最終デッキを見る	View Final Deck
+같은 시드로 전략 비교	同じシードで戦略を比較	Compare strategies on this seed
+카드 사용	カード使用	Cards played
+처치	撃破	Defeated
+자주 사용한 카드	よく使ったカード	Most-played cards
+없음	なし	None
+사용한 카드 보기	使ったカードを見る	View cards played
+보상	報酬	Reward
+건너뜀	スキップ	Skipped
+이 도전에는 전투별 기록이 없습니다.	この挑戦には戦闘ごとの記録がありません。	This run has no per-combat record.
+장별 패배	章別の敗北	Defeats by Chapter
+집계할 일반 도전이 없습니다.	集計するノーマル挑戦がありません。	No Normal runs to tally.
+카드 보상 건너뜀	カード報酬をスキップ	Card reward skipped
+고전한 전투와 자주 고른 카드	苦戦した戦闘とよく選んだカード	Toughest fights and most-picked cards
+평균 체력 감소	平均HP減少	Average HP lost
+패배	敗北	Defeat
+같은 사건 다시 풀기	同じ事件をもう一度	Replay the same case
+일반 난이도	ノーマル難易度	Normal difficulty
+오토 포함	オート込み	Incl. Auto
+내 기록	自分の記録	My record
+같은 시작 조건에서 세 전략으로 한 번씩 진행했습니다.	同じ開始条件で、三つの戦略を一度ずつ進めました。	Each of three strategies was run once from the same start.
+선택에 따라 이후 경로와 보상은 달라집니다.	選択によって、その後の経路と報酬は変わります。	Routes and rewards diverge with each choice.
+마지막 열은 최종 덱 크기입니다.	最後の列は最終デッキの枚数です。	The last column is final deck size.
+조사 수첩으로	調査手帳へ	To the Case Notebook
+오토	オート	Auto
+완료	完了	Done
+계통은 카드를 직접 얻어야 기록됩니다.	系統は、カードを実際に手に入れると記録されます。	A Path is recorded once you actually obtain one of its cards.
+발견	発見	Discovered
+체력을 최대 체력의 #%까지 회복하고 힘을 # 얻었습니다.	HPを最大HPの#%まで回復し、筋力を#得ました。	He healed up to #% of Max HP and gained # Strength.
+체력이 절반 아래로 내려간 바로 다음 차례에 한 번 일어납니다.	HPが半分を下回ったすぐ次の手番に、一度だけ起こります。	This happens once, on the action right after he drops below half HP.
+보스의 체력이 절반 아래로 내려갔습니다.	ボスのHPが半分を下回りました。	The boss has dropped below half HP.
+보스가 #턴 동안 체력을 # 이상 깎아서 통찰 #와 사용인 #을 얻었습니다.	ボスが#ターンの間にHPを#以上削ったため、洞察#と使用人#を得ました。	The boss took {2}+ HP from you within {1} turns and gained {3} Insight and {4} Servant.
+사용인 한 명마다 매 턴 방어도를 # 얻습니다.	使用人1人ごとに毎ターン ブロックを#得ます。	Each Servant grants him # Block every turn.
+채우지 못하면 강한 특수 행동을 그대로 받습니다.	満たせなければ、強力な特殊行動をそのまま受けます。	Fail, and you take the full special move.
+보스의 특수 행동	ボスの特殊行動	Boss Special Move
+강적의 특수 행동	エリートの特殊行動	Elite Special Move
+먼저 뽑을 순서대로 선택	先に引く順に選択	Select in the order to draw
+카드 한 장 선택	カードを1枚選択	Select one card
+선택하지 않은 카드는 기존 순서를 유지합니다.	選ばなかったカードは元の順番のままです。	Unselected cards keep their current order.
+다시 선택	選び直す	Reselect
+이 순서로 사용	この順番で使用	Use This Order
+에너지가 부족합니다.	エナジーが足りません。	Not enough Energy.
+사용 조건을 확인하십시오.	使用条件を確認してください。	Check the card's conditions.
+두 번째 심판	二度目の審判	Second Judgment
+덱 계통	デッキの系統	Deck Paths
+경로 예측	経路予測	Route Forecast
+지금 갈 수 있는 지점마다, 그 뒤로 이어지는 길에서 만날 수 있는 장소의 수입니다.	今行ける地点ごとに、その先の道で出会える場所の数を示します。	For each node you can reach now, the number of each place along the paths beyond it.
+표시는 위험도입니다(현상금·불꽃 강적은 한 단계 높음).	印は危険度です(懸賞金・炎のエリートは一段階高い)。	marks show danger (Bounties and Blazing Elites rate one higher).
+출발	出発	Depart
+이 장의 안식 갈림길은 다음 전투 첫 턴에 모든 적 표식 #를 남깁니다.	この章の安息の分かれ道は、次の戦闘の最初のターンに全ての敵へ刻印#を残します。	This chapter's Respite fork applies # Mark to all enemies on turn 1 of the next combat.
+이 장의 현상금 전투는 금화 대신 유물 #개를 더 줍니다.	この章の懸賞金戦闘は、金貨の代わりにレリック#個を追加でくれます。	This chapter's Bounty fight gives # extra Relic instead of Gold.
+장마다 강적 하나가 불꽃으로 표시됩니다.	章ごとにエリート一体が炎で表示されます。	One Elite per chapter is marked with a flame.
+체력이 #% 많고 힘이 # 높지만, 이기면 유물 #개와 금화 #을 더 받습니다.	HPが#%多く筋力が#高いですが、勝つとレリック#個と金貨#を追加で得ます。	It has #% more HP and # more Strength, but grants # extra Relic and # Gold.
+지도에서 🜂 표시가 붙은 강적입니다.	マップで🜂印の付いたエリートです。	The Elite marked 🜂 on the map.
+유품 고르기	形見を選ぶ	Choose Keepsake
+다시 누르면 취소합니다.	もう一度押すと取り消します。	Tap again to cancel.
+기본 난이도	基本難易度	Base difficulty
+갈림길	分かれ道	Fork
+적의 힘 +#, 시작 방어도 +#.	敵の筋力+#、開始時ブロック+#。	Enemy Strength +#, starting Block +#.
+승리하면 금화 #를 추가로 받고 첫 보상 카드가 강화됩니다.	勝利すると金貨#を追加で得て、最初の報酬カードが強化されます。	Win for # extra Gold and an upgraded first reward card.
+강적은 두 번째 카드도 강화됩니다.	エリートでは2枚目のカードも強化されます。	Against an Elite, the second card is upgraded too.
+입장할 때 체력 #(승천 # 이상은 #)를 회복한 뒤 표시된 장소를 이용합니다.	入るときにHP#(アセンション#以上は#)を回復してから、表示された場所を利用します。	Heal {1} HP on entry ({3} at Ascension {2}+), then use the place shown.
+장별 규칙	章別ルール	Chapter Rules
+#·#·#장 안식: 다음 전투 첫 턴 모든 적 표식 #.	第#・#・#章の安息：次の戦闘の最初のターン 全ての敵に刻印#。	Respite in Chapters #, #, #: Mark # to all enemies on turn 1 of the next combat.
+#·#장 현상금: 승리 시 유물 #개 추가.	第#・#章の懸賞金：勝利時にレリック#個追加。	Bounty in Chapters #, #: # extra Relic on victory.
+모든 장의 #번째와 #번째 지점에 등장합니다.	全ての章の#番目と#番目の地点に登場します。	Appears at nodes # and # of every chapter.
+연결선을 따라 다음 방문 장소를 확인하십시오.	線を辿って次に訪れる場所を確認してください。	Follow the connecting lines to see where you can go next.
+해제	解除	Lifted
+미해제	未解除	Not lifted
+휴식 또는 강화	休息または強化	Rest or Upgrade
+보석함 유물	宝石箱のレリック	Jewel-box Relic
+강적 유물	エリートのレリック	Elite Relic
+안내를 껐습니다.	案内をオフにしました。	Guidance turned off.
+설정에서 다시 켤 수 있습니다.	設定でもう一度オンにできます。	You can turn it back on in Settings.
+다음 화면부터 안내를 처음부터 다시 보여 드립니다.	次の画面から、案内を最初からもう一度お見せします。	Guidance will start over from the next screen.
+단련	鍛錬	Train
+입력	入力	Enter
+같은 시드는 같은 지도와 같은 보상으로 시작합니다.	同じシードは、同じマップと同じ報酬で始まります。	The same seed starts with the same map and rewards.
+친구와 같은 판을 겨루거나 다시 도전할 때 쓰십시오.	友人と同じランを競ったり、再挑戦したりするときにお使いください。	Use it to race a friend on the same run or to retry one.
+비워 두면 무작위입니다.	空欄のままならランダムです。	Leave blank for random.
+시드를 복사했습니다	シードをコピーしました	Seed copied
+전체 화면을 지원하지 않습니다.	フルスクリーンに対応していません。	Fullscreen is not supported.
+새 계약	新しい契約	New Contract
+새 게임을 시작하시겠습니까?	ニューゲームを始めますか？	Start a new game?
+공유하기	共有する	Share
+자동으로 붙여 넣을 수 없습니다.	自動で貼り付けられません。	Could not paste automatically.
+글자 칸을 길게 눌러 붙여 넣어 주십시오.	入力欄を長押しして貼り付けてください。	Long-press the text box and paste.
+저장 글자를 읽을 수 없습니다.	セーブ文字列を読み取れません。	The save text could not be read.
+처음부터 끝까지 모두 복사했는지 확인해 주십시오.	最初から最後まで全てコピーしたかご確認ください。	Please check that you copied it from beginning to end.
+불러올 저장	読み込むセーブ	Save to Import
+이 기기의 저장(사라집니다)	この端末のセーブ(消えます)	This device's save (will be lost)
+불러오면 이 기기의 저장이 위의 「불러올 저장」으로 바뀌고, 되돌릴 수 없습니다. 이 기기의 저장을 남기고 싶으면 먼저 「저장 내보내기」로 꺼내 두십시오.	読み込むと、この端末のセーブが上の「読み込むセーブ」に置き換わり、元に戻せません。この端末のセーブを残したい場合は、先に「セーブを書き出す」で取り出しておいてください。	Importing replaces this device's save with the "Save to Import" above and cannot be undone. To keep this device's save, export it first with "Export Save."
+이 저장으로 바꾸기	このセーブに置き換える	Replace with This Save
+저장을 불러왔습니다.	セーブを読み込みました。	Save imported.
+화면을 다시 엽니다.	画面を開き直します。	Reloading.
+저장을 쓰지 못했습니다.	セーブを書き込めませんでした。	Could not write the save.
+브라우저의 저장 공간을 확인해 주십시오.	ブラウザの保存容量をご確認ください。	Please check your browser's storage.
+복사했습니다. 다른 기기의 「저장 불러오기」에 붙여 넣으십시오.	コピーしました。別の端末の「セーブを読み込む」に貼り付けてください。	Copied. Paste it into "Import Save" on your other device.
+자동 복사가 막혀 있습니다.	自動コピーがブロックされています。	Automatic copy is blocked.
+글자 칸을 길게 눌러 전체 선택 후 복사해 주십시오.	入力欄を長押しし、全選択してコピーしてください。	Long-press the text box, select all, and copy.
+팬텀하이브: 그랜드 오더 저장	ファントムハイヴ：グランドオーダー セーブ	Phantomhive: Grand Order save
+공유를 열 수 없습니다.	共有を開けません。	Could not open sharing.
+전체 복사를 써 주십시오.	「全てコピー」をお使いください。	Please use Copy All.
+저장이 시작되지 않으면 전체 복사를 써 주십시오.	保存が始まらない場合は「全てコピー」をお使いください。	If the download does not start, use Copy All.
+이 화면에서는 파일 저장이 막혀 있습니다.	この画面ではファイル保存がブロックされています。	File saving is blocked on this screen.
+매각	売却	Sell
+소지품 버리기	アイテムを捨てる	Discard Item
+보유 유물	所持レリック	Relics Held
+전투 시작	戦闘開始	Combat Start
+전투 기록	戦闘記録	Combat Log
+뽑을 더미	山札	Draw Pile
+순서 무관	順不同	Order not shown
+소멸 더미	廃棄札	Exhaust Pile
+소지품은 전투 중 언제든 에너지 없이 쓸 수 있고, 쓰면 사라집니다.	アイテムは戦闘中いつでもエナジーなしで使え、使うと消えます。	Items can be used at any time in combat for no Energy and vanish when used.
+지금 사용	今使う	Use Now
+제거	削除	Remove
+보스의 기믹	ボスのギミック	Boss Mechanic
+특수	特殊	Special
+대응 조건 달성	対処条件達成	Condition Met
+보상 포기	報酬を放棄	Reward forgone
+보상 건너뜀	報酬をスキップ	Reward skipped
+시드 입력	シード入力	Enter Seed
+에필로그	エピローグ	Epilogue
+새 연계	新しい連携	New Link

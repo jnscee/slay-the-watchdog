@@ -1,0 +1,123 @@
+2760	盾の隙間	Gap in the Shield
+2761	スキルの後にアタック	An Attack after a Skill
+2762	行列の分散	Scatter the Procession
+2763	仲間がいないか、全ての敵に刻印	No allies left, or Mark on every enemy
+2764	入場券	Admission Ticket
+2765	最初のカードとしてスキルを使用	Play a Skill as your first card
+2766	結び目を解く	Untie the Knot
+2767	手札を#枚以下に減らす	Reduce your hand to # or fewer
+2768	偽の切符	Forged Ticket
+2769	カードをちょうど#枚使用	Play exactly # cards
+2770	動力遮断	Cut the Power
+2771	エナジーを全て消費	Spend all your Energy
+2772	断食	Fast
+2773	無音	Soundless
+2774	アタックを#枚だけ使用	Play only # Attack(s)
+2775	仮面が剥がれてブロックを全て失います	Its mask comes off: loses all Block
+2776	捨て札の「絡まった糸」を全て断ち切ります	Severs every Tangled Thread in your discard pile
+2777	訃報が破れて筋力#を失います	The obituary tears: loses # Strength
+2778	ぜんまいが緩んで累計枚数が#になります	The spring unwinds: the card count resets to #
+2779	星の加護が途切れて脱力#を受けます	The Ward is broken: gains # Weak
+2780	曲芸団長が落下し、次のターンも行動できません	The ringmaster falls and cannot act next turn either
+2781	聖歌が途切れ、HPを#回復します	The hymn is cut short: you heal # HP
+2782	鐘が止まって筋力#を失います	The bell stops: loses # Strength
+2783	押収が解かれ、カードを#枚引きます	The seizure is lifted: draw # card(s)
+2784	契約書が破れて弱体#を追加で受けます	The contract tears: gains # more Vulnerable
+2785	仮面の付け替え	Change of Masks
+2786	ブロック#を得て、体に残った刻印を全て消します。	Gains # Block and clears all Mark on itself.
+2787	死神の鎌(デスサイズ)	Death Scythe
+2788	捨て札に「絡まった糸」#枚を入れ、筋力+#。	Adds # Tangled Thread to your discard pile; Strength +#.
+2789	すぐ次の手番にデスサイズを取り出し、HPを最大HPの#%まで回復して筋力+#。	On his very next action he draws his Death Scythe, heals up to #% of Max HP and gains Strength +#.
+2790	黒い翼	Black Wings
+2791	主人公に脱力#。	Applies # Weak to you.
+2792	過熱	Overheat
+2793	筋力+#。	Strength +#.
+2794	流星雨	Meteor Shower
+2795	ブロック#。	# Block.
+2796	網のない曲芸	Act Without a Net
+2797	主人公に弱体#。	Applies # Vulnerable to you.
+2798	聖歌合唱	Choral Hymn
+2799	最大HPの#%を回復し、筋力+#。	Heals #% of Max HP; Strength +#.
+2800	晩鐘	Vespers
+2801	筋力+#、主人公の手札#枚をランダムに捨てさせます。	Strength +#; you discard # random card(s).
+2802	禁書	Forbidden Book
+2803	山札に「絡まった糸」#枚を混ぜ、ブロック#、筋力+#。	Shuffles # Tangled Thread into your draw pile; # Block, Strength +#.
+2804	ビザール・ドールを二体呼び出します。	Summons two Bizarre Dolls.
+2805	契約の余白	Margin of the Contract
+2806	筋力+#、ブロック#。	Strength +#, # Block.
+2807	三時のお茶会	Three O'Clock Tea
+2808	最初のアイテム使用時にHP#回復	Heal # HP on your first Item use
+2809	鐘楼の約束	Belfry Promise
+2810	#ターン目にエナジー+#	Energy +{2} on turn {1}
+2811	女王の書簡	The Queen's Correspondence
+2812	最初のターンにカード#枚追加	# extra card(s) on turn 1
+2813	薔薇の庭園	Rose Garden
+2814	最初のターンに反撃#	# Counter on turn 1
+2815	王室の儀仗	Royal Regalia
+2816	最初のターンにブロック#	# Block on turn 1
+2817	チェス盤の戦術	Chessboard Tactics
+2818	最初のターン 全ての敵に刻印#	Mark # to all enemies on turn 1
+2819	葬儀屋の陳列棚	The Undertaker's Display
+2820	敵を倒すたびにHP#回復	Heal # HP whenever you defeat an enemy
+2821	無月連鎖惨劇：ホワイトチャペル	The Moonless Serial Tragedy: Whitechapel
+2822	香辛御前試合：水晶宮	The Royal Spice Tournament: The Crystal Palace
+2823	流浪幻影曲芸：ノアの方舟	The Wandering Phantom Circus: Noah's Ark
+2824	嵐中密室殺人：ファントムハイヴ	The Locked-Room Murder in the Storm: Phantomhive
+2825	亡者沈没航路：カンパニア	The Voyage of the Sinking Dead: Campania
+2826	伝統絶対学院：ウェストン	The Academy of Absolute Tradition: Weston
+2827	禁忌人狼樹海：狼の谷	The Forbidden Werewolf Forest: Wolfsschlucht
+2828	蒼星復活教団：スフィア・ホール	The Cult of the Blue Star's Resurrection: Sphere Hall
+2918	続けてもう一度ダメージを#与えます。	Then deal # damage once more.
+2931	タイトルへ	To Title
+2932	主人公選択	Choose Your Hero
+2933	コア能力	Core Abilities
+2934	開始レリック	Starting Relic
+2935	開始デッキ	Starting Deck
+2936	#枚を見る	View # cards
+2937	印章#	# Seals
+2938	ランダム	Random
+2939	使用しない	Off
+2940	難易度	Difficulty
+2941	ストーリー	Story
+2942	敵のHP#%増加	Enemy HP +#%
+2943	章の間に失ったHPの#%を回復	Recover #% of lost HP between chapters
+2944	第#章からボスとエリートのHP#%増加	Boss and Elite HP +{2}% from Chapter {1}
+2945	第#章から敵のHP#%増加と筋力+#(第#章から+#)	From Chapter {1}: enemy HP +{2}% and Strength +{3} (+{5} from Chapter {4})
+2946	ノーマル勝利で解放	Unlocked by winning on Normal
+2947	契約開始	Begin the Contract
+2949	第Ⅰ章	Chapter I
+2950	所持デッキ	Your Deck
+2951	マップを見る	View Map
+2952	レリック#個を畳む	Collapse # Relics
+2953	レリック#	Relics #
+2954	ロンドンへ出発する前に、一つお選びください。	Before departing for London, choose one.
+2960	無月連鎖惨劇：	The Moonless Serial Tragedy:
+2961	第#章	Chapter #
+2962	スキップ	Skip
+2963	オートプレイ	Auto Play
+2964	▷ オート	▷ Auto
+2965	#番目の地点 戦闘	Node #: Combat
+2966	#番目の地点 未知	Node #: Unknown
+2967	#番目の地点 イベント	Node #: Event
+2968	#番目の地点 ショップ	Node #: Shop
+2969	#番目の地点 戦闘 懸賞金	Node #: Combat (Bounty)
+2970	◆ 戦闘	◆ Combat
+2971	#番目の地点 ショップ 安息	Node #: Shop (Respite)
+2972	✦ ショップ	✦ Shop
+2973	#番目の地点 エリート	Node #: Elite
+2974	🜂 エリート	🜂 Elite
+2975	#番目の地点 休息	Node #: Rest
+2976	#番目の地点 ボス	Node #: Boss
+2977	◆ 分かれ道	◆ Fork
+2978	🜂 炎のエリート	🜂 Blazing Elite
+2979	◎ 経路予測	◎ Route Forecast
+2980	ボス 〉	Boss 〉
+2981	シエルの命令	Ciel's Order
+2982	#ターン以内にエナジーを残さない	Leave no Energy unspent within # turns
+2983	進行 進行中	Progress: ongoing
+2984	報酬 洞察+#、ブロック+#、エナジー+#	Reward: Insight +#, Block +#, Energy +#
+2985	敵のルール	Enemy Rule
+2986	ターン	Turn
+2987	予想ダメージ#	Incoming damage #
+2988	攻撃#	Attack #
+2989	エナジー#	Energy #

@@ -1,0 +1,230 @@
+0	韓国語	Korean
+1	サウンドを切る	Mute
+2	遊び方	How to Play
+3	設定	Settings
+4	ファントムハイヴ：グランドオーダー	Phantomhive: Grand Order
+5	黒執事 非公式ファンゲーム	An Unofficial Black Butler Fan Game
+6	ニューゲーム	New Game
+7	デイリーチャレンジ	Daily Challenge
+8	遺産	Legacy
+9	カード図鑑	Card Compendium
+10	プレイ記録	Play Records
+11	非公式ファンゲーム	Unofficial Fan Game
+12	シエル・ファントムハイヴ	Ciel Phantomhive
+13	シエル	Ciel
+14	女王の番犬	The Queen's Watchdog
+15	洞察	Insight
+16	刻印	Mark
+17	命令	Order
+18	相手の弱点を突き、洞察を集めます。	Probe the enemy's weaknesses and gather Insight.
+19	手を読み切ったら、ただ一度の命令で勝負を決めてください。	Once you have read the board, end it with a single Order.
+20	「この盤の次の一手は、僕が決める」	"I decide the next move on this board."
+21	セバスチャン・ミカエリス	Sebastian Michaelis
+22	セバスチャン	Sebastian
+23	ファントムハイヴ家の執事	Butler of the Phantomhive Household
+24	連携	Link
+25	反撃	Counter
+26	出血	Bleed
+27	1ターンにカードを続けて使い、追撃を発動します。	Play cards in quick succession within a turn to trigger Pursuit.
+28	敵が動くときは、反撃で迎え撃ってください。	When the enemy moves, answer with Counter.
+29	「最後のお一人まで、丁重におもてなしいたしましょう」	"I shall attend to every last one of you, with the utmost courtesy."
+30	初手	Opening Move
+31	アタック	Attack
+32	警戒	Vigilance
+33	スキル	Skill
+34	弱点看破	Spot the Weakness
+35	命令だ	This Is an Order
+36	事前調査	Background Check
+37	ナイトフォーク	Knight Fork
+38	出口封鎖	Seal the Exits
+39	偽情報	False Intelligence
+40	独占契約	Exclusive Contract
+41	午後の紅茶	Afternoon Tea
+42	帳簿照合	Ledger Audit
+43	黒い手紙	Black Letter
+44	囮	Bait
+45	裏通りの情報屋	Back-Alley Informant
+46	意趣返し	Payback
+47	チェック	Check
+48	形勢逆転	Turn the Tables
+49	二手先	Two Moves Ahead
+50	クイーンズ・ギャンビット	Queen's Gambit
+51	女王の密書	The Queen's Secret Letter
+52	的確な指示	Precise Instruction
+53	静寂	Silence
+54	騎士団召集	Summon the Knights
+55	押収	Seizure
+56	王の盾	King's Shield
+57	パワー	Power
+58	鴉の眼	Raven's Eye
+59	絶対命令	Absolute Order
+60	チェックメイト	Checkmate
+61	チェス	Chess
+62	当主の資格	Right of the Head
+63	真実の代償	The Price of Truth
+64	黒の王	Black King
+65	不退転	No Retreat
+66	伯爵の時計	The Earl's Watch
+67	完全包囲	Perfect Encirclement
+68	銀食器	Silverware
+69	礼儀作法	Etiquette
+70	指先の技巧	Deft Fingers
+71	丁重なお返し	A Courteous Reply
+72	昼餐の支度	Luncheon Preparations
+73	お茶をもう一杯	One More Cup
+74	黒い軌跡	Black Trail
+75	三段トレイ	Three-Tier Stand
+76	仕上げの手入れ	Finishing Touch
+77	薔薇の手入れ	Tending the Roses
+78	非の打ち所なき応対	Flawless Service
+79	素早い手つき	Swift Hands
+80	猫の足取り	Cat's Tread
+81	隙のない片付け	Immaculate Tidying
+82	晩鐘	Evening Bell
+83	鋭い微笑	Razor Smile
+84	悪魔の舞	Devil's Dance
+85	銀の豪雨	Silver Downpour
+86	執事の品格	A Butler's Dignity
+87	悪魔の爪	Devil's Claws
+88	足音のない夜	Soundless Night
+89	大掃除	Spring Cleaning
+90	茶葉の香り	Scent of Tea Leaves
+91	残像	Afterimage
+92	晩餐会の招待状	Banquet Invitation
+93	寸分の狂いもなく	Not a Hair Out of Place
+94	契約履行	Fulfilling the Contract
+95	悪魔の本性	A Devil's Nature
+96	真夜中の晩餐	Midnight Supper
+97	九つの命	Nine Lives
+98	カーテンコール	Curtain Call
+99	最後の奉仕	Final Service
+100	紅い月	Red Moon
+101	悪魔の時間	The Devil's Hour
+102	白の先手	White Moves First
+103	ナイトの跳躍	Knight's Leap
+104	キャスリング	Castling
+105	ポーンの進軍	Pawn Advance
+106	三手先	Three Moves Ahead
+107	クイーンの犠牲	Queen Sacrifice
+108	黒の応手	Black's Reply
+109	王を目指して	Toward the King
+110	アンパッサン	En Passant
+111	オープンファイル	Open File
+112	ビショップの対角線	Bishop's Diagonal
+113	ステイルメイト	Stalemate
+114	王の避難	King's Flight
+115	時間差	Tempo
+116	白の城郭	White Fortress
+117	寄せ	Endgame
+118	ダブルチェック	Double Check
+119	盤をひっくり返す	Flip the Board
+120	フィニアンのシャベル	Finnian's Spade
+121	メイリンの視界	Mey-Rin's Sight
+122	バルドの煙幕	Bard's Smokescreen
+123	タナカのお茶	Tanaka's Tea
+124	スネークの伝言	Snake's Message
+125	庭師のしくじり	The Gardener's Blunder
+126	メイドの眼鏡	The Maid's Glasses
+127	厨房の騒ぎ	Kitchen Commotion
+128	呼び鈴	Service Bell
+129	屋敷の警備	Manor Guard
+130	夜間当番	Night Watch
+131	全員集合	All Hands
+132	二つ目の指示	Second Instruction
+133	廊下の待ち伏せ	Corridor Ambush
+134	隙のない配置	Airtight Positions
+135	主の席	The Master's Seat
+136	一斉行動	Concerted Action
+137	現場検証	Scene Inspection
+138	情報	Intel
+139	インクの染み	Ink Stain
+140	張り込み捜査	Stakeout
+141	検死記録	Autopsy Report
+142	証言照合	Cross-Checking Testimony
+143	新聞の行間	Between the Lines
+144	偽の証人	False Witness
+145	犯行時刻	Time of the Crime
+146	封印の跡	Trace of a Seal
+147	馬車の行き先	The Carriage's Destination
+148	足跡	Footprints
+149	暗号解読	Codebreaking
+150	謁見記録	Audience Record
+151	虚偽の陳述	False Statement
+152	密偵の報告	The Spy's Report
+153	全ての手がかり	Every Clue
+154	相手の一手	The Opponent's Move
+155	右眼	Right Eye
+156	契約	Contract
+157	隠された紋章	The Hidden Crest
+158	返事は一度	Answer Only Once
+159	左手の紋様	Mark on the Left Hand
+160	黒い影	Black Shadow
+161	命を懸けて	On Your Life
+162	嘘は禁ずる	Lies Are Forbidden
+163	傍にいろ	Stay by My Side
+164	馬車を回せ	Bring the Carriage
+165	足元の扉	The Door Underfoot
+166	ただ一人の味方	My Only Ally
+167	主の権利	The Master's Right
+168	名を与える	Bestow a Name
+169	魂の値	The Price of a Soul
+170	絶対服従	Absolute Obedience
+171	黒い署名	Black Signature
+172	最後の命令	The Final Order
+173	意図された失策	Deliberate Mistake
+174	謀略	Scheme
+175	囮を撒く	Casting Bait
+176	仮面の裏	Behind the Mask
+177	隠し通路	Secret Passage
+178	偽の招待状	Forged Invitation
+179	逃走路封鎖	Cut Off the Escape
+180	密かな圧力	Quiet Pressure
+181	黒幕の手	The Mastermind's Hand
+182	二重帳簿	Double Books
+183	誘導尋問	Leading Question
+184	逮捕状	Arrest Warrant
+185	捏造された証拠	Fabricated Evidence
+186	社交界の噂	Society Gossip
+187	罠の中の罠	A Trap Within a Trap
+188	共犯者の名	The Accomplice's Name
+189	アリバイ崩壊	Alibi Collapse
+190	事件終結	Case Closed
+191	試食会	Tasting Event
+192	ファントム社	Funtom
+193	新作発表	New Product Launch
+194	見本品	Sample
+195	流通網	Distribution Network
+196	おもちゃの兵隊	Toy Soldier
+197	包装リボン	Wrapping Ribbon
+198	王室納入	Royal Supply
+199	クリスマス商戦	Christmas Rush
+200	市場の流れ	Market Trends
+201	黒字決算	In the Black
+202	砂糖工場	Sugar Factory
+203	キャラメルの箱	Box of Caramels
+204	工場増設	Factory Expansion
+205	独占販売権	Exclusive Sales Rights
+206	博覧会出品	Exhibition Entry
+207	信用取引	Trading on Credit
+208	ファントム社の名声	Funtom's Reputation
+209	最初の追跡	First Pursuit
+210	番犬	Watchdog
+211	足首に噛みつく	Snap at the Heels
+212	狩りの開始	The Hunt Begins
+213	不法侵入	Trespass
+214	闇市	Black Market
+215	逃走禁止	No Escape
+216	路地の口笛	Whistle in the Alley
+217	標的捕捉	Target Acquired
+218	黒い馬車	Black Carriage
+219	女王の印章	The Queen's Seal
+220	獲物の血	Blood of the Prey
+221	月下の追跡	Moonlit Chase
+222	痕跡を消す	Covering Tracks
+223	裏通りの掟	Law of the Back Alleys
+224	王室特命	Royal Commission
+225	追跡者の眼	The Tracker's Eye
+226	最終報告	Final Report
+227	チェスの教本	Chess Manual
+228	帳簿の締め	Closing the Books
+229	勝負手	Decisive Move

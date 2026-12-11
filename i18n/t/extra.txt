@@ -1,0 +1,13 @@
+다음 턴 방어 +#	次のターン ブロック+#	Block +# next turn
+다음 턴 에너지 +#	次のターン エナジー+#	Energy +# next turn
+방어 +#	ブロック+#	Block +#
+방어도 유지 #	ブロック維持#	Keep Block #
+금화 #당 방어 +#	金貨#ごとにブロック+#	Block +{2} per {1} Gold
+최대 # × #	最大#×#	max # × #
+손의 최고 비용 카드 전투 중 비용 −#	手札の最高コストカードを戦闘中コスト−#	Highest-cost card in hand costs −# this combat
+최근 버린 카드 회수 #	最近捨てたカードを回収#	Retrieve # recently discarded
+윌리엄 T. 스피어스	ウィリアム・T・スピアーズ	William T. Spears
+스타라이트 포 블루어	スターライト・フォー ブルーアー	Starlight Four: Bluewer
+스타라이트 포 그린힐	スターライト・フォー グリーンヒル	Starlight Four: Greenhill
+스타라이트 포 레드먼드	スターライト・フォー レドモンド	Starlight Four: Redmond
+스타라이트 포 바이올렛	スターライト・フォー バイオレット	Starlight Four: Violet

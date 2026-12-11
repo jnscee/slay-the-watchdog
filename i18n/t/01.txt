@@ -1,0 +1,230 @@
+230	偽の遺言状	Forged Will
+231	万全の備え	Thorough Preparation
+232	単独尋問	Private Interrogation
+233	アリバイ	Alibi
+234	閉ざされた法廷	Closed Court
+235	札を切り直す	Shuffle the Hand
+236	補充捜査	Follow-Up Inquiry
+237	有利な証言	Favorable Testimony
+238	税の徴収	Tax Collection
+239	秘密裁判	Secret Trial
+240	緊急指示	Emergency Directive
+241	黒い電報	Black Telegram
+242	相続権	Right of Succession
+243	拒否権	Veto
+244	黄金律	Golden Rule
+245	女王の署名	The Queen's Signature
+246	隠し札	Card Up the Sleeve
+247	偽りの自白	False Confession
+248	帰ってきた王	The King Returns
+249	ティースプーン	Teaspoon
+250	ナプキン折り	Napkin Fold
+251	スープ皿	Soup Plate
+252	小さなフォーク	Small Fork
+253	銀の盆	Silver Tray
+254	皿の入れ替え	Change of Plates
+255	テーブルセッティング	Table Setting
+256	厨房の光	Kitchen Gleam
+257	白いテーブルクロス	White Tablecloth
+258	銀の軌跡	Silver Trail
+259	ディナーサービス	Dinner Service
+260	食器の回収	Clearing the Table
+261	皿洗い	Washing Up
+262	最後の一揃い	The Last Set
+263	輝く食器棚	Gleaming Cabinet
+264	銀の夕立	Silver Shower
+265	宴の支度	Banquet Preparations
+266	フルコース	Full Course
+267	端正な結び目	A Neat Knot
+268	完璧	Perfection
+269	塵ひとつ	Not a Speck of Dust
+270	手袋を整える	Straightening the Gloves
+271	カップの温度	Temperature of the Cup
+272	皺ひとつなく	Not a Single Crease
+273	手慣れた応対	Practiced Hospitality
+274	染み抜き	Stain Removal
+275	黒い靴	Black Shoes
+276	満点の礼節	Impeccable Manners
+277	お茶が冷める前に	Before the Tea Goes Cold
+278	真っ白な襟	Spotless Collar
+279	ほのかな香り	A Faint Fragrance
+280	ただ一つの瑕	A Single Flaw
+281	屋敷の品格	Dignity of the Manor
+282	本日の正餐	Today's Dinner
+283	完璧な一日	A Perfect Day
+284	有能な執事	One Hell of a Capable Butler
+285	紅い瞳孔	Crimson Pupils
+286	悪魔	Devil
+287	鴉の翼	Raven Wings
+288	消えた輪郭	Vanished Outline
+289	隙間の手	Hand from the Gap
+290	素手	Bare Hands
+291	煙の中へ	Into the Smoke
+292	悪夢の入口	Gate of Nightmares
+293	破れた手袋	Torn Glove
+294	悪意の影	Shadow of Malice
+295	夜の帳	Veil of Night
+296	罪の香り	Scent of Sin
+297	黒い羽根	Black Feather
+298	人間の真似事	Playing Human
+299	人外の力	Inhuman Strength
+300	深淵の視線	Gaze of the Abyss
+301	黒い羽ばたき	Black Wingbeat
+302	顕現	Manifestation
+303	香りを見る	Savoring the Aroma
+304	捕食	Feast
+305	一口サイズ	Bite-Sized
+306	食前の支度	Before the Meal
+307	生きた温もり	Living Warmth
+308	紅いグラス	Red Glass
+309	空腹	Hunger
+310	味見	A Taste
+311	食事の作法	Table Manners
+312	空の器	Empty Bowl
+313	血の跡	Trail of Blood
+314	黒いソース	Black Sauce
+315	よく熟れた魂	A Well-Ripened Soul
+316	食後の余韻	Aftertaste
+317	口元の笑み	A Smile at the Lips
+318	遅い夕食	Late Supper
+319	捕食者の夜	Night of the Predator
+320	最後の晩餐	The Last Supper
+321	手の甲で	With the Back of the Hand
+322	無礼な客	Rude Guest
+323	袖をまくる	Rolling Up the Sleeves
+324	爪先の線	The Line at One's Toes
+325	一歩後ろへ	One Step Back
+326	背中を預ける	Back to Back
+327	白手袋	White Gloves
+328	丁重なお断り	A Polite Refusal
+329	お返しいたします	Allow Me to Return It
+330	返送状	Return Slip
+331	来客名簿	Guest Register
+332	他人の過ち	Another's Mistake
+333	こぼれた紅茶	Spilled Tea
+334	前に立ちはだかる	Barring the Way
+335	正面勝負	Head-On
+336	雨の中のワルツ	Waltz in the Rain
+337	完全なる護衛	Perfect Escort
+338	起床時間	Wake-Up Call
+339	時間管理	Time Management
+340	定刻	On the Hour
+341	日課表	Daily Schedule
+342	午前の書斎	Morning in the Study
+343	午後三時	Three in the Afternoon
+344	ティータイム	Teatime
+345	日暮れ時	Dusk
+346	一拍早く	A Beat Ahead
+347	分針	Minute Hand
+348	秒針	Second Hand
+349	最終列車	The Last Train
+350	一分の余裕	A Minute to Spare
+351	時間厳守	Punctuality
+352	深夜の巡回	Midnight Patrol
+353	真夜中の鐘	Midnight Bell
+354	十二回の鐘	Twelve Chimes
+355	予定調整	Rescheduling
+356	仰せのままに	As You Wish
+357	主のティーカップ	The Master's Teacup
+358	命令の確認	Confirming the Order
+359	帰宅の支度	Preparing to Return
+360	報告の時間	Time to Report
+361	護衛任務	Escort Duty
+362	内密の処理	Discreet Disposal
+363	優先順位	Priorities
+364	無言の指示	Unspoken Instruction
+365	呼び出しに応じる	Answering the Summons
+366	名を呼べば	If You Call My Name
+367	最後まで傍に	By Your Side to the End
+368	命令の解釈	Interpreting the Order
+369	誓約の証人	Witness to the Vow
+370	主の意志	The Master's Will
+371	契約の代理人	Agent of the Contract
+372	イエス、マイロード	Yes, My Lord
+373	革手袋	Leather Gloves
+374	グラスを満たす	Filling the Glass
+375	舞踏会のフィナーレ	Ballroom Finale
+376	血色のデザート	Blood-Red Dessert
+377	黒い蝶	Black Butterfly
+378	空の皿	Empty Plate
+379	二度目の晩餐	Second Supper
+380	食前酒	Aperitif
+381	遅れた客	Late Guest
+382	鏡の向こう	Beyond the Mirror
+383	黒い燕尾服	Black Tailcoat
+384	蝋燭を消す	Snuffing the Candles
+385	皿回し	Plate Spinning
+386	使用人の休日	The Servants' Day Off
+387	真紅の庭園	Crimson Garden
+388	暖炉の前	Before the Hearth
+389	ラストダンス	Last Dance
+390	遅すぎた謝罪	Belated Apology
+391	取り立ての日	Collection Day
+392	寸分違わぬ定時	Sharp on Time
+393	完全無欠	Flawless
+394	灰色の夜明け	Ashen Dawn
+395	絡まった糸	Tangled Thread
+396	状態	Status
+397	未払いの代償	Unpaid Price
+398	呪い	Curse
+399	銀の匙	Silver Spoon
+400	白紙の小切手	Blank Cheque
+401	共用	Shared
+402	印刷原版	Printing Plate
+403	記憶の引き出し	Drawer of Memories
+404	保留された手紙	Withheld Letter
+405	再審請求	Appeal for Retrial
+406	封蝋	Wax Seal
+407	舞台裏	Backstage
+408	帳簿の修正	Amended Ledger
+409	二つの痕跡	Two Traces
+410	黒い招待状	Black Invitation
+411	チェス盤の定石	Opening Theory
+412	番犬の誓い	The Watchdog's Oath
+413	銀食器の手入れ	Polishing the Silver
+414	悪魔の美学	A Devil's Aesthetics
+415	疑念	Doubt
+416	枷	Shackle
+417	悪夢	Nightmare
+418	血痕	Bloodstain
+419	辛い煙	Spicy Smoke
+420	目くらまし	Sleight of Hand
+421	濡れ衣	False Charge
+422	噛み跡	Bite Mark
+423	反省文	Letter of Apology
+424	毒霧	Poison Mist
+425	採血	Bloodletting
+426	基本	Basic
+427	ノーマル	Normal
+428	アンコモン	Uncommon
+429	レア	Rare
+430	共鳴の計算では#枚として数えます	Counts as # cards for Resonance
+431	ダメージ#	# damage
+432	ブロック#	# Block
+433	刻印#	Mark #
+434	全体刻印#	Mark # to all
+435	洞察+#	Insight +#
+436	洞察を最大#使い、#ごとに追加ダメージ#	Spend up to # Insight: +{3} damage per {2}
+437	カードを#枚引く	Draw #
+438	ダメージ#×#	# damage × #
+439	脱力#	Weak #
+440	全体脱力#	Weak # to all
+441	弱体#	Vulnerable #
+442	全体弱体#	Vulnerable # to all
+443	金貨+#	Gold +#
+444	全ての敵にダメージ#	# damage to all enemies
+445	ランダムに#枚捨てる	Discard # at random
+446	出血#	Bleed #
+447	全体出血#	Bleed # to all
+448	所持洞察ごとにブロック#	# Block per Insight held
+449	次のターン エナジー+#	Next turn: Energy +#
+450	HPを#消費	Lose # HP
+451	エナジー+#	Energy +#
+452	廃棄	Exhaust
+453	ダメージ#。	# damage.
+454	刻印があれば#回	# times if Marked
+455	気絶#	Stun #
+456	敵のブロックを除去	Remove enemy Block
+457	毎ターン ブロック#	# Block each turn
+458	毎ターン 洞察+#	Insight +# each turn
+459	洞察を全て使い、#ごとに全体ダメージ#	Spend all Insight: {2} damage to all per {1}

@@ -1,0 +1,76 @@
+체력을 # 회복해 줘.	HPを#回復してくれるよ。	It heals # HP.
+에너지를 # 얻어.	エナジーを#もらえるよ。	You get # Energy.
+모든 적에게 피해를 # 줘.	全ての敵にダメージを#与えるよ。	It deals # damage to every enemy.
+방어도를 # 얻어.	ブロックを#もらえるよ。	You get # Block.
+카드를 #장 뽑아.	カードを#枚引けるよ。	You draw # cards.
+이번 전투 동안 힘을 # 얻어.	この戦闘の間、筋力を#もらえるよ。	You get # Strength for this combat.
+모든 적에게 약화를 # 걸어.	全ての敵に脱力を#かけるよ。	It puts # Weak on every enemy.
+모든 적에게 출혈을 # 걸어.	全ての敵に出血を#かけるよ。	It puts # Bleed on every enemy.
+약화와 취약을 없애 줘.	脱力と弱体を消してくれるよ。	It clears your Weak and Vulnerable.
+다음 턴에 에너지를 # 얻어.	次のターンにエナジーを#もらえるよ。	You get # Energy next turn.
+이번 턴에 반격을 # 얻어.	このターン、反撃を#もらえるよ。	You get # Counter this turn.
+체력을 # 회복하고 방어도를 # 얻어.	HPを#回復して、ブロックを#もらえるよ。	It heals # HP and gives you # Block.
+모든 적에게 취약을 # 걸어.	全ての敵に弱体を#かけるよ。	It puts # Vulnerable on every enemy.
+손패를 전부 새로 바꿔 줘.	手札を全部新しく入れ替えてくれるよ。	It swaps your whole hand for a fresh one.
+힘을 #, 방어도를 # 얻어.	筋力を#、ブロックを#もらえるよ。	You get # Strength and # Block.
+모든 적에게 피해를 # 주고 카드를 #장 뽑아.	全ての敵にダメージを#与えて、カードを#枚引けるよ。	It deals # damage to every enemy, and you draw #.
+버린 카드를 #장 되찾아 줘.	捨てたカードを#枚取り戻してくれるよ。	It brings back # of your discarded cards.
+방어도가 다음 턴까지 남아.	ブロックが次のターンまで残るよ。	Your Block lasts into next turn.
+통찰을 # 얻거나 반격을 # 얻어.	洞察を#か、反撃を#もらえるよ。	You get # Insight, or else # Counter.
+에너지를 # 얻고 카드를 #장 뽑아.	エナジーを#もらって、カードを#枚引けるよ。	You get # Energy and draw # cards.
+최대 체력과 체력이 # 늘어나.	最大HPとHPが#増えるよ。	Your Max HP and HP both go up by #.
+모든 적의 방어도를 없애고 피해를 # 줘.	全ての敵のブロックを消して、ダメージを#与えるよ。	It strips every enemy's Block and deals # damage.
+적의 힘을 # 줄여 줘.	敵の筋力を#減らしてくれるよ。	It lowers the enemy's Strength by #.
+다음 턴에 카드를 #장 더 뽑아.	次のターンにカードを#枚多く引けるよ。	You draw # more cards next turn.
+모든 적에게 취약 #와 표식 #를 걸어.	全ての敵に弱体#と刻印#をかけるよ。	It puts # Vulnerable and # Mark on every enemy.
+카드를 #장 뽑고 에너지를 # 얻어.	カードを#枚引いて、エナジーを#もらえるよ。	You draw # cards and get # Energy.
+가호를 # 얻어.	加護を#もらえるよ。	You get # Ward.
+이번 전투 동안 품위를 # 얻어.	この戦闘の間、気品を#もらえるよ。	You get # Grace for this combat.
+에너지를 # 얻고 방어도를 # 얻어.	エナジーを#と、ブロックを#もらえるよ。	You get # Energy and # Block.
+첫 턴에 방어도를 # 얻고, 매 턴 통찰을 # 얻어.	最初のターンにブロックを#、それから毎ターン洞察を#もらえるよ。	You get # Block on turn 1, and # Insight every turn.
+홀수 턴마다 모든 적에게 표식을 # 걸고, #턴마다 에너지도 # 더 줘.	奇数ターンごとに全ての敵に刻印を#かけて、#ターンごとにエナジーも#おまけしてくれるよ。	On odd turns it puts {1} Mark on every enemy, and every {2} turns it throws in {3} extra Energy.
+한 턴에 카드를 #장 쓸 때마다 모든 적에게 피해를 # 줘.	1ターンにカードを#枚使うたびに、全ての敵にダメージを#与えるよ。	Each time you play # cards in a turn, it deals # damage to every enemy.
+전투에서 이기면 체력을 # 회복해 줘.	戦闘に勝つとHPを#回復してくれるよ。	It heals # HP whenever you win a fight.
+첫 턴에 에너지를 # 더 얻어.	最初のターンにエナジーを#多くもらえるよ。	You get # extra Energy on turn 1.
+전투가 시작되면 방어도를 # 얻어.	戦闘が始まるとブロックを#もらえるよ。	You get # Block when a fight starts.
+전투가 시작되면 힘을 # 얻어.	戦闘が始まると筋力を#もらえるよ。	You get # Strength when a fight starts.
+전투에서 이길 때마다 금화를 # 더 받아.	戦闘に勝つたびに金貨を#多くもらえるよ。	You get # more Gold every time you win a fight.
+첫 턴에 카드를 #장 더 뽑아.	最初のターンにカードを#枚多く引けるよ。	You draw # more cards on turn 1.
+카드로 얻는 방어도가 전부 #씩 늘어나.	カードでもらえるブロックが全部#ずつ増えるよ。	Every card gives you # more Block.
+세 턴마다 에너지를 # 더 얻어.	3ターンごとにエナジーを#多くもらえるよ。	You get # extra Energy every three turns.
+전투가 시작될 때 모든 적에게 약화가 # 걸려 있어.	戦闘が始まるとき、全ての敵に脱力が#かかっているよ。	Every enemy starts the fight with # Weak.
+전투 중에 쓰러져도 딱 한 번, 최대 체력의 #%로 다시 일어나.	戦闘中に倒れても一度だけ、最大HPの#%でまた立ち上がれるよ。	If you fall in a fight, you get back up once, at #% of your Max HP.
+매 턴 처음 받는 체력 피해가 # 줄어들어.	毎ターン最初に受けるHPダメージが#減るよ。	The first HP damage you take each turn is cut by #.
+한 턴에 카드를 #장 쓸 때마다 카드를 #장 뽑아.	1ターンにカードを#枚使うたびに、カードを#枚引けるよ。	Each time you play # cards in a turn, you draw #.
+매 턴 에너지를 # 더 얻어.	毎ターン エナジーを#多くもらえるよ。	You get # extra Energy every turn.
+대신 적의 힘도 # 올라가니까 조심해.	その代わり敵の筋力も#上がるから、気をつけるんだよ。	Mind you, the enemies gain # Strength as well.
+첫 턴에 모든 적에게 취약을 # 걸어.	最初のターンに全ての敵に弱体を#かけるよ。	It puts # Vulnerable on every enemy on turn 1.
+턴이 끝날 때 방어도가 하나도 없으면 방어도를 # 얻어.	ターンの終わりにブロックが一つもなければ、ブロックを#もらえるよ。	If you end your turn with no Block at all, you get # Block.
+휴식할 때 체력을 # 더 회복해.	休息するときHPを#多く回復できるよ。	You heal # more HP when you rest.
+매 턴 카드를 #장 더 뽑아.	毎ターン カードを#枚多く引けるよ。	You draw # more card every turn.
+상점 가격이 #% 싸져.	ショップの値段が#%安くなるよ。	Shop prices drop by #%.
+나한테는 손해인데 말이야.	私にとっては損なんだけどね。	Though that's my loss, you know.
+공격을 받을 때마다 반격으로 피해를 # 돌려줘.	攻撃を受けるたびに、反撃でダメージを#返してくれるよ。	Whenever you're attacked, it hits back for #.
+전투가 시작되면 힘을 #, 방어도를 # 얻어.	戦闘が始まると筋力を#、ブロックを#もらえるよ。	You get # Strength and # Block when a fight starts.
+#턴마다, 가진 금화 #마다 방어도를 # 얻어.	#ターンごとに、持っている金貨#ごとにブロックを#もらえるよ。	Every {1} turns, you get {3} Block for every {2} Gold you're carrying.
+최대 열 번까지야.	最大十回までだよ。	Ten times at most.
+#턴마다, 소멸 더미에 쌓인 카드 한 장마다 모든 적에게 피해를 # 줘.	#ターンごとに、廃棄札に溜まったカード1枚ごとに全ての敵にダメージを#与えるよ。	Every {1} turns, it deals {2} damage to every enemy for each card in your Exhaust pile.
+대신 휴식처에서 체력을 회복할 수 없게 돼.	その代わり、休息所でHPを回復できなくなるよ。	But you can no longer heal at rest sites.
+대신 턴마다 카드를 #장 덜 뽑아.	その代わり、毎ターン引くカードが#枚減るよ。	But you draw # fewer card each turn.
+받자마자 금화를 # 얻지만, 저주 카드도 한 장 따라와.	受け取った途端に金貨を#もらえるけど、呪いのカードも1枚ついてくるよ。	You get # Gold on the spot, but a Curse comes along with it.
+대신 적이 힘 #을 가지고 시작해.	その代わり、敵が筋力#を持って始まるよ。	But enemies start with # Strength.
+강적을 이기면 유물을 두 개 받아.	エリートに勝つとレリックを二つもらえるよ。	Beat an Elite and you get two Relics.
+대신 일반 전투에서는 카드가 안 나와.	その代わり、通常戦闘ではカードが出なくなるよ。	But normal fights stop giving cards.
+대신 최대 체력이 # 줄어들어.	その代わり、最大HPが#減るよ。	But your Max HP drops by #.
+내 가게에서만 파는 거야.	うちの店でしか売ってない品だよ。	You'll only find this in my shop.
+매 전투 첫 턴에 방어도를 # 얻어.	戦闘ごとに最初のターン、ブロックを#もらえるよ。	You get # Block on turn 1 of every fight.
+여기서 산 카드가 강화된 채로 들어와.	ここで買ったカードが強化済みで手に入るよ。	Cards you buy here come already upgraded.
+휴식처에서 쉬면 소지품을 #개 얻어.	休息所で休むとアイテムを#個もらえるよ。	Rest at a rest site and you get # Item.
+휴식처에서 '파헤치기'를 고르면 유물을 #개 얻을 수 있어.	休息所で「掘り返す」を選ぶと、レリックを#個もらえるよ。	Choose "Dig" at a rest site and you can get # Relic.
+휴식처에서 '단련'을 고르면 이번 판 동안 힘을 # 얻을 수 있어.	休息所で「鍛錬」を選ぶと、このランの間 筋力を#もらえるよ。	Choose "Train" at a rest site and you get # Strength for this run.
+휴식처에서 '참회'를 고르면 카드를 #장 지울 수 있어.	休息所で「懺悔」を選ぶと、カードを#枚消せるよ。	Choose "Confess" at a rest site and you can remove # card.
+상점에 들어올 때마다 금화를 # 얻어.	ショップに入るたびに金貨を#もらえるよ。	You get # Gold every time you walk into a shop.
+자주 올수록 이득이지?	通えば通うほど得だろう？	The more often you visit, the better, no?
+덱에서 필요 없는 카드 #장을 지워 줄게.	デッキから要らないカードを#枚消してあげるよ。	I'll take # card you don't need out of your deck.
+소지품을 #개까지 들 수 있게 해 줄게.	アイテムを#個まで持てるようにしてあげるよ。	I'll fix it so you can carry up to # Items.
+그런 물건이야.	そういう品だよ。	That's the sort of thing it is.

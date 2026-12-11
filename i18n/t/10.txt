@@ -1,0 +1,230 @@
+2300	坊ちゃん。	Young master.
+2301	いかがなさいますか？	What will you do?
+2302	…今までやってきた通りにやるしかないだろう。	…There's nothing for it but to do as I have always done.
+2303	セバスチャン、命令だ。	Sebastian, this is an order.
+2304	僕の前を塞ぐものは、誰であろうと片付けろ。	Clear away anyone who stands in my way.
+2305	よそ者じゃな！	An outsider!
+2306	さあ、一緒に遊ぶのじゃ！	Come now, play with me!
+2307	女王の前金	The Queen's Advance
+2308	金貨#を受け取ります。	Receive # Gold.
+2309	黒い封筒	Black Envelope
+2310	レリックを一つ得て、最大HP#を失います。	Gain one Relic and lose # Max HP.
+2311	出発前の点検	Pre-Departure Check
+2312	基本のアタックとブロックを1枚ずつ強化します。	Upgrade one Basic Attack and one Basic Block card.
+2313	白紙委任状	Carte Blanche
+2314	強化された共用カード#枚と呪いを受け取ります。	Receive # upgraded Shared card and a Curse.
+2315	1ターン	One turn
+2316	残量#	# left
+2317	交互	Alternate
+2318	強化	Upgrade
+2319	無傷	Unhurt
+2320	畳みかけろ。	Press them hard.
+2321	隙を見せるな。	Show no opening.
+2322	一度で終わらせろ。	Finish it in one go.
+2323	入口を守れ。	Hold the entrance.
+2324	余さず使え。	Use everything.
+2325	虚を突け。	Catch them off guard.
+2326	用意したものを使え。	Use what you prepared.
+2327	服に傷一つつけるな。	Not a scratch on your clothes.
+2328	最初のターン エナジー+#	Energy +# on turn 1
+2329	全ての敵 筋力+#	All enemies Strength +#
+2330	金貨#で開始	Start with # Gold
+2331	ショップ価格#%上昇	Shop prices +#%
+2332	強化された共用カード#枚と呪い#枚で開始	Start with # upgraded Shared card and # Curse
+2333	このターンのエナジーを、次のターンの全体ダメージとブロックに投資します。	Invest this turn's Energy in area damage and Block next turn.
+2334	使用人を最大#人まで集め、人数に比例する攻撃とブロックを繰り出します。	Gather up to # Servants for attacks and Block that scale with their number.
+2335	相手が攻撃を予告しているときは防ぎ、隙を見せたらダメージを与えます。	Defend when the enemy telegraphs an attack; strike when it shows an opening.
+2336	洞察を集め、HPを賭けてセバスチャンに大きな一手を任せます。	Gather Insight and stake your HP to entrust Sebastian with a great move.
+2337	刻印を重ねて何度も攻撃し、残った刻印をまとめて消します。	Stack Marks, strike repeatedly, then clear the remaining Marks all at once.
+2338	金貨#ごとに配当と攻撃が強くなります。	Dividends and attacks grow with every # Gold.
+2339	金貨#で最大に達します。	They cap at # Gold.
+2340	処刑ラインまでHPを削ってとどめを刺します。	Wear HP down to the execution line, then finish.
+2341	ブロックを無視します。	Ignores Block.
+2342	コスト#の銀の匙を作って追撃を早めます。	Creates #-cost Silver Spoons to reach Pursuit sooner.
+2343	手札がいっぱいだと生成されません。	Not created if your hand is full.
+2344	直前のターンにHPを失っていなければ追加効果を得ます。	Gains bonus effects if you lost no HP last turn.
+2345	最初のターンから有効です。	Active from turn 1.
+2346	魔性を最大#まで溜め、攻撃とブロックの両方に活用します。	Build Malice up to #, then use it for both attack and Block.
+2347	敵のHPを捕食ラインまで削ると、撃破とともに最大HPが#増えます。	Bring an enemy down to the Devour line to defeat it and gain # Max HP.
+2348	ブロックを積んで反撃に変えるか、反撃の数値を直接攻撃に使います。	Stack Block and convert it to Counter, or spend Counter directly as damage.
+2349	カードのコストでエナジーを使い切ったときに追加ダメージを与えます。	Deals bonus damage when card costs use up your Energy exactly.
+2350	3ターン目までにシエルの命令を完遂すると、戦闘終了まで履行カードが強化されます。	Fulfill Ciel's Order by turn 3 and your Fulfillment cards are empowered for the rest of the combat.
+2351	休息	Rest
+2352	宝石箱	Jewel Box
+2353	エリート	Elite
+2354	アタックカードを#枚使用	Play # Attacks
+2355	スキルカードを#枚使用	Play # Skills
+2356	1ターンにカードを#枚使用	Play # cards in one turn
+2357	ブロック#以上を確保	Reach # or more Block
+2358	エナジーを残さない	Leave no Energy unspent
+2359	アタックとスキルを交互に#枚	Alternate Attacks and Skills, # cards
+2360	強化カードを#枚使用	Play # upgraded card
+2361	1ターンを無傷で終える	End a turn unhurt
+2362	強打	Heavy Blow
+2363	大きな一撃を放ちます	Lands one big hit
+2364	連打	Flurry
+2365	何度も殴ります	Strikes many times
+2366	呪い攻撃	Hex Attack
+2367	攻撃しながら妨害カードや状態異常を与えます	Attacks while inflicting a hex card or debuff
+2368	防御態勢	Guarded Stance
+2369	攻撃しながらブロックを大きく得ます	Attacks while gaining heavy Block
+2370	ブロック	Block
+2371	アタックとスキルを交互に出すとブロックを与えず、「仮面破り」の対処条件も同時に満たせます。	Alternating Attacks and Skills denies it Block and also meets the condition for Mask Break.
+2372	糸が溜まる前に短く終わらせるデッキが有利です。	Decks that end fights quickly, before Threads pile up, have the edge.
+2373	「糸切り」のターンにはアタックを#枚出してください。	On the Thread Cutter turn, play # Attacks.
+2374	1ターンにスキルは1枚までにしてください。	Play no more than one Skill per turn.
+2375	「白紙の訃報」のターンにはアタックだけを#枚出します。	On the Blank Obituary turn, play only Attacks—# of them.
+2376	累計枚数を数え、#枚目をターンの最後のカードに合わせてください。	Count your cumulative cards so that the #th is the last card of a turn.
+2377	「逆回転」のターンにはエナジー#を残します。	On the Reverse Spin turn, leave # Energy unspent.
+2378	毎ターン スキルを先に出すと「星の加護」が消えます。	Open each turn with a Skill to shut off Starlight Ward.
+2379	特殊行動が予告されたターンには、軽いカードで#枚を満たしてください。	On turns when the special move is telegraphed, reach # cards using cheap ones.
+2380	3ターン目が来る前に弱体を与えるか、刻印を#以上積んでおいてください。	Before every 3rd turn, apply Vulnerable or stack # or more Mark.
+2381	「着地点」のターンにはブロック#を確保します。	On the Landing Point turn, secure # Block.
+2382	3枚以内で終わる高コストカードが強力です。	High-cost cards that finish within three plays are strong.
+2383	「沈黙の小節」のターンには#〜#枚だけ出してください。	On the Silent Bar turn, play only #–# cards.
+2384	毎ターン ブロックを少しでも残してください。	Always end your turn with at least a little Block.
+2385	「止まった鐘」のターンには#を積むと弱い攻撃に変わります。	On the Stopped Bell turn, stacking # turns it into a weak attack.
+2386	手札の左のカードから先に使うか、保持してください。	Play or retain the leftmost card in your hand first.
+2387	「押収解除」の対処条件も同じ方法で満たせます。	The condition for Lift Seizure is met the same way.
+2388	#ターンの間にHPを#より多く失わなければ、相手の命令は失敗します。	Lose no more than {2} HP over {1} turns and his Order fails.
+2389	洞察が#になる前のターンにブロックを多めに積んでください。	Stack plenty of Block the turn before his Insight reaches #.
+2390	復活後は1ターンに3枚までにするのが安全です。	After he revives, it is safest to play at most three cards a turn.
+2391	ブロックを超える大きな一撃、または出血・予約ダメージのようにブロックを通らないダメージが有効です。	One big hit that exceeds its Block, or damage that bypasses Block such as Bleed and delayed damage, works well.
+2392	本体を先に狙うか、全体攻撃で同時に仕留めて「怨恨」を避けてください。	Target the main body first, or finish them together with area attacks, to avoid Grudge.
+2393	パワーカードは勝負が傾いてからにしてください。	Hold your Power cards until the fight has tipped your way.
+2394	2ターン目が終わる前に火力を集め、廃棄カードは糸を消すために取っておいてください。	Gather firepower before turn 2 ends, and save Exhaust cards for clearing Threads.
+2395	1ターンに3枚までにするか、4枚目はアタック以外のカードを選んでください。	Play at most three cards a turn, or make the 4th a non-Attack.
+2396	HP半分付近では大ダメージを溜め、一気に越えて倒してください。	Near half HP, save up big damage and push through to the kill in one go.
+2397	ブロックを十分に積んでHPダメージを防げば、回復も防げます。	Block all the HP damage and you block its healing too.
+2398	3ターンごとに反撃が無視されるので、そのターンはブロックで防いでください。	Counter is ignored every 3rd turn, so rely on Block that turn.
+2399	気絶が効かないので、脱力を重ねてダメージを減らしてください。	Stun does not work, so layer Weak to reduce its damage.
+2400	いらっしゃい、伯爵。	Welcome, Earl.
+2401	今日は何を探しに来たんだい？	What are you looking for today?
+2402	おや、伯爵じゃないか。	Well, if it isn't the Earl.
+2403	ちょうど面白い物が入ったんだけど、見るかい？	Something amusing just came in. Care to look?
+2404	伯爵が直々に来るなんて珍しいね。	The Earl himself—how unusual.
+2405	ゆっくり見ていきなよ。	Take your time.
+2406	おや、執事君だね。	Oh, it's Mr. Butler.
+2407	伯爵のお使いかい？	Running errands for the Earl?
+2408	執事君が選ぶなら間違いないだろうね。	If Mr. Butler is choosing, it can't go wrong.
+2409	何が要るんだい？	What do you need?
+2410	いらっしゃい、執事君。	Welcome, Mr. Butler.
+2411	いい目をしてるね。	You have a good eye.
+2412	大事に使いなよ。	Use it well.
+2413	素晴らしい選択だよ。	An excellent choice.
+2414	他に要る物はないかい？	Anything else you need?
+2415	毎度ありがとう。	Thank you, as always.
+2416	常連はいつでも歓迎だよ。	Regulars are always welcome.
+2417	…でも金貨がちょっと足りないみたいだね？	…But you seem a little short on Gold?
+2418	今日だけ特別に安くしてあげるよ。	Today only, a special price for you.
+2419	それはもう売れちゃったよ。	That one's already sold.
+2420	残念だったね？	What a shame.
+2421	もう一つ買ったら、残りは#%まけてあげるよ。	Buy one more and I'll take #% off the rest.
+2422	章ごとに通常戦闘の一つがエリートに変わります。	One normal combat per chapter becomes an Elite.
+2423	章の間の回復率が#%に減ります。	Healing between chapters drops to #%.
+2424	炎のエリートのHPが#%増えます(基本#%)。	Blazing Elites have +#% HP (base #%).
+2425	エリートがブロック#を持って開始します。	Elites start with # Block.
+2426	開始時の金貨が#減ります。	Starting Gold is reduced by #.
+2427	HP#%で開始します。	Start at #% HP.
+2428	通常戦闘の金貨が#減ります。	Normal combats give # less Gold.
+2429	敵の筋力+#。	Enemy Strength +#.
+2430	ショップの物価が#%上がります。	Shop prices rise #%.
+2431	ボスがブロック#を持って開始します。	Bosses start with # Block.
+2432	開始デッキに呪い「未払いの代償」が#枚入ります。	Your starting deck gains # Unpaid Price Curse.
+2433	共鳴に必要なカードが#枚・#枚に増えます。	Resonance requires # / # cards.
+2434	打破に対処条件#回が必要です。	A Break requires meeting the condition # times.
+2435	エリートが捨て札に「絡まった糸」#枚を入れます。	Elites add # Tangled Thread to your discard pile.
+2436	特殊行動の周期が#ターンから#ターンに短くなります。	Special moves come every {2} turns instead of {1}.
+2437	開始時のアイテムがありません。	No starting Items.
+2438	敵の筋力+#(累計+#)。	Enemy Strength +# (total +#).
+2439	ボスが捨て札に「絡まった糸」#枚を入れます。	Bosses add # Tangled Thread to your discard pile.
+2440	通常の敵が、四つの行動のうち三つ目で防御しながら攻撃します。	Normal enemies attack while defending on the 3rd of every four actions.
+2441	エリートが、四つの行動のうち三つ目で防御しながら攻撃します。	Elites attack while defending on the 3rd of every four actions.
+2442	ボスが、四つの行動のうち三つ目で防御しながら攻撃します。	Bosses attack while defending on the 3rd of every four actions.
+2443	ボス筋力+#。	Boss Strength +#.
+2444	最終章のシエル・ファントムハイヴが復活するときのHPが#になります。	Ciel Phantomhive of the final chapter revives with # HP.
+2445	ダメージ	Damage
+2446	敵や主人公のHPを削る数値です。	The amount taken from an enemy's or your HP.
+2447	ブロックが先に削られます。	Block is depleted first.
+2448	ブロック	Block
+2449	このターンに受けるダメージを先に防いでくれる数値です。	Absorbs damage you take this turn before your HP.
+2450	ターンが替わると消えます。	Removed when the turn changes.
+2451	HP	HP
+2452	#になると敗北します。	At # you are defeated.
+2453	戦闘が終わっても回復しません。	Does not recover after combat.
+2454	エナジー	Energy
+2455	カードを出すときに使うリソースです。	The resource spent to play cards.
+2456	毎ターン#に補充されます。	Refills to # each turn.
+2457	筋力	Strength
+2458	アタックカードのダメージがその数値だけ増えます。	Attack cards deal that much more damage.
+2459	脱力	Weak
+2460	攻撃ダメージが#%減ります。	Attack damage is reduced by #%.
+2461	毎ターン#ずつ減ります。	Decreases by # each turn.
+2462	弱体	Vulnerable
+2463	受けるダメージが#%増えます。	Damage taken is increased by #%.
+2464	シエルの基本能力です。	Ciel's core ability.
+2465	刻印のある敵は、攻撃を受けるたびに刻印の数だけ追加ダメージを受けます。	A Marked enemy takes extra damage equal to its Mark from every hit.
+2466	敵が行動するとき、出血の数だけダメージを受け、出血が#減ります。	When the enemy acts, it takes damage equal to its Bleed, then Bleed drops by #.
+2467	気絶	Stun
+2468	そのターンの間、敵は行動できません。	The enemy cannot act that turn.
+2469	敵に殴られるたびに、反撃の数値だけ返します。	Each time an enemy hits you, deal your Counter back.
+2470	シエルが集めるリソースです(最大#)。	A resource Ciel gathers (max #).
+2471	一部のカードが洞察を使って大ダメージを出します。	Some cards spend Insight for heavy damage.
+2472	シエルの戦闘目標です。	Ciel's objective in combat.
+2473	#ターン以内に達成すると報酬を得ます。	Fulfill it within # turns for a reward.
+2474	追撃	Pursuit
+2475	セバスチャンの基本能力です。	Sebastian's core ability.
+2476	1ターンにカードを#枚出すたびに、全ての敵にダメージ#を与えます。	Each time you play # cards in a turn, deal # damage to all enemies.
+2477	魔性	Malice
+2478	セバスチャンが戦闘中に溜める力です(最大#)。それ自体に効果はなく、「魔性#ごとにダメージを与えます」「魔性#ごとにブロックを得ます」のカードが、溜めた分だけ強くなります。使っても減らず、戦闘が終わるまで残ります。	Power Sebastian builds during combat (max #). It does nothing on its own; cards that say "per Malice" grow stronger the more you have. It is not spent and lasts until combat ends.
+2479	使用人	Servants
+2480	シエルを助ける屋敷の人々です。	The household staff who aid Ciel.
+2481	数に比例して攻撃とブロックが強くなります。	Attacks and Block scale with their number.
+2482	予約ダメージ	Delayed Damage
+2483	次のターン開始時に全ての敵に入るダメージです。	Damage dealt to all enemies at the start of your next turn.
+2484	予約ブロック	Delayed Block
+2485	次のターン開始時に得るブロックです。	Block you gain at the start of your next turn.
+2486	出した後、この戦闘から消えます。	Removed for this combat once played.
+2487	捨て札には行きません。	Does not go to the discard pile.
+2488	保持	Retain
+2489	ターンが終わっても捨てられず手札に残ります。	Stays in your hand at end of turn instead of being discarded.
+2490	捨て札	Discard Pile
+2491	使ったり捨てたりしたカードが集まる場所です。	Where played and discarded cards go.
+2492	引くカードがなくなると、混ぜ直して再び使います。	Reshuffled into your draw pile when it runs out.
+2493	使えない、または損害を与えるカードです。	A card that is unplayable or harms you.
+2494	ショップ・休息所・イベントで消せます。	Can be removed at shops, rest sites and events.
+2495	使えない妨害カードです。	An unplayable hex card.
+2496	ターンが終わると廃棄されます。	Exhausts at end of turn.
+2497	手札に残ったままターンが終わるとHP#を失う呪いです。	A Curse: lose # HP if it is in your hand at end of turn.
+2498	使えない呪いカードです。	An unplayable Curse.
+2499	手札に残ったままターンが終わると脱力#を受けます。	Gain # Weak if it is in your hand at end of turn.
+2500	敵が脱力を与えるとき、捨て札に入ってきます。	Enters your discard pile when an enemy applies Weak.
+2501	コスト#を払って使わないと消えない妨害カードです。	A hex card that only goes away by paying # to play it.
+2502	効果はありません。	It has no effect.
+2503	第#章から、敵が弱体を与える攻撃をすると、防ぎ切っても山札に入ってきます。	From Chapter #, enters your draw pile when an enemy makes an attack that applies Vulnerable, even if fully blocked.
+2504	引くとエナジー#を失い、ターンが終わると廃棄されます。	When drawn, lose # Energy; Exhausts at end of turn.
+2505	ボスのHPが初めて半分を下回るとき、第#章からはエリートのHPが初めて半分を下回るときにも山札に入ってきます。	Enters your draw pile when a boss first drops below half HP—and from Chapter #, when an Elite does too.
+2506	第#章の妨害カードです。	The hex card of Chapter #.
+2507	使えず、手札に残ったままターンが終わるとHP#を失います。	Unplayable. Lose # HP if it is in your hand at end of turn.
+2508	使えず、手札に残ったままターンが終わると弱体#を受けます。	Unplayable. Gain # Vulnerable if it is in your hand at end of turn.
+2509	引くと手札の他のカード#枚をランダムに捨て、ターンが終わると廃棄されます。	When drawn, discard # other random card from your hand; Exhausts at end of turn.
+2510	使えず、手札に残ったままターンが終わると次のターンのエナジーが#減ります。	Unplayable. Gain # less Energy next turn if it is in your hand at end of turn.
+2511	引くとHP#を失い、ターンが終わると廃棄されます。	When drawn, lose # HP; Exhausts at end of turn.
+2512	コスト#を払って使わないと消えず、効果はありません。	Only goes away by paying # to play it, and has no effect.
+2513	引くと脱力#を受け、ターンが終わると廃棄されます。	When drawn, gain # Weak; Exhausts at end of turn.
+2514	使えず、手札に残ったままターンが終わるとHP#を失い、全ての敵がHP#を回復します。	Unplayable. If in your hand at end of turn, lose # HP and all enemies heal # HP.
+2515	章別の妨害カード	Chapter Hex Cards
+2516	章ごとに固有の妨害カードが一枚ずつあります。	Each chapter has one hex card of its own.
+2517	ボスとエリート、そして一部の通常の敵が、決まった順番の行動に合わせて捨て札に#枚を入れます。	Bosses, Elites and certain normal enemies add # to your discard pile along with a set action in their cycle.
+2518	その行動の予告にカード名が一緒に表示され、ブロックで防いでも入ってきます。	The card's name appears in that action's intent, and blocking does not stop it.
+2519	戦闘が終わると消えます。	They vanish when combat ends.
+2520	記録官のボスが手札のカードを奪います。	The archivist boss takes cards from your hand.
+2521	先に使えば避けられます。	Play them first to avoid it.
+2522	系統	Path
+2523	カードの戦略の系譜です。	A card's strategic lineage.
+2524	カードを手に入れると図鑑に記録されます。	Recorded in the Compendium once you obtain a card.
+2525	1ターンに系統カードを2枚続けて出すと、ターンごとに一度、追加効果が発動します。	Play two Path cards in a row in a turn to trigger a bonus effect, once per turn.
+2526	共鳴	Resonance
+2527	同じ系統のカードがデッキに#枚以上あると戦闘の最初のターンに効果が出て、#枚以上で2倍になります(アセンション#からは#枚・#枚)。	With {1}+ cards of one Path in your deck, its effect triggers on turn 1 of combat; with {2}+ it is doubled (from Ascension {3}: {4} / {5}).
+2528	共鳴ボーナス	Resonance Bonus
+2529	共鳴中の系統のカードを1ターンに2枚目に出すときから受ける、追加ダメージまたはブロックです。	Bonus damage or Block from the second card of a resonating Path you play each turn.

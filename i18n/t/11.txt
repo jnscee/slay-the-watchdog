@@ -1,0 +1,230 @@
+2530	特殊行動	Special Move
+2531	ボスとエリートが数ターンごとに使う強力な行動です。	A powerful action bosses and Elites use every few turns.
+2532	敵の頭上に予告されます。	Telegraphed above the enemy's head.
+2533	対処条件	Counter-Condition
+2534	特殊行動のターンに満たすと、その行動が弱い攻撃に変わる条件です。	Meet it on a special-move turn and the move becomes a weak attack.
+2535	打破	Break
+2536	対処条件を二度(アセンション#からは三度)満たすと、敵はそのターン気絶し、弱体#を受けます。	Meet the condition twice (three times from Ascension #) and the enemy is Stunned that turn and gains # Vulnerable.
+2537	ボスごとに追加効果があります。	Each boss has an additional effect.
+2538	通常戦闘より強い敵です。	An enemy stronger than those in normal combats.
+2539	勝つとレリックをくれます。	Grants a Relic when defeated.
+2540	炎のエリート	Blazing Elite
+2541	章ごとに一体いる、さらに強いエリートです。	A still stronger Elite—one per chapter.
+2542	勝つとレリック#個と金貨#を追加で得ます。	Grants # extra Relic and # Gold when defeated.
+2543	懸賞金	Bounty
+2544	◆印の分かれ道です。	A fork marked ◆.
+2545	敵は強いですが報酬が大きくなります。	Tougher enemies, greater rewards.
+2546	安息	Respite
+2547	✦印の分かれ道です。	A fork marked ✦.
+2548	入るときにHPを少し回復します。	Heals a little HP on entry.
+2549	アイテム	Items
+2550	戦闘中に使う使い捨ての品です。	Single-use goods for combat.
+2551	基本は#枠です。	# slots by default.
+2552	持っている間ずっと効果を与える品です。	An object that grants its effect for as long as you hold it.
+2553	レリックの組み合わせ	Relic Sets
+2554	同じ系列の名前のレリックを#個集めると追加効果が発動します。	Collect # Relics of the same family to switch on a bonus.
+2555	印章	Seals
+2556	ランが終わるときに受け取る永続通貨です。	A permanent currency awarded when a run ends.
+2557	遺産の強化に使います。	Spent on Legacy upgrades.
+2558	印章で買う永続強化です。	Permanent upgrades bought with Seals.
+2559	主人公ごとに保存されます。	Saved separately for each hero.
+2560	形見	Keepsake
+2561	ランが終わるときに選び、次のランの開始デッキに入れるカードです。	A card chosen at the end of a run to place in your next starting deck.
+2562	アセンション	Ascension
+2563	ノーマル難易度をクリアすると開く追加難易度です。	Extra difficulty unlocked by clearing Normal.
+2564	段階ごとにルールが一つずつ加わります。	Each level adds one more rule.
+2565	気品	Grace
+2566	この戦闘の間、カードで得るブロックがその数値だけ増えます。	For this combat, Block gained from cards is increased by that amount.
+2567	加護	Ward
+2568	脱力・弱体・気絶を一度防ぎます。	Negates Weak, Vulnerable or Stun once.
+2569	第#章からはエリートとボスも加護#を持って開始します。	From Chapter #, Elites and bosses also start with # Ward.
+2570	召喚	Summoner
+2571	3ターンごとに影の手下を呼び出す敵です。	An enemy that calls a shadow minion every 3rd turn.
+2572	分裂	Splitter
+2573	HPが半分を下回ると、残りHPを分けて分身を作る敵です。	An enemy that splits its remaining HP into a double when it drops below half.
+2574	汚染	Polluter
+2575	攻撃するたびに山札へ「絡まった糸」を混ぜる敵です。	An enemy that shuffles a Tangled Thread into your draw pile whenever it attacks.
+2576	シード	Seed
+2577	ランのマップと報酬を決める番号です。	The number that determines a run's map and rewards.
+2578	同じシードは同じランで始まります。	The same seed begins the same run.
+2579	実績	Achievements
+2580	特別な目標を達成すると記録されます。	Recorded when you accomplish special goals.
+2581	一部はカスタムモードのルールを解放します。	Some unlock Custom Mode rules.
+2582	カスタムモード	Custom Mode
+2583	ルールを選んで楽しむランです。	A run played with rules of your choosing.
+2584	統計と解放には反映されません。	Does not count toward statistics or unlocks.
+2585	仮絵	Placeholder
+2586	正式な絵ができるまで仮に使う絵です。	Temporary art used until the final piece is ready.
+2587	女王の親書	The Queen's Letter
+2588	ランを始める前に恩恵を一つ選びます。	Choose one boon before the run begins.
+2589	HP、金貨、レリック、レアカードの中から、今のデッキに必要なものを選んでください。	Pick whichever your deck needs now: HP, Gold, a Relic or a Rare card.
+2590	マップ	Map
+2591	地点を一つずつ選んで進みます。	Advance by choosing one node at a time.
+2592	光っている地点が今行ける場所で、章の終わりにはボスがいます。	Glowing nodes are where you can go now; a boss waits at the end of the chapter.
+2593	マップの読み方	Reading the Map
+2594	剣は戦闘、髑髏はエリート(強いがレリックをくれる)、ティーカップは休息、袋はショップ、箱は宝物、？はイベントか未知です。	Sword: combat. Skull: Elite (tough, but gives a Relic). Teacup: rest. Pouch: shop. Chest: treasure. ?: event or unknown.
+2595	ノードの上の●が多いほど危険です。	The more ● above a node, the more dangerous it is.
+2596	◎ 経路予測を押すと、この先に何があるか見られます。	Press ◎ Route Forecast to see what lies ahead.
+2597	HPとブロック	HP and Block
+2598	左側が主人公です。	Your hero stands on the left.
+2599	赤いバーがHPで、ブロックはこのターンに受けるダメージを先に防ぎます。	The red bar is HP; Block absorbs damage taken this turn first.
+2600	ブロックはターンが替わると消えます。	Block is removed when the turn changes.
+2601	毎ターン エナジー#で始まります。	You start each turn with # Energy.
+2602	カード左上の数字が、そのカードを出すのに必要なエナジーです。	The number at a card's top left is the Energy it costs.
+2603	手札	Hand
+2604	カードを押すと選択し、アタックカードは続けて敵を押すと出せます。	Tap a card to select it; for Attacks, then tap an enemy to play it.
+2605	敵にドラッグして置いても構いません。	You can also drag it onto the enemy.
+2606	敵の予告	Enemy Intent
+2607	敵の頭上の表示は次の行動です。	The sign above an enemy is its next action.
+2608	赤い枠は攻撃で、数字がダメージです。	A red box means attack; the number is the damage.
+2609	予想ダメージ	Incoming Damage
+2610	今ターンを終えると受けるダメージです。	The damage you will take if you end your turn now.
+2611	ブロックカードで減らすか、敵を先に倒してください。	Reduce it with Block cards, or defeat the enemy first.
+2612	ターン終了	End Turn
+2613	出すカードを全て出したら押します。	Press when you have played all you wish to.
+2614	残った手札は捨て札へ行き、敵が行動します。	Your remaining hand is discarded and the enemies act.
+2615	主人公の力	Your Hero's Power
+2616	知らない言葉が出たら	If You Meet an Unfamiliar Term
+2617	ボタンの用語集で全ての用語を調べられます。	You can look up every term in the glossary under this button.
+2618	下線のある言葉にマウスを乗せると、すぐに意味が出ます。	Hover over an underlined word to see its meaning at once.
+2619	戦闘画面のこの欄に、持っているアイテムが表示されます。	Your Items appear in this strip on the combat screen.
+2620	押すと効果を確認して、すぐに使えます。	Tap one to check its effect and use it right away.
+2621	エナジーは不要で、一度使うと消えます。	They cost no Energy and vanish after one use.
+2622	カード報酬	Card Reward
+2623	デッキに入れるカードを1枚選びます。	Choose one card to add to your deck.
+2624	スキップしても構いません。	You may also skip.
+2625	デッキが薄いほど良いカードをよく引けます。	The thinner your deck, the more often you draw your best cards.
+2626	カードの下の共鳴表示は、同じ系統のカードが何枚集まったかを示します。	The Resonance badge under a card shows how many cards of that Path you have.
+2627	休息所	Rest Site
+2628	HPを最大値の#%回復するか、カード#枚を強化します。	Heal #% of your Max HP, or upgrade # card.
+2629	強化したカードは名前の後ろに+が付き、より強くなります。	Upgraded cards gain a + after their name and grow stronger.
+2630	ショップ	Shop
+2631	カード、レリック、アイテムを買い、カードを削除できます。	Buy cards, Relics and Items, and remove cards.
+2632	一つのショップで二つ目を買うと、残りの品が#%安くなります。	Your second purchase in a shop makes everything left #% cheaper.
+2633	イベント	Event
+2634	選択肢ごとに代価と報酬が異なります。	Each choice has a different cost and reward.
+2635	下の小さな文字を読んで選んでください。	Read the small print below before choosing.
+2636	知らない言葉は用語集にあります。	Unfamiliar terms are in the glossary.
+2637	裕福な出発	Wealthy Start
+2638	開始時の金貨+#	Starting Gold +#
+2639	ガラスの大砲	Glass Cannon
+2640	最大HPが半分になる代わりに、全ての戦闘で筋力+#	Max HP is halved, but Strength +# in every combat
+2641	手入れされたデッキ	Polished Deck
+2642	開始デッキのカードが全て強化された状態で開始	Start with every card in your deck upgraded
+2643	呪われたラン	Cursed Run
+2644	開始デッキに「未払いの代償」#枚、代わりに全ての報酬カードが強化される	# Unpaid Price in your starting deck, but all reward cards are upgraded
+2645	共鳴実験	Resonance Experiment
+2646	共鳴に必要なカードが#枚・#枚に減る	Resonance requires only # / # cards
+2647	宝探し	Treasure Hunt
+2648	全てのエリートが炎のエリート	Every Elite is a Blazing Elite
+2649	ランダムデッキ	Random Deck
+2650	開始デッキをランダムなカード#枚に変える	Replace your starting deck with # random cards
+2651	初めての契約履行	First Contract Fulfilled
+2652	初めてランに勝利します	Win a run for the first time
+2653	坊ちゃんの勝利	The Young Master's Victory
+2654	シエルで勝利します	Win as Ciel
+2655	執事の勝利	The Butler's Victory
+2656	セバスチャンで勝利します	Win as Sebastian
+2657	上る階段	Climbing the Stairs
+2658	アセンション#以上で勝利します	Win at Ascension # or higher
+2659	高い塔	The High Tower
+2660	十三回目の鐘	The Thirteenth Bell
+2661	アセンション#で勝利します	Win at Ascension #
+2662	スネークの合流	Snake Joins
+2663	第#章 ファントムハイヴ邸殺人事件を解決します	Solve Chapter #, the Phantomhive Manor Murders
+2664	炎の狩人	Blaze Hunter
+2665	1回のランで炎のエリートを#体倒します	Defeat # Blazing Elites in one run
+2666	読み	Reading the Board
+2667	1回のランで打破を#回行います	Perform # Breaks in one run
+2668	完全なる共鳴	Perfect Resonance
+2669	共鳴を2倍で発動します	Trigger a doubled Resonance
+2670	軽い鞄	Travelling Light
+2671	デッキ#枚以下で勝利します	Win with # or fewer cards in your deck
+2672	借りのある勝利	Victory on Credit
+2673	呪いを持ったまま勝利します	Win while holding a Curse
+2674	屋敷の金庫	The Manor Vault
+2675	金貨#を集めます	Amass # Gold
+2676	今日の挑戦	Today's Challenge
+2677	デイリーチャレンジを終えます	Finish a Daily Challenge
+2678	最初の授業	First Lesson
+2679	戦闘の案内を最後まで見ます	View the combat tutorial to the end
+2680	受け継がれた契約	The Contract Continues
+2681	形見を持ってランを始めます	Start a run with a Keepsake
+2682	鍛えられた体	Tempered Body
+2683	常備薬箱	Stocked Medicine Chest
+2684	開始時のアイテム#個追加	# extra starting Item
+2685	整えられた引き出し	Tidy Drawer
+2686	開始デッキの基本アタックカード#枚削除	Remove # Basic Attack from your starting deck
+2687	家門のレリック	Family Heirloom
+2688	開始時にノーマルレリック#個	# Normal Relic at the start
+2689	二つ目の形見	Second Keepsake
+2690	形見を#枚まで残せる	Keep up to # Keepsakes
+2691	未知	Unknown
+2692	戦闘	Combat
+2693	宝物	Treasure
+2694	ボス	Boss
+2695	霧の猟犬	Hound of the Fog
+2696	屍人形	Corpse Doll
+2697	墓荒らしの鴉	Grave-Robber Raven
+2698	真鍮の番人	Brass Sentinel
+2699	仮面の紳士	Masked Gentleman
+2700	沈黙の天使	Silent Angel
+2701	硝子の猟犬	Glass Hound
+2702	踊る自動人形	Dancing Automaton
+2703	王立の伝令	Royal Herald
+2704	ぜんまい仕掛けの衛兵	Clockwork Guard
+2705	曲芸団長	Ringmaster
+2706	蝋の聖像	Wax Icon
+2707	鐘楼の番犬	Belfry Watchdog
+2708	鐘守の娘	The Bell-Ringer's Daughter
+2709	真夜中の鴉	Midnight Raven
+2710	時計塔の門番	Clocktower Gatekeeper
+2711	黒い聖歌隊長	Black Choirmaster
+2712	偽りの聖像	False Icon
+2713	全ての敵 刻印+#	Mark +# to all enemies
+2714	全ての敵 脱力#	Weak # to all enemies
+2715	全ての敵 弱体#	Vulnerable # to all enemies
+2716	全ての敵 出血#	Bleed # to all enemies
+2717	反撃#	Counter #
+2718	布石	Groundwork
+2719	集合	Assembly
+2720	使用人+#、ブロック#	Servants +#, # Block
+2721	交差検証	Cross-Examination
+2722	洞察+#、#枚引く	Insight +#, draw #
+2723	代理執行	Execution by Proxy
+2724	洞察#消費時 全体ダメージ#、足りなければ洞察+#	Spend {1} Insight: {2} damage to all; if short, Insight +{3}
+2725	偽装	Disguise
+2726	再投資	Reinvestment
+2727	金貨#ごとにブロック#、最大#。	{2} Block per {1} Gold, max {3}.
+2728	#枚引く	Draw #
+2729	敵全体に刻印ごとの貫通ダメージ#、最大#	# piercing damage per Mark to all enemies, max #
+2730	追加の給仕	Extra Service
+2731	白手袋	White Gloves
+2732	ブロック#、直前のターンが無傷なら追加#	# Block, +# if unhurt last turn
+2733	現身	Incarnation
+2734	魔性+#	Malice +#
+2735	試食	Tasting
+2736	HP半分以下の敵全体に貫通ダメージ#	# piercing damage to all enemies at half HP or below
+2737	打ち返し	Riposte
+2738	エナジーが#ならエナジー#、残っていれば#枚引く	If Energy is {1}: gain {2} Energy; otherwise draw {3}
+2739	誓約の代償	Price of the Vow
+2740	命令達成時 全体ダメージ#、未達成時 ブロック#	Order fulfilled: # damage to all; otherwise # Block
+2741	仮面破り	Mask Break
+2742	異なるタイプを続けて使用	Play two different card types in a row
+2743	糸切り	Thread Cutter
+2744	アタックを#枚使用	Play # Attacks
+2745	白紙の訃報	Blank Obituary
+2746	スキルを使わずに#枚使用	Play # cards without using a Skill
+2747	逆回転	Reverse Spin
+2748	エナジーを#以上残して#枚使用	Play {2} cards with {1}+ Energy left
+2749	ずれた軌道	Skewed Orbit
+2750	カードを#枚以上使用	Play # or more cards
+2751	着地点	Landing Point
+2752	ブロック#を確保	Secure # Block
+2753	沈黙の小節	Silent Bar
+2754	カードを#〜#枚だけ使用	Play only #–# cards
+2755	止まった鐘	Stopped Bell
+2756	押収解除	Lift Seizure
+2757	押収予定のカードを手札から取り除く	Get the card marked for seizure out of your hand
+2758	最後の条項	The Final Clause
+2759	命令達成または系統連携を発動	Fulfill your Order or trigger a Path Link

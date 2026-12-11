@@ -1,0 +1,193 @@
+690	毎ターン カードを#枚多く引きます。	Draw # more card(s) each turn.
+691	伯爵の印章	The Earl's Signet
+692	ショップの価格が#%下がります。	Shop prices are #% lower.
+693	黒曜石の鏡	Obsidian Mirror
+694	攻撃を受けるたびに反撃ダメージを#与えます。	Whenever you are attacked, deal # Counter damage.
+695	黄金のチェス盤	Golden Chessboard
+696	戦闘開始時に筋力#とブロック#を得ます。	Gain # Strength and # Block at the start of combat.
+697	夜明けの新聞	Morning Paper
+698	最初のターン	Turn 1
+699	ドロー+#、ブロック+#	Draw +#, Block +#
+700	金のネクタイピン	Gold Tie Pin
+701	手垢のついた手帳	Well-Thumbed Notebook
+702	ドロー+#	Draw +#
+703	銀のミルク瓶	Silver Milk Bottle
+705	霞草の花束	Baby's-Breath Bouquet
+707	平たい懐中鏡	Flat Pocket Mirror
+708	反撃+#	Counter +#
+709	赤い糸玉	Ball of Red Thread
+710	全体出血+#	Bleed +# to all
+711	火種入りのマッチ箱	Matchbox with an Ember
+713	屋敷の表札	Manor Nameplate
+715	馬車の鈴	Carriage Bell
+716	全体ダメージ#	# damage to all
+717	二つ目のティーカップ	The Second Teacup
+718	2ターン目	Turn 2
+720	消えた秒針	The Missing Second Hand
+721	時計職人のルーペ	Watchmaker's Loupe
+723	割れたビスケット	Broken Biscuit
+725	閉店の札	"Closed" Sign
+727	杢目のステッキ	Figured-Wood Cane
+729	小さな日傘	Small Parasol
+730	ブロック維持#、ブロック+#	Keep Block #, Block +#
+731	空の郵便袋	Empty Mailbag
+732	最近捨てたカードを回収#	Retrieve # recently discarded
+733	象牙のボタン	Ivory Button
+735	暖炉の火かき棒	Fireplace Poker
+737	三つ目の椅子	The Third Chair
+738	3ターン目	Turn 3
+740	坊ちゃんの帽子	The Young Master's Hat
+742	庭園の招待状	Garden Invitation
+744	白い角砂糖	White Sugar Cube
+745	回復+#	Heal +#
+746	ロブスターフォーク	Lobster Fork
+747	銀の匙+#	Silver Spoon +#
+748	杏色のレース	Apricot Lace
+749	宴会場のカーテン	Banquet Hall Curtain
+751	博覧会の記念硬貨	Exhibition Commemorative Coin
+752	消えた伯爵の肖像	Portrait of the Vanished Earl
+753	全体弱体+#	Vulnerable +# to all
+754	木の兵隊	Wooden Soldier
+755	繰り越された請求書	Carried-Over Bill
+756	#ターンごと	Every # turns
+758	晦日のシルエット	Silhouette of the Dark Moon
+759	廃棄札1枚ごとにダメージ+#	Damage +# per card in the Exhaust pile
+760	羽根ペン一本	A Single Quill
+761	手札の最高コストカードを戦闘中コスト−#	Highest-cost card in hand costs −# this combat
+762	丸い飴缶	Round Sweet Tin
+763	早霜	Early Frost
+765	古いミシン	Old Sewing Machine
+766	紫の絵葉書	Violet Postcard
+768	ドーバー行きの乗車券	Ticket to Dover
+769	来客名簿の写し	Visitors' List
+771	幕の下りた劇場	The Theatre After Curtain
+772	猟犬の首輪	Hound's Collar
+773	毎ターン2回目のアタックの後	After your 2nd Attack each turn
+774	ブロック+#	Block +#
+775	赤いリボンの結び目	Red Ribbon Knot
+776	狩人の呼子	Hunter's Whistle
+777	銀の片眼鏡	Silver Monocle
+778	全体刻印+#	Mark +# to all
+779	インクのついた手袋	Ink-Stained Glove
+780	きれいな皿	Clean Plate
+781	次のターン ブロック+#	Block +# next turn
+782	裂けた招待状	Torn Invitation
+783	洞察または魔性+#	Insight or Malice +#
+784	木彫りのナイト	Carved Wooden Knight
+785	女王の銀貨	The Queen's Silver Coin
+786	黒いカフス	Black Cufflinks
+787	(呪い・状態の枚数+#)×筋力+#	(Curses & Statuses + #) × Strength +#
+788	従者のベスト	Footman's Waistcoat
+789	毎ターン2回目のスキルの後	After your 2nd Skill each turn
+790	遮光眼鏡	Tinted Spectacles
+791	料理長のお玉	The Chef's Ladle
+792	小さなワイングラス	Small Wine Glass
+793	古い地球儀	Old Globe
+794	次のターン ドロー+#	Draw +# next turn
+795	蝙蝠のブローチ	Bat Brooch
+796	錆びた剪定鋏	Rusty Garden Shears
+797	畳んだハンカチ	Folded Handkerchief
+798	蝋を溶かした匙	Wax-Melting Spoon
+800	メイドのエプロン	Maid's Apron
+802	王室のモノグラム	Royal Monogram
+803	パワー使用後	After playing a Power
+804	家門の系譜	Family Lineage
+805	母のオルゴール	Mother's Music Box
+806	鏡の中の百合	Lily in the Mirror
+808	ドイツ製の磁器	German Porcelain
+810	王冠の欠片	Shard of the Crown
+811	山査子の実	Hawthorn Berries
+812	任命状	Letter of Appointment
+814	金糸の刺繍	Gold-Thread Embroidery
+816	女王の馬車	The Queen's Carriage
+818	焼けた日記帳	Burnt Diary
+819	毎ターン最初の廃棄カード使用後	After your first Exhaust card each turn
+821	小さな骨壺	Small Urn
+822	硝子の棺の鍵	Glass Coffin Key
+823	髑髏型のクッキー	Skull-Shaped Biscuit
+824	葬儀屋の名刺	The Undertaker's Calling Card
+825	全体脱力+#	Weak +# to all
+826	棺の蓋の飾り	Coffin-Lid Ornament
+827	造花一輪	A Single Artificial Flower
+828	黒く焦げた芯	Charred Wick
+829	古い墓石の欠片	Old Gravestone Fragment
+830	煤けた聖書	Scorched Bible
+831	水晶の燭台	Crystal Candlestick
+832	毎ターン4枚目のカード使用後	After your 4th card each turn
+833	夜のワルツ	Night Waltz
+834	楽譜一枚	A Sheet of Music
+836	白い砂糖の欠片	White Sugar Lump
+837	ティーソーサー	Tea Saucer
+838	銀の匙一揃い	Set of Silver Spoons
+839	真紅の薔薇ジャム	Crimson Rose Jam
+840	終わらない曲	The Unending Tune
+842	踵の高い靴	High-Heeled Shoes
+843	最後のカーテンコール	Final Curtain Call
+844	伯爵の帳簿	The Earl's Ledger
+845	毎ターン最初のコスト#以上のカード使用後	After your first card costing # or more each turn
+847	伯爵の鉛印	The Earl's Lead Seal
+848	擦り切れた革表紙	Worn Leather Cover
+849	ラズベリータルト	Raspberry Tart
+850	書斎の地図	Map in the Study
+851	騎兵隊の徽章	Cavalry Insignia
+852	ファントム社のテディベア	Funtom Teddy Bear
+853	使用人または銀の匙+#	Servants or Silver Spoon +#
+854	駅の時刻表	Railway Timetable
+855	大理石の文鎮	Marble Paperweight
+856	王室許可証	Royal Warrant
+857	密偵のボタン	The Spy's Button
+858	毎ターン最初のコスト#のカード使用後	After your first #-cost card each turn
+859	新聞配達の鞄	Paperboy's Bag
+860	白鳩の羽根	White Dove Feather
+861	空の香水瓶	Empty Perfume Bottle
+862	闇市の書き付け	Black Market Note
+863	小さな手鏡	Small Hand Mirror
+864	窓辺の野薔薇	Wild Rose on the Sill
+865	非常用マッチ	Emergency Matches
+866	盲目の鴉	Blind Raven
+867	半分の鉛筆	Pencil Stub
+868	非常階段の鍵	Fire-Escape Key
+869	HP半分以下でターン開始時、最初の#回	First # time(s) you start a turn at half HP or less
+870	遺言状の写し	Copy of the Will
+871	壊れた羅針盤	Broken Compass
+873	真夜中のスープ	Midnight Soup
+874	医師の往診鞄	Doctor's Bag
+875	破れた楽譜	Torn Score
+876	血色の珊瑚	Blood Coral
+877	最後の蝋燭	The Last Candle
+879	裏返された死亡診断書	Overturned Death Certificate
+880	遺された勲章	Medal Left Behind
+881	葬儀用の花輪	Funeral Wreath
+882	最初の敵を倒した後	After defeating the first enemy
+883	干した月桂樹	Dried Laurel
+885	黒い切手	Black Stamp
+886	紅茶の一滴	A Drop of Tea
+887	灰になった花びら	Petals Turned to Ash
+888	番犬の証	Proof of the Watchdog
+889	赤いインク瓶	Red Inkwell
+890	軌道離脱	Off the Rails
+891	空の棺	Empty Coffin
+892	葬送曲	Requiem
+893	劇場の五列目	Fifth Row of the Theatre
+894	5ターン目	Turn 5
+895	黄昏の王笏	Sceptre of Dusk
+896	開けられていない小包	Unopened Parcel
+898	アップルパイ	Apple Pie
+899	窓の向こうの霧	Fog Beyond the Window
+900	銀の破片	Silver Shard
+901	野薔薇の茂み	Wild Rose Thicket
+902	残りの砂	Remaining Sand
+904	西玄関の鍵	West Entrance Key
+905	日暮れの鐘の音	Bells at Dusk
+906	黒い外套	Black Cloak
+907	エリート戦とボス戦の最初のターン	Turn 1 of Elite and Boss fights
+908	真実の天秤	Scales of Truth
+910	傍聴券	Gallery Pass
+911	判事のティーカップ	The Judge's Teacup
+912	封印された証言	Sealed Testimony
+913	被告人の椅子	The Defendant's Chair
+914	十三本目の薔薇	The Thirteenth Rose
+915	鎖時計	Chain Watch
+917	真鍮の法典	Brass Law Book
+918	裁判長の鐘	The Presiding Judge's Bell
+919	記憶の欠片	Fragment of Memory

@@ -1,0 +1,230 @@
+460	洞察を使うと筋力+#	Strength +# when you spend Insight
+461	毎ターン 全ての敵に刻印#	Mark # to all enemies each turn
+462	次のターン ブロック維持	Keep Block next turn
+463	毎ターン最初のスキル使用時 エナジー+#	Energy +# on first Skill each turn
+464	このターン 反撃#	Counter # this turn
+465	このターン3枚目のカードから追加ダメージ#	+# damage from the 3rd card this turn
+466	このターン3枚目のカードからブロック+#	+# Block from the 3rd card this turn
+467	このターンに出したカードの枚数だけ繰り返す	Repeat once per card played this turn
+468	毎ターン 反撃#	Counter # each turn
+469	ダメージ#+敵の出血×#	# damage + enemy Bleed × #
+470	ブロックを無視してダメージ#	# damage, ignoring Block
+471	3枚目のカードごとにブロック#	# Block every 3rd card
+472	1ターンにカード#枚使用で筋力+#	Strength +{2} on playing {1} cards in a turn
+473	HPを#回復	Heal #
+474	毎ターン カードを#枚追加で引く	Draw # more each turn
+475	このターンに出したカードごとに全体ダメージ#	# damage to all per card played this turn
+476	毎ターン エナジー+#	Energy +# each turn
+477	残りの手札#枚ごとにダメージ#	{2} damage per {1} card left in hand
+478	ダメージ#+ブロック	# damage + your Block
+479	最初のカードならダメージ#	# damage if played first
+480	攻撃予告時は#回	# times if enemy intends to attack
+481	捨てたカードを#枚回収	Retrieve # discarded
+482	次のターン 追加で#枚引く	Draw # more next turn
+483	最大#枚をランダムに入れ替え	Redraw up to # at random
+484	脱力と弱体を解除	Remove Weak and Vulnerable
+485	このカードで倒すとHP+#	HP +# on kill with this card
+486	筋力+#	Strength +#
+487	手札が#枚になるまで引く	Draw until you hold #
+488	手札が空ならエナジー+#	Energy +# if hand is empty
+489	全体の出血#倍	×# Bleed on all
+490	反撃#倍	×# Counter
+491	ブロックの半分だけ反撃	Counter equal to half your Block
+492	洞察#以上ならブロック#	{2} Block if Insight ≥ {1}
+493	次のターン 全体ダメージ#	# damage to all next turn
+494	予約ダメージの#%を即時発動	Trigger #% of delayed damage now
+495	次のターン ブロック#	# Block next turn
+496	使用人+#(最大#)	Servants +# (max #)
+497	使用人ごとにブロック#	# Block per Servant
+498	使用人ごとにダメージ#	# damage per Servant
+499	攻撃予告時はブロック#、それ以外はダメージ#	# Block if enemy attacks, else # damage
+500	洞察#を使ってダメージ#、足りなければ半分	Spend # Insight: # damage (half if short)
+501	刻印を消して1つごとにダメージ#	Clear Marks: # damage each
+502	金貨#ごとにダメージ#(最大#回)	{2} damage per {1} Gold (max {3}×)
+503	金貨#ごとにブロック#(最大#回)	{2} Block per {1} Gold (max {3}×)
+504	残りHP#以下なら処刑	Execute at # HP or less
+505	金貨を#消費	Spend # Gold
+506	銀の匙を#枚生成	Create # Silver Spoon
+507	直前のターンが無傷ならブロック#	# Block if unhurt last turn
+508	ダメージ#、直前のターンが無傷なら追加#	# damage, +# if unhurt last turn
+509	無傷でターン終了時 筋力+#	Strength +# on ending a turn unhurt
+510	魔性+#(最大#)	Malice +# (max #)
+511	魔性ごとにダメージ#	# damage per Malice
+512	魔性ごとにブロック#	# Block per Malice
+513	残りHP#以下なら捕食、最大HP+#	Devour at # HP or less, Max HP +#
+514	反撃の数値×#ダメージ	Counter × # damage
+515	ダメージ#、エナジーがちょうど#なら追加#	# damage, +{3} if Energy is exactly {2}
+516	ダメージ#、命令達成時は追加#	# damage, +# if Order fulfilled
+517	使用不可	Unplayable
+518	ターン終了時に廃棄	Exhausts at end of turn
+519	手札に残るとHP#減少	Lose # HP if left in hand
+520	引くカード最大#枚の順番を指定	Order up to # cards on top of the draw pile
+521	手札を#枚捨てて#枚引く	Discard #, draw #
+522	手札#枚を廃棄、ブロック#	Exhaust # from hand, # Block
+523	手札#枚を次のターンまで保持、ブロック#	Retain # card, # Block
+524	原版以外を#枚複製(コスト−#、使用後廃棄)	Copy # non-Plate card (cost −#, Exhausts)
+525	捨てたカードを#枚回収、ブロック#	Retrieve # discarded, # Block
+526	手札#枚をこの戦闘中コスト−#	# card in hand costs −# this combat
+527	手札#枚をランダムな強化カードに交換、ブロック#	Swap # card for a random upgraded card, # Block
+528	残りエナジーごとに全体ダメージ#	# damage to all per Energy left
+529	刻印と出血それぞれ#ごとにダメージ#	{2} damage per {1} Mark and Bleed
+530	手札に残ると脱力#	Weak # if left in hand
+531	効果なし	No effect
+532	引くとエナジー−#	Energy −# when drawn
+533	手札に残るとHP−#	HP −# if left in hand
+534	手札に残ると弱体#	Vulnerable # if left in hand
+535	引くと手札を#枚捨てる	Discard # when drawn
+536	手札に残ると次のターン エナジー−#	Energy −# next turn if left in hand
+537	引くとHP−#	HP −# when drawn
+538	引くと脱力#	Weak # when drawn
+539	敵全体が#回復	All enemies heal #
+540	共鳴を数えるとき#枚として扱います	Counts as # cards toward Resonance
+541	ダメージを#与えます	Deal # damage
+542	ブロックを#得ます	Gain # Block
+543	刻印を#残します	Apply # Mark
+544	全ての敵に刻印を#残します	Apply # Mark to all enemies
+545	洞察を#得ます	Gain # Insight
+546	洞察を最大#使い、使った洞察#ごとにダメージを#追加で与えます	Spend up to {1} Insight; deal {3} more damage per {2} spent
+547	カードを#枚引きます	Draw # card(s)
+548	ダメージを#ずつ#回与えます	Deal # damage # times
+549	脱力を#与えます	Apply # Weak
+550	全ての敵に脱力を#与えます	Apply # Weak to all enemies
+551	弱体を#与えます	Apply # Vulnerable
+552	全ての敵に弱体を#与えます	Apply # Vulnerable to all enemies
+553	金貨を#得ます	Gain # Gold
+554	全ての敵にダメージを#与えます	Deal # damage to all enemies
+555	手札からランダムに#枚捨てます	Discard # card(s) from your hand at random
+556	出血を#与えます	Apply # Bleed
+557	全ての敵に出血を#与えます	Apply # Bleed to all enemies
+558	所持している洞察#ごとにブロックを#得ます	Gain {2} Block per {1} Insight you hold
+559	次のターンにエナジーを#多く得ます	Gain # extra Energy next turn
+560	HPを#失います	Lose # HP
+561	エナジーを#得ます	Gain # Energy
+562	使うと廃棄されます	Exhaust
+563	ダメージを#与えます。	Deal # damage.
+564	刻印のある敵には#回与えます	Hits # times against a Marked enemy
+565	気絶を#与えます	Apply # Stun
+566	敵のブロックを全て取り除きます	Remove all of the enemy's Block
+567	毎ターン開始時にブロックを#得ます	At the start of each turn, gain # Block
+568	毎ターン開始時に洞察を#得ます	At the start of each turn, gain # Insight
+569	洞察を全て使い、使った洞察#ごとに全ての敵にダメージを#与えます	Spend all Insight; deal {2} damage to all enemies per {1} spent
+570	洞察を使うカードを出すたびに筋力を#得ます	Whenever you play a card that spends Insight, gain # Strength
+571	毎ターン開始時に全ての敵に刻印を#残します	At the start of each turn, apply # Mark to all enemies
+572	次のターンになってもブロックが消えません	Your Block is not removed next turn
+573	毎ターン最初に使うスキルカードがエナジーを#戻します	The first Skill you play each turn refunds # Energy
+574	このターンの間、反撃を#得ます	Gain # Counter this turn
+575	このターンの3枚目以降に出したカードなら、ダメージを#追加で与えます	If this is the 3rd or later card this turn, deal # more damage
+576	このターンの3枚目以降に出したカードなら、ブロックを#追加で得ます	If this is the 3rd or later card this turn, gain # more Block
+577	このターンに出したカードの枚数だけ繰り返します	Repeat once for each card played this turn
+578	毎ターン開始時に反撃を#得ます	At the start of each turn, gain # Counter
+579	ダメージを#与え、敵の出血#ごとに#を追加で与えます	Deal {1} damage, plus {3} per {2} Bleed on the enemy
+580	ブロックを無視してダメージを#与えます	Deal # damage, ignoring Block
+581	カードを#枚出すたびにブロックを#得ます	Every # cards you play, gain # Block
+582	1ターンにカードを#枚出すと筋力を#得ます	When you play # cards in one turn, gain # Strength
+583	HPを#回復します	Heal # HP
+584	毎ターン カードを#枚多く引きます	Draw # more card(s) each turn
+585	このターンに出したカード#枚ごとに全ての敵にダメージを#与えます	Deal {2} damage to all enemies per {1} card played this turn
+586	毎ターン エナジーを#多く得ます	Gain # extra Energy each turn
+587	このターンの最初のカードとして出すとダメージを#与えます	If played as your first card this turn, deal # damage
+588	次のターン開始時に全ての敵にダメージを#与えます	At the start of next turn, deal # damage to all enemies
+589	仕掛けておいた予約ダメージの#%を今すぐ全ての敵に与えます	Deal #% of your pending delayed damage to all enemies right now
+590	次のターン開始時にブロックを#得ます	At the start of next turn, gain # Block
+591	山札の上のカードを最大#枚選び、引く順番を決めます	Choose up to # cards on top of your draw pile and set their order
+592	敵が攻撃する予定ならもう一度与えます	If the enemy intends to attack, deal it once more
+593	次のターンにカードを#枚多く引きます	Draw # more card(s) next turn
+594	手札#枚を選んで次のターンまで残し、ブロックを#得ます	Choose # card to keep until next turn and gain # Block
+595	手札からランダムに最大#枚を捨て、その分だけ新しく引きます	Discard up to # random cards from your hand and draw that many
+596	使用人を#呼びます(最大#人)	Call # Servant(s) (max #)
+597	使用人#人ごとにブロックを#得ます	Gain {2} Block per {1} Servant
+598	使用人#人ごとにダメージを#与えます	Deal {2} damage per {1} Servant
+599	洞察が#以上ならブロックを#得ます	If you have # or more Insight, gain # Block
+600	捨て札からカードを#枚手札に戻します	Return # card(s) from your discard pile to your hand
+601	手札#枚を選び、この戦闘の間コストを#減らします	Choose # card in hand; it costs # less for this combat
+602	手札#枚をランダムな強化カードに変え、ブロックを#得ます	Turn # card in hand into a random upgraded card and gain # Block
+603	敵が攻撃する予定ならブロックを#得て、そうでなければダメージを#与えます	If the enemy intends to attack, gain # Block; otherwise deal # damage
+604	洞察#を使ってダメージを#与えます。	Spend # Insight and deal # damage.
+605	洞察が足りなければダメージは半分になります	If you lack the Insight, the damage is halved
+606	自分にかかった脱力と弱体を取り除きます	Remove Weak and Vulnerable from yourself
+607	敵の刻印を全て消し、消した刻印#ごとにダメージを#与えます	Clear all Marks on the enemy; deal {2} damage per {1} Mark cleared
+608	所持金貨#ごとにダメージを#与えます(最大#回)	Deal {2} damage per {1} Gold you hold (max {3} times)
+609	所持金貨#ごとにブロックを#得ます(最大#回)	Gain {2} Block per {1} Gold you hold (max {3} times)
+610	金貨を#使います	Spend # Gold
+611	敵の残りHPが#以下なら即座に倒します	If the enemy has # HP or less, defeat it instantly
+612	このカードで敵を倒すとHPを#回復します	If this card defeats an enemy, heal # HP
+613	手札に残ったカード#枚ごとにダメージを#与えます	Deal {2} damage per {1} card left in your hand
+614	このカードを出した後に手札が空ならエナジーを#得ます	If your hand is empty after playing this, gain # Energy
+615	筋力を#得ます	Gain # Strength
+616	捨てたカード#枚を手札に戻し、ブロックを#得ます	Return # discarded card to your hand and gain # Block
+617	ダメージ#に、今持っているブロックの分を加えて与えます	Deal # damage plus your current Block
+618	手札#枚を選んで捨て、カードを#枚引きます	Choose and discard # card(s), then draw #
+619	手札が#枚になるまでカードを引きます	Draw until you have # cards in hand
+620	銀の匙のカードを#枚手札に作ります	Add # Silver Spoon to your hand
+621	前のターンにHPダメージを受けていなければブロックを#得ます	If you took no HP damage last turn, gain # Block
+622	前のターンにHPダメージを受けていなければ#を追加で与えます	If you took no HP damage last turn, deal # more
+623	HPダメージを受けずにターンを終えると筋力を#得ます	If you end a turn without taking HP damage, gain # Strength
+624	魔性を#得ます(最大#)	Gain # Malice (max #)
+625	魔性#ごとにダメージを#与えます	Deal {2} damage per {1} Malice
+626	魔性#ごとにブロックを#得ます	Gain {2} Block per {1} Malice
+627	敵の残りHPが#以下なら倒し、最大HPを#得ます	If the enemy has # HP or less, defeat it and gain # Max HP
+628	全ての敵の出血を#倍にします	Multiply Bleed on all enemies by #
+629	今のブロックの半分だけ反撃を得ます	Gain Counter equal to half your current Block
+630	所持している反撃#ごとにダメージを#与えます	Deal {2} damage per {1} Counter you hold
+631	所持している反撃を#倍にします	Multiply your Counter by #
+632	出した後のエナジーがちょうど#なら#を追加で与えます	If your Energy is exactly # afterward, deal # more
+633	このターンに命令を果たしていれば#を追加で与えます	If you fulfilled your Order this turn, deal # more
+634	このカード以外の手札#枚を複製します。	Copy # other card in your hand.
+635	複製はコストが#少なく、使うと廃棄されます	The copy costs # less and Exhausts when played
+636	手札#枚を選んで廃棄し、ブロックを#得ます	Choose and Exhaust # card from your hand and gain # Block
+637	使えません。	Unplayable.
+638	ターンが終わると消えます	Vanishes at end of turn
+639	ターン終了時に手札にあるとHPを#失います	If in your hand at end of turn, lose # HP
+640	ターン終了時に手札にあると脱力を#受けます	If in your hand at end of turn, gain # Weak
+641	何の効果もありません	Does nothing
+642	引くとエナジーを#失います。	When drawn, lose # Energy.
+643	ターン終了時に手札にあると弱体を#受けます	If in your hand at end of turn, gain # Vulnerable
+644	引くと手札にある他のカード#枚をランダムに捨てます。	When drawn, discard # other random card from your hand.
+645	ターン終了時に手札にあると次のターンのエナジーが#減ります	If in your hand at end of turn, gain # less Energy next turn
+646	引くとHPを#失います。	When drawn, lose # HP.
+647	引くと脱力を#受けます。	When drawn, gain # Weak.
+648	ターン終了時に手札にあるとHPを#失い、全ての敵がHPを#回復します	If in your hand at end of turn, lose # HP and all enemies heal # HP
+649	残りのエナジーを全て使い、#ごとに全ての敵にダメージを#与えます	Spend all remaining Energy; deal {2} damage to all enemies per {1} spent
+650	敵の刻印と出血#ごとにダメージを#与えます	Deal {2} damage per {1} Mark and Bleed on the enemy
+651	ファントムハイヴの指輪	The Phantomhive Ring
+652	最初のターン ブロック#。	# Block on turn 1.
+653	毎ターン 洞察+#。	Insight +# each turn.
+654	奇数ターンごとに全体刻印#。	Mark # to all on odd turns.
+655	#ターンごとにエナジー+#。	Energy +{2} every {1} turns.
+656	白銀の懐中時計	Silver Pocket Watch
+657	1ターンにカードを#枚使うたびに全ての敵にダメージを#与えます。	Each time you play # cards in a turn, deal # damage to all enemies.
+658	紅いティーカップ	Red Teacup
+659	戦闘に勝利するとHPを#回復します。	Heal # HP when you win a combat.
+660	黒檀のナイト	Ebony Knight
+661	最初のターンにエナジーを#多く得ます。	Gain # extra Energy on turn 1.
+662	屋敷の鍵	Manor Key
+663	戦闘開始時にブロックを#得ます。	Gain # Block at the start of combat.
+664	誂えの手袋	Tailored Gloves
+665	戦闘開始時に筋力を#得ます。	Gain # Strength at the start of combat.
+666	王室勲章	Royal Medal
+667	戦闘報酬で金貨を#多く得ます。	Gain # more Gold from combat rewards.
+668	銀のペン先	Silver Nib
+669	最初のターンにカードを#枚多く引きます。	Draw # more card(s) on turn 1.
+670	サファイアのブローチ	Sapphire Brooch
+671	全てのカードで得る基本ブロックが#増えます。	Base Block from all cards is increased by #.
+672	猫の鈴	Cat's Bell
+673	#ターン目ごとにエナジーを#多く得ます。	Every #th turn, gain # extra Energy.
+674	薔薇の香水	Rose Perfume
+675	戦闘ごとに全ての敵が脱力#を持って開始します。	All enemies start each combat with # Weak.
+676	封印された遺言状	Sealed Will
+677	戦闘中に倒れると、#回に限り最大HPの#%で復活します。	If you fall in combat, revive at {2}% of Max HP ({1} time only).
+678	青いリボン	Blue Ribbon
+679	戦闘で毎ターン最初に受けるHPダメージが#減ります。	The first HP damage you take each turn is reduced by #.
+680	ターン中にカードを#枚使うたびに#枚引きます。	Each time you play # cards in a turn, draw #.
+681	ビッグ・ベンの歯車	Gear of Big Ben
+682	毎ターン エナジーを#多く得て、敵の筋力が#増えます。	Gain # extra Energy each turn; enemies gain # Strength.
+683	水晶のシャンデリア	Crystal Chandelier
+684	最初のターンに全ての敵に弱体を#与えます。	Apply # Vulnerable to all enemies on turn 1.
+685	銀製のトレイ	Silver Salver
+686	ターン終了時にブロックがなければブロック#を得ます。	If you have no Block at end of turn, gain # Block.
+687	白薔薇	White Rose
+688	休息時にHPを#多く回復します。	Heal # more HP when you rest.
+689	時計塔の王冠	Clocktower Crown

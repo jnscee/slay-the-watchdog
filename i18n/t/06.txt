@@ -1,0 +1,230 @@
+1380	速記者は、シエルが口を開くより先に答えを書き留める。	The stenographer writes down the answer before Ciel has opened his mouth.
+1381	記録を書き換える	Alter the record
+1382	次の文を覗き見る	Peek at the next sentence
+1383	十三段の階段	The Thirteen Steps
+1384	十三段目にだけ埃がない。	Only the thirteenth step is free of dust.
+1385	誰かがそこを踏んで消えた。	Someone stepped there and vanished.
+1386	その足跡を辿る	Follow the footprint
+1387	隠し階段を封じる	Seal the hidden stair
+1388	偽の王冠	The Counterfeit Crown
+1389	王冠の内側にファントム社の商標が押されている。	Funtom's trademark is stamped inside the crown.
+1390	発売したことのない玩具だ。	It is a toy that was never released.
+1391	回収費用を払う	Pay for the recall
+1392	製造元を突き止める	Track down the maker
+1393	赤い廊下の鏡	Mirror in the Red Corridor
+1394	鏡の中の執事が先に手を差し出す。	The butler in the mirror reaches out first.
+1395	掌の上には小さな銀の箱がある。	On his palm rests a small silver box.
+1396	銀の箱を奪う	Snatch the silver box
+1397	鏡の中の動きを真似る	Mimic the mirror's movements
+1398	代理署名	Signature by Proxy
+1399	公証人が差し出した契約書の署名欄には、すでにインクが滲んでいる。	The signature line of the notary's contract is already blotted with ink.
+1400	新しい契約に替える	Replace it with a new contract
+1401	前金を受け取る	Take the advance
+1402	薔薇窓の亀裂	Crack in the Rose Window
+1403	硝子の隙間から差した月光が、床に見知らぬ紋様を描く。	Moonlight through the cracked glass draws an unfamiliar sigil on the floor.
+1404	紋様に沿って歩く	Walk along the sigil
+1405	月光の下でしばし座る	Sit a while in the moonlight
+1406	銀の燭台の行列	Procession of Silver Candlesticks
+1407	人のいない廊下を、燭台が二つずつ組になって進んでいく。	Down an empty corridor, candlesticks march two by two.
+1408	行列に紛れる	Slip into the procession
+1409	先頭を横切る	Cut across the front
+1410	古い鐘守の手帳	The Old Bell-Ringer's Notebook
+1411	時計が止まるたびに、一人の一生が一行ずつ記される。	Each time the clock stops, one person's life is recorded in a single line.
+1412	最後の一行を破る	Tear out the last line
+1413	手帳を買い取る	Buy the book
+1414	葬儀用の百合	Funeral Lilies
+1415	黒いリボンに今日の日付が書かれている。	Today's date is written on the black ribbon.
+1416	弔問客の名簿は空だ。	The list of mourners is empty.
+1417	香りを瓶に閉じ込める	Bottle the fragrance
+1418	リボンを解く	Untie the ribbon
+1419	時計職人の借り	The Watchmaker's Debt
+1420	老人は修理代の代わりに、残りの時間を三日分要求する。	Instead of a repair fee, the old man asks for three days of your remaining time.
+1421	三日を差し出す	Give up three days
+1422	金貨で代わりに払う	Pay in Gold instead
+1423	ソーマの使節団	Soma's Delegation
+1424	聞き慣れた声が、お茶が冷めると言って空の応接間から手招きする。	A familiar voice beckons from the empty parlor, saying the tea is getting cold.
+1425	茶菓子を注文する	Order refreshments
+1426	お茶を一杯だけ飲む	Have just one cup of tea
+1427	止まった振り子	The Stopped Pendulum
+1428	柱時計の振り子が宙で止まっている。	The wall clock's pendulum hangs frozen in midair.
+1429	手を触れると脈のように打つ。	Touch it, and it beats like a pulse.
+1430	振り子を押してやる	Give the pendulum a push
+1431	振り子を外す	Detach the pendulum
+1432	王室文書庫	The Royal Archives
+1433	文書箱の中から、シエルの名が記された書類が二枚見つかった。	Two documents bearing Ciel's name were found in the file box.
+1434	重複した書類を燃やす	Burn the duplicate
+1435	写しを一枚作る	Make one copy
+1436	塔の上の鴉	Raven on the Tower
+1437	鴉が呑み込んだ宝石が、喉の奥で青く光る。	The jewel the raven swallowed glows blue in its throat.
+1438	餌を買って交換する	Buy feed and trade for it
+1439	巣を漁る	Rummage through the nest
+1440	黎明の窓辺	The Window at Daybreak
+1441	夜明けの光が差す硝子窓に、屋敷の庭が見える。	In the window lit by dawn, you can see the manor garden.
+1442	朝まで持ちこたえる力を得る	Find the strength to last until morning
+1443	最後の準備を終える	Finish the last preparations
+1444	郵便受けの中の鍵	The Key in the Letterbox
+1445	消印のない手紙に小さな鍵が入っている。	A letter without a postmark holds a small key.
+1446	封筒には「受取人が直接返すこと」と書かれている。	On the envelope: "To be returned by the recipient in person."
+1447	鍵を預かる	Take charge of the key
+1448	金貨#支払い	Pay # Gold
+1449	次のイベントで差出人を追跡	Trace the sender in the next event
+1450	封筒を売る	Sell the envelope
+1451	番地のない家	The House Without an Address
+1452	鍵を回すと空き家の玄関が開く。	Turn the key and the empty house's front door opens.
+1453	食卓の上には、まだ湯気の立つティーカップが二つと指輪が置かれている。	On the table sit two still-steaming teacups and a ring.
+1454	指輪をいただく	Take the ring
+1455	レリック獲得	Gain a Relic
+1456	呪い1枚追加	Add one Curse
+1457	二杯とも飲み干す	Drain both cups
+1458	劉の裏取引	Lau's Back-Room Deal
+1459	「伯爵、封筒は開けないほうが高く売れるよ」劉が指先で秤を押した。	"Earl, an envelope sells higher unopened." Lau presses the scale with a fingertip.
+1460	封筒を開ける	Open the envelope
+1461	次のイベントで密輸品を追跡	Trace the contraband in the next event
+1462	そのまま渡す	Hand it over as is
+1463	葬儀屋のお礼	The Undertaker's Thanks
+1464	「誰も笑わない葬式ってのは、実に困るんだよねぇ」棺の間から黒い封筒が飛び出す。	"A funeral where nobody laughs is such a bother." A black envelope pops out from between the coffins.
+1465	葬儀屋を笑わせる	Make the Undertaker laugh
+1466	呪いを全て削除。	Remove all Curses.
+1467	なければ廃棄カードを獲得	If none, gain an Exhaust card
+1468	他人の秘密を聞く	Hear someone's secret
+1469	強化された共用カードと呪いを獲得	Gain an upgraded Shared card and a Curse
+1470	エリザベスのレッスン	Elizabeth's Lesson
+1471	リジーはティーカップを置いて、空いた床を指さした。「今日だけは私が先生よ」	Lizzie sets down her teacup and points at the open floor. "Today, I'm the teacher."
+1472	ステップを合わせる	Match her steps
+1473	防御カードを最大二枚強化	Upgrade up to two Block cards
+1474	お茶をもっと出す	Serve more tea
+1475	フィニアンの温室	Finnian's Greenhouse
+1476	屋根の飛んだ温室に、小さな芽が一つ残った。	In the greenhouse with its roof blown off, one small sprout remains.
+1477	フィニアンは鉢を後ろに隠した。	Finnian hides the pot behind his back.
+1478	新しい鉢を渡す	Hand him a new pot
+1479	次のイベントで収穫	Harvest in the next event
+1480	土を払ってやる	Brush off the soil
+1481	次の戦闘 ブロック+#	Block +# next combat
+1482	メイリンの眼鏡	Mey-Rin's Glasses
+1483	「坊ちゃんがくださったものですだ」割れたレンズの隙間から、遠くの番地がはっきり見える。	"The young master gave me these, he did." Through the cracked lens, a distant house number comes into perfect focus.
+1484	番号を書き留める	Note down the number
+1485	次の三戦闘 最初のターン 全体刻印#	Mark # to all on turn 1 of the next three combats
+1486	眼鏡を直す	Repair the glasses
+1487	バルドの夜食	Bard's Midnight Snack
+1488	「今日は焦がしてねぇって」バルドは黒く焦げた鍋の底をそっと回した。	"Didn't burn it today, I swear." Bard quietly turns the scorched bottom of the pot away.
+1489	二皿もらっていく	Take two bowls
+1490	HP#回復、次の戦闘 エナジー+#	Heal # HP, Energy +# next combat
+1491	厨房を片付ける	Tidy the kitchen
+1492	ソーマの招待	Soma's Invitation
+1493	ソーマが折れたチケットを二枚振った。「シエル！今日は俺と約束があるだろ！」	Soma waves two creased tickets. "Ciel! You promised today to me!"
+1494	公演に行く	Go to the show
+1495	次のイベントでアグニと合流	Meet Agni in the next event
+1496	次に回す	Put it off
+1497	スネークの警告	Snake's Warning
+1498	「左の箱は嘘の匂いがするって。エミリーが」右の箱には鍵が掛かっている。	"The left box smells of lies… says Emily." The right box is locked.
+1499	左を開ける	Open the left one
+1500	半々の確率で金貨#または呪い	50%: # Gold or a Curse
+1501	右を持っていく	Take the right one
+1502	共用カード#枚獲得	Gain # Shared card
+1503	グレルの乱入	Grell Crashes In
+1504	赤い髪が手摺りの下へ流れ落ちる。「こんな夜にこのまま帰れって言うのォ？」	Red hair spills down over the railing. "You'd send me home on a night like this?"
+1505	挑戦を受ける	Accept the challenge
+1506	特殊戦闘	Special combat
+1507	勝利時に追加レリック	Extra Relic on victory
+1508	その場を離れる	Slip away
+1509	次の戦闘 エナジー+#	Energy +# next combat
+1510	ウィリアムの書類綴じ	William's Dossier
+1511	「業務時間外の接触は歓迎しかねます」回収リストの最後の行が空いている。	"Contact outside working hours is unwelcome." The last line of the collection list is blank.
+1512	漏れた名前を書く	Write in the missing name
+1513	基本カード一枚を強化された特殊カードに交換	Swap one Basic card for an upgraded special card
+1514	リストを返却する	Return the list
+1515	埠頭の帳簿	Ledger at the Docks
+1516	封筒の住所を辿って入った倉庫。	A warehouse, reached by following the address in the envelope.
+1517	劉がもう勘定を済ませて待っている。	Lau has already finished the sums and is waiting.
+1518	取り分を要求する	Demand a share
+1519	見本を選ぶ	Choose a sample
+1520	強化されたショップのレアカード	An upgraded Rare shop card
+1521	温室の最初の薔薇	The Greenhouse's First Rose
+1522	フィニアンが紙に包んで持ってきた薔薇が、食卓の上で咲いた。	The rose Finnian brought wrapped in paper bloomed on the dining table.
+1523	葉の間に小さな銀のボタンがある。	Among the leaves is a small silver button.
+1524	ボタンを取っておく	Keep the button
+1525	ランダムなレリック#個	# random Relic
+1526	花を活ける	Put the flower in a vase
+1527	アグニの一皿	A Dish from Agni
+1528	「王子がお二人の席を空けてお待ちです」ソーマはすでに三皿目だった。	"The prince has kept seats for you both." Soma is already on his third plate.
+1529	一緒に食べる	Eat together
+1530	最大HPまで回復	Heal to Max HP
+1531	包んで持ち帰る	Take it to go
+1532	残り三戦闘、勝利するたびにHP#回復	Heal # HP after each of the next three victories
+1533	葬儀屋の空の棺	The Undertaker's Empty Coffin
+1534	葬儀屋が棺の蓋を押した。内側に今日の日付で刷られた訃報が貼ってある。「どうだい、伯爵？日付を直してあげようか？」	The Undertaker slides the lid aside. Inside is pasted an obituary printed with today's date. "Well, Earl? Shall I fix the date for you?"
+1535	印刷所を突き止める	Find the print shop
+1536	次のイベントで活字を追跡	Trace the type in the next event
+1537	まず名前を消す	Erase the name first
+1538	次のイベントで遺族に会う	Meet the bereaved in the next event
+1539	冷めていない活字	Type Still Warm
+1540	「名前が全て逆さまです」セバスチャンが活字を鏡に映した。シエルは端の工場番号を指した。「でも、これはそのまま読めるな」	"Every name is reversed." Sebastian holds the type to a mirror. Ciel taps the factory number on the edge. "But this reads the right way round."
+1541	工場を買収する	Buy out the factory
+1542	文面を変える	Change the wording
+1543	基本カード#枚を強化された特殊カードに交換	Swap # Basic card for an upgraded special card
+1544	黒いヴェールの下	Beneath the Black Veil
+1545	通夜に現れた女がヴェールを上げた。訃報に載っていた、まさにその顔だった。「私の葬儀に来てくださってありがとう」	The woman at the wake lifts her veil. It is the very face from the obituary. "Thank you for coming to my funeral."
+1546	馬車で送り返す	Send her home by carriage
+1547	最大HP#増加、HP#回復	Max HP +#, heal # HP
+1548	偽の訃報を回収する	Recall the false obituaries
+1549	エリザベスの片方だけの靴	Elizabeth and the Unpaired Shoes
+1550	「シエル、誰かが急いで出ていったって言ったわよね？でも玄関には左の靴だけが三足あるの」リジーが片方を裏返すと、踵から白粉がこぼれた。	"Ciel, you said someone left in a hurry? But there are three left shoes at the door—only left ones." Lizzie turns one over, and face powder spills from the heel.
+1551	舞台裏を調べる	Search backstage
+1552	次のイベントで代役を追跡	Trace the understudy in the next event
+1553	リジーにホールを任せる	Leave the hall to Lizzie
+1554	次のイベントで最後の曲を待つ	Wait for the last song in the next event
+1555	三人目の代役	The Third Understudy
+1556	「一人で三人分をこなしたというのか？」シエルが尋ねた。少女は肩をすくめた。「おかげで三人分の話を聞けましたわ」	"You're saying you played three parts alone?" Ciel asks. The girl shrugs. "And so I heard three people's stories."
+1557	証言を買う	Buy her testimony
+1558	強化されたレアカード#枚	# upgraded Rare card
+1559	着替えさせる	Have her change clothes
+1560	次の戦闘開始時 ブロック#	# Block at the start of the next combat
+1561	最後のワルツ	The Last Waltz
+1562	演奏が終わっても、一人だけリジーの手を離さなかった。「捕まえたわ、シエル。この人の手首に靴のバックルが付いてる」	When the music ends, one person alone has not let go of Lizzie's hand. "Got him, Ciel. There's a shoe buckle on this one's wrist."
+1563	バックルを受け取る	Take the buckle
+1564	レリック#個獲得	Gain # Relic
+1565	約束の一曲を踊る	Dance the promised dance
+1566	防御カードを最大#枚強化	Upgrade up to # Block cards
+1567	スネークと消えた客車	Snake and the Vanished Carriage
+1568	「さっきから窓の外に同じ家が見えるって。オスカーが」窓硝子を拭くと、その家の灯りも一緒に消えた。	"The same house has been outside the window for a while… says Oscar." Wipe the glass, and the house's lights are wiped away with it.
+1569	窓枠を剥がす	Pry off the window frame
+1570	次のイベントで絵の出所を探す	Trace the painting's origin in the next event
+1571	蛇たちを放しておく	Let the snakes loose
+1572	次のイベントで鳴る合図を待つ	Wait for the signal in the next event
+1573	舞台装置の裏側	Behind the Stage Set
+1574	家の絵の裏に、人が隠れられる通路があった。シエルは塗料の乾いていない扉を一つ選んだ。「こっちだ。取っ手だけがきれいだろう」	Behind the painted house was a passage big enough to hide people. Ciel picks a door whose paint is still wet. "This way. Only the handle is clean."
+1575	通路を進む	Follow the passage
+1576	次の三戦闘に刻印#	Mark # for the next three combats
+1577	設計図をいただく	Take the blueprints
+1578	強化された「記憶の引き出し」を獲得	Gain an upgraded Drawer of Memories
+1579	尾で打つ合図	Signals Tapped by a Tail
+1580	仕切りの向こうから三回、床下から一回。「一人は息をしてないって。エミリーが」セバスチャンが静かに手袋をはめ直した。	Three taps from beyond the partition, one from under the floor. "One of them isn't breathing… says Emily." Sebastian quietly pulls his gloves tight.
+1581	車掌を呼ぶ	Call the conductor
+1582	直接確かめる	See for yourself
+1583	エリートと対決	Fight an Elite
+1584	回収名簿の空欄	A Blank in the Collection Register
+1585	眼鏡を直した男が分厚い名簿を開いた。「ウィリアム・T・スピアーズ。死神派遣協会の者です。この区域の本日の回収対象が一名、名簿から消されました。時間外労働はご免ですので、ご協力願います」	A man adjusts his glasses and opens a thick register. "William T. Spears, of the Grim Reaper Dispatch. One of today's souls for collection in this district has been erased from the register. I refuse to work overtime, so I must ask for your cooperation."
+1586	消された名前を追跡する	Trace the erased name
+1587	次のイベントで名簿の筆跡を確認	Check the handwriting in the next event
+1588	担当者を訪ねる	Call on the reaper in charge
+1589	次のイベントで赤い死神に会う	Meet the red reaper in the next event
+1590	赤い筆跡	Red Handwriting
+1591	名簿の消された箇所に赤いインクが滲んでいた。ウィリアムが溜息をついた。「この色を使う職員は一人しかおりません」シエルが紙を光に透かした。「消したんじゃない。別の名前を上から書いたんだ」	Red ink has bled where the name was erased. William sighs. "Only one employee uses this color." Ciel holds the page to the light. "It wasn't erased. Another name was written over it."
+1592	上書きされた名前を復元する	Restore the overwritten name
+1593	名簿を整理してやる	Put the register in order
+1594	基本カード#枚回収	Collect # Basic cards
+1595	最大HP−#	Max HP −#
+1596	死神の休暇	A Reaper's Holiday
+1597	「あらン、バレちゃった！」赤いコートの死神が鎌を肩に担いだ。「あの人、最後まで薔薇の世話がしたいって言うから、一日だけ延ばしてあげただけよ。でもセバスちゃんなら一曲くらい踊ってくれるわよねェ？」	"Oh my, you caught me!" The reaper in the red coat shoulders her scythe. "He said he wanted to tend his roses to the very end, so I only put it off one little day. But you'll give me one dance, won't you, Sebas-chan?"
+1598	グレルの挑戦を受ける	Accept Grell's challenge
+1599	一日の猶予を見逃す	Overlook the one-day reprieve
+1600	赤い手袋の往診	House Call in Red Gloves
+1601	マダム・レッドは往診鞄を開けて溜息をついた。「シエル、叔母さんから一つお願いしてもいい？今夜、イーストエンドの診療所で薬が足りないの」後ろで執事のグレルがまた鞄を落とした。	Madam Red opens her medical bag and sighs. "Ciel, may your aunt ask a favor? The East End clinic is short of medicine tonight." Behind her, her butler Grell drops the bag again.
+1602	代わりに薬を手に入れる	Fetch the medicine for her
+1603	次のイベントで薬種商を訪ねる	Visit the apothecary in the next event
+1604	診療所を守る	Guard the clinic
+1605	次のイベントで最後の患者に会う	Meet the last patient in the next event
+1606	薬種商の帳簿	The Apothecary's Ledger
+1607	薬種商の帳簿には、同じ薬が三通りの値段で記されていた。セバスチャンがペンを取った。「少々計算が苦手な方のようですね。お手伝いいたしましょう」	The apothecary's ledger lists the same medicine at three different prices. Sebastian takes up a pen. "You seem to struggle a little with sums. Allow me to assist."
+1608	帳簿を正す	Correct the ledger
+1609	薬代を支払う	Pay for the medicine

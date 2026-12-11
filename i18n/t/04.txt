@@ -1,0 +1,223 @@
+920	最初にデッキが一巡した直後	Right after your first reshuffle
+922	逆回りの時計	Backward-Running Clock
+924	書き直された宛先	Rewritten Address
+925	冷めてしまった紅茶	Tea Gone Cold
+927	曲がった回廊	Crooked Gallery
+928	階段の果ての鏡	Mirror at the Top of the Stairs
+930	最後の栞	The Last Bookmark
+932	戻ってくる手紙	The Letter That Returns
+934	水晶の鍵	Crystal Key
+936	閉じた円	Closed Circle
+937	ひびの入った王冠	Cracked Crown
+938	毎ターン エナジー+#。	Energy +# each turn.
+939	休息所でHPを回復できません。	You cannot heal at rest sites.
+940	不眠の時計	Sleepless Clock
+941	毎ターン引く枚数が1枚減ります。	Draw one fewer card each turn.
+942	封印された帳簿	Sealed Ledger
+943	即座に金貨#と呪い1枚を受け取ります。	Immediately gain # Gold and one Curse.
+944	硝子の温室	Glasshouse
+945	毎ターン#枚多く引きます。	Draw # more each turn.
+946	敵が筋力#で開始します。	Enemies start with # Strength.
+947	エリートの報酬がレリック2個に増えます。	Elites reward two Relics.
+948	通常戦闘でカードが出なくなります。	Normal combats no longer offer cards.
+949	喪服のリボン	Mourning Ribbon
+950	戦闘開始時 筋力+#。	Strength +# at the start of combat.
+951	最大HP#減少。	Max HP −#.
+952	書斎のランプ	Study Lamp
+953	シエル専用。	Ciel only.
+954	ターン開始時に洞察を得られなくなり、#ターンごとに得ていたエナジー+#がなくなります。	You no longer gain Insight at the start of each turn, and lose the Energy +{2} every {1} turns.
+955	白いハンカチ	White Handkerchief
+956	セバスチャン専用。	Sebastian only.
+957	反撃がターンをまたいでも最大#まで残ります。	Up to # Counter carries over between turns.
+958	追撃がダメージの代わりに反撃#を与えます。	Pursuit grants # Counter instead of dealing damage.
+959	追跡の鐘の音	Bell of the Chase
+960	毎ターン自動で残す刻印が、全ての敵ではなくHPが最も低い敵1体に#ずつ溜まります。	The Mark you apply automatically each turn goes onto the single lowest-HP enemy (# each) instead of all enemies.
+961	悪魔の契約書	The Devil's Contract
+962	ターン終了時、手札に残ったカード#枚ごとにHP#を失います。	At end of turn, lose {2} HP per {1} card left in your hand.
+963	劉の絹扇	Lau's Silk Fan
+964	ショップ専用。	Shop only.
+965	戦闘ごとに最初のターン ブロック#。	# Block on turn 1 of every combat.
+966	骨董品の鑑定書	Antique Appraisal
+967	ショップで買ったカードが強化された状態で入ります。	Cards bought in the shop come upgraded.
+968	茶葉の箱	Tea Caddy
+969	休息所で休むとアイテム#個を得ます。	Resting at a rest site grants # Item.
+970	葬儀屋のシャベル	The Undertaker's Spade
+971	休息所で「掘り返す」を選ぶとレリック#個を得られます。	At rest sites you may "Dig" to gain # Relic.
+972	フェンシングの練習剣	Fencing Foil
+973	休息所で「鍛錬」を選ぶと、このランの間 筋力+#を得られます。	At rest sites you may "Train" for Strength +# this run.
+974	告解の書	Book of Confession
+975	休息所で「懺悔」を選ぶとカード#枚を削除できます。	At rest sites you may "Confess" to remove # card.
+976	スネークの蛇たち	Snake's Serpents
+977	スネーク合流。	Snake joins you.
+978	戦闘開始時、ランダムな敵1体に脱力#と刻印#を与えます。	At the start of combat, apply # Weak and # Mark to a random enemy.
+979	劉の算盤	Lau's Abacus
+980	ショップに入るたびに金貨を#得ます。	Gain # Gold whenever you enter a shop.
+981	紅茶	Black Tea
+982	ブルーサファイア	Blue Sapphire
+983	エナジー#獲得	Gain # Energy
+984	ローズコーディアル	Rose Cordial
+985	鈴蘭	Lily of the Valley
+986	ブロック#獲得	Gain # Block
+987	アールグレイ	Earl Grey
+988	真紅のインク	Crimson Ink
+989	この戦闘の間 筋力#獲得	Gain # Strength this combat
+990	ジンジャーエール	Ginger Ale
+991	ラズベリー	Raspberry
+992	レモン水	Lemon Water
+993	濃いコーヒー	Strong Coffee
+994	次のターン エナジー#	# Energy next turn
+995	銀の秘薬	Silver Elixir
+996	蜂蜜茶	Honey Tea
+997	HP#回復、ブロック#	Heal # HP, # Block
+998	梅酒	Plum Wine
+999	正午のお茶	Noon Tea
+1000	手札を全て入れ替え	Replace your whole hand
+1001	ベルガモット	Bergamot
+1002	筋力#とブロック#	# Strength and # Block
+1003	黒茶	Dark Tea
+1004	全体ダメージ#、#枚引く	# damage to all, draw #
+1005	ブレックファスト・ブレンド	Breakfast Blend
+1006	ミッドナイト	Midnight
+1007	王室の紅茶	Royal Tea
+1008	洞察#または反撃#	# Insight or # Counter
+1009	薄荷水	Mint Water
+1010	エナジー#、#枚引く	# Energy, draw #
+1011	バターミルク	Buttermilk
+1012	最大HPとHPが#増加	Max HP and HP +#
+1013	ジャスミン	Jasmine
+1014	全ての敵のブロック除去、全体ダメージ#	Remove all enemy Block, # damage to all
+1015	蜂蜜酒	Mead
+1016	敵の筋力#減少、最小#	Enemy Strength −#, minimum #
+1017	ダージリン	Darjeeling
+1018	次のターン 追加で#枚引く	Draw # more next turn
+1019	マサラチャイ	Masala Chai
+1020	筋力#、ブロック#	# Strength, # Block
+1021	黒薔薇水	Black Rose Water
+1022	全ての敵に弱体#、刻印#	Vulnerable # and Mark # to all enemies
+1023	アーモンドブランデー	Almond Brandy
+1024	カードを#枚引く、エナジー#	Draw #, # Energy
+1025	ラベンダーの香水	Lavender Perfume
+1026	加護#	Ward #
+1027	レモンジンジャー	Lemon Ginger
+1028	この戦闘中 気品#	Grace # this combat
+1029	ファントム社のキャンディ	Funtom Candy
+1030	エナジー#、ブロック#	# Energy, # Block
+1031	無月連鎖惨劇	The Moonless Serial Tragedy
+1032	ホワイトチャペル	Whitechapel
+1033	真紅の死神	The Crimson Reaper
+1034	香辛御前試合	The Royal Spice Tournament
+1035	水晶宮	The Crystal Palace
+1036	神の右手	The Right Hand of God
+1037	流浪幻影曲芸	The Wandering Phantom Circus
+1038	ノアの方舟	Noah's Ark
+1039	笛を吹く道化師	The Piper Clown
+1040	嵐中密室殺人	The Locked-Room Murder in the Storm
+1041	ファントムハイヴ	Phantomhive
+1042	女王の白き剣	The Queen's White Sword
+1043	亡者沈没航路	The Voyage of the Sinking Dead
+1044	カンパニア	Campania
+1045	笑う葬儀屋	The Laughing Undertaker
+1046	伝統絶対学院	The Academy of Absolute Tradition
+1047	ウェストン	Weston
+1048	真夜中のお茶会	The Midnight Tea Party
+1049	禁忌人狼樹海	The Forbidden Werewolf Forest
+1050	狼の谷	Wolfsschlucht
+1051	緑の魔女	The Emerald Witch
+1052	蒼星復活教団	The Cult of the Blue Star's Resurrection
+1053	スフィア・ホール	Sphere Hall
+1054	二つの蒼い星	Two Blue Stars
+1055	切り裂きジャック	Jack the Ripper
+1056	グレル・サトクリフ	Grell Sutcliff
+1057	カリー対決	The Curry Contest
+1058	アグニ	Agni
+1059	ノアの方舟サーカス	Noah's Ark Circus
+1060	ジョーカー	Joker
+1061	ファントムハイヴ邸殺人事件	The Phantomhive Manor Murders
+1062	チャールズ・グレイ伯爵	Earl Charles Grey
+1063	豪華客船カンパニア号	The Luxury Liner Campania
+1064	葬儀屋(アンダーテイカー)	Undertaker
+1065	寄宿学校ウェストン校	Weston College
+1066	ヒルデ・ディックハウト	Hilde Dickhaut
+1067	青の教団	The Blue Cult
+1068	ブラバット・スカイ	Blavat Sky
+1069	ホワイトチャペルで女たちが殺され続けているそうだ。	They say women keep being murdered in Whitechapel.
+1070	女王陛下はたいそう心を痛めておいでらしい。	Her Majesty seems deeply troubled by it.
+1071	被害者には共通点がございます。どの遺体も「同じ部位」が切り取られていたそうです。	The victims share one thing in common. Each body had "the same part" cut out, I am told.
+1072	だとすれば、犯人は医学の知識がある人間か？	Then the culprit is someone with medical knowledge?
+1073	実行に移す前に、少し考えておきたい。	I want to think this through before we act.
+1074	セバスチャン、チェス盤を持ってこい。	Sebastian, bring me the chessboard.
+1075	チェス盤、でございますか。	The chessboard, my lord?
+1076	ああ。	Yes.
+1077	事件に関わる人間を全員チェスの駒として並べて、盤の上で先に戦ってみるんだ。	I'll set up everyone tied to this case as chess pieces and fight it out on the board first.
+1078	スコットランド・ヤードも、貴族も、顔見知りも例外はない。	Scotland Yard, the nobility, familiar faces—no exceptions.
+1079	賢明でいらっしゃいます。	Most wise.
+1080	盤上で負けた手は、実戦で指さなければよいのですから。	A move that loses on the board need simply not be played in earnest.
+1081	最後まで残った駒が犯人になるだろう。	The last piece standing will be the culprit.
+1082	そこからが実戦だ。	That is when the real game begins.
+1083	でしたら、盤の外のことは私がお引き受けいたします。	In that case, I shall take care of matters off the board.
+1084	マイロード。	My lord.
+1085	インド帰りの英国人が襲撃されている。	Englishmen back from India are being attacked.
+1086	犯人はインド人と推定されているが…。	The culprit is presumed to be Indian, but…
+1087	そして今朝、インドの王子とその執事が、屋敷に滞在したいと訪ねてまいりました。	And this morning, an Indian prince and his butler arrived, announcing they would stay at the manor.
+1088	よりによってこんな時に客とはな。	Guests, at a time like this.
+1089	あの王子が敵になるはずはないが、ひとまずいつも通りにやってみるしかないな。	That prince could hardly be an enemy, but I suppose we do what we always do.
+1090	たとえご友人でも、駒として置かれるおつもりですか。	You would set even a friend on the board as a piece?
+1091	友人だと。	A friend?
+1092	そんなんじゃない。	It's nothing like that.
+1093	どんな手を指す人間か分からなければ、信用できないからな…。	I can't trust someone until I know what moves he makes…
+1094	ああ、そうだ。	Ah, that's right.
+1095	セバスチャン。	Sebastian.
+1096	近々、ロイヤルワラントを懸けたカリー大会が開かれる。	A curry contest with a Royal Warrant at stake is to be held soon.
+1097	今度はファントム社も食品事業に乗り出してみようと思うんだが、どうだ？	I'm thinking Funtom should try its hand at the food business this time. What do you say?
+1098	まさか今、私にカリーを作れと…。	Surely you are not telling me to make curry…
+1099	ロンドン近郊で子供たちが消えている。	Children are vanishing around London.
+1100	そして消えた場所では、いつも同じサーカス団が公演をしていた。	And wherever they vanish, the same circus has always been performing.
+1101	ノアの方舟サーカスと申します。	It is called the Noah's Ark Circus.
+1102	調査のため、入団試験を受けて中に入るというのはいかがでしょう？	For the investigation, how about taking the entrance audition and getting inside?
+1103	僕に曲芸をしろと言うのか？	Are you telling me to do acrobatics?
+1104	もちろん、坊ちゃんには少々ご無理かもしれませんが。	Of course, it may be a little beyond you, young master.
+1105	…うるさい。	…Be quiet.
+1106	とにかく、今回も始めるぞ。	Anyway, let's begin, same as always.
+1107	僕の屋敷で殺人事件が起きるとは…。	A murder, in my own manor…
+1108	客が一人死んだのに、嵐のせいで誰も外に出られない。	A guest is dead, and the storm keeps anyone from leaving.
+1109	ふむ。今回の招待客のお一人が、ささやかな「悪戯」をなさったようですね。	Hm. It seems one of our guests has played a little "prank."
+1110	女王陛下も人が悪い。	Her Majesty, honestly.
+1111	こうやって人を試されるんだからな。	This is how she tests people.
+1112	今回の舞台はファントムハイヴ邸でございます。	This time, the stage is Phantomhive Manor.
+1113	容疑者が全員この中に揃っているのですから、坊ちゃんにはこの上なく有利な状況かと。	With every suspect gathered within these walls, the situation could not favor you more, young master.
+1114	それじゃ、客人をもてなしてやるとするか。	Then let's show our guests some hospitality.
+1115	僕はゲームでは絶対に負けない主義なんだ。	I make it a rule never to lose at games.
+1116	近頃、世間は死者を蘇らせるというカルンスタイン病院の噂で持ちきりでございますね。	Lately, society is abuzz with rumors of Karnstein Hospital, said to raise the dead.
+1117	問題のカルンスタイン病院では、院長リアン・ストーカーを筆頭に、上層部の医師たちが「暁(アウローラ)学会」という会合を開いているそうです。	At the hospital in question, the senior doctors, led by Director Rian Stoker, are said to hold gatherings called the "Aurora Society."
+1118	次の集会は#月#日、サウサンプトン港から出航する客船の上で開かれる予定です。	The next meeting is set for {2} April, aboard a liner sailing from Southampton.
+1119	ふん、船の上で集会とはな。	Hmph. A meeting aboard a ship.
+1120	実に貴族的…	How very aristocratic…
+1121	ん？	Hm?
+1122	その日は、ブルースターライン社の豪華客船、カンパニア号が処女航海をする日じゃないか？	Isn't that the day the Blue Star Line's luxury liner, the Campania, makes her maiden voyage?
+1123	はい。	Yes.
+1124	乗客名簿にも、その学会の医師たちの名がございます。	The society's doctors are on the passenger list as well.
+1125	今回の調査には、新しく雇ったスネークの力を借りてみてはいかがでしょう？	For this investigation, why not enlist our newly hired Snake?
+1126	あの蛇たちは役に立ちそうだな。	Those snakes of his should be useful.
+1127	船の隅々まで探らせよう。	I'll have them search every corner of the ship.
+1128	では、今回もチェス盤をご用意いたしましょうか？	Then shall I prepare the chessboard once again?
+1129	海の上では逃げ場もない。背水の陣を敷くしかないな。	There's nowhere to run at sea. We fight with our backs to the water.
+1130	処女航海が無事に終わることをお祈りしております。	I do hope the maiden voyage ends without incident.
+1131	英国屈指の名門寄宿学校、ウェストン校。	Weston College, one of England's most prestigious boarding schools.
+1132	去年の夏から、生徒が何人も家に帰らず、連絡もぷっつり途絶えたそうだ。	Since last summer, several students have not come home, and all word from them has stopped.
+1133	女王陛下の憂いの種になったらしいから、直接ウェストンに入ってみるしかないな。	It has come to trouble Her Majesty, so there's nothing for it but to enter Weston myself.
+1134	校内の調査は僕がやる。お前は教師として入って、気づかれないように僕をサポートしろ。	I'll handle the investigation inside. You come in as a teacher and support me without being noticed.
+1135	イエス、マイロード。	Yes, my lord.
+1136	聞くところによると、監督生四人が学校を牛耳っているらしい。	From what I hear, four prefects run the school.
+1137	悪い連中ではなさそうだが…。	They don't seem like bad sorts, but…
+1138	それでも例外はない。	Even so, no exceptions.
+1139	今回の試合は、伝統という規則の上で行われるのですね。	So this match is to be played upon the rules of tradition.
+1140	そういう細かい規則が多い場所ほど、隙も多いものだ。	The more petty rules a place has, the more gaps there are.
+1141	それでも、校則はきちんとお守りくださいませ。	Even so, do mind the school rules.
+1142	今度はドイツだ。	This time it's Germany.
+1143	南部のある森で、不審な死が相次いでいるそうだ。	Suspicious deaths keep occurring in a forest in the south.
+1144	森に足を踏み入れた者は魔女の呪いを受け、顔が腫れ上がって死ぬのだそうです。	Those who set foot in the forest are cursed by a witch, they say, and die with their faces swollen.
+1145	現地ではそこを「人狼の森」と呼んでおります。	The locals call it the "Werewolves' Forest."
+1146	魔女に人狼とはな。	Witches and werewolves.
+1147	おとぎ話のような話を、女王陛下は本気で心配なさっているのか？	Is Her Majesty seriously worried about something out of a fairy tale?
+1148	森の奥には、よそ者を入れない村がございます。	Deep in the forest lies a village that admits no outsiders.
+1149	「狼の谷」という名で、領主は「緑の魔女」と呼ばれているそうです。	It is called "Wolfsschlucht," and its lord is known as the "Emerald Witch."
