@@ -12,7 +12,7 @@ const I18N=(()=>{
  const miss=new Map(),seen=new Map()
  const pick=()=>{
    try{const q=new URLSearchParams(location.search).get('lang');if(q&&(LANGS[q]||q==='xx'))return q}catch{}
-   try{const p=JSON.parse(localStorage.getItem('nocturne.lang'));if(p&&LANGS[p])return p}catch{}
+   try{const p=read('lang',null);if(p&&LANGS[p])return p}catch{}
    const n=(navigator.language||'ko').toLowerCase()
    return n.startsWith('ko')?'ko':n.startsWith('ja')?'ja':'en'
  }
@@ -137,7 +137,7 @@ const I18N=(()=>{
  }
  function set(l){
    if(!LANGS[l]||l===lang)return
-   try{localStorage.setItem('nocturne.lang',JSON.stringify(l))}catch{}
+   try{write('lang',l)}catch{}
    try{const u=new URL(location.href);u.searchParams.delete('lang');location.replace(u.toString())}catch{location.reload()}
  }
  if(typeof document!=='undefined')init()

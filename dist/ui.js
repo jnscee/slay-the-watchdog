@@ -83,8 +83,8 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 // 1.89 — 기준은 시엘의 머리(정수리~턱 84px, 둥근 얼굴)다. 세바스찬의 전투 그림은 머리가 78px에 얼굴이 좁아 작아 보여서 1.12배로 그리고, 머리가 82px 이하로 읽힌 어른 인물은 1.05배로 그린다.
 const CAST_FIT={"boss-hilde":0.88,"cast-lau":0.94,"cast-masked-lady":0.95,"summon-acrobat":0.93,"player-sebastian":1.12,"player-sebastian-school":1.12,"boss-agni":1.05,"boss-undertaker":1.05,"boss-undertaker-school":1.05,"cast-anne":1.05,"cast-madam-red":1.05,"cast-snake":1.05,"cast-soma":1.05}
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?(CAST_FIT[art]?'--cs:'+CAST_FIT[art]+';':''):'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
-// 화면에 보이는 판 번호는 1.0으로 적는다(소유자 지시). BUILD는 배포마다 올리는 안쪽 번호로, 설정의 제작 정보와 주소의 ?v= 에만 쓴다.
-const BUILD='1.95',VERSION=BUILD // 1.95 — 화면에 보이는 판 번호는 빌드 번호 그대로다
+// 타이틀과 설정에 현재 빌드를 표시합니다.
+const BUILD='1.96',VERSION=BUILD // 1.95 — 화면에 보이는 판 번호는 빌드 번호 그대로다
 const ART_VER='1.94'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -316,7 +316,7 @@ function hud(){
 }
 function mapBoard(look=false){
  const rows=G.map;let links='',nodes=''
- let vertical=matchMedia('(orientation:portrait) and (max-width:1000px)').matches
+ let vertical=matchMedia('(aspect-ratio < 1/1)').matches
  let pos=n=>vertical?[3+n.p*94,6+n.y*87/(rows.length-1)]:[5.5+n.y*89/(rows.length-1),8+n.p*84]
  for(const row of rows)for(let n of row){
   const [x,y]=pos(n),done=G.path[n.y]===n.x,ok=!look&&accessible(n),here=done&&n.y===G.floor
@@ -662,6 +662,8 @@ function render(transition=true){
  document.body.dataset.arc=ownBg?arcNow:''
  document.body.dataset.act=ownBg?0:[0,1,1,2,1,2,0,2][arcNow]
  document.body.classList.toggle('reduce',!prefs.fx)
+ document.body.classList.toggle('large-text',!!prefs.largeText)
+ document.body.classList.toggle('low-power',!!prefs.lowPower)
  const pure=['title','choose','story','victory','defeat'].includes(screen)
  app.innerHTML=(pure?'':hud())+(screen==='title'?title():screen==='choose'?choose():screen==='story'?story():screen==='map'?mapPage():screen==='combat'?combat():['defeat','victory'].includes(screen)?finish():room())
  if(deckDecision()){
@@ -818,7 +820,7 @@ if(typeof MutationObserver==='function'&&typeof requestAnimationFrame==='functio
   if(el&&termText(el.dataset.kw))termPop(el);else document.querySelector('.termpop')?.remove()
  })
 }
-// 14.3 — 튜토리얼(화면별 안내 말풍선)과 '처음 보는 말' 풀이. 진행은 nocturne.coach14에 저장한다.
+// 14.3 — 튜토리얼(화면별 안내 말풍선)과 '처음 보는 말' 풀이. 진행은 coach14에 저장한다.
 let coach=read('coach14',null)
 if(!coach||typeof coach!=='object')coach={on:true,done:{},learned:{}}
 const saveCoach=()=>write('coach14',coach)
@@ -887,15 +889,33 @@ function showLearn(){
 }
 // 14.4 — 시드 입력, 커스텀 모드, 업적. 시드·커스텀 판은 승천 해금·유산·통계(ledger13)에서 뺀다.
 let customSeed='',customMods=[],exportText='',importData=null
-// 1.90 — 저장 옮기기. 저장은 localStorage의 nocturne. 키 전부다(run·records·prefs·legacy13·achv14·coach14·ledger13·asc3 등).
+// 1.90 — 저장 옮기기. 현재 선택한 저장 영역의 게임 항목을 내보낸다(run·records·prefs·legacy13·achv14·coach14·ledger13·asc3 등).
 const SAVE_TAG='PGO1:'
-function saveKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('nocturne.'))ks.push(k)}}catch{}return ks}
+const localized=(ko,en,ja)=>({en,ja})[typeof I18N==='undefined'?'ko':I18N.lang]||ko
+const badSave=()=>localized('저장 데이터가 손상됐거나 지원하지 않는 형식입니다.','Invalid or unsupported save data.','セーブデータが破損しているか、未対応の形式です。')
+const fileError=()=>localized('파일을 읽을 수 없습니다. 저장 장치를 확인해 주십시오.','Unable to read the file. Check the drive.','ファイルを読み込めません。保存先を確認してください。')
+const MAX_BACKUP=16*1024*1024
 function b64enc(t){const b=new TextEncoder().encode(t);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
 function b64dec(t){const s=atob(t),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return new TextDecoder().decode(b)}
-function packSave(){const data={};for(const k of saveKeys()){try{data[k.slice(9)]=localStorage.getItem(k)}catch{}}return SAVE_TAG+b64enc(JSON.stringify({app:'phantomhive-go',v:1,build:BUILD,date:today(),data}))}
-function unpackSave(text){try{let t=String(text||'').replace(/\s+/g,'');const at=t.indexOf(SAVE_TAG);if(at<0)return null;t=t.slice(at+SAVE_TAG.length).replace(/[^A-Za-z0-9+/=]/g,'');const d=JSON.parse(b64dec(t));if(!d||d.app!=='phantomhive-go'||!d.data||typeof d.data!=='object')return null;for(const k in d.data)if(typeof d.data[k]!=='string'||!/^[A-Za-z0-9_.-]+$/.test(k))return null;return d}catch{return null}}
+function packSave(){
+ try{
+  const data=SaveStore.snapshot()
+  // If quota blocked auto-save, still export the live run instead of an older turn.
+  if(view==='game'&&G&&!['victory','defeat'].includes(G.screen))data.run=JSON.stringify(G)
+  if(!Object.keys(data).length)return ''
+  return SAVE_TAG+b64enc(JSON.stringify({app:'phantomhive-go',v:1,build:BUILD,date:today(),data}))
+ }catch{return ''}
+}
+function unpackSave(text){
+ try{
+  if(typeof text!=='string'||text.length>MAX_BACKUP)return null
+  const t=text.replace(/\s+/g,'')
+  if(!t.startsWith(SAVE_TAG))return null
+  return SaveStore.validate(JSON.parse(b64dec(t.slice(SAVE_TAG.length))))
+ }catch{return null}
+}
 function saveInfo(d){if(!d)return '저장 없음';const get=(k,def)=>{try{return JSON.parse(d.data[k])??def}catch{return def}};const rec=get('records',[]),leg=get('legacy13',null),run=get('run',null);const parts=['기록 '+(Array.isArray(rec)?rec.length:0)+'판'];if(leg&&leg.seals!=null)parts.push('인장 '+leg.seals);parts.push(run&&run.hero!=null?'진행 중인 판 있음('+HERO[run.hero].short+' · '+(Math.min(run.act||0,LAST-1)+1)+'장)':'진행 중인 판 없음');return parts.join(' · ')}
-function applySave(d){try{for(const k of saveKeys())localStorage.removeItem(k);for(const k in d.data)localStorage.setItem('nocturne.'+k,d.data[k]);return true}catch{return false}}
+function applySave(d){return SaveStore.replace(d)}
 const seedCode=n=>(n>>>0).toString(36).toUpperCase()
 function seedValue(text){
  const t=String(text).trim();if(!t)return null
@@ -1094,7 +1114,7 @@ function settings(){
  const sec=(icon,title,sub,body)=>`<section class="set-sec"><h3><i class="set-hic">${ic(icon)}</i><span>${title}<small>${sub}</small></span></h3>${body}</section>`
  dialog('settings','설정',`<div class="settings set19 set20">
  ${sec('audio','소리','효과음과 배경음악의 크기',`<div class="set-sliders">${slider('sfx','bell','효과음')}${slider('music','audio','배경음악')}</div><div class="set-grid one">${tile('pref','mute','음소거','모든 소리를 끕니다',!!prefs.mute,'data-k="mute"')}</div>`)}
- ${sec('star','화면과 진행','전투 화면의 움직임과 안내',`<div class="set-grid">${tile('pref','flame','화면 연출','타격 효과와 화면 흔들림',!!prefs.fx,'data-k="fx"')}${tile('pref','clock','빠른 진행','카드와 적의 동작을 짧게',!!prefs.fast,'data-k="fast"')}${tile('cardHelp','deck','카드 해설','카드를 누르면 효과 풀이 창을 띄웁니다',!prefs.noCardHelp)}${document.documentElement.requestFullscreen?tile('full','expand',document.fullscreenElement?'전체 화면 해제':'전체 화면','브라우저 창을 가득 채웁니다',null):''}</div>`)}
+ ${sec('star','화면과 진행','전투 화면의 움직임과 안내',`<div class="set-grid">${tile('pref','flame','화면 연출','타격 효과와 화면 흔들림',!!prefs.fx,'data-k="fx"')}${tile('pref','clock','빠른 진행','카드와 적의 동작을 짧게',!!prefs.fast,'data-k="fast"')}${tile('pref','clock',localized('저사양 모드','Low power','軽量モード'),localized('입자와 효과 해상도를 낮춥니다','Reduce particles and effect resolution','粒子数と演出の解像度を抑えます'),!!prefs.lowPower,'data-k="lowPower"')}${tile('pref','book',localized('큰 글자','Large text','文字を拡大'),localized('카드 해설과 대사, 안내를 확대합니다','Enlarge card details, dialogue and tips','カード解説・台詞・案内を拡大します'),!!prefs.largeText,'data-k="largeText"')}${tile('cardHelp','deck','카드 해설','카드를 누르면 효과 풀이 창을 띄웁니다',!prefs.noCardHelp)}${document.documentElement.requestFullscreen?tile('full','expand',document.fullscreenElement?'전체 화면 해제':'전체 화면','브라우저 창을 가득 채웁니다',null):''}</div>`)}
  ${sec('book','안내','처음 하는 분을 위한 도움말',`<div class="set-grid">${tile('coachToggle','info','튜토리얼 안내','처음 보는 화면에서 말풍선으로 알려 줍니다',!!coach.on)}${tile('tutorial','play','튜토리얼 처음부터','안내를 처음 상태로 되돌립니다',null)}${tile('help','question','게임 방법','전투와 화면 읽는 법',null)}${tile('glossary','book','용어집','게임에서 쓰는 말 풀이',null)}</div>`)}
  ${typeof I18N==='undefined'?'':sec('book','언어 · Language · 言語','화면에 보이는 글의 언어',langBar())}
  ${sec('mail','저장 옮기기','다른 기기나 브라우저에서 이어서 하기',`<div class="set-grid">${tile('saveExport','mail','저장 내보내기','기록·유산·진행 중인 판을 글자로 꺼냅니다',null)}${tile('saveImport','deck','저장 불러오기','내보낸 글자를 붙여 넣어 이어서 합니다',null)}</div>`)}
@@ -1410,7 +1430,13 @@ function act(a,i,k,y){
  if(a==='daily'){dialog('daily','일일 도전',dailyPage());return}
  if(a==='dailyStart'){dailyDay=i;hero=i%2;difficulty=0;asc=0;closeModal();act('begin');return}
  if(a==='new'){dailyDay=0;hero=0;asc=0;difficulty=0;view='choose';render();return}
- if(a==='resume'){G=saved;if(!G.journal&&G.steps)G.partialJournal=true;dailyDay=G.daily||0;if(G.map.length===10)G.totalNodes=45-5*(G.act+1);G.keys??=[];G.asc??=0;G.boss??=ARCS[Math.min(G.act,LAST-1)].kit;if(G.b){G.b.order??=0;G.b.count??=0;G.b.tally??=G.b.played}if(G.b?.kind==='boss')G.b.boss??=G.boss;selected=-1;view='game';render();sound('start');return}
+ if(a==='resume'){
+  if(!saved)return
+  try{
+   G=saved;if(!G.journal&&G.steps)G.partialJournal=true;dailyDay=G.daily||0;if(G.map.length===10)G.totalNodes=45-5*(G.act+1);G.keys??=[];G.asc??=0;G.boss??=ARCS[Math.min(G.act,LAST-1)].kit;if(G.b){G.b.order??=0;G.b.count??=0;G.b.tally??=G.b.played}if(G.b?.kind==='boss')G.b.boss??=G.boss;selected=-1;view='game';render();sound('start')
+  }catch(err){console.error(err);saved=null;SaveStore.damaged.add('run');resetTitle();toast(badSave())}
+  return
+ }
  if(a==='settings'){settings();return}
  if(a==='help'){dialog('help','게임 방법',helpPage());return}
  if(a==='coachNext'){const k=COACH[G.screen].findIndex((_,i)=>!coach.done[G.screen+i]);if(k>=0)coach.done[G.screen+k]=true;saveCoach();coachCheck();learnScan();return}
@@ -1433,7 +1459,14 @@ function act(a,i,k,y){
  if(a==='cardHelp'){prefs.noCardHelp=!prefs.noCardHelp;write('prefs',prefs);settings();return}
  if(a==='relicToggle'){prefs.relicShut=!prefs.relicShut;write('prefs',prefs);render(false);return}
  if(a==='lang'){if(typeof I18N!=='undefined'&&I18N.lang!==k){if(view==='game'&&G&&!['victory','defeat'].includes(G.screen))save();I18N.set(k)}return}
- if(a==='pref'){prefs[k]=!prefs[k];write('prefs',prefs);document.body.classList.toggle('reduce',!prefs.fx);settings();if(view==='title')render(false);return}
+ if(a==='pref'){prefs[k]=!prefs[k];write('prefs',prefs)
+  document.body.classList.toggle('reduce',!prefs.fx)
+  document.body.classList.toggle('large-text',!!prefs.largeText)
+  document.body.classList.toggle('low-power',!!prefs.lowPower)
+  if(k==='lowPower'||k==='fx'){size();if(!prefs.fx)parts.length=0}
+  const pos=$('.dialogcontent')?.scrollTop||0
+  settings();if($('.dialogcontent'))$('.dialogcontent').scrollTop=pos
+  if(view==='title')render(false);return}
  if(a==='full'){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).then(settings).catch(()=>toast('전체 화면을 지원하지 않습니다.'));return}
  if(a==='hero'){hero=i;asc=0;sound('pick');render(false);return}
  if(a==='diff'){difficulty=i;render(false);return}
@@ -1451,12 +1484,12 @@ function act(a,i,k,y){
  if(a==='journal'){journalPage(i);return}
  if(a==='report'){reportPage();return}
  if(a==='compareRun'){comparePage(i);return}
- // 1.90 — 저장 옮기기: nocturne. 으로 시작하는 저장 전부를 한 덩어리의 글자(PGO1: + base64)로 꺼내고, 다른 기기에서 붙여 넣어 되돌린다.
- if(a==='saveExport'){if(view==='game'&&G&&!['victory','defeat'].includes(G.screen))save();exportText=packSave();const info=saveInfo(unpackSave(exportText));dialog('export','저장 내보내기','<p>아래 글자를 모두 복사해서 다른 기기의 「저장 불러오기」에 붙여 넣으십시오. 메모장이나 자신에게 보내는 메시지로 옮기면 됩니다.</p><textarea id="exportBox" class="exportbox" readonly>'+exportText+'</textarea><div class="exportbtns">'+btn('exportCopy','전체 복사','primary padded')+(navigator.share?btn('exportShare','공유하기','quiet padded'):'')+btn('exportFile','파일로 저장','quiet padded')+'</div><p class="statnote">'+info+' · '+Math.ceil(exportText.length/1024)+'KB</p><p class="statnote">이 글자에는 이 기기의 기록, 유산, 승천 해금, 업적, 설정과 진행 중인 판이 들어 있습니다. 내보내도 이 기기의 저장은 그대로 남습니다.</p>');return}
+ // 1.90 — 저장 옮기기: 활성 저장을 한 덩어리의 글자(PGO1: + base64)로 꺼내고, 다른 기기에서 붙여 넣어 되돌린다.
+ if(a==='saveExport'){if(view==='game'&&G&&!['victory','defeat'].includes(G.screen))save();exportText=packSave();const packed=unpackSave(exportText);if(!packed){toast(badSave());return}const info=saveInfo(packed);dialog('export','저장 내보내기','<p>아래 글자를 모두 복사해서 다른 기기의 「저장 불러오기」에 붙여 넣으십시오. 메모장이나 자신에게 보내는 메시지로 옮기면 됩니다.</p><textarea id="exportBox" class="exportbox" readonly>'+exportText+'</textarea><div class="exportbtns">'+btn('exportCopy','전체 복사','primary padded')+(navigator.share?btn('exportShare','공유하기','quiet padded'):'')+btn('exportFile','파일로 저장','quiet padded')+'</div><p class="statnote">'+info+' · '+Math.ceil(exportText.length/1024)+'KB</p><p class="statnote">이 글자에는 이 기기의 기록, 유산, 승천 해금, 업적, 설정과 진행 중인 판이 들어 있습니다. 내보내도 이 기기의 저장은 그대로 남습니다.</p>');return}
  if(a==='saveImport'){importData=null;dialog('import','저장 불러오기','<p>다른 기기에서 내보낸 글자를 아래 칸에 붙여 넣고 「확인」을 누르십시오.</p><textarea id="importBox" class="exportbox" placeholder="PGO1: 로 시작하는 글자를 여기에 붙여 넣으십시오." spellcheck="false" autocomplete="off"></textarea><div class="exportbtns">'+btn('importCheck','확인','primary padded')+btn('importPaste','붙여 넣기','quiet padded')+'<label class="quiet padded filebtn">파일에서 읽기<input type="file" id="importFile" accept=".txt,.json,text/plain,application/json"></label></div><p class="statnote">불러오면 이 기기에 있던 저장이 불러온 저장으로 바뀝니다. 다음 화면에서 내용을 확인한 뒤에 바뀝니다.</p>');return}
  if(a==='importPaste'){const box=document.querySelector('#importBox');try{navigator.clipboard.readText().then(t=>{if(box&&t)box.value=t},()=>toast('자동으로 붙여 넣을 수 없습니다. 글자 칸을 길게 눌러 붙여 넣어 주십시오.'))}catch{toast('자동으로 붙여 넣을 수 없습니다. 글자 칸을 길게 눌러 붙여 넣어 주십시오.')};return}
- if(a==='importCheck'){const box=document.querySelector('#importBox'),d=unpackSave(box?box.value:'');if(!d){toast('저장 글자를 읽을 수 없습니다. 처음부터 끝까지 모두 복사했는지 확인해 주십시오.');return}importData=d;const mine=saveInfo(unpackSave(packSave()));dialog('importConfirm','저장 불러오기','<div class="imp"><div class="imp-row"><small>불러올 저장</small><b>'+saveInfo(d)+'</b><span>'+String(d.date||'').replace(/^(\d{4})(\d{2})(\d{2})$/,'$1년 $2월 $3일에 내보냄')+' · 빌드 '+(d.build||'?')+'</span></div><div class="imp-row old"><small>이 기기의 저장(사라집니다)</small><b>'+mine+'</b></div></div><p>불러오면 이 기기의 저장이 위의 「불러올 저장」으로 바뀌고, 되돌릴 수 없습니다. 이 기기의 저장을 남기고 싶으면 먼저 「저장 내보내기」로 꺼내 두십시오.</p><div class="exportbtns">'+btn('importApply','이 저장으로 바꾸기','primary padded')+btn('saveImport','취소','quiet padded')+'</div>');return}
- if(a==='importApply'){if(!importData)return;if(applySave(importData)){toast('저장을 불러왔습니다. 화면을 다시 엽니다.');setTimeout(()=>location.reload(),600)}else toast('저장을 쓰지 못했습니다. 브라우저의 저장 공간을 확인해 주십시오.');return}
+ if(a==='importCheck'){importData=null;const box=document.querySelector('#importBox'),d=unpackSave(box?box.value:'');if(!d){toast(badSave());return}importData=d;const mine=saveInfo(unpackSave(packSave()));dialog('importConfirm','저장 불러오기','<div class="imp"><div class="imp-row"><small>불러올 저장</small><b>'+saveInfo(d)+'</b><span>'+String(d.date||'').replace(/^(\d{4})(\d{2})(\d{2})$/,'$1년 $2월 $3일에 내보냄')+' · 빌드 '+(d.build||'?')+'</span></div><div class="imp-row old"><small>이 기기의 저장(사라집니다)</small><b>'+mine+'</b></div></div><p>불러오면 이 기기의 저장이 위의 「불러올 저장」으로 바뀌고, 되돌릴 수 없습니다. 이 기기의 저장을 남기고 싶으면 먼저 「저장 내보내기」로 꺼내 두십시오.</p><div class="exportbtns">'+btn('importApply','이 저장으로 바꾸기','primary padded')+btn('saveImport','취소','quiet padded')+'</div>');return}
+ if(a==='importApply'){if(!importData)return;if(applySave(importData)){locked=true;stopAuto();importData=null;toast('저장을 불러왔습니다. 화면을 다시 엽니다.');setTimeout(()=>location.reload(),600)}else toast('저장을 쓰지 못했습니다. 브라우저의 저장 공간을 확인해 주십시오.');return}
  if(a==='exportCopy'){const box=document.querySelector('#exportBox');const done=()=>toast('복사했습니다. 다른 기기의 「저장 불러오기」에 붙여 넣으십시오.');const fallback=()=>{if(box){box.focus();box.select();box.setSelectionRange(0,box.value.length)}let ok=false;try{ok=document.execCommand('copy')}catch{}ok?done():toast('자동 복사가 막혀 있습니다. 글자 칸을 길게 눌러 전체 선택 후 복사해 주십시오.')};try{navigator.clipboard.writeText(exportText).then(done,fallback)}catch{fallback()};return}
  if(a==='exportShare'){try{navigator.share({title:'팬텀하이브: 그랜드 오더 저장',text:exportText}).catch(()=>{})}catch{toast('공유를 열 수 없습니다. 전체 복사를 써 주십시오.')};return}
  if(a==='exportFile'){try{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([exportText],{type:'text/plain'}));link.download='phantomhive-save-'+today()+'.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000);toast('저장이 시작되지 않으면 전체 복사를 써 주십시오.')}catch{toast('이 화면에서는 파일 저장이 막혀 있습니다. 전체 복사를 써 주십시오.')};return}
@@ -1529,7 +1562,18 @@ function act(a,i,k,y){
 document.addEventListener('input',e=>{
  let k=e.target.dataset.key;if(!k)return;prefs[k]=+e.target.value;const o=e.target.closest('label')?.querySelector('output');if(o)o.value=prefs[k];e.target.style.setProperty('--v',prefs[k]+'%');write('prefs',prefs)
 })
-document.addEventListener('change',e=>{if(e.target.dataset.key==='sfx')sound('pick');if(e.target.id==='importFile'){const f=e.target.files&&e.target.files[0];if(f){const r=new FileReader();r.onload=()=>{const box=document.querySelector('#importBox');if(box)box.value=String(r.result||'')};r.readAsText(f)}}})
+document.addEventListener('change',e=>{
+ if(e.target.dataset.key==='sfx')sound('pick')
+ if(e.target.id!=='importFile')return
+ const input=e.target,f=input.files?.[0],box=$('#importBox')
+ if(!f||!box)return
+ importData=null;box.value=''
+ if(f.size>MAX_BACKUP){toast(badSave());input.value='';return}
+ const reader=new FileReader()
+ reader.onload=()=>{if(box.isConnected&&input.files?.[0]===f)box.value=String(reader.result||'')}
+ reader.onerror=reader.onabort=()=>{if(box.isConnected&&input.files?.[0]===f){input.value='';toast(fileError())}}
+ try{reader.readAsText(f)}catch{toast(fileError())}
+})
 document.addEventListener('click',e=>{
  const term=e.target.closest('.kw');if(term&&!term.closest('button,[data-a]')){e.preventDefault();termPop(term);return}
  if(autoMode&&e.target.closest('.autobtn')){stopAuto();return}
@@ -1558,7 +1602,7 @@ document.addEventListener('pointermove',e=>{
  }
 })
 function release(e){
- if(!drag)return
+ if(!drag||drag.id!==e.pointerId)return
  const d=drag;drag=null;aim=null
  if(!d.active)return
  d.el.classList.remove('held');$$('.hoveraim').forEach(x=>x.classList.remove('hoveraim'))
@@ -1598,12 +1642,38 @@ function fitCastSprites(){
 app.addEventListener('load',event=>{
  if(event.target.classList?.contains('cast-sprite'))fitCastSprites()
 },true)
-addEventListener('resize',fitCastSprites)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)ctx?.suspend();else ctx?.resume()})
+let layoutFrame=0
+function refreshLayout(){
+ if(layoutFrame)return
+ layoutFrame=requestAnimationFrame(()=>{
+  layoutFrame=0;size();fitCastSprites();fitRelics()
+ })
+}
+function cancelAim(){
+ if(drag){drag.el.classList.remove('held');drag=null}
+ aim=null;$$('.hoveraim').forEach(x=>x.classList.remove('hoveraim'))
+}
+addEventListener('resize',refreshLayout)
+addEventListener('blur',cancelAim)
+addEventListener('pageshow',refreshLayout)
+document.addEventListener('fullscreenchange',()=>{refreshLayout();if(modal==='settings')settings()})
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){cancelAim();ctx?.suspend().catch(()=>{})}
+ else{refreshLayout();ctx?.resume().catch(()=>{})}
+ bgmSync()
+})
+addEventListener('storage',ev=>{
+ if(ev.key===SaveStore.marker){
+  stopAuto();locked=true
+  toast(localized('다른 창에서 저장이 변경되었습니다. 새로고침합니다.','Save changed in another tab. Reloading.','他のタブでセーブが変更されました。再読み込みします。'))
+  setTimeout(()=>location.reload(),1200)
+ }
+})
+if(SaveStore.damaged.size)toast(localized('손상된 저장 항목을 제외하고 열었습니다.','Skipped damaged save entries.','破損したセーブ項目を除いて開きました。'))
 render()
 
 
-matchMedia('(orientation:portrait) and (max-width:1000px)').addEventListener('change',()=>{if(G?.screen==='map')render(false);if(modal==='maplook')act('maplook')})
+matchMedia('(aspect-ratio < 1/1)').addEventListener('change',()=>{if(G?.screen==='map')render(false);if(modal==='maplook')act('maplook')})
 // 16.9 — 마우스 오른쪽 클릭은 뒤로 가기: 창 닫기 → 처음 보는 말 닫기 → 카드 선택 취소 → 강화·제거 화면에서 돌아가기 → 주인공 선택에서 타이틀로.
 // 글자 칸(기록 내보내기, 시드 입력) 안에서는 원래 메뉴를 그대로 둔다. 뒤로 갈 곳이 없으면 아무것도 하지 않는다.
 // 17.1: contextmenu가 오지 않는 환경(마우스 제스처 확장 등)을 위해 오른쪽 버튼을 뗄 때에도 같은 동작을 한다.

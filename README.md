@@ -31,4 +31,5 @@ GitHub Pages로 열려면 저장소의 `dist` 폴더를 배포 대상으로 지�
 
 - 개발 문서: `CLAUDE.md`, `ROADMAP.md`, `PLAYTEST.md`, `tests/README.md`
 - 자동 검사: `node verify.cjs` (Node.js 18 이상)
-- 저장 데이터는 브라우저 localStorage의 `nocturne.` 키에 저장됩니다.
+- 기존 저장은 브라우저 localStorage의 `nocturne.` 키에서 읽습니다. 1.96부터 백업을 불러오면 새 영역에 데이터를 모두 기록한 뒤 `pgo.active`를 교체합니다. 공간이 부족하면 기존 저장이 유지됩니다.
+- 설정의 ‘화면과 진행’에서 큰 글자와 저사양 모드를 켤 수 있습니다. 저사양 모드는 전투 연출을 초당 30회로 제한하고 입자 수와 효과 해상도를 낮춥니다.
