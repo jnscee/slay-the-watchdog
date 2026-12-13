@@ -2,13 +2,12 @@
 'use strict'
 const $=s=>document.querySelector(s)
 const $$=s=>[...document.querySelectorAll(s)]
-function read(k,def){try{return JSON.parse(localStorage.getItem('nocturne.'+k))??def}catch{return def}}
-function write(k,v){try{if(v==null)localStorage.removeItem('nocturne.'+k);else localStorage.setItem('nocturne.'+k,JSON.stringify(v));return true}catch{return false}}
 // 13.3 — 휴대폰의 '동작 줄이기'·절전 설정 때문에 연출이 통째로 꺼지던 문제를 고친다.
 // 연출은 기본으로 켜고, 설정 화면에서 직접 끈 경우에만 끈다(이전 저장값은 한 번 되돌린다).
 const prefs={sfx:70,music:32,mute:false,fx:true,fast:false,...read('prefs',{})}
 if(prefs.fxv!==133){prefs.fx=true;prefs.fxv=133;write('prefs',prefs)}
-const lite=matchMedia('(pointer:coarse)').matches||innerWidth<760
+const coarse=matchMedia('(pointer:coarse)')
+let lite=false,PART_CAP=420
 let ctx,noisebuf,beat=0,musicClock
 const chords=[[50,57,62,65,69,74],[46,53,58,62,65,69],[43,50,55,58,62,67],[45,52,57,61,64,69],[50,57,62,65,69,74],[48,55,60,64,67,72],[46,53,58,62,65,70],[45,52,57,61,64,69]]
 // 13.2 — 배경음악 파일. 화면 종류마다 파일을 지정하고, 같은 파일이면 끊김 없이 이어서 재생한다.
@@ -140,7 +139,14 @@ function sound(k){
 const canvas=$('#fx'),pen=canvas.getContext('2d')
 let W,H,ratio,parts=[],aim=null,prevTime=0,dirty=true,aimDrawn=0
 function size(){
- W=innerWidth;H=innerHeight;ratio=1;canvas.width=W*ratio;canvas.height=H*ratio;pen.setTransform(ratio,0,0,ratio,0,0)
+ const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight)
+ const light=!!prefs.lowPower||coarse.matches||w<760
+ const cap=prefs.lowPower?110:light?260:420
+ const r=Math.min(prefs.lowPower ? .65 : 1,Math.sqrt((prefs.lowPower?900000:2600000)/(w*h)))
+ if(w===W&&h===H&&ratio===r&&lite===light&&PART_CAP===cap)return
+ W=w;H=h;ratio=r;lite=light;PART_CAP=cap
+ canvas.width=Math.max(1,Math.round(W*r));canvas.height=Math.max(1,Math.round(H*r))
+ pen.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);dirty=true
  ambientDom()
 }
 // 19.3 — 떠다니는 먼지와 꽃잎은 캔버스에서 빼고 CSS 애니메이션 요소로 그린다.
@@ -151,13 +157,15 @@ function ambientDom(){
  const n=Math.round(Math.min(lite?6:12,W/60))
  box.innerHTML=Array.from({length:n},(_,i)=>{const petal=i%5===0,d=(petal?18:24)+Math.random()*18;return '<i class="'+(petal?'petal':'mote')+'" style="left:'+(Math.random()*100).toFixed(1)+'%;--s:'+(petal?1:(.6+Math.random()*1.6)).toFixed(2)+';--sway:'+((Math.random()-.5)*60).toFixed(0)+'px;animation-duration:'+d.toFixed(1)+'s;animation-delay:-'+(Math.random()*d).toFixed(1)+'s"></i>'}).join('')
 }
-size();addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,250));visualViewport?.addEventListener('resize',size)
+size()
+coarse.addEventListener?.('change',size)
+window.visualViewport?.addEventListener('resize',()=>requestAnimationFrame(size))
 function center(el){if(!el)return [W/2,H/2];const b=el.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]}
 const palette={damage:'#ff5b6e',heavy:'#ff3355',block:'#6fd3ff',heal:'#7affc2',status:'#a98bff',combo:'#ff3f63',gold:'#ffce73',click:'#d9c38f',pick:'#8fb8ff',kill:'#ffffff'}
-const scale=n=>Math.round(n*(lite?.7:1))
+const scale=n=>Math.round(n*(prefs.lowPower?.36:lite?.7:1))
 // 1.75 — 연출 예산: 이펙트가 겹치면(연타 · 전체 공격 · 여러 적) 입자 수를 줄이고 큰 섬광 · 충격파 · 베기 자국을 더 만들지 않는다.
 // 원인: 타격 하나가 입자 100개쯤 + 화면 절반을 덮는 섬광(매 프레임 큰 그러데이션) + 그림자 번짐(shadowBlur)을 만들어서, 10타쯤 겹치면 입자 2,000개와 큰 섬광 10여 장을 매 프레임 그렸다.
-const PART_CAP=lite?260:420
+
 let strain=0 // 프레임이 밀리면 올라가는 값(0~1). 1에 가까울수록 연출을 아낀다.
 const fxAlive=type=>{let n=0;for(const p of parts)if(p.type===type)n++;return n}
 function fxBudget(){const load=parts.length/PART_CAP;return Math.max(.18,Math.min(1,1.15-load))*(1-strain*.6)}
@@ -170,16 +178,16 @@ function burst(x,y,kind='click',power=1){
   parts.push({x,y,vx:v*Math.cos(a),vy:v*Math.sin(a),age:0,dur:.3+Math.random()*.5,col,r:1+Math.random()*2.4,type:'spark'})
  }
  parts.push({x,y,age:0,dur:.42,r:kind==='click'?30:big?130:84,type:'ring',col})
- if(kind==='click')return
- if(fxAlive('flash')<2)parts.push({x,y,age:0,dur:big?.5:.32,r:big?Math.min(W,H)*.55:Math.min(W,H)*.28,type:'flash',col})
- if(fxAlive('shock')<3)parts.push({x,y,age:.02,dur:.55,r:big?190:120,type:'shock',col})
+ if(kind==='click'){trimParts();return}
+ if(!prefs.lowPower&&strain<.65&&fxAlive('flash')<2)parts.push({x,y,age:0,dur:big?.5:.32,r:big?Math.min(W,H)*.55:Math.min(W,H)*.28,type:'flash',col})
+ if(!prefs.lowPower&&fxAlive('shock')<3)parts.push({x,y,age:.02,dur:.55,r:big?190:120,type:'shock',col})
  for(let i=0;i<Math.round(scale(big?26:12)*q);i++){let a=-Math.PI/2+(Math.random()-.5)*2.4,v=60+Math.random()*(big?260:160);parts.push({x,y,vx:v*Math.cos(a),vy:v*Math.sin(a),age:0,dur:.7+Math.random()*.7,col,r:1.6+Math.random()*2.6,type:'ember'})}
  if((kind==='damage'||big)&&fxAlive('slash')<4)for(let i=0;i<(big&&!busy?4:2);i++)parts.push({x,y,age:-i*.05,dur:.3,r:Math.min(W*.2,big?240:170),a:(Math.random()-.5)*2.4,type:'slash',col})
  if(big&&!busy)for(let i=0;i<scale(14);i++){let a=Math.random()*7,v=120+Math.random()*240;parts.push({x,y,vx:v*Math.cos(a),vy:v*Math.sin(a),age:0,dur:.6+Math.random()*.5,col,r:5+Math.random()*7,spin:(Math.random()-.5)*14,type:'shard'})}
  if(parts.length>PART_CAP)trimParts()
 }
 // 한도를 넘으면 오래된 불씨와 불꽃부터 버린다(섬광 · 충격파 같은 큰 모양은 남긴다).
-function trimParts(){let over=parts.length-PART_CAP;if(over<=0)return;parts=parts.filter(p=>!(over>0&&(p.type==='spark'||p.type==='ember')&&over--))}
+function trimParts(){let over=parts.length-PART_CAP;if(over<=0)return;parts=parts.filter(p=>!(over>0&&(p.type==='spark'||p.type==='ember')&&over--));if(parts.length>PART_CAP)parts.splice(0,parts.length-PART_CAP)}
 // 불씨와 섬광은 색마다 한 번만 그려 둔 그림(64px)을 늘려 찍는다(매 프레임 그러데이션을 새로 만들지 않는다).
 const glowCache={}
 function glow(col,core){const k=col+core;if(glowCache[k])return glowCache[k];const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(core,col);g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,64,64);return glowCache[k]=c}
@@ -194,7 +202,7 @@ function finale(x,y,h=G?.hero??0){
 }
 let shakeAt=0
 function shake(power=6){
- if(!prefs.fx)return
+ if(!prefs.fx||prefs.lowPower)return
  const now=performance.now();if(now-shakeAt<220)return;shakeAt=now
  const el=$('.battle')||$('#app');if(!el)return
  const p=Math.min(16,power),k=[]
@@ -207,14 +215,25 @@ function comet(x0,y0,x1,y1,col,ms){
  if(!prefs.fx)return
  parts.push({x:x0,y:y0,x0,y0,x1,y1,age:0,dur:ms/1000,col,type:'comet',r:7})
 }
+// Carry the fractional frame interval across callbacks instead of rounding
+// 144 Hz down to every third refresh. Only the FX layer is throttled.
+let nextFX=0,frameStep=0
 function paint(t){
- // 그릴 것이 없으면 매 프레임 돌지 않고 0.05초마다만 확인한다(브라우저가 쉬는 화면에서 프레임을 만들지 않도록).
- if(!parts.length&&!aim&&!dirty){setTimeout(()=>requestAnimationFrame(paint),50);prevTime=t;return}
+ if(!parts.length&&!aim&&!dirty){
+  prevTime=nextFX=0;strain=Math.max(0,strain-.05)
+  setTimeout(()=>requestAnimationFrame(paint),50);return
+ }
  requestAnimationFrame(paint)
- if(t-prevTime<15||document.hidden)return
- const gap=t-prevTime;let dt=Math.min(.06,gap/1000);prevTime=t
- // 프레임이 밀리면(30ms 넘게) 연출을 아끼고, 다시 빨라지면 천천히 되돌린다.
- strain=gap>30?Math.min(1,strain+.12):Math.max(0,strain-.02)
+ if(document.hidden){prevTime=nextFX=0;return}
+ const step=1000/(prefs.lowPower||strain>=.65?30:60)
+ if(step!==frameStep||t<prevTime||t-prevTime>150){nextFX=0;frameStep=step}
+ if(!nextFX)nextFX=prevTime?prevTime+step:t
+ if(t+.35<nextFX)return
+ nextFX+=step*Math.max(1,Math.floor((t+.35-nextFX)/step)+1)
+ const gap=prevTime?t-prevTime:step,dt=Math.min(.1,gap/1000)
+ prevTime=t
+ strain=gap>step+12?Math.min(1,strain+.14):Math.max(0,strain-.025)
+ const drag97=Math.pow(.97,dt*60),drag96=Math.pow(.96,dt*60),drag95=Math.pow(.95,dt*60)
  const glowOK=!lite&&strain<.3&&parts.length<160,sb=n=>glowOK?n:0
  // 그릴 것이 없으면 캔버스를 건드리지 않는다(마지막으로 한 번만 지운다).
  if(!parts.length&&!aim){if(dirty){pen.clearRect(0,0,W,H);dirty=false}return}
@@ -238,17 +257,17 @@ function paint(t){
   }
   pen.translate(o.x,o.y);pen.globalAlpha=1-f
   pen.globalCompositeOperation=o.type==='feather'?'source-over':'lighter';pen.strokeStyle=o.col;pen.fillStyle=o.col
-  if(o.type==='spark'){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=.97;o.vy+=160*dt;pen.rotate(Math.atan2(o.vy,o.vx));pen.beginPath();pen.ellipse(0,0,o.r*3.2,o.r*.55,0,0,7);pen.fill()}
-  if(o.type==='ember'){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=.96;o.vy+=40*dt;pen.drawImage(glow(o.col,.3),-o.r*3,-o.r*3,o.r*6,o.r*6)}
+  if(o.type==='spark'){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=drag97;o.vy+=160*dt;pen.rotate(Math.atan2(o.vy,o.vx));pen.beginPath();pen.ellipse(0,0,o.r*3.2,o.r*.55,0,0,7);pen.fill()}
+  if(o.type==='ember'){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=drag96;o.vy+=40*dt;pen.drawImage(glow(o.col,.3),-o.r*3,-o.r*3,o.r*6,o.r*6)}
   if(o.type==='ring'){pen.lineWidth=2.6*(1-f);pen.beginPath();pen.arc(0,0,o.r*Math.sqrt(f),0,7);pen.stroke();pen.rotate(f);pen.strokeRect(-o.r*f*.6,-o.r*f*.6,o.r*f*1.2,o.r*f*1.2)}
   if(o.type==='shock'){pen.lineWidth=14*(1-f)+1;pen.globalAlpha=(1-f)*.8;pen.shadowColor=o.col;pen.shadowBlur=sb(20);pen.beginPath();pen.arc(0,0,o.r*(1-(1-f)**3),0,7);pen.stroke()}
   if(o.type==='slash'){pen.rotate(o.a);pen.shadowColor=o.col;pen.shadowBlur=sb(22);pen.fillStyle='#fff3f0';pen.beginPath();pen.moveTo(-o.r,2);pen.quadraticCurveTo(0,-26*(1-f),o.r,-2);pen.quadraticCurveTo(0,20*(1-f),-o.r,2);pen.fill()}
-  if(o.type==='shard'){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=.97;o.vy+=220*dt;pen.rotate(o.age*o.spin);pen.globalAlpha=(1-f)*.95;pen.beginPath();pen.moveTo(0,-o.r);pen.lineTo(o.r*.55,o.r*.5);pen.lineTo(-o.r*.6,o.r*.35);pen.closePath();pen.fill();pen.strokeStyle='#ffffffaa';pen.lineWidth=1;pen.stroke()}
+  if(o.type==='shard'){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=drag97;o.vy+=220*dt;pen.rotate(o.age*o.spin);pen.globalAlpha=(1-f)*.95;pen.beginPath();pen.moveTo(0,-o.r);pen.lineTo(o.r*.55,o.r*.5);pen.lineTo(-o.r*.6,o.r*.35);pen.closePath();pen.fill();pen.strokeStyle='#ffffffaa';pen.lineWidth=1;pen.stroke()}
   if(o.type==='hex'){pen.globalAlpha=(1-f)*.9;pen.lineWidth=3*(1-f)+1;pen.shadowColor=o.col;pen.shadowBlur=sb(16);pen.rotate(f*.6);pen.beginPath();for(let k=0;k<6;k++){const a=k/6*Math.PI*2,r=o.r*(.7+.3*Math.sin(f*Math.PI));pen.lineTo(Math.cos(a)*r,Math.sin(a)*r)}pen.closePath();pen.stroke();pen.globalAlpha=(1-f)*.18;pen.fill()}
   if(o.type==='pillar'){const g=pen.createLinearGradient(0,0,0,-H*.8);g.addColorStop(0,o.col);g.addColorStop(1,'#0000');pen.globalAlpha=Math.sin(f*Math.PI)*.55;pen.fillStyle=g;const w=o.r*(1-f*.4);pen.fillRect(-w/2,-H*.8,w,H*.8)}
   if(o.type==='star'){o.y+=o.vy*dt;pen.rotate(o.age*4);pen.globalAlpha=Math.sin(f*Math.PI);pen.fillStyle='#fff';pen.beginPath();for(let k=0;k<8;k++){const r=k%2?o.r*.35:o.r*1.6,a=k/8*Math.PI*2;pen.lineTo(Math.cos(a)*r,Math.sin(a)*r)}pen.closePath();pen.fill()}
   if(o.type==='ray'){pen.rotate(o.a);const g=pen.createLinearGradient(0,0,o.r,0);g.addColorStop(0,'#fff');g.addColorStop(1,'#0000');pen.strokeStyle=g;pen.globalAlpha=(1-f);pen.lineWidth=3*(1-f)+1;pen.beginPath();pen.moveTo(o.r*.15*f,0);pen.lineTo(o.r*(.4+f*.6),0);pen.stroke()}
-  if(o.type==='feather'){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=.95;o.vy=o.vy*.95+60*dt;pen.rotate(Math.sin(o.age*3+o.spin)*1.2+o.spin);const r=o.r*1.6;pen.beginPath();pen.moveTo(0,-r);pen.quadraticCurveTo(r*.45,0,0,r);pen.quadraticCurveTo(-r*.45,0,0,-r);pen.fill();pen.strokeStyle='#ffffff30';pen.beginPath();pen.moveTo(0,-r);pen.lineTo(0,r);pen.stroke()}
+  if(o.type==='feather'){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=drag95;o.vy=o.vy*drag95+60*dt;pen.rotate(Math.sin(o.age*3+o.spin)*1.2+o.spin);const r=o.r*1.6;pen.beginPath();pen.moveTo(0,-r);pen.quadraticCurveTo(r*.45,0,0,r);pen.quadraticCurveTo(-r*.45,0,0,-r);pen.fill();pen.strokeStyle='#ffffff30';pen.beginPath();pen.moveTo(0,-r);pen.lineTo(0,r);pen.stroke()}
   pen.restore()
  }
  if(born.length)parts.push(...born)
