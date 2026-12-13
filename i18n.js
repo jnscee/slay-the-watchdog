@@ -122,6 +122,7 @@ const I18N=(()=>{
      dict=new Map();keys.forEach((k,i)=>{const t=pack.values[i];if(t!=null&&t!=='')dict.set(k,t)})
      rules=(pack.rules||[]).map(([re,tpl])=>[new RegExp(re),tpl])
      ready=true;seen.clear();miss.clear();walk(document.documentElement);try{document.title=pack.title||document.title}catch{}
+     window.dispatchEvent(new Event("pgo-language-ready"))
      cb&&cb()
    }))
  }
@@ -137,7 +138,7 @@ const I18N=(()=>{
  }
  function set(l){
    if(!LANGS[l]||l===lang)return
-   try{write('lang',l)}catch{}
+   if(!write('lang',l)){closeModal();return}
    try{const u=new URL(location.href);u.searchParams.delete('lang');location.replace(u.toString())}catch{location.reload()}
  }
  if(typeof document!=='undefined')init()
