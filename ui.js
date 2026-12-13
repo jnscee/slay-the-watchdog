@@ -939,7 +939,7 @@ function showLearn(){
 // 14.4 — 시드 입력, 커스텀 모드, 업적. 시드·커스텀 판은 승천 해금·유산·통계(ledger13)에서 뺀다.
 let customSeed='',customMods=[],exportText='',importData=null
 // 1.90 — 저장 옮기기. 현재 선택한 저장 영역의 게임 항목을 내보낸다(run·records·prefs·legacy13·achv14·coach14·ledger13·asc3 등).
-const SAVE_TAG='PGO1:'
+const SAVE_TAG='PGO2:',OLD_SAVE_TAG='PGO1:'
 const localized=(ko,en,ja)=>({en,ja})[typeof I18N==='undefined'?'ko':I18N.lang]||ko
 const badSave=()=>localized('저장 데이터가 손상됐거나 지원하지 않는 형식입니다.','Invalid or unsupported save data.','セーブデータが破損しているか、未対応の形式です。')
 const fileError=()=>localized('파일을 읽을 수 없습니다. 저장 장치를 확인해 주십시오.','Unable to read the file. Check the drive.','ファイルを読み込めません。保存先を確認してください。')
@@ -950,12 +950,18 @@ function b64dec(t){const s=atob(t),b=new Uint8Array(s.length);for(let i=0;i<s.le
 // comes from storage, not from the live game object that advances in memory.
 function warnLeaving(e){e.preventDefault();e.returnValue=true}
 function saveStatus(){
- const note=$('#save-warning'),failed=SaveStore.unsaved
+ const note=$('#save-warning'),failed=SaveStore.unsaved||SaveStore.conflict
  note.hidden=!failed
  document.body.classList.toggle('save-failed',failed)
  removeEventListener('beforeunload',warnLeaving)
  if(!failed){note.replaceChildren();return}
- addEventListener('beforeunload',warnLeaving)
+ if(SaveStore.unsaved||view==='game')addEventListener('beforeunload',warnLeaving)
+ if(SaveStore.conflict){
+  note.innerHTML='<strong>'+localized('다른 탭에서 저장 변경','Save changed','別タブで変更')+'</strong>'+
+   '<span>'+localized('이 탭의 기록은 파일로 보관하십시오.','Export this tab before reloading.','再読み込み前に書き出してください。')+'</span>'+
+   btn('reloadSave',localized('새로고침','Reload','再読み込み'))+btn('saveExport',localized('내보내기','Export','書き出す'))
+  return
+ }
  const old=SaveStore.runPending?read('run',null):null
  const turn=old?.screen==='combat'?old.b.turn:null
  const label=SaveStore.runPending?localized('자동 저장 실패','Autosave failed','自動保存失敗'):localized('저장 실패','Save failed','保存失敗')
@@ -974,23 +980,55 @@ function recoveryDialog(){
 }
 function packSave(){
  try{
-  const data=SaveStore.snapshot()
-  // If quota blocked auto-save, still export the live run instead of an older turn.
-  if(view==='game'&&G&&!['victory','defeat'].includes(G.screen))data.run=JSON.stringify(G)
-  if(!Object.keys(data).length)return ''
-  return SAVE_TAG+b64enc(JSON.stringify({app:'phantomhive-go',v:1,build:BUILD,date:today(),data}))
+  const live=view==='game'&&G&&!['victory','defeat'].includes(G.screen)?G:null
+  const d=SaveStore.backup(BUILD,today(),live)
+  return d?SAVE_TAG+b64enc(JSON.stringify(d)):''
  }catch{return ''}
 }
 function unpackSave(text){
  try{
   if(typeof text!=='string'||text.length>MAX_BACKUP)return null
   const t=text.replace(/\s+/g,'')
-  if(!t.startsWith(SAVE_TAG))return null
-  return SaveStore.validate(JSON.parse(b64dec(t.slice(SAVE_TAG.length))))
+  const version=t.startsWith(SAVE_TAG)?2:t.startsWith(OLD_SAVE_TAG)?1:0
+  if(!version)return null
+  const d=JSON.parse(b64dec(t.slice(SAVE_TAG.length)))
+  return d?.v===version?SaveStore.inspect(d):null
  }catch{return null}
 }
-function saveInfo(d){if(!d)return '저장 없음';const get=(k,def)=>{try{return JSON.parse(d.data[k])??def}catch{return def}};const rec=get('records',[]),leg=get('legacy13',null),run=get('run',null);const parts=['기록 '+(Array.isArray(rec)?rec.length:0)+'판'];if(leg&&leg.seals!=null)parts.push('인장 '+leg.seals);parts.push(run&&run.hero!=null?'진행 중인 판 있음('+HERO[run.hero].short+' · '+(Math.min(run.act||0,LAST-1)+1)+'장)':'진행 중인 판 없음');return parts.join(' · ')}
-function applySave(d){return SaveStore.replace(d)}
+const partialNote=()=>localized('일부 항목을 읽지 못했습니다. 이 부분 복구본은 자료 보관용이며 전체 저장으로 불러올 수 없습니다.','Some entries could not be read. This partial recovery file is for reference only and cannot replace a save.','一部の項目を読み込めませんでした。この部分復旧ファイルは保管用で、セーブ全体の置き換えには使えません。')
+const saveConflict=()=>localized('이 탭의 기록을 먼저 내보낸 뒤 재시도하거나 새로고침하십시오.','Export this tab first, then retry or reload.','このタブを書き出してから再試行するか、再読み込みしてください。')
+function saveInfo(d){
+ if(!d)return '저장 없음'
+ const get=k=>d.data[k]===undefined?null:JSON.parse(d.data[k])
+ const rec=get('records'),leg=get('legacy13'),run=get('run'),levels=get('asc3')
+ const parts=['기록 '+(rec?.length??0)+'판']
+ if(leg)parts.push('인장 '+leg.seals)
+ if(levels)parts.push(localized('승천','Ascension','昇天')+' '+levels.join(' / '))
+ parts.push(run?'진행 중인 판 있음('+HERO[run.hero].short+' · '+(Math.min(run.act,LAST-1)+1)+'장)':'진행 중인 판 없음')
+ return parts.join(' · ')
+}
+function applySave(d){
+ return d.kind==='settings'?SaveStore.restoreSettings(d):SaveStore.replace(d)
+}
+async function confirmImport(d){
+ locked=true
+ stopAuto(false)
+ let ok=false
+ try{
+  // Serialize imports from cooperating browser tabs. The store rechecks the
+  // selected slot and its contents inside the lock, including after staging.
+  ok=navigator.locks?.request?await navigator.locks.request('pgo.import',()=>applySave(d)):applySave(d)
+ }catch{}
+ if(ok){
+  saveStatus()
+  toast('저장을 불러왔습니다. 화면을 다시 엽니다.')
+  setTimeout(()=>location.reload(),600)
+ }else{
+  locked=false
+  saveStatus()
+  toast(SaveStore.unsaved||SaveStore.conflict?saveConflict():localized('불러오지 못했습니다. 저장 공간과 권한을 확인하십시오.','Import failed. Check storage and permissions.','読み込めませんでした。空き容量と権限を確認してください。'))
+ }
+}
 const seedCode=n=>(n>>>0).toString(36).toUpperCase()
 function seedValue(text){
  const t=String(text).trim();if(!t)return null
@@ -1473,6 +1511,7 @@ function act(a,i,k,y){
   else toast(localized('저장 공간과 권한을 확인하십시오.','Check browser storage and permissions.','空き容量と権限を確認してください。'))
   return
  }
+ if(a==='reloadSave'){location.reload();return}
  if(a==='retrySave'){
   const ok=SaveStore.retry()
   toast(ok?localized('저장했습니다.','Saved.','保存しました。'):localized('공간과 권한을 확인하거나 파일로 내보내십시오.','Check storage and permissions, or export a file.','空き容量と権限を確認するか、ファイルに書き出してください。'))
@@ -1570,15 +1609,52 @@ function act(a,i,k,y){
  if(a==='journal'){journalPage(i);return}
  if(a==='report'){reportPage();return}
  if(a==='compareRun'){comparePage(i);return}
- // 1.90 — 저장 옮기기: 활성 저장을 한 덩어리의 글자(PGO1: + base64)로 꺼내고, 다른 기기에서 붙여 넣어 되돌린다.
- if(a==='saveExport'){if(view==='game'&&G&&!['victory','defeat'].includes(G.screen))save();exportText=packSave();const packed=unpackSave(exportText);if(!packed){toast(badSave());return}const info=saveInfo(packed);dialog('export','저장 내보내기','<p>아래 글자를 모두 복사해서 다른 기기의 「저장 불러오기」에 붙여 넣으십시오. 메모장이나 자신에게 보내는 메시지로 옮기면 됩니다.</p><textarea id="exportBox" class="exportbox" readonly>'+exportText+'</textarea><div class="exportbtns">'+btn('exportCopy','전체 복사','primary padded')+(navigator.share?btn('exportShare','공유하기','quiet padded'):'')+btn('exportFile','파일로 저장','quiet padded')+'</div><p class="statnote">'+info+' · '+Math.ceil(exportText.length/1024)+'KB</p><p class="statnote">이 글자에는 이 기기의 기록, 유산, 승천 해금, 업적, 설정과 진행 중인 판이 들어 있습니다. 내보내도 이 기기의 저장은 그대로 남습니다.</p>');return}
- if(a==='saveImport'){importData=null;dialog('import','저장 불러오기','<p>다른 기기에서 내보낸 글자를 아래 칸에 붙여 넣고 「확인」을 누르십시오.</p><textarea id="importBox" class="exportbox" placeholder="PGO1: 로 시작하는 글자를 여기에 붙여 넣으십시오." spellcheck="false" autocomplete="off"></textarea><div class="exportbtns">'+btn('importCheck','확인','primary padded')+btn('importPaste','붙여 넣기','quiet padded')+'<label class="quiet padded filebtn">파일에서 읽기<input type="file" id="importFile" accept=".txt,.json,text/plain,application/json"></label></div><p class="statnote">불러오면 이 기기에 있던 저장이 불러온 저장으로 바뀝니다. 다음 화면에서 내용을 확인한 뒤에 바뀝니다.</p>');return}
+ if(a==='saveExport'){
+  exportText=packSave()
+  const d=unpackSave(exportText)
+  if(!d){toast(badSave());return}
+  const partial=d.kind==='partial'
+  const heading=partial?localized('부분 복구본','Partial recovery','部分復旧データ'):localized('전체 백업','Full backup','完全バックアップ')
+  const help=partial?partialNote():'아래 글자를 모두 복사해서 다른 기기의 「저장 불러오기」에 붙여 넣으십시오. 메모장이나 자신에게 보내는 메시지로 옮기면 됩니다.'
+  dialog('export',heading,'<p>'+help+'</p><textarea id="exportBox" class="exportbox" readonly>'+exportText+'</textarea><div class="exportbtns">'+
+   btn('exportCopy','전체 복사','primary padded')+(navigator.share?btn('exportShare','공유하기','quiet padded'):'')+btn('exportFile','파일로 저장','quiet padded')+'</div>'+
+   '<p class="statnote">'+(partial?localized('보관한 항목','Saved fields','保存項目')+' · '+Object.keys(d.data).join(', '):saveInfo(d))+' · '+Math.ceil(exportText.length/1024)+'KB</p>')
+  return
+ }
+ if(a==='saveImport'){importData=null;dialog('import','저장 불러오기','<p>다른 기기에서 내보낸 글자를 아래 칸에 붙여 넣고 「확인」을 누르십시오.</p><textarea id="importBox" class="exportbox" placeholder="PGO2: / PGO1:" spellcheck="false" autocomplete="off"></textarea><div class="exportbtns">'+btn('importCheck','확인','primary padded')+btn('importPaste','붙여 넣기','quiet padded')+'<label class="quiet padded filebtn">파일에서 읽기<input type="file" id="importFile" accept=".txt,.json,text/plain,application/json"></label></div><p class="statnote">'+localized('다음 화면에서 교체할 내용을 확인하십시오.','Review the changes on the next screen.','次の画面で変更内容を確認してください。')+'</p>');return}
  if(a==='importPaste'){const box=document.querySelector('#importBox');try{navigator.clipboard.readText().then(t=>{if(box&&t)box.value=t},()=>toast('자동으로 붙여 넣을 수 없습니다. 글자 칸을 길게 눌러 붙여 넣어 주십시오.'))}catch{toast('자동으로 붙여 넣을 수 없습니다. 글자 칸을 길게 눌러 붙여 넣어 주십시오.')};return}
- if(a==='importCheck'){importData=null;const box=document.querySelector('#importBox'),d=unpackSave(box?box.value:'');if(!d){toast(badSave());return}importData=d;const mine=saveInfo(unpackSave(packSave()));dialog('importConfirm','저장 불러오기','<div class="imp"><div class="imp-row"><small>불러올 저장</small><b>'+saveInfo(d)+'</b><span>'+String(d.date||'').replace(/^(\d{4})(\d{2})(\d{2})$/,'$1년 $2월 $3일에 내보냄')+' · 빌드 '+(d.build||'?')+'</span></div><div class="imp-row old"><small>이 기기의 저장(사라집니다)</small><b>'+mine+'</b></div></div><p>불러오면 이 기기의 저장이 위의 「불러올 저장」으로 바뀌고, 되돌릴 수 없습니다. 이 기기의 저장을 남기고 싶으면 먼저 「저장 내보내기」로 꺼내 두십시오.</p><div class="exportbtns">'+btn('importApply','이 저장으로 바꾸기','primary padded')+btn('saveImport','취소','quiet padded')+'</div>');return}
- if(a==='importApply'){if(!importData)return;if(applySave(importData)){saveStatus();locked=true;stopAuto();importData=null;toast('저장을 불러왔습니다. 화면을 다시 엽니다.');setTimeout(()=>location.reload(),600)}else toast('저장을 쓰지 못했습니다. 브라우저의 저장 공간을 확인해 주십시오.');return}
- if(a==='exportCopy'){const box=document.querySelector('#exportBox');const done=()=>toast('복사했습니다. 다른 기기의 「저장 불러오기」에 붙여 넣으십시오.');const fallback=()=>{if(box){box.focus();box.select();box.setSelectionRange(0,box.value.length)}let ok=false;try{ok=document.execCommand('copy')}catch{}ok?done():toast('자동 복사가 막혀 있습니다. 글자 칸을 길게 눌러 전체 선택 후 복사해 주십시오.')};try{navigator.clipboard.writeText(exportText).then(done,fallback)}catch{fallback()};return}
+ if(a==='importCheck'){
+  importData=null
+  const d=unpackSave($('#importBox')?.value)
+  if(!d){toast(badSave());return}
+  if(d.kind==='partial'){toast(partialNote());return}
+  if(SaveStore.unsaved||SaveStore.conflict){toast(saveConflict());return}
+  importData=d
+  const cancel=btn('saveImport','취소','quiet padded')
+  if(d.kind==='settings'){
+   const message=localized('구형 설정 파일입니다. 기존 기록과 진행 중인 판을 유지하고 설정만 적용합니다.','Legacy settings file. Only settings will change. Your progress and records will be kept.','旧形式の設定ファイルです。記録と進行状況を残し、設定だけを適用します。')
+   dialog('importConfirm','저장 불러오기','<p>'+message+'</p><div class="exportbtns">'+btn('importApply',localized('설정만 적용','Apply settings only','設定のみ適用'),'primary padded')+cancel+'</div>')
+   return
+  }
+  const mine=unpackSave(packSave())
+  const legacyWarning=localized('구형 백업은 누락 여부를 확인할 수 없습니다.','This legacy backup has no inventory. Missing entries cannot be detected.','旧形式のバックアップは項目の欠落を確認できません。')
+  const summary=d.kind==='legacy'?legacyWarning:localized('전체 백업','Full backup','完全バックアップ')
+  const names={run:localized('진행 중인 판','Current run','進行中のゲーム'),records:localized('플레이 기록','Records','プレイ記録'),
+   asc3:localized('승천','Ascension','昇天'),legacy13:localized('유산','Legacy','遺産'),
+   achv14:localized('업적','Achievements','実績'),ledger13:localized('누적 통계','Statistics','累積統計')}
+  const missing=Object.keys(names).filter(k=>mine?.data[k]&&!d.data[k]).map(k=>names[k])
+  if(Object.keys(mine?.data||{}).some(k=>k.startsWith('best')&&!d.data[k]))missing.push(localized('일일 최고점','Daily best scores','デイリー最高点'))
+  const warning=missing.length?'<p>'+localized('교체하면 사라지는 항목','Fields removed by replacement','置き換えで削除される項目')+' · '+missing.join(', ')+'</p>':''
+  dialog('importConfirm','저장 불러오기','<p>'+summary+'</p>'+warning+'<div class="imp"><div class="imp-row"><small>불러올 저장</small><b>'+saveInfo(d)+'</b><span>'+
+   String(d.date).replace(/^(\d{4})(\d{2})(\d{2})$/,'$1년 $2월 $3일에 내보냄')+' · 빌드 '+d.build+'</span></div><div class="imp-row old"><small>이 기기의 저장(사라집니다)</small><b>'+
+   (mine?.kind==='partial'?partialNote():saveInfo(mine))+'</b></div></div><p>불러오면 이 기기의 저장이 위의 「불러올 저장」으로 바뀌고, 되돌릴 수 없습니다. 이 기기의 저장을 남기고 싶으면 먼저 「저장 내보내기」로 꺼내 두십시오.</p><div class="exportbtns">'+
+   btn('importApply','이 저장으로 바꾸기','primary padded')+cancel+'</div>')
+  return
+ }
+ if(a==='importApply'){if(importData&&modal==='importConfirm')confirmImport(importData);return}
+ if(a==='exportCopy'){const box=document.querySelector('#exportBox');const done=()=>toast(localized('복사했습니다.','Copied.','コピーしました。'));const fallback=()=>{if(box){box.focus();box.select();box.setSelectionRange(0,box.value.length)}let ok=false;try{ok=document.execCommand('copy')}catch{}ok?done():toast('자동 복사가 막혀 있습니다. 글자 칸을 길게 눌러 전체 선택 후 복사해 주십시오.')};try{navigator.clipboard.writeText(exportText).then(done,fallback)}catch{fallback()};return}
  if(a==='exportShare'){try{navigator.share({title:'팬텀하이브: 그랜드 오더 저장',text:exportText}).catch(()=>{})}catch{toast('공유를 열 수 없습니다. 전체 복사를 써 주십시오.')};return}
- if(a==='exportFile'){try{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([exportText],{type:'text/plain'}));link.download='phantomhive-save-'+today()+'.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000);toast('저장이 시작되지 않으면 전체 복사를 써 주십시오.')}catch{toast('이 화면에서는 파일 저장이 막혀 있습니다. 전체 복사를 써 주십시오.')};return}
+ if(a==='exportFile'){try{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([exportText],{type:'text/plain'}));link.download=(unpackSave(exportText)?.kind==='partial'?'phantomhive-partial-':'phantomhive-save-')+today()+'.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000);toast('저장이 시작되지 않으면 전체 복사를 써 주십시오.')}catch{toast('이 화면에서는 파일 저장이 막혀 있습니다. 전체 복사를 써 주십시오.')};return}
  if(a==='records'){showRecords();return}
  if(a==='recordDeck'){browse('olddeck','최종 덱',records[i].deck);return}
  if(a==='inspect'){modify(i,true);return}
@@ -1756,15 +1832,9 @@ document.addEventListener('visibilitychange',()=>{
  bgmSync()
 })
 addEventListener('storage',ev=>{
- if(ev.key===SaveStore.marker){
+ if(ev.storageArea===localStorage&&SaveStore.changed(ev.key)){
   stopAuto(false)
-  if(SaveStore.unsaved){
-   toast(localized('다른 창에서 저장이 바뀌었습니다. 이 탭의 기록을 파일로 내보내십시오.','Save changed in another tab. Export this tab before reloading.','別のタブでセーブが変わりました。再読み込み前に書き出してください。'))
-   return
-  }
-  locked=true
-  toast(localized('다른 창에서 저장이 변경되었습니다. 새로고침합니다.','Save changed in another tab. Reloading.','他のタブでセーブが変更されました。再読み込みします。'))
-  setTimeout(()=>location.reload(),1200)
+  toast(saveConflict())
  }
 })
 SaveStore.watch(saveStatus)
