@@ -3,7 +3,8 @@
 // Existing 1.95 saves stay in place until a successful import.
 const SaveStore=(()=>{
  const marker='pgo.active',original='nocturne.'
- const current=()=>localStorage.getItem(marker)||original
+ const current=()=>localStorage.getItem(marker)
+ const namespace=/^pgo\.[a-f0-9]{32}\.$/
  const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)
  const int=(n,lo=0,hi=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=lo&&n<=hi
  const pair=(a,test)=>Array.isArray(a)&&a.length===2&&a.every(x=>test(x))
@@ -84,38 +85,122 @@ const SaveStore=(()=>{
   if(!ok)throw Error('invalid '+k)
   return v
  }
- let root=original
- try{const r=current();if(/^pgo\.[a-f0-9]{32}\.$/.test(r))root=r}catch{}
- const damaged=new Set()
+ // A missing pointer is normal for pre-import saves. Never treat a random
+ // string, a recovery copy or another game's storage as a save namespace.
+ let root=original,token,repaired=false,choices=[],notify=null
+ const damaged=new Set(),pending=new Map()
+ function scan(){
+  token=current()
+  const recognized=token===null||namespace.test(token)
+  if(recognized&&token!==null)root=token
+  const groups=new Map()
+  for(let i=0;i<localStorage.length;i++){
+   const key=localStorage.key(i),split=key?.lastIndexOf('.')
+   if(!key||split<0)continue
+   const prefix=key.slice(0,split+1),k=key.slice(split+1)
+   if((prefix!==original&&!namespace.test(prefix))||!validKey(k))continue
+   if(!groups.has(prefix))groups.set(prefix,[])
+   groups.get(prefix).push(k)
+  }
+  // With no alternative, let normal reads handle invalid entries.
+  if(recognized&&groups.size===1&&groups.has(root))return
+  const found=[]
+  for(const [prefix,keys] of groups){
+   let run=null,records=0,valid=false
+   for(const key of keys){
+    try{
+     const value=decode(key,localStorage.getItem(prefix+key))
+     // An active save without a run is still authoritative. Unreadable
+     // leftovers alone must not hide a healthy save in another slot.
+     if(recognized&&prefix===root)return
+     if(key==='run')run=value
+     if(key==='records')records=value.length
+     valid=true
+    }catch{}
+   }
+   if(valid)found.push({prefix,run,records})
+  }
+  if(found.length>1){choices=found;return}
+  if(found.length)root=found[0].prefix
+  else if(recognized)return
+  repaired=true
+  reconnect()
+ }
+ function reconnect(){
+  if(current()!==token)return false
+  const desired=root===original?null:root
+  if(desired===token)return true
+  if(desired===null)localStorage.removeItem(marker)
+  else localStorage.setItem(marker,desired)
+  token=desired
+  return current()===desired
+ }
+ function choose(index){
+  const entry=choices[index]
+  if(!entry)return false
+  try{
+   if(current()!==token)return false
+   // Keep all other candidates intact. A reload reads only the chosen save.
+   const desired=entry.prefix===original?null:entry.prefix
+   if(desired===null)localStorage.removeItem(marker)
+   else localStorage.setItem(marker,desired)
+   return current()===desired
+  }catch{return false}
+ }
+ try{scan()}catch{}
  function read(k,def){
+  if(choices.length)return def
   try{const raw=localStorage.getItem(root+k);if(raw==null)return def
    try{return decode(k,raw)}catch{damaged.add(k)}
   }catch{}
   return def
  }
+ function commit(k,raw){
+  if(!reconnect())return false
+  if(damaged.has(k)){
+   const old=localStorage.getItem(root+k)
+   if(old!=null)localStorage.setItem('pgo.recovery.'+Date.now()+'.'+k,old)
+   damaged.delete(k)
+  }
+  if(raw===null)localStorage.removeItem(root+k)
+  else localStorage.setItem(root+k,raw)
+  return localStorage.getItem(root+k)===raw
+ }
  function write(k,v){
-  try{
-   if(current()!==root||!validKey(k))return false
-   if(damaged.has(k)){
-    const raw=localStorage.getItem(root+k)
-    if(raw!=null)localStorage.setItem('pgo.recovery.'+Date.now()+'.'+k,raw)
-    damaged.delete(k)
-   }
-   if(v==null)localStorage.removeItem(root+k)
-   else localStorage.setItem(root+k,JSON.stringify(v))
-   return true
-  }catch{return false}
+  if(choices.length||!validKey(k))return false
+  let raw
+  try{raw=v==null?null:JSON.stringify(v)}catch{return false}
+  let ok=false
+  try{ok=commit(k,raw)}catch{}
+  if(ok){if(pending.delete(k))notify?.()}
+  else{const first=!pending.has(k);pending.set(k,raw);if(first)notify?.()}
+  return ok
+ }
+ function retry(){
+  // Progress first. Never retry into a namespace selected by another tab.
+  const keys=[...pending.keys()].sort((a,b)=>Number(b==='run')-Number(a==='run'))
+  for(const k of keys)try{if(commit(k,pending.get(k)))pending.delete(k)}catch{}
+  notify?.()
+  return !pending.size
  }
  function snapshot(){
   const data={}
-  if(current()!==root)throw Error('stale')
-  for(let i=0;i<localStorage.length;i++){
-   const key=localStorage.key(i)
-   if(!key?.startsWith(root))continue
-   const k=key.slice(root.length)
-   if(!validKey(k))continue
-   const raw=localStorage.getItem(key)
-   try{data[k]=JSON.stringify(decode(k,raw))}catch{damaged.add(k)}
+  if(choices.length)throw Error('choose a save')
+  try{
+   if(current()!==token)throw Error('stale')
+   for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i)
+    if(!key?.startsWith(root))continue
+    const k=key.slice(root.length)
+    if(!validKey(k))continue
+    const raw=localStorage.getItem(key)
+    try{data[k]=JSON.stringify(decode(k,raw))}catch{damaged.add(k)}
+   }
+  }catch(err){if(!pending.size)throw err}
+  // Export this tab's latest state even if the browser refused a write.
+  for(const [k,raw] of pending){
+   if(raw===null)delete data[k]
+   else data[k]=JSON.stringify(decode(k,raw))
   }
   return data
  }
@@ -130,7 +215,7 @@ const SaveStore=(()=>{
   let next,keys=[]
   try{
    const d=validate(input)
-   if(!d||current()!==root)return false
+   if(!d||choices.length||current()!==token)return false
    const bytes=crypto.getRandomValues(new Uint8Array(16))
    next='pgo.'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')+'.'
    const previous=Object.keys(snapshot())
@@ -139,8 +224,9 @@ const SaveStore=(()=>{
     localStorage.setItem(next+k,raw)
     if(localStorage.getItem(next+k)!==raw)throw Error('write failed')
    }
-   if(current()!==root)throw Error('stale')
+   if(current()!==token)throw Error('stale')
    localStorage.setItem(marker,next)
+   pending.clear()
    // The old document must not write to the newly selected save before reload.
    for(const k of previous)try{localStorage.removeItem(root+k)}catch{}
    return true
@@ -149,6 +235,8 @@ const SaveStore=(()=>{
    return false
   }
  }
- return {read,write,snapshot,validate,replace,damaged,marker}
+ return {read,write,snapshot,validate,replace,damaged,marker,choices,choose,repaired,retry,
+  get unsaved(){return pending.size>0},get runPending(){return pending.has('run')},
+  watch(fn){notify=fn;notify()}}
 })()
 const {read,write}=SaveStore

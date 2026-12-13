@@ -54,4 +54,92 @@ assert([...slots.keys()].some(k=>k.startsWith('pgo.recovery.')&&slots.get(k)==='
 assert.equal(fresh.read('run').hero,1)
 assert(fresh.SaveStore.replace(backup({run:JSON.stringify(app.run(0))})))
 assert.equal(open(local,crypto).read('run').hero,0)
-console.log('PASS: legacy saves, validation, settings, atomic import, rollback, stale tabs, recovery')
+// A failed write must not substitute the last stored turn for the live one.
+slots.clear()
+{
+ const tab=open(local,crypto),s=tab.SaveStore,run=tab.run(0),notices=[]
+ s.watch(()=>notices.push(s.unsaved))
+ assert(tab.write('run',run))
+ for(const turn of [2,3]){
+  run.b.turn=turn
+  fault=1
+  assert.equal(tab.write('run',run),false)
+  assert.equal(tab.read('run').b.turn,1)
+  assert.equal(JSON.parse(s.snapshot().run).b.turn,turn)
+ }
+ fault=1
+ assert.equal(s.retry(),false)
+ assert(s.runPending)
+ fault=1
+ assert.equal(tab.write('autoPace',1),false)
+ fault=2
+ assert.equal(s.retry(),false)
+ assert(!s.runPending&&s.unsaved)
+ assert.equal(open(local,crypto).read('run').b.turn,3)
+ fault=Infinity
+ assert(s.retry())
+ assert.equal(notices.at(-1),false)
+ assert.equal(tab.read('autoPace'),1)
+}
+// Recover a damaged pointer or a valid-looking pointer with no data.
+const alt='pgo.'+'a'.repeat(32)+'.',missing='pgo.'+'b'.repeat(32)+'.'
+for(const ptr of ['broken',missing,null]){
+ for(const prefix of ['nocturne.',alt]){
+  slots.clear()
+  if(ptr!==null)slots.set('pgo.active',ptr)
+  slots.set(prefix+'run',good.data.run)
+  slots.set('pgo.recovery.1234.run',good.data.run)
+  slots.set('another.game.run',good.data.run)
+  const tab=open(local,crypto)
+  assert.equal(tab.read('run').hero,1)
+  assert.equal(local.getItem('pgo.active'),prefix===alt?alt:null)
+  assert.equal(tab.SaveStore.snapshot().run,good.data.run)
+  assert(tab.write('run',tab.run(0)))
+  assert.equal(open(local,crypto).read('run').hero,0)
+  assert(tab.SaveStore.replace(good))
+  assert.equal(open(local,crypto).read('run').hero,1)
+ }
+}
+// Missing marker and a broken legacy preference left behind after import.
+slots.clear()
+slots.set('nocturne.prefs','{')
+slots.set(alt+'run',good.data.run)
+assert.equal(open(local,crypto).read('run').hero,1)
+assert.equal(local.getItem('pgo.active'),alt)
+assert.equal(slots.get('nocturne.prefs'),'{')
+// A valid active save with no current game takes precedence over old runs.
+slots.clear()
+slots.set(alt+'records','[]')
+slots.set('nocturne.run',good.data.run)
+slots.set('pgo.active',alt)
+assert.equal(open(local,crypto).read('run',null),null)
+// Multiple candidates require a choice. Never silently merge or delete them.
+slots.set(alt+'run',JSON.stringify(app.run(0)))
+slots.set('pgo.active','broken')
+{
+ const before=new Map(slots),tab=open(local,crypto),other=open(local,crypto)
+ const s=tab.SaveStore
+ assert.equal(s.choices.length,2)
+ assert.equal(tab.write('run',null),false)
+ assert.equal(s.replace(good),false)
+ assert.throws(()=>s.snapshot())
+ assert.deepEqual(slots,before)
+ assert(s.choose(s.choices.findIndex(c=>c.run?.hero===0)))
+ assert.equal(other.SaveStore.choose(0),false)
+ assert.equal(open(local,crypto).read('run').hero,0)
+ assert.equal(slots.get('nocturne.run'),good.data.run)
+}
+// A tab with a failed save may export, but may not retry into a different slot.
+{
+ const tab=open(local,crypto)
+ fault=1
+ assert.equal(tab.write('run',valid),false)
+ fault=Infinity
+ slots.delete('pgo.active')
+ const before=new Map(slots)
+ assert.equal(tab.SaveStore.retry(),false)
+ assert.equal(tab.SaveStore.replace(good),false)
+ assert.equal(JSON.parse(tab.SaveStore.snapshot().run).hero,1)
+ assert.deepEqual(slots,before)
+}
+console.log('PASS: legacy saves, validation, settings, atomic import, rollback, stale tabs, recovery, pending exports and retry')

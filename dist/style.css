@@ -2325,3 +2325,77 @@ html body.low-power .battle .stage,html body.low-power .handarea,html body.low-p
  html body .battle .sel20 .sel-head,html body .battle .sel20 .sel-act{flex:none;flex-wrap:wrap;gap:4px}
  html body .battle .sel20 .sel-link{max-height:3em;overflow:auto;margin:0;flex-shrink:0}
 }
+
+/* 1.97 — failed writes remain actionable until the pending data is saved. */
+body.save-failed{--warning-height:calc(36px + env(safe-area-inset-top))}
+body.save-failed #app{top:var(--warning-height);height:calc(100% - var(--warning-height))}
+#save-warning:not([hidden]){
+ position:fixed;z-index:38;top:0;left:0;right:0;height:var(--warning-height);
+ display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.5vw,15px);
+ background:#481923;color:#fff3d6;border-bottom:1px solid #eca694;
+ padding:env(safe-area-inset-top) 4px 0;font:600 14px/1.2 var(--sans,sans-serif);
+}
+#save-warning strong{color:#ffccbc}
+#save-warning button{min-height:30px;padding:2px 9px;border:1px solid #f6d5ad;border-radius:4px;background:#641b29;color:#fff}
+#save-warning button:last-child{background:#ffe7b0;color:#31141a}
+@media(max-width:475px){
+ #save-warning:not([hidden]){font-size:12px}
+ #save-warning button{padding-inline:5px}
+ #save-warning span{display:none}
+}
+/* A warning reduces the available height. Keep consumables clear of End Turn. */
+body.save-failed .battle .belt{max-height:calc(100% - var(--handH) - 154px);overflow-y:auto}
+body.save-failed .battle .beltslot{flex-shrink:0}
+@media(max-height:500px){
+ body.save-failed .battle .belt{max-height:calc(100% - var(--handH) - 77px)}
+}
+html body .hand .card[data-compact] .desc:is(.full,.dsum){display:none}
+html body .hand .card .desc.compact-effect{
+ display:block;white-space:pre;text-align:center;line-height:1.12;
+ font-size:clamp(10px,9.6cqw,16px);padding:0 2px;height:auto;margin-block:auto;
+}
+html body.large-text .hand .card .desc.compact-effect{font-size:clamp(11px,10.4cqw,18px)}
+@container(max-width:116px){
+ html body .hand .card[data-compact] .art{height:23%}
+ html body .hand .card[data-compact] .rar{display:none}
+ html body .hand .card .cardname{
+  display:block;max-width:98%;padding-inline:14% 2%;overflow:hidden;
+  text-overflow:ellipsis;line-height:1.55;white-space:nowrap
+ }
+}
+
+@media(max-height:500px) and (max-width:750px){
+ .battle .brief{max-width:48%}
+ .battle .turnline.t18{max-width:48%}
+}
+/* Keep a full row for turn and gauge controls on narrow phones. */
+@media(orientation:portrait) and (max-width:540px){
+ .battle .turnline.t18{top:4px;width:96%;max-width:none;justify-content:space-between}
+ .battle .brief{top:56px;max-width:78%}
+ .battle .brief :is(.ordface,.ordbubble .oq){display:none}
+ .battle .brief :is(.ruleline,.statline){margin-left:0}
+ .battle .brief .ordbubble{padding:3px 7px;line-height:1.25}
+ .battle .brief .ordbubble .ow{display:inline!important}
+ .battle .brief .ordbubble .og{display:inline!important}
+ .battle .hand{--cw:min(29vw,calc((var(--handH) - 73px)*.65),max(66px,calc(96vw / min(var(--n),5))))}
+}
+@media(orientation:portrait) and (max-width:420px){
+ .battle .handarea button.endturn.et20{padding-inline:8px}
+ .battle button.endturn.et20 .ico{display:none}
+ .battle button.endturn.et20 b{letter-spacing:0;font-size:14px}
+ .battle .leftctrl,.battle .rightctrl{gap:3px}
+ .battle .leftctrl{left:2vw}
+ .battle .rightctrl{right:2vw}
+ .battle .pile{padding:5px 3px}
+ .battle .handarea:has([data-a="exile"]) .pile{white-space:normal;max-width:17vw;line-height:1.15;overflow-wrap:anywhere}
+}
+@media(orientation:landscape) and (max-width:1100px){
+ .battle .handarea button.endturn.et20{min-width:0;padding-inline:6px;gap:3px}
+ .battle button.endturn.et20 b{font-size:clamp(12px,1.7vw,16px);letter-spacing:0}
+ .battle .pile{padding-inline:3px;letter-spacing:-.025em}
+ .battle .pile .ico,.battle button.endturn.et20 .ico{display:none}
+}
+@media(max-width:540px),(max-height:500px) and (max-width:750px){
+ .battle .turnline.t18 [data-a="battleInfo"]{min-width:0}
+ .battle .turnline.t18 .tlstack{max-height:32px;overflow:auto;scrollbar-width:thin}
+}
