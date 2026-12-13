@@ -13,7 +13,9 @@ const SaveStore=(()=>{
  const relic=i=>int(i,0,relics.length-1)&&!!relics[i]
  const potion=i=>int(i,0,potions.length-1)
  const hero=h=>h===0||h===1
- const validKey=k=>/^(run|prefs|lang|autoPace|autoStyle|records|asc3|achv14|coach14|ledger13|legacy13|best\d{8})$/.test(k)
+ const settings=new Set(['prefs','lang','autoPace','autoStyle'])
+ const tracked=['run','records','asc3','legacy13','ledger13','achv14','coach14',...settings]
+ const validKey=k=>tracked.includes(k)||/^best\d{8}$/.test(k)
  const screens=new Set('blessing story map combat reward shop event treasure rest upgrade remove defeat victory'.split(' '))
  const journal=a=>a==null||list(a,r=>object(r)&&object(r.cards)&&typeof r.enemy==='string'&&
   Object.keys(r.cards).every(id=>int(+id,0,CARD.length-1))&&(r.offers==null||list(r.offers,id=>int(id,0,CARD.length-1))))
@@ -88,7 +90,10 @@ const SaveStore=(()=>{
  // A missing pointer is normal for pre-import saves. Never treat a random
  // string, a recovery copy or another game's storage as a save namespace.
  let root=original,token,repaired=false,choices=[],notify=null
- const damaged=new Set(),pending=new Map()
+ // Keep each tab's coherent, serialized base even if an import removes its slot.
+ // Only our verified commits advance this base. Failed deletes are tombstones.
+ const damaged=new Set(),pending=new Map(),base=new Map()
+ let ready=false,conflict=false
  function scan(){
   token=current()
   const recognized=token===null||namespace.test(token)
@@ -96,20 +101,24 @@ const SaveStore=(()=>{
   const groups=new Map()
   for(let i=0;i<localStorage.length;i++){
    const key=localStorage.key(i),split=key?.lastIndexOf('.')
+   if(key==null)throw Error('changed')
    if(!key||split<0)continue
    const prefix=key.slice(0,split+1),k=key.slice(split+1)
    if((prefix!==original&&!namespace.test(prefix))||!validKey(k))continue
    if(!groups.has(prefix))groups.set(prefix,[])
    groups.get(prefix).push(k)
   }
+  // Other tabs can see a staged import before its pointer is committed.
+  for(const prefix of groups.keys())if(prefix!==root&&localStorage.getItem(prefix+'staging')!==null)groups.delete(prefix)
   // With no alternative, let normal reads handle invalid entries.
   if(recognized&&groups.size===1&&groups.has(root))return
   const found=[]
   for(const [prefix,keys] of groups){
    let run=null,records=0,valid=false
    for(const key of keys){
+    const raw=localStorage.getItem(prefix+key)
     try{
-     const value=decode(key,localStorage.getItem(prefix+key))
+     const value=decode(key,raw)
      // An active save without a run is still authoritative. Unreadable
      // leftovers alone must not hide a healthy save in another slot.
      if(recognized&&prefix===root)return
@@ -123,8 +132,9 @@ const SaveStore=(()=>{
   if(found.length>1){choices=found;return}
   if(found.length)root=found[0].prefix
   else if(recognized)return
-  repaired=true
-  reconnect()
+  // A full disk may block only the pointer repair. The selected data can
+  // still be captured now and reconnected on the next write.
+  try{repaired=reconnect()}catch{}
  }
  function reconnect(){
   if(current()!==token)return false
@@ -132,8 +142,9 @@ const SaveStore=(()=>{
   if(desired===token)return true
   if(desired===null)localStorage.removeItem(marker)
   else localStorage.setItem(marker,desired)
+  if(current()!==desired)return false
   token=desired
-  return current()===desired
+  return true
  }
  function choose(index){
   const entry=choices[index]
@@ -147,29 +158,91 @@ const SaveStore=(()=>{
    return current()===desired
   }catch{return false}
  }
- try{scan()}catch{}
+ function inventory(){
+  if(current()!==token)throw Error('stale')
+  const entries=new Map(),size=localStorage.length
+  for(let i=0;i<size;i++){
+   const key=localStorage.key(i)
+   if(key==null)throw Error('changed')
+   const k=key.slice(root.length)
+   if(!key.startsWith(root)||!validKey(k))continue
+   if(entries.has(k))throw Error('changed')
+   const raw=localStorage.getItem(key)
+   if(raw===null)throw Error('changed')
+   entries.set(k,raw)
+  }
+  if(localStorage.length!==size||current()!==token)throw Error('changed')
+  return entries
+ }
+ function matches(entries){
+  for(const [k,raw] of entries)if(localStorage.getItem(root+k)!==raw)return false
+  return current()===token
+ }
+ try{
+  scan()
+  if(!choices.length){
+   const initial=inventory()
+   if(matches(initial)){
+    for(const [k,raw] of initial)base.set(k,raw)
+    ready=true
+   }
+  }
+ }catch{}
  function read(k,def){
-  if(choices.length)return def
-  try{const raw=localStorage.getItem(root+k);if(raw==null)return def
-   try{return decode(k,raw)}catch{damaged.add(k)}
+  if(choices.length||!validKey(k))return def
+  let raw=base.get(k)
+  try{
+   if(!conflict&&current()===token){
+    const disk=localStorage.getItem(root+k)
+    if(!ready&&disk!==null){raw=disk;base.set(k,raw)}
+    else if(disk!==null&&disk!==raw){
+     // Preserve the damaged-value recovery path for corruption after startup.
+     try{decode(k,disk)}catch{base.set(k,disk);damaged.add(k);return def}
+    }
+   }
   }catch{}
+  if(raw!=null)try{return decode(k,raw)}catch{damaged.add(k)}
   return def
  }
+ // Compare the actual values, including absent keys, before a write. A storage
+ // event can arrive later, and two tabs can still have the same active pointer.
+ function unchanged(k){
+  if(conflict||!ready||choices.length)return false
+  const equal=key=>localStorage.getItem(root+key)===(base.get(key)??null)
+  if(current()!==token||!tracked.every(equal)||(k&&!tracked.includes(k)&&!equal(k))||current()!==token){
+   conflict=true
+   return false
+  }
+  return true
+ }
+ function changed(key){
+  if(choices.length||!ready||conflict)return false
+  const k=key?.startsWith(root)?key.slice(root.length):null
+  if(key!==null&&key!==marker&&!validKey(k))return false
+  try{if(unchanged(k))return false}catch{return false}
+  notify?.()
+  return true
+ }
  function commit(k,raw){
-  if(!reconnect())return false
+  if(!unchanged(k)||!reconnect())return false
   if(damaged.has(k)){
    const old=localStorage.getItem(root+k)
    if(old!=null)localStorage.setItem('pgo.recovery.'+Date.now()+'.'+k,old)
-   damaged.delete(k)
+   if(!unchanged(k))return false
   }
   if(raw===null)localStorage.removeItem(root+k)
   else localStorage.setItem(root+k,raw)
-  return localStorage.getItem(root+k)===raw
+  if(localStorage.getItem(root+k)!==raw||current()!==token)return false
+  if(raw===null)base.delete(k)
+  else base.set(k,raw)
+  damaged.delete(k)
+  return true
  }
  function write(k,v){
   if(choices.length||!validKey(k))return false
   let raw
   try{raw=v==null?null:JSON.stringify(v)}catch{return false}
+  if(raw===undefined)return false
   let ok=false
   try{ok=commit(k,raw)}catch{}
   if(ok){if(pending.delete(k))notify?.()}
@@ -181,62 +254,112 @@ const SaveStore=(()=>{
   const keys=[...pending.keys()].sort((a,b)=>Number(b==='run')-Number(a==='run'))
   for(const k of keys)try{if(commit(k,pending.get(k)))pending.delete(k)}catch{}
   notify?.()
-  return !pending.size
+  return !pending.size&&!conflict
+ }
+ function collect(liveRun){
+  if(choices.length)throw Error('choose a save')
+  const entries=new Map(base),data={}
+  let complete=ready
+  for(const [k,raw] of pending){
+   if(raw===null)entries.delete(k)
+   else entries.set(k,raw)
+  }
+  if(liveRun)entries.set('run',JSON.stringify(liveRun))
+  for(const [k,raw] of entries){
+   try{
+    if(damaged.has(k)&&!pending.has(k)&&!(k==='run'&&liveRun))throw Error('damaged')
+    data[k]=JSON.stringify(decode(k,raw))
+   }catch{complete=false}
+  }
+  return {data,complete}
  }
  function snapshot(){
-  const data={}
-  if(choices.length)throw Error('choose a save')
-  try{
-   if(current()!==token)throw Error('stale')
-   for(let i=0;i<localStorage.length;i++){
-    const key=localStorage.key(i)
-    if(!key?.startsWith(root))continue
-    const k=key.slice(root.length)
-    if(!validKey(k))continue
-    const raw=localStorage.getItem(key)
-    try{data[k]=JSON.stringify(decode(k,raw))}catch{damaged.add(k)}
-   }
-  }catch(err){if(!pending.size)throw err}
-  // Export this tab's latest state even if the browser refused a write.
-  for(const [k,raw] of pending){
-   if(raw===null)delete data[k]
-   else data[k]=JSON.stringify(decode(k,raw))
-  }
+  const {data,complete}=collect()
+  if(!complete)throw Error('partial save')
   return data
  }
- function validate(d){
-  if(!object(d)||d.app!=='phantomhive-go'||d.v!==1||!object(d.data)||
+ function backup(build,date,liveRun){
+  const {data,complete}=collect(liveRun)
+  if(!Object.keys(data).length)return null
+  const d={app:'phantomhive-go',v:2,build,date,data,kind:complete?'full':'partial'}
+  if(complete)d.keys=Object.keys(data).sort()
+  return d
+ }
+ // V1 had no inventory. Never treat an old settings-only export as evidence
+ // that the player intended to erase their run and unlocks.
+ function inspect(d){
+  if(!object(d)||d.app!=='phantomhive-go'||![1,2].includes(d.v)||!object(d.data)||
      !Object.keys(d.data).length||!/^\d{8}$/.test(String(d.date))||!/^\d+(\.\d+)*$/.test(String(d.build)))return null
+  const keys=Object.keys(d.data).sort()
+  let kind=d.kind
+  if(d.v===1){
+   kind=keys.every(k=>settings.has(k))?'settings':'legacy'
+   if(d.keys!==undefined||(d.kind!==undefined&&d.kind!==kind))return null
+  }else if(kind==='full'){
+   if(!Array.isArray(d.keys)||d.keys.length!==keys.length||!keys.every((k,i)=>d.keys[i]===k))return null
+  }else if(kind!=='partial'||d.keys!==undefined)return null
   const data={}
-  for(const [k,raw] of Object.entries(d.data))data[k]=JSON.stringify(decode(k,raw))
-  return {app:d.app,v:1,date:Number(d.date),build:String(d.build),data}
+  try{for(const k of keys)data[k]=JSON.stringify(decode(k,d.data[k]))}catch{return null}
+  const result={app:d.app,v:d.v,date:Number(d.date),build:String(d.build),kind,data}
+  if(kind==='full')result.keys=keys
+  return result
+ }
+ function validate(input){
+  const d=inspect(input)
+  return d&&(d.kind==='full'||d.kind==='legacy')?d:null
  }
  function replace(input){
-  let next,keys=[]
+  const d=validate(input)
+  return !!d&&publish(d.data)
+ }
+ function restoreSettings(input){
+  const d=inspect(input)
+  if(d?.kind!=='settings')return false
+  try{return publish({...snapshot(),...d.data})}catch{return false}
+ }
+ function publish(data){
+  let next,published=false
+  const keys=[]
+  function sameSlot(){
+   if(!unchanged())return false
+   const disk=inventory()
+   if(disk.size!==base.size||!matches(base)){conflict=true;return false}
+   return true
+  }
   try{
-   const d=validate(input)
-   if(!d||choices.length||current()!==token)return false
+   if(pending.size||!sameSlot())return false
    const bytes=crypto.getRandomValues(new Uint8Array(16))
    next='pgo.'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')+'.'
-   const previous=Object.keys(snapshot())
-   for(const [k,raw] of Object.entries(d.data)){
+   function stage(k,raw){
     keys.push(next+k)
     localStorage.setItem(next+k,raw)
     if(localStorage.getItem(next+k)!==raw)throw Error('write failed')
    }
-   if(current()!==token)throw Error('stale')
+   stage('staging','1')
+   for(const [k,raw] of Object.entries(data))stage(k,raw)
+   for(const [k,raw] of Object.entries(data))if(localStorage.getItem(next+k)!==raw)throw Error('incomplete')
+   if(!sameSlot())throw Error('stale')
    localStorage.setItem(marker,next)
-   pending.clear()
-   // The old document must not write to the newly selected save before reload.
-   for(const k of previous)try{localStorage.removeItem(root+k)}catch{}
+   published=true
+   const selected=current()
+   if(selected===token){published=false;throw Error('pointer not written')}
+   if(selected!==next)return false
+   // Only remove unchanged, valid entries of the previous slot. A damaged
+   // value may be the user's only recovery copy. Leave it intact.
+   try{localStorage.removeItem(next+'staging')}catch{}
+   for(const [k,raw] of base)try{
+    if(current()!==next)break
+    decode(k,raw)
+    if(!damaged.has(k)&&localStorage.getItem(root+k)===raw)localStorage.removeItem(root+k)
+   }catch{}
    return true
   }catch{
-   for(const key of keys)try{localStorage.removeItem(key)}catch{}
+   if(!published)for(const key of keys)try{localStorage.removeItem(key)}catch{}
    return false
   }
  }
- return {read,write,snapshot,validate,replace,damaged,marker,choices,choose,repaired,retry,
-  get unsaved(){return pending.size>0},get runPending(){return pending.has('run')},
+ return {read,write,snapshot,backup,inspect,validate,replace,restoreSettings,changed,damaged,marker,choices,choose,repaired,retry,
+  get conflict(){return conflict},get unsaved(){return pending.size>0},get runPending(){return pending.has('run')},
   watch(fn){notify=fn;notify()}}
 })()
 const {read,write}=SaveStore
