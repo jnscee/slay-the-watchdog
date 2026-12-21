@@ -15,14 +15,17 @@ function check(){
  for(let i=0;i<CARD.length;i++)ok(card(newCard(i)))
  // 일일 도전에서는 진행 중인 장과 적이 온 장이 다를 수 있다.
  const name='드루이트 자작'
+ const shared={...ARC_ELITE_LINES[4][name]}
+ assert.match(shared.start,/황제\(카이저\)/)
+ for(const k of ['start','half','low','down'])assert.match(shared[k],/\S/,k)
  for(const h of [0,1]){
   newRun(h,0,105);G.dailyMap=true;G.dailyArc=0;G.b={kind:'elite',arc:4}
   const ship=foeLineSet({name},0)
-  assert.match(ship.start,/카이저/)
+  assert.deepEqual(ship,shared)
   G.act=G.dailyArc=4;G.b.arc=0
   const first=foeLineSet({name},0)
   assert.deepEqual(first,{start:VS_LINES[name].start[h],half:ELITE_LINES[name][1],low:ELITE_LOW[name],down:ELITE_LINES[name][2]})
-  for(const k of ['half','low','down'])assert(ship[k]&&ship[k]!==first[k],k)
+  for(const k of ['half','low','down'])assert.notEqual(ship[k],first[k],k)
  }
  console.log('PASS: hero selection, maps, story, 10 combat renders, rewards, 365 cards')
 }
