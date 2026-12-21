@@ -24,11 +24,16 @@ function suite(){
  b=start('기억의 서랍');b.discard=[newCard(3),newCard(2)];useCard(0,0,[1]);assert.equal(b.hand.at(-1).id,2)
  b=start('장부 수정');useCard(0,0,[0]);assert.equal(cost(b.hand[0]),0)
  for(let i=0;i<4;i++){newRun(1,0,333);setDaily(20261207);bless(i);const snap=JSON.stringify(G);newRun(1,0,333);setDaily(20261207);bless(i);assert.equal(snap,JSON.stringify(G))}
- let seen=new Set(),elite=new Set()
+ let seen=new Set(),elite=new Set(),campania=new Set(),druittChapters=new Set()
  for(let a=0;a<LAST;a++)for(let i=0;i<60;i++){
   newRun(1,0,19921*i+1);G.act=a;G.floor=i%7;beginFight('fight');for(let e of alive()){seen.add(e.id);assert(habits[e.habit]);assert(Number.isFinite(intent(e).total))}
   beginFight('elite');elite.add(G.b.foes[0].rule)
+  const name=G.b.foes[0].name
+  if(ACTS[a][0]==='호화 여객선 캄파니아호')campania.add(name)
+  if(name==='드루이트 자작')druittChapters.add(a+1)
  }
+ assert.deepEqual(druittChapters,new Set([1,5]))
+ for(const name of ['리안 스토커','로널드 녹스','아우로라 학회 신도','드루이트 자작'])assert(campania.has(name),name)
  {const kept=new Set(ARCS.flatMap((arc,a)=>arc.foes.map(f=>a*10+f[1])));assert.equal(kept.size,51);for(const id of seen)assert(kept.has(id),'removed foe '+id);assert.equal(seen.size,kept.size,'foes '+seen.size)}assert.equal(elite.size,9)
  for(let h of [0,1])for(let i=castStart;i<castStart+10;i++){
   newRun(h,0,100);G.relics.push(2,3,4,5);bless(2);G.event=i;assert.equal(eventView().length,6);assert(resolveEvent(2))
