@@ -84,7 +84,7 @@ const SPRITE_LIFT={"foe-04":55,"foe-14":60,"foe-32":55,"foe-42":55,"foe-72":22}
 const CAST_FIT={"boss-hilde":0.88,"cast-lau":0.94,"cast-masked-lady":0.95,"summon-acrobat":0.93,"player-sebastian":1.12,"player-sebastian-school":1.12,"boss-agni":1.05,"boss-undertaker":1.05,"boss-undertaker-school":1.05,"cast-anne":1.05,"cast-madam-red":1.05,"cast-snake":1.05,"cast-soma":1.05}
 const spriteVars=art=>CAST_BATTLE_ART.has(art)?(CAST_FIT[art]?'--cs:'+CAST_FIT[art]+';':''):'--k:'+((SPRITE_FIT[art]??1)*.86/.955).toFixed(3)+';--lift:'+(SPRITE_LIFT[art]||0)+'%;'
 // 타이틀과 설정에 현재 빌드를 표시합니다.
-const BUILD='1.98',VERSION=BUILD // 1.95 — 화면에 보이는 판 번호는 빌드 번호 그대로다
+const BUILD='1.99',VERSION=BUILD // 1.95 — 화면에 보이는 판 번호는 빌드 번호 그대로다
 const ART_VER='1.94'
 function battleArtUrl(art){
  const path='art/'+art+'.webp'
@@ -1180,7 +1180,10 @@ function foeLineSet(e,i){
   const A=b.finale?LAST:b.arc??arcNow(),[start,half,low,gim,down]=BOSS_LINES[A];return vs({start,half,low,gim,down},'boss'+A)
  }
  if(b.kind==='fight')return FOE_LINES[e.name]?{start:FOE_LINES[e.name]}:null
- const l=b.kind==='elite'&&i<2?ELITE_LINES[e.name]:null
+ if(b.kind!=='elite'||i>=2)return null
+ const chapterLines=ARC_ELITE_LINES[b.arc??arcNow()]?.[e.name]
+ if(chapterLines)return {...chapterLines,start:chapterLines.start[G.hero]}
+ const l=ELITE_LINES[e.name]
  return l?vs({start:l[0],half:l[1],low:ELITE_LOW[e.name],down:l[2]},e.name):null
 }
 // when: 0 = 전투 시작, 1 = 전투 중(행동이 끝날 때마다 조건을 살핀다). 한 번 한 말은 그 전투에서 다시 하지 않는다.
