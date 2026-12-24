@@ -522,6 +522,8 @@ function endTurn(){
  // 8.0(14) — 파훼. 특수 행동 턴에 대응 조건을 두 번 채우면 그 턴 기절과 취약 2.
  for(const e of alive()){const t=challenge(e);if(t?.met){e.broke=(e.broke||0)+1;if(e.broke>=breakNeed()){e.broke=0;e.stun=Math.max(e.stun,1);e.vul+=2;fx(e.idx,'파훼!','combo');b.staggered=(b.staggered||0)+1;G.stats.breaks=(G.stats.breaks||0)+1;const extra=breakBonus(e);note(e.name+' 파훼 · 기절, 취약 2'+(extra?' · '+extra:''))}}}
  const intents=b.foes.map(intent)
+ // 이번 공격은 예고한 피해로 확정한다. 기존 효과만 1턴 줄이고 손패의 새 효과는 다음 턴까지 남긴다.
+ b.weak=Math.max(0,b.weak-1);b.vul=Math.max(0,b.vul-1)
  let held=[]
  if(has(BR+9)){const left=b.hand.filter(c=>!(c.held&&!c.seized)&&c.id!==THREAD&&c.id!==DEBT&&c.id<DOUBT).length;if(left){loseHp(left);note('악마의 계약서 · 체력 −'+left)}}
  for(let c of b.hand){if(c.held&&!c.seized){delete c.held;held.push(c);continue}if(c.seized||c.id===THREAD||c.id===NIGHTMARE||c.id===HEX0+2||c.id===HEX0+4||c.id===HEX0+6)b.exile.push(c);else b.discard.push(c);if(c.id===DEBT)loseHp(2);if(c.id===DOUBT)debuffPlayer('weak',1);if(c.id===HEX0)loseHp(2);if(c.id===HEX0+1)debuffPlayer('vul',1);if(c.id===HEX0+3){b.next--;fx(-1,'누명 · 다음 턴 에너지 −1','status')}if(c.id===HEX0+7){loseHp(3);for(const e of alive())e.hp=Math.min(e.max,e.hp+3);fx(-1,'채혈','status')}}
@@ -531,7 +533,6 @@ function endTurn(){
  if(b.boss===7&&!b.block)b.foes[0].strength+=2
  if(b.turn===2&&alive().some(e=>e.rule===3))b.discard.push(newCard(THREAD),newCard(THREAD))
  if(has(16)&&!b.block)guard(6)
- b.weak=Math.max(0,b.weak-1);b.vul=Math.max(0,b.vul-1)
  for(let e of alive()){
    let {k,n,t}=intents[e.idx];e.block=0
    if(e.bleed){hurt(e,e.bleed,true,true);e.bleed--;if(!e.hp)continue}
