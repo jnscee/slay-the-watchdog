@@ -13,7 +13,38 @@ function suite(){
   }
  }
  // 20.7 — 방해 카드: 의심·악몽은 쓸 수 없고, 족쇄는 비용 1로 써서 없앤다. 의심은 손에 남으면 약화 1.
- {let b=start('족쇄');assert(useCard(0,0));assert(b.exile.some(c=>c.id===SHACKLE));b=start('의심');assert(!useCard(0,0));const w=b.weak;endTurn();assert(G.b.weak>=w);b=start('악몽');assert(!useCard(0,0))}
+ {let b=start('족쇄');assert(useCard(0,0));assert(b.exile.some(c=>c.id===SHACKLE));b=start('악몽');assert(!useCard(0,0))}
+ // 첫 공격에 상태 이상이 없는 보스. 턴 종료 전후의 [약화, 취약, 가호]를 비교한다.
+ const smoke=id('매운 연기')
+ for(const [hand,before,after] of [
+  [[DOUBT],                 [0,0,0],[1,0,0]],
+  [[smoke],                 [0,0,0],[0,1,0]],
+  [[DOUBT,smoke],           [0,0,0],[1,1,0]],
+  [[DOUBT,DOUBT,smoke,smoke],[0,0,0],[2,2,0]],
+  [[],                      [2,1,1],[1,0,1]],
+  [[DOUBT,smoke],           [1,3,0],[1,3,0]],
+  [[DOUBT,smoke],           [0,0,1],[0,1,0]],
+  [[smoke,DOUBT],           [0,0,1],[1,0,0]],
+  [[DOUBT,smoke],           [2,1,2],[1,0,0]]
+ ]){
+  const b=start('의심')
+  b.hand=hand.map(i=>newCard(i))
+  b.draw=Array.from({length:5},()=>newCard(0))
+  ;[b.weak,b.vul,b.ward]=before
+  for(let i=0;i<b.hand.length;i++)assert(!useCard(i,0))
+  endTurn()
+  assert.deepEqual([b.weak,b.vul,b.ward],after,JSON.stringify({hand,before}))
+  assert.deepEqual(b.discard.map(c=>c.id),hand)
+ }
+ // 가호가 의심을 먼저 막고, 매운 연기와 적의 저주가 각각 취약 1을 더한다.
+ {
+  const b=start('의심')
+  b.boss=0;b.ward=1;b.hand=[newCard(DOUBT),newCard(smoke)]
+  assert.equal(intent(b.foes[0]).k,'curse')
+  endTurn()
+  assert.deepEqual([b.weak,b.vul,b.ward],[0,2,0])
+ }
+ console.log('PASS: doubt/smoke, duration stacking, hand order and ward consumption')
  for(let i=neutral;i<DOUBT;i++)for(let up of [false,true]){
   let b=start(CARD[i].name);b.hand[0].up=up;b.discard.push(newCard(1));assert(useCard(0,0,[1]));assert(!desc(newCard(i,up)).includes('undefined'));endTurn()
  }

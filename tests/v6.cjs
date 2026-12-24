@@ -30,5 +30,34 @@ function test(){
  autoMode='fight';for(let i=0;i<100&&autoMode;i++)tickAuto()
  assert.equal(G.screen,'reward');assert(!autoMode);assert(G.reward.cards.length)
  console.log('PASS: 72 runs with battle-only auto, '+calls+' actions, '+wins+' wins, pause at reward, comparison, stats and unlock isolation')
+ // 안개 사냥개의 연속 두 공격(8, 10). 새 취약은 두 번째 공격부터, 기존 취약은 첫 공격에도 적용된다.
+ for(const mode of ['','fight','battle'])for(const oldVul of [0,1]){
+  newRun(1,0,1);G.screen='map';assert(enterNode(0,0))
+  const b=G.b,e=b.foes[0]
+  b.hand=[newCard(DOUBT),newCard(HEX0+1)]
+  b.vul=oldVul
+  // 2턴에 은식기 한 장만 사용 가능. 버린 방해 카드는 3턴까지 다시 뽑지 않는다.
+  b.draw=Array.from({length:9},()=>newCard(THREAD))
+  b.draw.push(newCard(34))
+  autoMode=mode
+  function finishTurn(damage){
+   const hp=G.hp,turn=b.turn
+   assert.equal(intent(e).total,damage)
+   assert.equal(forecast().loss,damage)
+   if(mode)tickAuto();else act('end')
+   assert.equal(b.turn,turn+1)
+   assert.equal(hp-G.hp,damage)
+  }
+  finishTurn(oldVul?12:8)
+  assert.deepEqual([b.weak,b.vul],[1,1])
+  const hp=e.hp
+  if(mode)tickAuto();else{selected=0;act('foe',0)}
+  assert.equal(hp-e.hp,4) // 약화로 은식기 피해 6 → 4
+  finishTurn(15)
+  assert.deepEqual([b.weak,b.vul],[0,0])
+  assert.equal(!!G.assisted,!!mode)
+  stopAuto()
+ }
+ console.log('PASS: manual, fight and battle auto; forecast, actual HP loss, weakened attack and expiry')
 }
 Function('assert',mocks+files.join('\n')+';('+test.toString()+')()')(assert)
